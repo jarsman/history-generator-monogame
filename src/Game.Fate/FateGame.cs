@@ -23,6 +23,9 @@ public readonly record struct Answer(int Drawn, int Redraws, int Answered, int? 
 /// <remarks>The rules only: nothing here draws, saves or knows the time of day.</remarks>
 public sealed class FateGame
 {
+    /// <summary>Raise it whenever the same answers give another history than before. Older saves cannot go on then.</summary>
+    public const int RulesVersion = 1;
+
     public const int LastYear = 200;
     public const int YearsBetweenCrossroads = 5;
     public const int MostWaiting = 4;
@@ -31,7 +34,6 @@ public sealed class FateGame
     private static readonly NudgeKind[] Kinds = Enum.GetValues<NudgeKind>();
 
     private readonly List<Answer> _answers = [];
-    private readonly long _seed;
     private Nudge[]? _cards;
     private int _drawn;
     private int _redraws;
@@ -40,7 +42,7 @@ public sealed class FateGame
     /// <param name="aim">What the player hopes for. It changes nothing in the world.</param>
     public FateGame(HistoryState past, Destiny aim)
     {
-        _seed = past.Map.Settings.Seed;
+        Seed = past.Map.Settings.Seed;
         Aim = aim;
         World = new Chronicle(past);
     }
@@ -48,6 +50,8 @@ public sealed class FateGame
     public Chronicle World { get; }
 
     public Destiny Aim { get; }
+
+    public long Seed { get; }
 
     /// <summary>Months since the start.</summary>
     public int Months { get; private set; }
@@ -205,7 +209,7 @@ public sealed class FateGame
     /// </summary>
     private void Draw()
     {
-        Pcg32 dice = SeedStreams.Stream(_seed, "fate_cards", _answers.Count * 1000L + _redraws);
+        Pcg32 dice = SeedStreams.Stream(Seed, "fate_cards", _answers.Count * 1000L + _redraws);
         List<NudgeKind> left = [.. Kinds];
         var cards = new List<Nudge>();
         while (cards.Count < CardsAtCrossroads && left.Count > 0)

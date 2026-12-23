@@ -2549,9 +2549,6 @@ msgstr "Dunia memutuskan: ya"
 msgid "fate.leave"
 msgstr "Dunia baru"
 
-msgid "fate.leave_sure"
-msgstr "Buang dunia ini?"
-
 msgid "nudge.war"
 msgstr "Kobarkan perang"
 
@@ -2641,3 +2638,36 @@ msgstr "Penduduk {civ} bertambah 12%."
 
 msgid "nudge.rain.price"
 msgstr "Harga: hujan itu juga memberi makan tentaranya."
+
+msgid "fate.continue"
+msgstr "Lanjutkan: {destiny}, tahun {year}"
+
+msgid "fate.see_ending"
+msgstr "Lihat akhir di tahun {year}"
+
+msgid "fate.give_up"
+msgstr "Buang dunia yang tersimpan?"
+
+msgid "fate.save_too_old"
+msgstr "Dunia Anda yang tersimpan memakai aturan lama dan tidak bisa dilanjutkan. Akhir mana yang Anda harapkan di dunia baru?"
+
+msgid "fate.failed"
+msgstr "Dunia ini gagal dibuat. Coba lagi, atau mulai dengan seed lain."
+
+msgid "fate.not_saved"
+msgstr "Perangkat ini tidak mengizinkan game menyimpan. Jika ditutup, dunia ini hilang."
+
+msgid "fate.menu"
+msgstr "Menu"
+
+msgid "fate.skip"
+msgstr "Lewati"
+
+msgid "fate.away"
+msgstr "Saat pergi"
+
+msgid "fate.away_replay"
+msgstr "Selama Anda pergi, dunia terus berjalan. Inilah tahun-tahun yang Anda lewatkan."
+
+msgid "fate.away_heading"
+msgstr "Selama Anda pergi: tahun {from} sampai {to}"

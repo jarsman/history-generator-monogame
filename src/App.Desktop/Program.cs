@@ -1,4 +1,5 @@
 using Client;
 
-using var game = new GameClient(new GameFiles(AppContext.BaseDirectory));
+string saves = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HistoryGenerator");
+using var game = new GameClient(new GameFiles(AppContext.BaseDirectory), new FolderSaves(saves));
 game.Run();

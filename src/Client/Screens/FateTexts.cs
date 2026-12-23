@@ -12,6 +12,12 @@ public static class FateTexts
     /// <summary>How many of the newest events the chronicle shows.</summary>
     private const int LongestChronicle = 120;
 
+    /// <summary>How many events tell what happened while the player was away.</summary>
+    private const int MostAway = 5;
+
+    /// <summary>Makes what came of a choice more important to the one who made it.</summary>
+    private const int BonusIfByPlayer = 15;
+
     public static string NameOf(Destiny destiny, Phrasebook phrases) => phrases[KeyOf(destiny)];
 
     /// <summary>When it comes true.</summary>
@@ -79,6 +85,25 @@ public static class FateTexts
         }
         return [.. story.News.Take(LongestChronicle)
             .Select(n => new TextBlock(n.IsByPlayer ? TextStyle.MarkedItem : TextStyle.Item, Tell(n, book)))];
+    }
+
+    /// <summary>What a player missed.</summary>
+    /// <param name="since">The month from which on they were away.</param>
+    public static IReadOnlyList<TextBlock> Away(FateStory story, LegendBook book, int since)
+    {
+        Phrasebook phrases = book.Phrases;
+        News[] greatest = [.. story.News
+            .Where(n => (n.Event.Number("year") - 1) * 12 + n.Event.Number("month") - 1 >= since)
+            .OrderByDescending(n => n.Event.Number("importance") + (n.IsByPlayer ? BonusIfByPlayer : 0))
+            .Take(MostAway)
+            .OrderBy(n => n.Event.Number("event_id"))];
+        return
+        [
+            new TextBlock(TextStyle.Heading, phrases.Fill("fate.away_heading", ("from", 1 + since / 12), ("to", 1 + (story.Game.Months - 1) / 12))),
+            .. greatest.Length == 0
+                ? [new TextBlock(TextStyle.Body, phrases["fate.no_news"])]
+                : greatest.Select(n => new TextBlock(n.IsByPlayer ? TextStyle.MarkedItem : TextStyle.Item, Tell(n, book))),
+        ];
     }
 
     /// <summary>How the world ended, and what the player did for it.</summary>
