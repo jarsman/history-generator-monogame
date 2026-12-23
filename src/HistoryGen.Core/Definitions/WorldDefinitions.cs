@@ -101,9 +101,10 @@ public sealed record BiomeDefinition(int Id, string Key, string Color, int Ferti
 
 public sealed record GeologyDefinition(int Id, string Key, string[] Layers);
 
+/// <param name="Kind">ore, gem, fuel or mineral.</param>
 /// <param name="Permille">Chance per land cell with a matching rock, before the local richness.</param>
 /// <param name="Abundance">Lowest and highest units in a deposit.</param>
-public sealed record ResourceDefinition(int Bit, string Key, string[] Geology, int Permille, int[] Abundance);
+public sealed record ResourceDefinition(int Bit, string Key, string Kind, string[] Geology, int Permille, int[] Abundance);
 
 /// <summary>Limits a cell must keep to. A limit that is not in the file is no limit.</summary>
 internal sealed record BiomeRule(
@@ -128,4 +129,7 @@ internal sealed record ResourceFile(ResourceDefinition[] Resources);
 [JsonSerializable(typeof(BiomeFile))]
 [JsonSerializable(typeof(GeologyFile))]
 [JsonSerializable(typeof(ResourceFile))]
+[JsonSerializable(typeof(RaceFile))]
+[JsonSerializable(typeof(NameFile))]
+[JsonSerializable(typeof(SiteFile))]
 internal sealed partial class DefinitionJson : JsonSerializerContext;
