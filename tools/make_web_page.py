@@ -10,6 +10,7 @@ as fast, but the page is about twice as large and takes minutes to build.
 """
 
 import argparse
+import hashlib
 import shutil
 import subprocess
 import tempfile
@@ -40,5 +41,10 @@ html = page.read_text(encoding="utf-8")
 for old, new in FOLDERS.items():
     (args.out / old).rename(args.out / new)
     html = html.replace(f'"./{old}/"', f'"./{new}/"')
+# dotnet.js lists the checksums of all other files, so its own checksum names the whole build.
+checksum = hashlib.sha256((args.out / "framework/dotnet.js").read_bytes()).hexdigest()[:16]
+no_build = '"./framework/", ""]'
+assert no_build in html
+html = html.replace(no_build, f'"./framework/", "{checksum}"]')
 page.write_text(html, encoding="utf-8")
 print(sum(f.stat().st_size for f in args.out.rglob("*") if f.is_file()) // 1024, "KB in", args.out)
