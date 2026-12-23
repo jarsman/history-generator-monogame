@@ -51,7 +51,7 @@ internal static class Founding
                 realm.Faith = known;
                 continue;
             }
-            Entity faith = AddFaith(state, rng, realm, null, 40);
+            Faith faith = AddFaith(state, rng, realm, null, 40);
             realm.Faith = faith;
             int oldest = state.AllRealms.Where(r => r.Race == realm.Race).Min(r => r.Founded);
             int year = oldest - rng.Range(10, Math.Max(20, state.Scale.Depth / 6));
@@ -87,7 +87,7 @@ internal static class Founding
     public static void SplitFaiths(HistoryState state)
     {
         Pcg32 rng = state.Stream("schisms");
-        foreach (Entity oldFaith in state.Faiths.ToArray())
+        foreach (Faith oldFaith in state.Faiths.ToArray())
         {
             Realm[] followers = [.. state.LivingRealms.Where(r => r.Faith == oldFaith)];
             if (followers.Length == 0 || !rng.ChancePermille(followers.Length >= 2 ? 550 : 250))
@@ -96,7 +96,7 @@ internal static class Founding
             }
             Realm realm = rng.Pick(followers);
             int year = -rng.Range(8, Math.Max(20, -realm.Founded - 10));
-            Entity sect = AddFaith(state, rng, realm, oldFaith, 50);
+            Faith sect = AddFaith(state, rng, realm, oldFaith, 50);
             int maturity = realm.Race.MaturityAge;
             Figure prophet = state.AddPerson(realm.Race, year - rng.Range(maturity + 5, maturity * 3), realm.Capital);
             prophet.Traits["piety"] = rng.Range(80, 100);
@@ -113,10 +113,10 @@ internal static class Founding
         }
     }
 
-    private static Entity AddFaith(HistoryState state, Pcg32 rng, Realm realm, Entity? parent, int leastPiety)
+    internal static Faith AddFaith(HistoryState state, Pcg32 rng, Realm realm, Faith? parent, int leastPiety)
     {
         Name name = state.Names.Pick("entity", rng, "faith", realm.Race.Language);
-        var faith = new Entity(state.Entities.Count + 1, "entity.religion", realm.RaceKey, name)
+        var faith = new Faith(state.Entities.Count + 1, realm.RaceKey, name)
         {
             Parent = parent,
             Values = { ["piety"] = rng.Range(leastPiety, 100) },

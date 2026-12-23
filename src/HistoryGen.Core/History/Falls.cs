@@ -118,7 +118,7 @@ internal static class Falls
         }
     }
 
-    private static void HandOver(HistoryState state, Pcg32 rng, Site site, Realm realm, int year, HistoryEvent why)
+    internal static void HandOver(HistoryState state, Pcg32 rng, Site site, Realm realm, int year, HistoryEvent why)
     {
         site.Owner = realm;
         site.ChangedYear = year;

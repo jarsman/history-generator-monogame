@@ -28,7 +28,10 @@ public sealed class HistoryState
 
     public Names Names { get; }
 
-    /// <summary>Realms and faiths. The id is the index + 1, as in every list of subjects.</summary>
+    /// <summary>Which part of history is being written now.</summary>
+    internal Era Era { get; set; }
+
+    /// <summary>Realms, faiths, gods and bands. The id is the index + 1, as in every list of subjects.</summary>
     public List<Entity> Entities { get; } = [];
 
     public List<Site> Sites { get; } = [];
@@ -58,13 +61,16 @@ public sealed class HistoryState
 
     public IEnumerable<Realm> AllRealms => LivingRealms.Concat(FallenRealms);
 
-    public List<Entity> Faiths { get; } = [];
+    public List<Faith> Faiths { get; } = [];
 
     public List<Lair> Lairs { get; } = [];
 
     public List<War> Wars { get; } = [];
 
     public List<Plague> Plagues { get; } = [];
+
+    /// <summary>What the chronicle wrote down, or null if there is none yet.</summary>
+    public ChronicleRecords? Records { get; internal set; }
 
     /// <summary>For each cell the id of the realm that owns it, or 0 for the wild.</summary>
     public int[] Territory { get; }
@@ -77,11 +83,14 @@ public sealed class HistoryState
     internal Realm? RealmAt(Site site) =>
         Territory[site.Y * Map.Size + site.X] is var id and > 0 ? (Realm)Entities[id - 1] : null;
 
+    /// <summary>The oldest site in a cell.</summary>
+    internal Site? SiteAt((int X, int Y) cell) => Sites.Find(s => s.Cell == cell);
+
     /// <summary>The sites a realm built, in order of id.</summary>
     internal List<Site> SitesFoundedBy(Realm realm) => [.. Sites.Where(s => s.Founder == realm)];
 
     /// <param name="site">Where it happened.</param>
-    /// <param name="near">For an event without a site: whose place on the map to use.</param>
+    /// <param name="cell">The place on the map, if it is not that of the site.</param>
     /// <param name="causes">Null entries are skipped.</param>
     internal HistoryEvent AddEvent(
         string type,
@@ -91,22 +100,23 @@ public sealed class HistoryState
         (string Key, DbValue Value)[]? details = null,
         HistoryEvent?[]? causes = null,
         Site? site = null,
-        Site? near = null,
+        (int X, int Y)? cell = null,
         EventCollection? collection = null,
         int month = 0)
     {
-        Site? place = site ?? near;
         var added = new HistoryEvent
         {
             Order = Events.Count,
             Type = type,
+            Era = Era,
             Year = year,
             Month = HistoryEvent.PrecisionOf(year) == DatePrecision.Exact ? month : 0,
             Participants = who,
             Details = details ?? [],
             Importance = Math.Clamp(importance, 0, 100),
             Site = site,
-            Cell = place is null ? null : (place.X, place.Y),
+            // A band may roam one step off the western edge.
+            Cell = cell is { X: >= 0 } ? cell : site?.Cell,
             Collection = collection,
         };
         foreach (HistoryEvent? cause in causes ?? [])
@@ -124,6 +134,31 @@ public sealed class HistoryState
         }
         Events.Add(added);
         return added;
+    }
+
+    /// <summary>A named war, whose events belong together.</summary>
+    internal EventCollection AddCollection(string type, Pcg32 rng, Realm nameGiver, int start, int end)
+    {
+        Name name = Names.Pick("collection", rng, "war", nameGiver.Race.Language);
+        var collection = new EventCollection(Collections.Count + 1, type, name, start, end);
+        Collections.Add(collection);
+        return collection;
+    }
+
+    internal Dynasty AddHouse(Pcg32 rng, Realm realm, int founded)
+    {
+        Name name = Names.Pick("dynasty", rng, "house", realm.Race.Language);
+        var house = new Dynasty(Dynasties.Count + 1, realm, name) { FoundedYear = founded };
+        Dynasties.Add(house);
+        return house;
+    }
+
+    internal Artifact AddArtifact(Pcg32 rng, string type, string material, int quality, Figure? creator, Race race)
+    {
+        Name name = Names.Pick("artifact", rng, "artifact", race.Language);
+        var artifact = new Artifact(Artifacts.Count + 1, type, material, quality, creator, name);
+        Artifacts.Add(artifact);
+        return artifact;
     }
 
     internal Figure AddPerson(Race race, int birthYear, Site? home = null, Dynasty? house = null, string? sex = null) =>

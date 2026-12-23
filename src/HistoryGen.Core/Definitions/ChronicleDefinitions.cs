@@ -1,0 +1,151 @@
+using HistoryGen.Core.Random;
+
+namespace HistoryGen.Core.Definitions;
+
+/// <summary>The rules of the chronicle: trade, technology, gods, disasters, monsters and the path of ascension.</summary>
+public sealed class ChronicleDefinitions
+{
+    private readonly Dictionary<string, Technology> _technologies = [];
+    private readonly Dictionary<string, Domain> _domains;
+
+    private ChronicleDefinitions(
+        EconomyRules economy, TechRules tech, FaithRules faith, DisasterRules disasters, WildRules wild, AscensionRules ascension)
+    {
+        Economy = economy;
+        Tech = tech;
+        Faith = faith;
+        Disasters = disasters;
+        Wild = wild;
+        Ascension = ascension;
+
+        foreach (Technology technology in tech.Techs)
+        {
+            if (Array.Find(technology.Requires, r => !_technologies.ContainsKey(r)) is { } missing)
+            {
+                throw new DefinitionException($"{technology.Key} requires {missing}, which is not listed before it.");
+            }
+            _technologies.Add(technology.Key, technology);
+        }
+        foreach (string key in tech.Start.Values.SelectMany(keys => keys))
+        {
+            Technology(key);
+        }
+        _domains = faith.Domains.ToDictionary(d => d.Key);
+        foreach (string key in faith.RaceDomains.Values.SelectMany(weights => weights.Keys))
+        {
+            Domain(key);
+        }
+        if (disasters.Severity.Length != 3 || disasters.SeverityWeights.Length != 3)
+        {
+            throw new DefinitionException("disasters.json needs three severities, with a weight for each.");
+        }
+        if (ascension.Stages.Length != 5)
+        {
+            throw new DefinitionException("ascension.json needs five stages.");
+        }
+    }
+
+    public EconomyRules Economy { get; }
+
+    public TechRules Tech { get; }
+
+    public FaithRules Faith { get; }
+
+    public DisasterRules Disasters { get; }
+
+    public WildRules Wild { get; }
+
+    public AscensionRules Ascension { get; }
+
+    public Technology Technology(string key) =>
+        _technologies.GetValueOrDefault(key) ?? throw new DefinitionException($"There is no technology {key}.");
+
+    public Domain Domain(string key) =>
+        _domains.GetValueOrDefault(key) ?? throw new DefinitionException($"There is no domain {key}.");
+
+    internal static ChronicleDefinitions Parse(IReadOnlyDictionary<string, string> files)
+    {
+        DefinitionJson json = DefinitionJson.Default;
+        return new ChronicleDefinitions(
+            DefinitionFile.Parse(files, "economy", json.EconomyRules),
+            DefinitionFile.Parse(files, "tech", json.TechRules),
+            DefinitionFile.Parse(files, "faith", json.FaithRules),
+            DefinitionFile.Parse(files, "disasters", json.DisasterRules),
+            DefinitionFile.Parse(files, "wild", json.WildRules),
+            DefinitionFile.Parse(files, "ascension", json.AscensionRules));
+    }
+}
+
+/// <param name="Reach">How many cells away a site works the land.</param>
+/// <param name="MineHallFactor">How much harder a mine hall digs than another site.</param>
+public sealed record EconomyRules(int Reach, int MineHallFactor, Good[] Goods);
+
+/// <param name="Value">Base price in coins.</param>
+/// <param name="Demand">Units a year for 1,000 people.</param>
+/// <param name="Taste">The race value that raises the demand, or none.</param>
+/// <param name="Yield">Abundance needed for one unit. Food comes from the soil and does not use it.</param>
+public sealed record Good(string Key, int Value, int Demand, string Taste, int Yield)
+{
+    public const string FoodKey = "good.food";
+
+    public bool IsFood => Key == FoodKey;
+}
+
+/// <param name="Cost">Research points for each era.</param>
+/// <param name="FieldValue">For each field of study, the race value that favours it.</param>
+/// <param name="Start">What each race knows at the start.</param>
+public sealed record TechRules(
+    Age[] Ages, Dictionary<string, int> Cost, Dictionary<string, string> FieldValue, Technology[] Techs,
+    Dictionary<string, string[]> Start)
+{
+    public int CostOf(Technology technology) => Cost[$"{technology.Era}"];
+}
+
+public sealed record Age(string Key, int Era);
+
+/// <param name="Needs">Goods that must all be in the market of the realm.</param>
+/// <param name="NeedsAny">Goods of which one must be in the market.</param>
+/// <param name="Effects">Percent bonuses: food, mine, tax, trade, war, attack, defense, research.</param>
+public sealed record Technology(
+    string Key, int Era, string Field, string[] Requires, Dictionary<string, int> Effects,
+    string[]? Needs = null, string[]? NeedsAny = null);
+
+/// <param name="RaceDomains">For each race the weights of the domains its gods can have.</param>
+public sealed record FaithRules(Domain[] Domains, Dictionary<string, Dictionary<string, int>> RaceDomains);
+
+/// <param name="Effects">Percent bonuses for a realm with a devotion of 50.</param>
+/// <param name="Wrath">How quick to anger its gods are.</param>
+public sealed record Domain(string Key, Dictionary<string, int> Effects, string[] Miracles, int Wrath = 1);
+
+public sealed record DisasterRules(DisasterKind[] Kinds, string[] Severity, int[] SeverityWeights);
+
+/// <param name="Chance">Permille each year, for the whole world.</param>
+/// <param name="Radius">How far around the struck site others suffer too.</param>
+/// <param name="Gods">The domains whose gods may spare the faithful.</param>
+/// <param name="Deaths">Permille of the people, for each severity.</param>
+/// <param name="Wealth">What each severity costs.</param>
+/// <param name="Years">For a drought, how long each severity lasts.</param>
+public sealed record DisasterKind(
+    string Key, int Chance, int Radius, string[] Gods, IntRange[] Deaths, int[] Wealth, bool CanRuin, int[]? Years = null);
+
+public sealed record WildRules(BandKind[] Bands, int SpawnPermille, int MaxBands, int RaidReach, int AwakenPermille);
+
+/// <param name="Weight">0: only gathers for a special reason.</param>
+/// <param name="Biomes">Empty: it gathers anywhere.</param>
+/// <param name="Growth">Strength gained each year.</param>
+/// <param name="Loot">It empties the treasury of the realms it raids.</param>
+public sealed record BandKind(string Key, int Weight, string[] Biomes, IntRange Strength, IntRange Growth, bool Loot = false);
+
+/// <param name="HeavenRest">Years heaven stays shut after a mortal took a throne.</param>
+/// <param name="Patience">Years someone at the last stage waits for a god to weaken.</param>
+public sealed record AscensionRules(
+    Stage[] Stages, int MaxWalkers, int PathPermille, int CommonerPermille, int HermitPermille, int DisciplePermille,
+    int BandPermille, int BandReach, int RampagePermille, int RampageReach, int HeavenRest, int GodStrength, int Patience,
+    int BeastPermille, int RelicPermille, int RefusePermille);
+
+/// <param name="Need">Progress to gather before the next stage can be tried.</param>
+/// <param name="Life">Lifespan in percent of that of the race.</param>
+/// <param name="Odds">Permille chance to break through, before talent.</param>
+/// <param name="Death">Of those who fail, how many permille die.</param>
+/// <param name="Madness">Of those who fail, how many permille lose their mind.</param>
+public sealed record Stage(string Key, int Need, int Life, int Power, int Odds = 0, int Death = 0, int Madness = 0);

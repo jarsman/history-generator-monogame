@@ -2,14 +2,18 @@ using HistoryGen.Core.Random;
 
 namespace HistoryGen.Core.Definitions;
 
-/// <summary>The definitions the backstory uses: races, creatures, kinds of sites, and the parts of names.</summary>
+/// <summary>The definitions history uses: races, creatures, kinds of sites, the parts of names, and the rules of the chronicle.</summary>
 public sealed class HistoryDefinitions
 {
     private readonly Dictionary<string, SiteType> _siteTypes;
 
-    private HistoryDefinitions(RaceFile races, NameFile names, SiteFile sites)
+    private readonly Dictionary<string, Race> _races;
+
+    private HistoryDefinitions(RaceFile races, NameFile names, SiteFile sites, ChronicleDefinitions chronicle)
     {
+        Chronicle = chronicle;
         Races = [.. races.Races.Where(r => r.Civilized)];
+        _races = Races.ToDictionary(r => r.Key);
         CreatureLanguage = races.CreatureLanguage;
         Creatures = races.Creatures;
         ArtifactMaterials = races.ArtifactMaterials;
@@ -43,6 +47,8 @@ public sealed class HistoryDefinitions
     /// <summary>For each type of artifact, what it can be made of.</summary>
     public IReadOnlyDictionary<string, string[]> ArtifactMaterials { get; }
 
+    public ChronicleDefinitions Chronicle { get; }
+
     /// <summary>Every meaning a name can have. Each language has a word for each.</summary>
     public IReadOnlyList<string> NameSlots { get; }
 
@@ -55,8 +61,12 @@ public sealed class HistoryDefinitions
         return new HistoryDefinitions(
             DefinitionFile.Parse(files, "races", json.RaceFile),
             DefinitionFile.Parse(files, "names", json.NameFile),
-            DefinitionFile.Parse(files, "sites", json.SiteFile));
+            DefinitionFile.Parse(files, "sites", json.SiteFile),
+            ChronicleDefinitions.Parse(files));
     }
+
+    /// <summary>The race with this key, or null for a creature.</summary>
+    public Race? FindRace(string key) => _races.GetValueOrDefault(key);
 
     public SiteType SiteType(string key) =>
         _siteTypes.GetValueOrDefault(key) ?? throw new DefinitionException($"There is no site type {key}.");
@@ -83,6 +93,7 @@ public sealed class HistoryDefinitions
 /// <param name="Likes">What makes land better for this race: river, coast, fertility, ore, height.</param>
 /// <param name="SiteTypes">The kinds of sites it builds, with weights.</param>
 /// <param name="Values">0 to 100 each: craft, honor, trade, tradition, nature, war.</param>
+/// <param name="Cohesion">0 to 100. How hard it is to plot against the ruler.</param>
 /// <param name="NamePools">Its own pools, used in place of the shared ones with the same name.</param>
 public sealed record Race(
     string Key,
@@ -98,6 +109,7 @@ public sealed record Race(
     Dictionary<string, int> Values,
     int Aggression,
     int Expansion,
+    int Cohesion,
     string Position,
     string Succession,
     string[] ArtifactTypes,
