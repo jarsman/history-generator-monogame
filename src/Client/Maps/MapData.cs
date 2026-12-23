@@ -1,7 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
 using HistoryGen.Core.Definitions;
 using HistoryGen.Core.Legends;
 using HistoryGen.Core.World;
-using HistoryGen.Package;
 
 namespace Client.Maps;
 
@@ -24,15 +24,25 @@ public sealed record MapMarker(int SiteId, int X, int Y, MarkerKind Kind, int Ra
 /// <summary>What the map shows of a world, ready to be painted.</summary>
 public sealed class MapData
 {
+    private readonly HistoryDefinitions _history;
     private readonly int[] _owners;
-    private readonly Dictionary<int, int> _realmNumbers;
+    private Dictionary<int, int> _realmNumbers = [];
 
-    public MapData(WorldPackage world, WorldDefinitions land, HistoryDefinitions history, Facts facts)
+    public MapData(IReadOnlyList<GridCell> cells, int size, WorldDefinitions land, HistoryDefinitions history, Facts facts)
     {
-        Cells = world.Cells;
-        Size = world.Manifest.WorldSize[0];
+        Cells = cells;
+        Size = size;
         Land = land;
-        _owners = new int[Cells.Count];
+        _history = history;
+        _owners = new int[cells.Count];
+        Read(facts);
+    }
+
+    /// <summary>Follows a history that went on: who owns the land now, and which sites stand. The land itself stays.</summary>
+    [MemberNotNull(nameof(Markers))]
+    public void Read(Facts facts)
+    {
+        Array.Clear(_owners);
         foreach (Fact run in facts["territory_run"])
         {
             int row = run.Number("cell_y") * Size;
@@ -44,7 +54,7 @@ public sealed class MapData
         [
             .. facts["site"].Select(s => new MapMarker(
                 s.Number("site_id"), s.Number("cell_x"), s.Number("cell_y"),
-                KindOf(s, seats), history.SiteType(s.Text("type")).Rank)),
+                KindOf(s, seats), _history.SiteType(s.Text("type")).Rank)),
         ];
     }
 
@@ -56,7 +66,7 @@ public sealed class MapData
 
     public WorldDefinitions Land { get; }
 
-    public IReadOnlyList<MapMarker> Markers { get; }
+    public IReadOnlyList<MapMarker> Markers { get; private set; }
 
     public bool Contains(int x, int y) => x >= 0 && y >= 0 && x < Size && y < Size;
 

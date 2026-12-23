@@ -184,22 +184,22 @@ public class FateTests
     {
         FateGame open = NewGame(1);
         FateGame closed = NewGame(1);
-        var openClock = new WorldClock(open, 1000);
-        var closedClock = new WorldClock(closed, 1000);
-        for (long now = 1000; now <= 1000 + 7300; now += 7)
+        var openClock = new WorldClock(open, 1_000_000);
+        var closedClock = new WorldClock(closed, 1_000_000);
+        for (long now = 1_000_000; now <= 8_300_000; now += 7_000)
         {
             openClock.CatchUp(now);
         }
-        Assert.Equal(48, closedClock.CatchUp(1000 + 7300));
+        Assert.Equal(48, closedClock.CatchUp(8_300_000));
         Assert.Equal(48, open.Months);
         // Setting the clock back does not give time twice.
-        closedClock.CatchUp(500);
+        closedClock.CatchUp(500_000);
         Assert.Equal(48, closed.Months);
         // After ten hours the world waits, and the waiting is not made up for later.
-        closedClock.CatchUp(1_000_000);
+        closedClock.CatchUp(1_000_000_000);
         Assert.Equal(20 * 12, closed.Months);
         closed.LetItBe();
-        Assert.Equal(1, closedClock.CatchUp(1_000_000 + 150));
+        Assert.Equal(1, closedClock.CatchUp(1_000_150_000));
     }
 
     private static HistoryState MakePast(long seed) =>

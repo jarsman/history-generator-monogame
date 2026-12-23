@@ -15,7 +15,7 @@ public sealed class WorldView
         Land = WorldDefinitions.Parse(package.Definitions);
         History = HistoryDefinitions.Parse(package.Definitions);
         Facts = new Facts(package.Tables);
-        Map = new MapData(package, Land, History, Facts);
+        Map = new MapData(package.Cells, package.Manifest.WorldSize[0], Land, History, Facts);
     }
 
     public WorldPackage Package { get; }

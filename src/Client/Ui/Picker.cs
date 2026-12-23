@@ -6,6 +6,9 @@ namespace Client.Ui;
 /// <summary>A list to pick one thing from, with a caption above it.</summary>
 public sealed class Picker
 {
+    /// <summary>The languages of the game, each in its own words, in the order of Phrasebook.Languages.</summary>
+    public static readonly string[] LanguageNames = ["English", "简体中文", "Bahasa Indonesia"];
+
     private readonly Label _caption = Theme.Caption();
     private readonly ComboView _list = new() { HorizontalAlignment = HorizontalAlignment.Stretch, DropdownMaximumHeight = 360 };
     private readonly int _firstIndex;
@@ -30,6 +33,14 @@ public sealed class Picker
     }
 
     public VerticalStackPanel Root { get; }
+
+    /// <summary>Makes it easy to hit with a finger.</summary>
+    public Picker AsTall()
+    {
+        _list.Height = Theme.FingerSize;
+        _list.Padding = new Thickness(2, 9);
+        return this;
+    }
 
     public int Index => _list.SelectedIndex ?? _firstIndex;
 

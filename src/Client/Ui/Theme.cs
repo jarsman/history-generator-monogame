@@ -19,6 +19,13 @@ public static class Theme
     public static readonly Color Faded = new(160, 150, 140);
     public static readonly Color Gold = new(242, 209, 97);
 
+    /// <summary>What fills a bar. Paper is easy to read on both.</summary>
+    public static readonly Color Fill = new(74, 70, 98);
+    public static readonly Color AimFill = new(122, 84, 28);
+
+    /// <summary>The least height of something to tap. The narrowest phone is 360 units wide, so a unit is about a dp.</summary>
+    public const int FingerSize = 48;
+
     private static FontSystem? _fonts;
 
     /// <summary>Loads the font, which has the letters of every language of the game.</summary>
@@ -44,7 +51,7 @@ public static class Theme
 
     public static Button Button(Action press, out Label text)
     {
-        text = new Label { Font = Font(17), TextColor = Paper, HorizontalAlignment = HorizontalAlignment.Center };
+        text = new Label { Font = Font(17), TextColor = Paper, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         var button = new Button
         {
             Content = text,
@@ -57,10 +64,34 @@ public static class Theme
         return button;
     }
 
+    /// <summary>A button that is easy to hit with a finger.</summary>
+    public static Button TallButton(Action press, out Label text)
+    {
+        Button button = Button(press, out text);
+        button.Height = FingerSize;
+        return button;
+    }
+
+    /// <summary>Marks the button that goes on, of all on the screen, as long as it can be pressed.</summary>
+    public static void MarkMain(Button button, Label text)
+    {
+        button.Border = button.OverBorder = new SolidBrush(button.Enabled ? Gold : Line);
+        text.TextColor = button.Enabled ? Gold : Faded;
+    }
+
+    /// <summary>Shows whether this button is the choice that waits to be confirmed.</summary>
+    public static void MarkPicked(Button button, Label text, bool isPicked)
+    {
+        button.Background = new SolidBrush(isPicked ? FieldLit : Field);
+        button.Border = button.OverBorder = new SolidBrush(isPicked ? Gold : Line);
+        text.TextColor = isPicked ? Gold : Paper;
+    }
+
     /// <summary>Shows whether the page of this tab is the open one.</summary>
     public static void MarkTab(Button tab, Label text, bool isOpen)
     {
-        tab.Background = new SolidBrush(isOpen ? FieldLit : Panel);
+        // The same under the pointer, as a finger leaves the pointer where it was.
+        tab.Background = tab.OverBackground = new SolidBrush(isOpen ? FieldLit : Panel);
         text.TextColor = isOpen ? Gold : Faded;
     }
 
