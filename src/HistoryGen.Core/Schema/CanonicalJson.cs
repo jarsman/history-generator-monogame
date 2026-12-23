@@ -10,6 +10,14 @@ namespace HistoryGen.Core.Schema;
 /// </summary>
 public static class CanonicalJson
 {
+    /// <summary>A short list as text, such as a name or the bounds of a region.</summary>
+    public static string Row(params ReadOnlySpan<DbValue> values)
+    {
+        var output = new StringBuilder();
+        AppendRow(output, values);
+        return output.ToString();
+    }
+
     public static void AppendRow(StringBuilder output, ReadOnlySpan<DbValue> row)
     {
         output.Append('[');

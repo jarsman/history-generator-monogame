@@ -7,4 +7,7 @@
   <ItemGroup>
     <ProjectReference Include="../HistoryGen.Package/HistoryGen.Package.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="../../data/**" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
