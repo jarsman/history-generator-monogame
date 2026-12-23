@@ -18,6 +18,9 @@ public sealed class MapPane : Widget
     /// <summary>How far the pointer may slip, in pixels, for a press to count as a click.</summary>
     private const int Slip = 6;
 
+    /// <summary>Milliseconds from one beat of a ring to the next.</summary>
+    private const int BeatTime = 1200;
+
     private const float KeySpeed = 700f;
     private const float WheelStep = 1.25f;
 
@@ -61,6 +64,9 @@ public sealed class MapPane : Widget
             _names.Clear();
         }
     } = _ => "";
+
+    /// <summary>Cells to draw the eye to, each with a ring that beats.</summary>
+    public IReadOnlyList<Point> Highlights { get; set; } = [];
 
     /// <summary>The cell last pointed at.</summary>
     public Point? PointedCell { get; private set; }
@@ -146,6 +152,18 @@ public sealed class MapPane : Widget
         {
             DrawName(context, marker, area, taken);
         }
+        foreach (Point cell in Highlights)
+        {
+            DrawRing(context, Camera.ToView(new Vector2(cell.X + 0.5f, cell.Y + 0.5f)) + origin);
+        }
+    }
+
+    private void DrawRing(RenderContext context, Vector2 place)
+    {
+        float beat = Environment.TickCount64 % BeatTime / (float)BeatTime;
+        float radius = 10f + 8f * beat;
+        context.DrawCircle(place, radius, 24, Theme.Night, 5f);
+        context.DrawCircle(place, radius, 24, Theme.Gold, 2f);
     }
 
     public override void OnMouseWheel(float delta)

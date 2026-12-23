@@ -15,7 +15,6 @@ public sealed class WorldScreen : Screen
 {
     private static readonly (string Key, int Cells)[] Sizes = [("ui.size_small", 129), ("ui.size_medium", 257), ("ui.size_large", 513)];
     private static readonly (string Key, int Degrees)[] Climates = [("ui.climate_cold", -8), ("ui.climate_temperate", 0), ("ui.climate_hot", 8)];
-    private static readonly string[] LanguageNames = ["English", "简体中文", "Bahasa Indonesia"];
     private static readonly string[] NameStyles = ["ui.names_translated", "ui.names_native", "ui.names_both"];
 
     /// <summary>How near to a site a click must be, in cells.</summary>
@@ -26,6 +25,8 @@ public sealed class WorldScreen : Screen
     private readonly Label _title = new() { Font = Theme.Font(22), TextColor = Theme.Gold };
     private readonly Label _seedCaption = Theme.Caption();
     private readonly TextBox _seed = Theme.TextBox("12345");
+    private readonly Button _back;
+    private readonly Label _backText;
     private readonly Button _generate;
     private readonly Label _generateText;
     private readonly Picker _language;
@@ -56,6 +57,7 @@ public sealed class WorldScreen : Screen
     {
         _game = game;
         _definitions = definitions;
+        _back = Theme.Button(() => _game.Show(new FateStartScreen(_game)), out _backText);
         _generate = Theme.Button(Generate, out _generateText);
         _language = new Picker(() => _game.Language = Phrasebook.Languages[_language!.Index]);
         _size = new Picker(() => { });
@@ -94,8 +96,9 @@ public sealed class WorldScreen : Screen
         _seedCaption.Write(phrases["ui.seed"]);
         _legendsTabText.Write(phrases["ui.legends"]);
         _worldTabText.Write(phrases["ui.world"]);
+        _backText.Write(phrases["ui.back"]);
         _generateText.Write(phrases["ui.generate"]);
-        _language.Fill(phrases["ui.language"], LanguageNames, Phrasebook.Languages.ToList().IndexOf(_game.Language));
+        _language.Fill(phrases["ui.language"], Picker.LanguageNames, Phrasebook.Languages.ToList().IndexOf(_game.Language));
         _size.Fill(phrases["ui.size"], Sizes.Select(s => phrases[s.Key]), _size.Index);
         _climate.Fill(phrases["ui.climate"], Climates.Select(c => phrases[c.Key]), _climate.Index);
         _view.Fill(phrases["ui.map_mode"], Enum.GetNames<MapView>().Select(v => phrases["map." + v.ToLowerInvariant()]), _view.Index);
@@ -142,7 +145,7 @@ public sealed class WorldScreen : Screen
     private Grid BuildWide()
     {
         Grid left = Rows([ProportionType.Auto, ProportionType.Fill],
-            Stack(_title, _language.Root, SeedField(), _size.Root, _climate.Root, _generate, _view.Root, _names.Root), _info).AsPanel();
+            Stack(_title, _language.Root, SeedField(), _size.Root, _climate.Root, _generate, _view.Root, _names.Root, _back), _info).AsPanel();
         left.Width = 310;
         Grid right = Rows([ProportionType.Auto, ProportionType.Fill], _filter.Root, _legends).AsPanel();
         right.Width = 400;
@@ -163,7 +166,7 @@ public sealed class WorldScreen : Screen
                     Columns(halves, SeedField(), Bottom(_generate)),
                     Columns(halves, _size.Root, _climate.Root),
                     Columns(halves, _view.Root, _names.Root),
-                    _language.Root),
+                    Columns(halves, _language.Root, Bottom(_back))),
                 _info);
         page.AsPanel();
         return Rows([ProportionType.Part, ProportionType.Auto, ProportionType.Part], _map, tabs, page);

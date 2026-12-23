@@ -5,9 +5,9 @@ its worlds. The same seed always gives the same world, bit for bit, on every
 operating system.
 
 **Status: the generator is complete, and a window shows its worlds** (steps 1 to 5 of the
-porting plan, and part of 6). There is nothing to play yet. This is a C# port of an
-existing Godot prototype, which stays the reference: a step counts as done when its
-output matches the prototype exactly.
+porting plan, and part of 6). The idle game can be played, but not saved yet. This is a
+C# port of an existing Godot prototype, which stays the reference: a step counts as done
+when its output matches the prototype exactly.
 
 ## Try it
 
@@ -19,8 +19,10 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
     dotnet run --project src/App.Cli -- legends worlds/12345
     dotnet run --project src/App.Cli -- verify worlds/12345
 
-The first is the window: type a seed, look at the map, and read the history of its realms
-and towns. Drag to move the map, use the wheel to zoom, and click a town to read about it.
+The first is the window. It opens with the idle game: pick the ending you hope for, watch the
+world live by itself, and push it at a crossroads every five years. The pace starts at 6 seconds
+a year, which is for testing; the settings have the real one of 30 minutes. "World viewer" makes
+a world from a seed to look at, with the history of its realms and towns. Drag to move the map, use the wheel to zoom, and click a town to read about it.
 The others are the command line tool.
 
 `generate` makes a whole world and writes it to a folder. `legends` tells its history as
@@ -80,7 +82,7 @@ A world must come out the same on every computer, so in `HistoryGen.Core`:
 5. Legends in three languages, and the command line tool (done)
 6. MonoGame client (the window, the map and the texts are done) and the roguelike (postponed)
 7. Base-building game (postponed)
-8. Idle game: the rules are done, the screens come next. `historygen fate` plays it in many
+8. Idle game: the rules and the first playable screens are done, saving comes next. `historygen fate` plays it in many
    worlds with simulated players and prints how often each ending comes true
 
 ## License

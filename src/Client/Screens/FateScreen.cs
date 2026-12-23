@@ -1,0 +1,438 @@
+using Client.Maps;
+using Client.Ui;
+using Game.Fate;
+using HistoryGen.Core.Chronicles;
+using HistoryGen.Core.Legends;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Input.Touch;
+using Myra.Graphics2D;
+using Myra.Graphics2D.UI;
+
+namespace Client.Screens;
+
+/// <summary>A world that runs by itself, and the crossroads at which the player may push it.</summary>
+public sealed class FateScreen : Screen
+{
+    /// <summary>Real milliseconds for a month of the world. All but the first are for testing.</summary>
+    private static readonly (string Key, int TimePerMonth)[] Paces =
+        [("fate.pace_normal", WorldClock.NormalTimePerMonth), ("fate.pace_fast", 500), ("fate.pace_fastest", 160)];
+
+    private static readonly Destiny[] Aims = Enum.GetValues<Destiny>();
+
+    /// <summary>The least time between two readings of the world, in milliseconds, as each costs a little.</summary>
+    private const int RefreshPause = 1000;
+
+    /// <summary>How long the place of the newest event is shown.</summary>
+    private const int HighlightTime = 5000;
+
+    private const int UprightPageHeight = 296;
+
+    private enum Page
+    {
+        Crossroads,
+        Chronicle,
+        Settings,
+    }
+
+    private readonly GameClient _game;
+    private readonly FateStory _story;
+    private readonly Layout _layout = new();
+    private readonly Panel _root = new();
+    private readonly Paragraph _status = new() { VerticalAlignment = VerticalAlignment.Center };
+    private readonly Button _pause;
+    private readonly Label _pauseText;
+    private readonly DestinyBar[] _bars = [.. Aims.Select(_ => new DestinyBar())];
+    private readonly MapPane _map;
+    private readonly Paragraph _headline = new();
+    private readonly (Button Button, Label Text)[] _tabs;
+    private readonly ChoiceCard[] _cards;
+    private readonly Button _letBe;
+    private readonly Label _letBeText;
+    private readonly Button _confirm;
+    private readonly Label _confirmText;
+    private readonly Paragraph _quiet = new();
+    private readonly TextPane _chronicle = new();
+    private readonly TextPane _ending = new();
+    private readonly Picker _pace;
+    private readonly Picker _language;
+    private readonly Button _decide;
+    private readonly Label _decideText;
+    private readonly Button _leave;
+    private readonly Label _leaveText;
+
+    private WorldClock _clock;
+    private LegendBook _book;
+    private IReadOnlyList<Nudge> _choices = [];
+    private Page _page;
+    private bool _isUpright;
+    private bool _isPaused;
+    private bool _isLeaving;
+    private bool _isStale;
+    private int? _picked;
+    private bool _isLetBePicked;
+    private int _waiting;
+    private int _yearShown;
+    private long _refreshedAt;
+    private long _highlightUntil;
+    private bool _hasShownEnding;
+
+    public FateScreen(GameClient game, FateStory story)
+    {
+        _game = game;
+        _story = story;
+        _book = OpenBook();
+        _pause = Theme.TallButton(TogglePause, out _pauseText);
+        _map = new MapPane(game.GraphicsDevice) { NameOf = NameOfSite };
+        _map.Show(story.Map, MapView.Realms);
+        _tabs = [.. Enum.GetValues<Page>().Select(p => (Theme.TallButton(() => Open(p), out Label text), text))];
+        _cards = [.. Enumerable.Range(0, FateGame.CardsAtCrossroads).Select(i => new ChoiceCard(() => Pick(i)))];
+        _letBe = Theme.TallButton(() => Pick(null), out _letBeText);
+        _confirm = Theme.TallButton(Confirm, out _confirmText);
+        _pace = new Picker(SetClock, index: 1).AsTall();
+        _language = new Picker(() => _game.Language = Phrasebook.Languages[_language!.Index]).AsTall();
+        _decide = Theme.TallButton(ToggleDecide, out _decideText);
+        _leave = Theme.TallButton(Leave, out _leaveText);
+        _clock = NewClock();
+    }
+
+    public override Widget Root => _root;
+
+    private FateGame Game => _story.Game;
+
+    private static long Now => Environment.TickCount64;
+
+    public override void Translate(Phrasebook phrases)
+    {
+        _book = OpenBook();
+        _map.NameOf = NameOfSite;
+        _letBeText.Write(phrases["fate.let_be"]);
+        _confirmText.Write(phrases["fate.confirm"]);
+        _pace.Fill(phrases["fate.pace"], Paces.Select(p => phrases[p.Key]), _pace.Index);
+        _language.Fill(phrases["ui.language"], Picker.LanguageNames, Phrasebook.Languages.ToList().IndexOf(_game.Language));
+        for (int i = 0; i < _bars.Length; i++)
+        {
+            _bars[i].Name = FateTexts.NameOf(Aims[i], phrases);
+            _bars[i].IsAim = Aims[i] == Game.Aim;
+        }
+        WriteAll();
+    }
+
+    public override void Arrange(bool isUpright)
+    {
+        _isUpright = isUpright;
+        if (!isUpright && _page == Page.Chronicle)
+        {
+            _page = Page.Crossroads; // the chronicle has a place of its own there
+        }
+        _layout.Clear();
+        _root.Widgets.Clear();
+        _root.Widgets.Add(isUpright ? BuildUpright() : BuildWide());
+        WriteTabs();
+    }
+
+    public override void Update(GameTime time, bool areKeysFree)
+    {
+        if (!_isPaused && _clock.CatchUp(Now) > 0)
+        {
+            // The new year moves borders and bars. News cannot wait for it.
+            _isStale |= _story.HasNews() | Game.Months / 12 != _yearShown | Game.HasEnded;
+            WriteStatus();
+        }
+        if (Game.Waiting != _waiting || (Game.HasEnded && !_hasShownEnding))
+        {
+            MeetCrossroads();
+        }
+        else if (_isStale && Now - _refreshedAt >= RefreshPause)
+        {
+            Refresh();
+        }
+        if (Now > _highlightUntil && _picked is null)
+        {
+            _map.Highlights = [];
+        }
+        _map.UpdateFingers(TouchPanel.GetState());
+        if (areKeysFree)
+        {
+            _map.UpdateKeys(Keyboard.GetState(), (float)time.ElapsedGameTime.TotalSeconds);
+        }
+    }
+
+    // The layout.
+
+    /// <summary>From top to bottom: how the world stands, the map, the news, and a page near the thumb.</summary>
+    private Grid BuildUpright()
+    {
+        Grid page = BuildPage();
+        page.Height = UprightPageHeight;
+        VerticalStackPanel top = _layout.Stack(6, StatusRow(), _layout.Even(8, _bars));
+        top.AsPanel().Padding = new Thickness(10, 6);
+        return _layout.Rows(0,
+            (ProportionType.Auto, top),
+            (ProportionType.Fill, _map),
+            (ProportionType.Auto, News()),
+            (ProportionType.Auto, _layout.Even(0, [.. _tabs.Select(t => t.Button)])),
+            (ProportionType.Auto, page));
+    }
+
+    /// <summary>The map in the middle, with the choices on its left and the chronicle on its right.</summary>
+    private Grid BuildWide()
+    {
+        Grid left = _layout.Rows(8,
+            (ProportionType.Auto, StatusRow()),
+            (ProportionType.Auto, _layout.Even(8, _bars)),
+            (ProportionType.Auto, _layout.Even(0, _tabs[(int)Page.Crossroads].Button, _tabs[(int)Page.Settings].Button)),
+            (ProportionType.Fill, BuildPage())).AsPanel();
+        left.Width = 400;
+        Grid right = _layout.Rows(8, (ProportionType.Fill, _chronicle)).AsPanel();
+        right.Width = 360;
+        return _layout.Columns(0, true,
+            (ProportionType.Auto, left),
+            (ProportionType.Fill, _layout.Rows(0, (ProportionType.Fill, _map), (ProportionType.Auto, News()))),
+            (ProportionType.Auto, right));
+    }
+
+    private Grid StatusRow()
+    {
+        _pause.Width = 96;
+        return _layout.Columns(8, false, (ProportionType.Fill, _status), (ProportionType.Auto, _pause));
+    }
+
+    private VerticalStackPanel News()
+    {
+        VerticalStackPanel box = _layout.Stack(0, _headline).AsPanel();
+        box.Padding = new Thickness(10, 6);
+        return box;
+    }
+
+    private Grid BuildPage()
+    {
+        Grid page = _page switch
+        {
+            Page.Chronicle => _layout.Rows(0, (ProportionType.Fill, _chronicle)),
+            Page.Settings => _layout.Rows(0, (ProportionType.Auto, _layout.Stack(8, _pace.Root, _language.Root, _layout.Even(8, _decide, _leave)))),
+            _ when Game.HasEnded => _layout.Rows(8, (ProportionType.Fill, _ending), (ProportionType.Auto, _leave)),
+            _ when _choices.Count == 0 => _layout.Rows(0, (ProportionType.Auto, _quiet)),
+            _ => _layout.Rows(6,
+                [.. _cards.Take(_choices.Count).Select(c => (ProportionType.Auto, (Widget)c)), (ProportionType.Auto, _layout.Even(8, _letBe, _confirm))]),
+        };
+        page.AsPanel().Padding = _isUpright ? new Thickness(10, 8) : new Thickness(0);
+        return page;
+    }
+
+    // What happens.
+
+    /// <summary>The world came to a crossroads, left one, or ended.</summary>
+    private void MeetCrossroads()
+    {
+        bool isFirst = _choices.Count == 0;
+        Unpick();
+        Refresh();
+        if ((isFirst && _choices.Count > 0) || (Game.HasEnded && !_hasShownEnding))
+        {
+            _hasShownEnding = Game.HasEnded;
+            _isLeaving = false;
+            _page = Page.Crossroads;
+        }
+        Arrange(_isUpright);
+    }
+
+    /// <summary>Reads the world anew and shows it.</summary>
+    private void Refresh()
+    {
+        News? before = _story.News.Count > 0 ? _story.News[0] : null;
+        string? headline = before is { } old ? FateTexts.Tell(old, _book) : null;
+        IReadOnlyList<Nudge> choices = Game.LetsWorldDecide ? [] : Game.Cards();
+        bool isSame = choices.SequenceEqual(_choices);
+        _choices = choices;
+        _waiting = Game.Waiting;
+        _story.Refresh();
+        _book = OpenBook();
+        _isStale = false;
+        _refreshedAt = Now;
+        _yearShown = Game.Months / 12;
+        _map.SetView(MapView.Realms);
+        if (!isSame)
+        {
+            Unpick();
+            Arrange(_isUpright);
+        }
+        WriteAll();
+        if (_picked is null && _story.News.Count > 0 && FateTexts.Tell(_story.News[0], _book) != headline)
+        {
+            Highlight(_story.News[0].Event);
+        }
+    }
+
+    private void Highlight(Fact e)
+    {
+        _map.Highlights = FateStory.PlaceOf(e) is { } place ? [place] : [];
+        _highlightUntil = Now + HighlightTime;
+    }
+
+    /// <param name="card">Null for "let it be".</param>
+    private void Pick(int? card)
+    {
+        _picked = card;
+        _isLetBePicked = card is null;
+        _map.Highlights = card is { } index ? FateStory.PlacesOf(_choices[index]) : [];
+        WriteCards();
+    }
+
+    private void Unpick()
+    {
+        _picked = null;
+        _isLetBePicked = false;
+        _map.Highlights = [];
+    }
+
+    private void Confirm()
+    {
+        if (_picked is { } card)
+        {
+            // The world went on while the cards lay there. If one makes no sense any more, there are new ones to look at first.
+            if (!Game.Cards().SequenceEqual(_choices))
+            {
+                Refresh();
+                return;
+            }
+            Game.Choose(card);
+        }
+        else if (_isLetBePicked)
+        {
+            Game.LetItBe();
+        }
+        else
+        {
+            return;
+        }
+        MeetCrossroads();
+    }
+
+    private void TogglePause()
+    {
+        _isPaused = !_isPaused;
+        SetClock();
+        WriteStatus();
+    }
+
+    private void SetClock() => _clock = NewClock();
+
+    private WorldClock NewClock() => new(Game, Now, Paces[_pace.Index].TimePerMonth);
+
+    private void ToggleDecide()
+    {
+        Game.LetsWorldDecide = !Game.LetsWorldDecide;
+        Unpick();
+        Refresh();
+    }
+
+    /// <summary>Nothing is saved yet, so a world that still runs is only left at the second press.</summary>
+    private void Leave()
+    {
+        if (Game.HasEnded || _isLeaving)
+        {
+            _game.Show(new FateStartScreen(_game));
+            return;
+        }
+        _isLeaving = true;
+        WriteSettings();
+    }
+
+    private void Open(Page page)
+    {
+        _page = page;
+        _isLeaving = false;
+        Arrange(_isUpright);
+        WriteAll();
+    }
+
+    // The texts.
+
+    private LegendBook OpenBook() => new(_story.Facts, _story.History, _game.Phrases);
+
+    private string NameOfSite(int site) => _book.NameOf(_story.Facts.Get("site", site).Text("name_slots"));
+
+    private void WriteAll()
+    {
+        WriteStatus();
+        WriteTabs();
+        WriteCards();
+        WriteSettings();
+        _headline.Write(_story.News.Count > 0
+            ? new TextPart(FateTexts.Tell(_story.News[0], _book), 15, _story.News[0].IsByPlayer ? Theme.Gold : Theme.Paper)
+            : new TextPart(_game.Phrases["fate.no_news"], 15, Theme.Faded));
+        if (!_isUpright || _page == Page.Chronicle)
+        {
+            _chronicle.Show(FateTexts.Chronicle(_story, _book), keepsPlace: true);
+        }
+        if (Game.HasEnded)
+        {
+            _ending.Show(FateTexts.EndingOf(_story, _book));
+        }
+    }
+
+    private void WriteStatus()
+    {
+        Phrasebook phrases = _game.Phrases;
+        (string year, string state) = FateTexts.Status(Game, _isPaused, phrases);
+        _status.Write(
+            new TextPart(year, 18, Theme.Gold),
+            new TextPart(state, 14, Game.IsHeld || _isPaused ? Theme.Gold : Theme.Paper));
+        _pauseText.Write(phrases[_isPaused ? "fate.resume" : "fate.pause"]);
+        _pause.Enabled = !Game.HasEnded;
+        _quiet.Write(new TextPart(FateTexts.Quiet(Game, phrases), 16, Theme.Paper));
+    }
+
+    private void WriteTabs()
+    {
+        Phrasebook phrases = _game.Phrases;
+        string[] names =
+        [
+            Game.HasEnded ? phrases["fate.ending"]
+                : _choices.Count > 0 ? phrases.Fill("fate.crossroads_waiting", ("count", Game.Waiting))
+                : phrases["fate.crossroads"],
+            phrases["fate.chronicle"],
+            phrases["fate.settings"],
+        ];
+        for (int i = 0; i < _tabs.Length; i++)
+        {
+            _tabs[i].Text.Write(names[i]);
+            Theme.MarkTab(_tabs[i].Button, _tabs[i].Text, (int)_page == i);
+        }
+    }
+
+    private void WriteCards()
+    {
+        Phrasebook phrases = _game.Phrases;
+        for (int i = 0; i < _choices.Count; i++)
+        {
+            Nudge push = _choices[i];
+            bool isPicked = _picked == i;
+            _cards[i].IsPicked = isPicked;
+            TextPart[] parts =
+            [
+                new TextPart(FateTexts.TitleOf(push.Kind, phrases), 16, Theme.Gold, FateTexts.PushOf(push.Kind, phrases)),
+                new TextPart(FateTexts.EffectOf(push, _book), 14, Theme.Paper),
+            ];
+            _cards[i].Write(isPicked ? [.. parts, new TextPart(FateTexts.PriceOf(push.Kind, phrases), 14, Theme.Paper)] : parts);
+        }
+        Theme.MarkPicked(_letBe, _letBeText, _isLetBePicked);
+        _confirm.Enabled = _picked is not null || _isLetBePicked;
+        Theme.MarkMain(_confirm, _confirmText);
+        for (int i = 0; i < _bars.Length; i++)
+        {
+            _bars[i].Permille = Destinies.ProgressOf(Aims[i], Game.World);
+            _bars[i].Push = _picked is { } card && card < _choices.Count
+                ? Destinies.EffectOf(_choices[card].Kind, Aims[i])
+                : 0;
+        }
+    }
+
+    private void WriteSettings()
+    {
+        Phrasebook phrases = _game.Phrases;
+        _decideText.Write(phrases[Game.LetsWorldDecide ? "fate.decide_on" : "fate.decide_off"]);
+        _leaveText.Write(phrases[_isLeaving ? "fate.leave_sure" : "fate.leave"]);
+    }
+}

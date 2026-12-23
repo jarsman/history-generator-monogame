@@ -12,6 +12,9 @@ public enum TextStyle
 
     /// <summary>One of a list, with a dot before it.</summary>
     Item,
+
+    /// <summary>One of a list that stands out, with a bar beside it.</summary>
+    MarkedItem,
 }
 
 public readonly record struct TextBlock(TextStyle Style, string Text);
@@ -33,6 +36,7 @@ public sealed class TextPane : Widget
     private int _wrappedWidth = -1;
     private float _scroll;
     private int? _dragY;
+    private bool _keepsPlace;
 
     public TextPane()
     {
@@ -47,17 +51,30 @@ public sealed class TextPane : Widget
     private float MaxScroll => Math.Max(0, _lines.Count * _lineHeight - ActualBounds.Height);
 
     /// <summary>Shows another text, from its beginning.</summary>
-    public void Show(IReadOnlyList<TextBlock> blocks)
+    /// <param name="keepsPlace">
+    /// The text is the last one with something new at its top. If the reader has scrolled down, the same lines stay in sight.
+    /// </param>
+    public void Show(IReadOnlyList<TextBlock> blocks, bool keepsPlace = false)
     {
         _blocks = blocks;
         _wrappedWidth = -1;
-        _scroll = 0;
+        _keepsPlace = keepsPlace && _scroll > 0;
+        if (!_keepsPlace)
+        {
+            _scroll = 0;
+        }
     }
 
     public override void InternalRender(RenderContext context)
     {
         Rectangle area = ActualBounds;
+        int linesBefore = _lines.Count;
         WrapTo(area.Width - BarWidth - 6);
+        if (_keepsPlace)
+        {
+            _scroll += (_lines.Count - linesBefore) * _lineHeight;
+            _keepsPlace = false;
+        }
         _scroll = Math.Clamp(_scroll, 0, MaxScroll);
         int first = (int)_scroll / _lineHeight;
         for (int i = first; i < _lines.Count && i * _lineHeight < _scroll + area.Height; i++)
@@ -69,8 +86,12 @@ public sealed class TextPane : Widget
             {
                 context.DrawString(_body, "•", new Vector2(area.X + 2, y), Theme.Gold, 0f);
             }
+            if (style == TextStyle.MarkedItem)
+            {
+                context.FillRectangle(area.X + 2, y, 4, _lineHeight, Theme.Gold);
+            }
             context.DrawString(isHeading ? _heading : _body, text,
-                new Vector2(area.X + (style == TextStyle.Item ? Indent : 0), y), isHeading ? Theme.Gold : Theme.Paper, 0f);
+                new Vector2(area.X + IndentOf(style), y), isHeading ? Theme.Gold : Theme.Paper, 0f);
         }
         if (MaxScroll > 0)
         {
@@ -109,6 +130,8 @@ public sealed class TextPane : Widget
         _dragY = null;
     }
 
+    private static int IndentOf(TextStyle style) => style is TextStyle.Item or TextStyle.MarkedItem ? Indent : 0;
+
     private void WrapTo(int width)
     {
         if (width == _wrappedWidth || width <= 0)
@@ -125,7 +148,7 @@ public sealed class TextPane : Widget
                 _lines.Add(("", TextStyle.Body, true));
             }
             bool isFirst = true;
-            foreach (string line in TextWrapper.Wrap(block.Text, width - (block.Style == TextStyle.Item ? Indent : 0), t => font.MeasureString(t).X))
+            foreach (string line in TextWrapper.Wrap(block.Text, width - IndentOf(block.Style), t => font.MeasureString(t).X))
             {
                 _lines.Add((line, block.Style, isFirst));
                 isFirst = false;

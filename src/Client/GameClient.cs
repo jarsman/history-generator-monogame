@@ -10,7 +10,7 @@ using Myra.Graphics2D.UI;
 namespace Client;
 
 /// <summary>The window and the game loop. It shows one screen at a time.</summary>
-public sealed class GameClient : Game
+public sealed class GameClient : Microsoft.Xna.Framework.Game
 {
     /// <summary>The size in pixels that the user interface is made for.</summary>
     private static readonly Point Design = new(1360, 800);
@@ -58,6 +58,9 @@ public sealed class GameClient : Game
 
     public Screen? Screen => _screen;
 
+    /// <summary>The definition files by name. Ready when the first screen is made.</summary>
+    public IReadOnlyDictionary<string, string> Definitions { get; private set; } = new Dictionary<string, string>();
+
     private bool IsUpright => _windowSize.Y > _windowSize.X;
 
     public void Show(Screen screen)
@@ -75,7 +78,8 @@ public sealed class GameClient : Game
         Theme.Apply(_files.ReadFont());
         _desktop = new Desktop { TransformOrigin = Vector2.Zero, BoundsFetcher = ScreenArea };
         FitWindow();
-        Show(new WorldScreen(this, _files.ReadDefinitions()));
+        Definitions = _files.ReadDefinitions();
+        Show(new FateStartScreen(this));
     }
 
     protected override void Update(GameTime gameTime)
