@@ -9,5 +9,6 @@
     <Using Include="Xunit" />
     <None Include="../reference/**" LinkBase="reference" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../data/**" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../locale/*.po" LinkBase="locale" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

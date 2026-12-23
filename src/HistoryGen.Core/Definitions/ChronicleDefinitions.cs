@@ -99,6 +99,10 @@ public sealed record TechRules(
     Dictionary<string, string[]> Start)
 {
     public int CostOf(Technology technology) => Cost[$"{technology.Era}"];
+
+    /// <summary>The age of someone who knows these: the highest one of which they know two.</summary>
+    public int AgeOf(IEnumerable<Technology> known) =>
+        known.CountBy(t => t.Era).Where(e => e.Value >= 2).Select(e => e.Key).DefaultIfEmpty(1).Max();
 }
 
 public sealed record Age(string Key, int Era);

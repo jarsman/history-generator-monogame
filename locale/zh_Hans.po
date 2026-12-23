@@ -1,0 +1,2379 @@
+msgid ""
+msgstr ""
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "ui.title"
+msgstr "历史生成器"
+
+msgid "ui.seed"
+msgstr "种子（数字或文字）"
+
+msgid "ui.generate"
+msgstr "生成"
+
+msgid "ui.check"
+msgstr "检查确定性"
+
+msgid "ui.open_folder"
+msgstr "打开输出文件夹"
+
+msgid "ui.language"
+msgstr "语言"
+
+msgid "ui.status_done"
+msgstr "完成，用时{ms}毫秒（世界{ms_world}毫秒，历史{ms_state}毫秒）。内容哈希：{hash}"
+
+msgid "ui.saved_to"
+msgstr "已保存到：{path}"
+
+msgid "ui.check_pass"
+msgstr "通过：同一个种子两次生成了相同的结果。"
+
+msgid "ui.check_fail"
+msgstr "失败：同一个种子生成了不同的结果。"
+
+msgid "ui.sqlite_missing"
+msgstr "警告：SQLite插件未加载，数据已保存为JSON。"
+
+msgid "ui.legends"
+msgstr "传说"
+
+msgid "ui.working"
+msgstr "处理中……"
+
+msgid "ui.progress"
+msgstr "第{n}步，共{total}步：{step}……"
+
+msgid "ui.step_world"
+msgstr "塑造大地"
+
+msgid "ui.step_backstory"
+msgstr "书写此前的几百年"
+
+msgid "ui.step_chronicle"
+msgstr "推演五十年"
+
+msgid "ui.step_export"
+msgstr "保存世界"
+
+msgid "name.pattern"
+msgstr "{a}{b}"
+
+msgid "slot.stone"
+msgstr "石"
+
+msgid "slot.crown"
+msgstr "冠"
+
+msgid "slot.river"
+msgstr "河"
+
+msgid "slot.blood"
+msgstr "血"
+
+msgid "slot.oak"
+msgstr "橡"
+
+msgid "slot.storm"
+msgstr "暴"
+
+msgid "slot.wolf"
+msgstr "狼"
+
+msgid "slot.ash"
+msgstr "烬"
+
+msgid "cause.old_age"
+msgstr "年老"
+
+msgid "cause.claim_to_throne"
+msgstr "王位之争"
+
+msgid "position.monarch"
+msgstr "君主"
+
+msgid "date.exact"
+msgstr "第{year}年{month}月"
+
+msgid "date.about_ago"
+msgstr "约{years}年前"
+
+msgid "event.site_founded"
+msgstr "{date}，{civ}建立了{site}。"
+
+msgid "event.figure_born"
+msgstr "{date}，{figure}出生，父母是{parent}和{parent2}。"
+
+msgid "event.figure_died"
+msgstr "{date}，{figure}因{cause}去世。"
+
+msgid "event.took_position"
+msgstr "{date}，{figure}成为{civ}的{position}。"
+
+msgid "event.rivalry_formed"
+msgstr "{date}，{figure}与{rival}因{cause}成为对手。"
+
+msgid "ui.size"
+msgstr "世界大小"
+
+msgid "ui.size_small"
+msgstr "小（129 × 129）"
+
+msgid "ui.size_medium"
+msgstr "中（257 × 257）"
+
+msgid "ui.size_large"
+msgstr "大（513 × 513）"
+
+msgid "ui.climate"
+msgstr "气候"
+
+msgid "ui.climate_cold"
+msgstr "寒冷世界"
+
+msgid "ui.climate_temperate"
+msgstr "温和世界"
+
+msgid "ui.climate_hot"
+msgstr "炎热世界"
+
+msgid "ui.map_mode"
+msgstr "地图视图"
+
+msgid "map.biome"
+msgstr "生物群系和河流"
+
+msgid "map.elevation"
+msgstr "海拔"
+
+msgid "map.temperature"
+msgstr "温度"
+
+msgid "map.rainfall"
+msgstr "降雨量"
+
+msgid "map.rivers"
+msgstr "河流和湖泊"
+
+msgid "map.fertility"
+msgstr "土壤肥力"
+
+msgid "map.resources"
+msgstr "地质和资源"
+
+msgid "map.regions"
+msgstr "地区"
+
+msgid "ui.world_summary"
+msgstr "{regions}个地区，{lakes}个湖泊，{rivers}个河流格，{deposits}处矿藏。"
+
+msgid "ui.cell_hint"
+msgstr "将鼠标指向地图以查看格子数据。"
+
+msgid "ui.cell_info"
+msgstr "格子（{x}, {y}）：{biome}\n地区：{region}\n海拔{elevation}米，{temperature}°C，年降雨{rainfall}毫米\n河流{river}立方米/秒，肥力{fertility}，排水{drainage}\n岩层：{geology}\n矿藏：{resources}\n野性{savagery}，奇异{strangeness}"
+
+msgid "slot.sun"
+msgstr "日"
+
+msgid "slot.moon"
+msgstr "月"
+
+msgid "slot.iron"
+msgstr "铁"
+
+msgid "slot.raven"
+msgstr "鸦"
+
+msgid "slot.mist"
+msgstr "雾"
+
+msgid "slot.thorn"
+msgstr "棘"
+
+msgid "slot.gold"
+msgstr "金"
+
+msgid "slot.bone"
+msgstr "骨"
+
+msgid "biome.ocean"
+msgstr "海洋"
+
+msgid "biome.lake"
+msgstr "湖泊"
+
+msgid "biome.glacier"
+msgstr "冰川"
+
+msgid "biome.tundra"
+msgstr "苔原"
+
+msgid "biome.taiga"
+msgstr "针叶林"
+
+msgid "biome.temperate_forest"
+msgstr "温带森林"
+
+msgid "biome.temperate_rainforest"
+msgstr "温带雨林"
+
+msgid "biome.grassland"
+msgstr "草原"
+
+msgid "biome.shrubland"
+msgstr "灌木地"
+
+msgid "biome.desert"
+msgstr "沙漠"
+
+msgid "biome.savanna"
+msgstr "稀树草原"
+
+msgid "biome.jungle"
+msgstr "丛林"
+
+msgid "biome.swamp"
+msgstr "沼泽"
+
+msgid "biome.mountain"
+msgstr "山地"
+
+msgid "geology.sedimentary"
+msgstr "沉积岩"
+
+msgid "geology.igneous_intrusive"
+msgstr "侵入岩"
+
+msgid "geology.igneous_extrusive"
+msgstr "火山岩"
+
+msgid "geology.metamorphic"
+msgstr "变质岩"
+
+msgid "ore.iron"
+msgstr "铁矿"
+
+msgid "ore.copper"
+msgstr "铜矿"
+
+msgid "ore.tin"
+msgstr "锡矿"
+
+msgid "ore.silver"
+msgstr "银矿"
+
+msgid "ore.gold"
+msgstr "金矿"
+
+msgid "fuel.coal"
+msgstr "煤"
+
+msgid "mineral.salt"
+msgstr "盐"
+
+msgid "mineral.clay"
+msgstr "黏土"
+
+msgid "mineral.obsidian"
+msgstr "黑曜石"
+
+msgid "gem.quartz"
+msgstr "石英"
+
+msgid "gem.ruby"
+msgstr "红宝石"
+
+msgid "gem.sapphire"
+msgstr "蓝宝石"
+
+msgid "gem.emerald"
+msgstr "祖母绿"
+
+msgid "ui.history_summary"
+msgstr "{civs}个国度，{fallen}个已灭亡的国度，{sites}处地点，{figures}位历史人物，{events}个事件。"
+
+msgid "ui.name_mode"
+msgstr "名字"
+
+msgid "ui.names_translated"
+msgstr "译出含义"
+
+msgid "ui.names_native"
+msgstr "原生语言"
+
+msgid "ui.names_both"
+msgstr "两者"
+
+msgid "ui.legends_filter"
+msgstr "显示"
+
+msgid "ui.filter_major"
+msgstr "世界：重大事件"
+
+msgid "ui.filter_all"
+msgstr "世界：全部事件"
+
+msgid "ui.filter_realm"
+msgstr "国度：{civ}"
+
+msgid "ui.realms"
+msgstr "国度"
+
+msgid "ui.story_seeds"
+msgstr "未解的纷争"
+
+msgid "ui.history"
+msgstr "历史"
+
+msgid "ui.realm_summary"
+msgstr "{civ}（{race}）。都城：{site}。统治者：{dynasty}的{ruler}。{sites}处地点，人口{population}。"
+
+msgid "ui.fallen_summary"
+msgstr "{civ}（{race}），{date}灭亡。"
+
+msgid "ui.site_info"
+msgstr "{site}：{type}，{state}，人口{population}，属于{owner}。"
+
+msgid "ui.no_owner"
+msgstr "无人"
+
+msgid "ui.site_history"
+msgstr "{site}的历史"
+
+msgid "ui.click_site"
+msgstr "点击地图上的地点即可阅读它的历史。"
+
+msgid "ui.cell_site"
+msgstr "地点：{site}"
+
+msgid "ui.cell_realm"
+msgstr "国度：{civ}"
+
+msgid "map.realms"
+msgstr "国度与地点"
+
+msgid "name.both"
+msgstr "{native}（{meaning}）"
+
+msgid "civform.kingdom"
+msgstr "{name}王国"
+
+msgid "civform.hold"
+msgstr "{name}山国"
+
+msgid "civform.grove"
+msgstr "{name}林邦"
+
+msgid "civform.clans"
+msgstr "{name}部族"
+
+msgid "faithform"
+msgstr "{name}教"
+
+msgid "houseform"
+msgstr "{name}家族"
+
+msgid "warform"
+msgstr "{name}之战"
+
+msgid "siteform.city"
+msgstr "{name}城"
+
+msgid "siteform.town"
+msgstr "{name}镇"
+
+msgid "siteform.village"
+msgstr "{name}村"
+
+msgid "siteform.hamlet"
+msgstr "{name}庄"
+
+msgid "siteform.fortress"
+msgstr "{name}堡"
+
+msgid "siteform.mine_hall"
+msgstr "{name}矿厅"
+
+msgid "siteform.forest_retreat"
+msgstr "{name}林苑"
+
+msgid "siteform.monastery"
+msgstr "{name}修道院"
+
+msgid "siteform.camp"
+msgstr "{name}营地"
+
+msgid "siteform.tower"
+msgstr "{name}塔"
+
+msgid "siteform.lair"
+msgstr "{name}巢穴"
+
+msgid "creatureform.wyrm"
+msgstr "巨龙{name}"
+
+msgid "creatureform.giant"
+msgstr "巨人{name}"
+
+msgid "creatureform.serpent"
+msgstr "巨蛇{name}"
+
+msgid "creatureform.horror"
+msgstr "怪物{name}"
+
+msgid "creatureform.roc"
+msgstr "巨鹏{name}"
+
+msgid "race.human"
+msgstr "人类"
+
+msgid "race.dwarf"
+msgstr "矮人"
+
+msgid "race.elf"
+msgstr "精灵"
+
+msgid "race.orc"
+msgstr "兽人"
+
+msgid "creature.wyrm"
+msgstr "巨龙"
+
+msgid "creature.giant"
+msgstr "巨人"
+
+msgid "creature.serpent"
+msgstr "巨蛇"
+
+msgid "creature.horror"
+msgstr "怪物"
+
+msgid "creature.roc"
+msgstr "巨鹏"
+
+msgid "site.city"
+msgstr "城市"
+
+msgid "site.town"
+msgstr "城镇"
+
+msgid "site.village"
+msgstr "村庄"
+
+msgid "site.hamlet"
+msgstr "小村"
+
+msgid "site.fortress"
+msgstr "堡垒"
+
+msgid "site.mine_hall"
+msgstr "矿厅"
+
+msgid "site.forest_retreat"
+msgstr "林苑"
+
+msgid "site.monastery"
+msgstr "修道院"
+
+msgid "site.camp"
+msgstr "营地"
+
+msgid "site.tower"
+msgstr "塔"
+
+msgid "site.lair"
+msgstr "巢穴"
+
+msgid "state.thriving"
+msgstr "兴旺"
+
+msgid "state.declining"
+msgstr "衰落"
+
+msgid "state.ruined"
+msgstr "已成废墟"
+
+msgid "state.abandoned"
+msgstr "已被遗弃"
+
+msgid "state.occupied"
+msgstr "有主"
+
+msgid "position.hold_lord"
+msgstr "山王"
+
+msgid "position.warden"
+msgstr "守林人"
+
+msgid "position.warchief"
+msgstr "大酋长"
+
+msgid "cause.illness"
+msgstr "疾病"
+
+msgid "cause.plague"
+msgstr "瘟疫"
+
+msgid "cause.realm_fell"
+msgstr "国度的覆灭"
+
+msgid "cause.border"
+msgstr "边界争端"
+
+msgid "cause.plunder"
+msgstr "掠夺"
+
+msgid "cause.claim"
+msgstr "对其土地的古老主张"
+
+msgid "cause.revenge"
+msgstr "为上一场战争复仇"
+
+msgid "cause.faith"
+msgstr "信仰之争"
+
+msgid "cause.collapse_plague"
+msgstr "一场大瘟疫"
+
+msgid "cause.collapse_famine"
+msgstr "多年饥荒"
+
+msgid "cause.collapse_civil_war"
+msgstr "一场漫长的内战"
+
+msgid "cause.collapse_beast"
+msgstr "一头巨兽的袭击"
+
+msgid "outcome.attacker_won"
+msgstr "{party_a}获胜"
+
+msgid "outcome.defender_won"
+msgstr "{party_b}守住了阵地"
+
+msgid "outcome.stalemate"
+msgstr "双方都未能取胜"
+
+msgid "outcome.conquest"
+msgstr "征服"
+
+msgid "artifact.crown"
+msgstr "王冠"
+
+msgid "artifact.circlet"
+msgstr "头环"
+
+msgid "artifact.sword"
+msgstr "剑"
+
+msgid "artifact.spear"
+msgstr "矛"
+
+msgid "artifact.hammer"
+msgstr "战锤"
+
+msgid "artifact.helm"
+msgstr "头盔"
+
+msgid "artifact.shield"
+msgstr "盾"
+
+msgid "artifact.bow"
+msgstr "弓"
+
+msgid "artifact.staff"
+msgstr "法杖"
+
+msgid "artifact.banner"
+msgstr "战旗"
+
+msgid "artifact.chalice"
+msgstr "圣杯"
+
+msgid "artifact.tome"
+msgstr "典籍"
+
+msgid "artifact.horn"
+msgstr "号角"
+
+msgid "artifact.drum"
+msgstr "战鼓"
+
+msgid "artifact.mask"
+msgstr "面具"
+
+msgid "material.gold"
+msgstr "黄金"
+
+msgid "material.silver"
+msgstr "白银"
+
+msgid "material.iron"
+msgstr "铁"
+
+msgid "material.stone"
+msgstr "石"
+
+msgid "material.wood"
+msgstr "木"
+
+msgid "material.bone"
+msgstr "骨"
+
+msgid "material.hide"
+msgstr "兽皮"
+
+msgid "material.silk"
+msgstr "丝绸"
+
+msgid "date.years_ago"
+msgstr "{years}年前"
+
+msgid "date.one_year_ago"
+msgstr "一年前"
+
+msgid "date.this_year"
+msgstr "今年"
+
+msgid "event.civ_founded"
+msgstr "{date}，{race}建立了{civ}，定都{site}。"
+
+msgid "event.site_captured"
+msgstr "{date}，{civ}从{loser}手中夺取了{site}。"
+
+msgid "event.site_resettled"
+msgstr "{date}，来自{civ}的移民迁入了{site}的废墟。"
+
+msgid "event.site_sacked"
+msgstr "{date}，{attacker}洗劫了{site}，使其沦为废墟。"
+
+msgid "event.site_abandoned"
+msgstr "{date}，{site}因{cause}而被遗弃。"
+
+msgid "event.site_destroyed_by_beast"
+msgstr "{date}，{beast}将{site}夷为平地。"
+
+msgid "event.religion_founded"
+msgstr "{date}，先知{figure}开始传播{faith}。"
+
+msgid "event.schism"
+msgstr "{date}，{figure}脱离{old_faith}，创立了{faith}，{civ}奉之为国教。"
+
+msgid "event.war_declared"
+msgstr "{date}，{attacker}因{cause}向{defender}开战，{war}由此爆发。"
+
+msgid "event.battle"
+msgstr "{date}，{victor}在{site}击败了{loser}，{casualties}人阵亡。"
+
+msgid "event.peace_treaty"
+msgstr "{date}，{party_a}与{party_b}议和，{war}结束：{outcome}。"
+
+msgid "event.civ_conquered"
+msgstr "{date}，{conqueror}征服了{civ}，这个国度从此不复存在。"
+
+msgid "event.civ_collapsed"
+msgstr "{date}，{civ}在{cause}之后分崩离析。"
+
+msgid "event.plague"
+msgstr "{date}，瘟疫在{site}爆发并蔓延到整个{civ}，{deaths}人死去。"
+
+msgid "event.beast_arrived"
+msgstr "{date}，{beast}在{site}筑巢。"
+
+msgid "event.beast_attack"
+msgstr "{date}，{beast}袭击了{site}，{deaths}人丧生。"
+
+msgid "event.beast_slain"
+msgstr "{date}，{hero}在{site}斩杀了{figure}。"
+
+msgid "event.figure_slain"
+msgstr "{date}，{figure}在{site}被{slayer}杀死。"
+
+msgid "event.figure_born.one_parent"
+msgstr "{date}，{figure}出生，是{parent}之子。"
+
+msgid "event.figure_born.no_parent"
+msgstr "{date}，{figure}出生。"
+
+msgid "event.died_in_battle"
+msgstr "{date}，{figure}在{site}与{enemy}作战时阵亡。"
+
+msgid "event.assassinated"
+msgstr "{date}，{figure}遇刺身亡，凶手是谁至今无人知晓。"
+
+msgid "event.married"
+msgstr "{date}，{figure}与{spouse}成婚。"
+
+msgid "event.alliance_formed"
+msgstr "{date}，{figure}与{spouse}的婚姻使{party_a}与{party_b}结为同盟。"
+
+msgid "event.dynasty_founded.with_realm"
+msgstr "{date}，{figure}成为{civ}的第一位统治者，开创了{dynasty}。"
+
+msgid "event.dynasty_founded.usurped"
+msgstr "{date}，{figure}夺取了{civ}的政权，开创了{dynasty}。"
+
+msgid "event.dynasty_founded.line_ended"
+msgstr "{date}，{civ}的旧王室绝嗣，{figure}开创了{dynasty}，继而统治。"
+
+msgid "event.usurpation"
+msgstr "{date}，{usurper}推翻并杀死了{civ}的统治者{figure}。"
+
+msgid "event.succession_disputed"
+msgstr "{date}，{rival}质疑{figure}统治{civ}的权利，但{figure}仍登上了王位。"
+
+msgid "event.artifact_created"
+msgstr "{date}，{figure}在{site}打造了{artifact}，一件{material}制的{artifact_type}。"
+
+msgid "event.artifact_lost"
+msgstr "{date}，{artifact}遗失在{site}的废墟中。"
+
+msgid "event.artifact_lost_battle"
+msgstr "{date}，{figure}阵亡时，{artifact}遗落在{site}的战场上。"
+
+msgid "event.artifact_stolen"
+msgstr "{date}，{thief}从{victim}夺走了{artifact}。"
+
+msgid "event.artifact_buried"
+msgstr "{date}，{artifact}随{figure}一同葬于{site}。"
+
+msgid "seed.rival_claimant"
+msgstr "{claimant}仍在向{ruler}争夺{civ}的王位。"
+
+msgid "seed.border_dispute"
+msgstr "{claimant}想从{holder}手中夺回{site}。"
+
+msgid "seed.religious_split"
+msgstr "{faith}与{old_faith}在{civ}争夺信众。"
+
+msgid "seed.stolen_relic"
+msgstr "{claimant}想从{holder}手中夺回{artifact}。"
+
+msgid "seed.lost_relic"
+msgstr "{artifact}仍遗失在{site}。"
+
+msgid "seed.lost_relic.wilds"
+msgstr "{artifact}仍遗失在荒野之中。"
+
+msgid "seed.beast_hoard"
+msgstr "{artifact}躺在{site}的宝藏堆里。"
+
+msgid "seed.blood_feud"
+msgstr "{avenger}发誓要向{enemy}为{slain}复仇。"
+
+msgid "seed.beast_threat"
+msgstr "{beast}仍盘踞在{site}，威胁着{civ}。"
+
+msgid "slot.fire"
+msgstr "火"
+
+msgid "slot.shadow"
+msgstr "影"
+
+msgid "slot.star"
+msgstr "星"
+
+msgid "slot.dawn"
+msgstr "晓"
+
+msgid "slot.hammer"
+msgstr "锤"
+
+msgid "slot.shield"
+msgstr "盾"
+
+msgid "slot.sword"
+msgstr "剑"
+
+msgid "slot.spear"
+msgstr "矛"
+
+msgid "slot.horn"
+msgstr "角"
+
+msgid "slot.fang"
+msgstr "牙"
+
+msgid "slot.eagle"
+msgstr "鹰"
+
+msgid "slot.bear"
+msgstr "熊"
+
+msgid "slot.stag"
+msgstr "鹿"
+
+msgid "slot.serpent"
+msgstr "蛇"
+
+msgid "slot.willow"
+msgstr "柳"
+
+msgid "slot.pine"
+msgstr "松"
+
+msgid "slot.rose"
+msgstr "蔷"
+
+msgid "slot.hill"
+msgstr "丘"
+
+msgid "slot.vale"
+msgstr "谷"
+
+msgid "slot.peak"
+msgstr "峰"
+
+msgid "slot.gate"
+msgstr "门"
+
+msgid "slot.hall"
+msgstr "殿"
+
+msgid "slot.shore"
+msgstr "岸"
+
+msgid "slot.field"
+msgstr "原"
+
+msgid "slot.wind"
+msgstr "风"
+
+msgid "slot.snow"
+msgstr "雪"
+
+msgid "slot.silver"
+msgstr "银"
+
+msgid "slot.salt"
+msgstr "盐"
+
+msgid "slot.black"
+msgstr "黑"
+
+msgid "slot.white"
+msgstr "白"
+
+msgid "slot.red"
+msgstr "赤"
+
+msgid "slot.green"
+msgstr "青"
+
+msgid "slot.grey"
+msgstr "灰"
+
+msgid "slot.old"
+msgstr "古"
+
+msgid "slot.high"
+msgstr "高"
+
+msgid "slot.deep"
+msgstr "深"
+
+msgid "slot.silent"
+msgstr "寂"
+
+msgid "slot.bright"
+msgstr "明"
+
+msgid "slot.broken"
+msgstr "断"
+
+msgid "slot.frost"
+msgstr "霜"
+
+msgid "slot.claw"
+msgstr "爪"
+
+msgid "slot.leaf"
+msgstr "叶"
+
+msgid "slot.song"
+msgstr "歌"
+
+msgid "slot.glade"
+msgstr "林"
+
+msgid "slot.bow"
+msgstr "弓"
+
+msgid "slot.anvil"
+msgstr "砧"
+
+msgid "slot.forge"
+msgstr "炉"
+
+msgid "slot.beard"
+msgstr "须"
+
+msgid "slot.helm"
+msgstr "盔"
+
+msgid "slot.skull"
+msgstr "颅"
+
+msgid "slot.tusk"
+msgstr "獠"
+
+msgid "slot.axe"
+msgstr "斧"
+
+msgid "slot.fist"
+msgstr "拳"
+
+msgid "slot.banner"
+msgstr "旗"
+
+msgid "ui.map_key"
+msgstr "地图：白色方块是地点，黄色方块是国度的都城，灰色叉是废墟，红色叉是巨兽的巢穴。"
+
+msgid "event.came_of_age"
+msgstr "{date}，{dynasty}的{figure}成年了。"
+
+msgid "event.succeeded"
+msgstr "{date}，{figure}继承{predecessor}，成为{civ}的{position}。"
+
+msgid "event.seized_throne"
+msgstr "{date}，{figure}以武力夺取了{civ}的{position}之位。"
+
+msgid "event.plot_formed"
+msgstr "{date}，{figure}开始密谋反对{civ}的{position}{target}。"
+
+msgid "event.plot_discovered"
+msgstr "{date}，{ruler}在{civ}揭穿了{figure}的阴谋。"
+
+msgid "event.executed"
+msgstr "{date}，{civ}以{cause}之罪处死了{figure}。"
+
+msgid "event.exiled"
+msgstr "{date}，{figure}被逐出{civ}，流亡他乡。"
+
+msgid "event.claim_renounced"
+msgstr "{date}，{figure}放弃了对{civ}统治权的要求。"
+
+msgid "event.slain_in_duel"
+msgstr "{date}，{slayer}在{site}的决斗中杀死了{figure}。"
+
+msgid "event.oath_of_vengeance"
+msgstr "{date}，{figure}发誓要向{enemy}为{slain}复仇。"
+
+msgid "event.alliance_sworn"
+msgstr "{date}，{party_a}与{party_b}缔结同盟。"
+
+msgid "event.alliance_broken"
+msgstr "{date}，{party_a}与{party_b}的同盟破裂。"
+
+msgid "event.raid"
+msgstr "{date}，{attacker}的劫掠者洗劫了{defender}的{site}，{deaths}人死亡。"
+
+msgid "event.war_joined"
+msgstr "{date}，{ally}加入{war}，站在{side}一方。"
+
+msgid "event.took_command"
+msgstr "{date}，{figure}接掌{civ}的军队。"
+
+msgid "event.site_ceded"
+msgstr "{date}，根据和约，{loser}将{site}割让给{civ}。"
+
+msgid "event.capital_moved"
+msgstr "{date}，{civ}将都城迁至{site}。"
+
+msgid "event.refugees_arrived"
+msgstr "{date}，{refugees}人从{from_site}逃往{site}。"
+
+msgid "event.rebellion"
+msgstr "{date}，{figure}在{civ}起兵反叛{ruler}，{war}由此开始。"
+
+msgid "event.rebel_victory"
+msgstr "{date}，{figure}的叛军在{site}击败了{civ}的军队，{casualties}人阵亡。"
+
+msgid "event.rebel_defeat"
+msgstr "{date}，{civ}的军队在{site}击败了{figure}的叛军，{casualties}人阵亡。"
+
+msgid "event.rebellion_crushed"
+msgstr "{date}，{figure}对{civ}的叛乱宣告结束。"
+
+msgid "event.deposed"
+msgstr "{date}，{usurper}废黜了{figure}并在{civ}掌权，{figure}流亡他乡。"
+
+msgid "event.quest_begun"
+msgstr "{date}，{figure}从{site}出发，去{quest}。"
+
+msgid "event.quest_failed"
+msgstr "{date}，{figure}未能{quest}，无功而返。"
+
+msgid "event.artifact_found"
+msgstr "{date}，{figure}在{site}找到了{artifact}。"
+
+msgid "event.artifact_found.wilds"
+msgstr "{date}，{figure}在荒野中找到了{artifact}。"
+
+msgid "event.artifact_found.settlers"
+msgstr "{date}，{civ}的移民在{site}挖出了{artifact}。"
+
+msgid "event.artifact_recovered"
+msgstr "{date}，{figure}为{civ}夺回了{artifact}。"
+
+msgid "event.artifact_inherited"
+msgstr "{date}，{artifact}从{from}传到了{figure}手中。"
+
+msgid "event.artifact_inherited.realm"
+msgstr "{date}，{from}死后，{artifact}收归{civ}的宝库。"
+
+msgid "event.artifact_gifted"
+msgstr "{date}，{giver}将{artifact}献给了{receiver}。"
+
+msgid "event.faith_prevailed"
+msgstr "{date}，{faith}赢得了{civ}境内{old_faith}最后的信众。"
+
+msgid "event.conversion"
+msgstr "{date}，{civ}由{old_faith}改信{faith}。"
+
+msgid "event.famine"
+msgstr "{date}，饥荒袭击了{civ}，{deaths}人死亡。"
+
+msgid "event.site_grew"
+msgstr "{date}，{site}从{old_type}发展成了{new_type}。"
+
+msgid "event.colony_founded"
+msgstr "{date}，来自{from_site}的移民为{civ}建立了{site}。"
+
+msgid "quest.slay_beast"
+msgstr "猎杀{beast}"
+
+msgid "quest.find_relic"
+msgstr "寻找{artifact}"
+
+msgid "quest.reclaim_relic"
+msgstr "夺回{artifact}"
+
+msgid "cause.lost_in_wilds"
+msgstr "荒野中的艰辛"
+
+msgid "cause.decline"
+msgstr "居民逐渐离去"
+
+msgid "cause.treason"
+msgstr "叛国"
+
+msgid "cause.theft"
+msgstr "盗窃"
+
+msgid "cause.conquest"
+msgstr "反抗征服者"
+
+msgid "cause.relic"
+msgstr "一件被盗的圣物"
+
+msgid "outcome.rebels_won"
+msgstr "叛军获胜"
+
+msgid "outcome.rebels_lost"
+msgstr "叛军失败"
+
+msgid "outcome.ongoing"
+msgstr "仍在进行"
+
+msgid "outcome.claimant_died"
+msgstr "争位者去世"
+
+msgid "outcome.claimant_crowned"
+msgstr "争位者登上了王位"
+
+msgid "outcome.claim_renounced"
+msgstr "放弃了要求"
+
+msgid "outcome.realm_fell"
+msgstr "国度灭亡"
+
+msgid "outcome.site_returned"
+msgstr "该地被夺回"
+
+msgid "outcome.site_lost"
+msgstr "该地被毁"
+
+msgid "outcome.relic_found"
+msgstr "圣物被找到"
+
+msgid "outcome.relic_returned"
+msgstr "圣物物归原主"
+
+msgid "outcome.relic_moved"
+msgstr "圣物易手"
+
+msgid "outcome.feud_avenged"
+msgstr "仇已得报"
+
+msgid "outcome.avenger_died"
+msgstr "复仇者死去"
+
+msgid "outcome.beast_slain"
+msgstr "巨兽被斩杀"
+
+msgid "outcome.new_faith_prevailed"
+msgstr "新信仰胜出"
+
+msgid "outcome.old_faith_restored"
+msgstr "旧信仰复兴"
+
+msgid "seed_status.open"
+msgstr "未解决"
+
+msgid "seed_status.resolved"
+msgstr "已解决"
+
+msgid "seed.ongoing_war"
+msgstr "{attacker}与{defender}仍在进行{war}。"
+
+msgid "goal.rule"
+msgstr "统治国度"
+
+msgid "goal.avenge"
+msgstr "复仇"
+
+msgid "goal.slay_beast"
+msgstr "斩杀巨兽"
+
+msgid "goal.find_relic"
+msgstr "寻找失落的圣物"
+
+msgid "goal.reclaim_relic"
+msgstr "夺回被盗的圣物"
+
+msgid "collection.war"
+msgstr "战争"
+
+msgid "collection.civil_war"
+msgstr "内战"
+
+msgid "ui.filter_chronicle"
+msgstr "五十年纪事（第1至50年）"
+
+msgid "ui.filter_backstory"
+msgstr "前史（第1年之前）"
+
+msgid "ui.chronicle"
+msgstr "五十年纪事"
+
+msgid "ui.seeds_start"
+msgstr "开局时的纷争及其结局"
+
+msgid "ui.seeds_end"
+msgstr "第{year}年仍未解的纷争"
+
+msgid "ui.seed_resolved"
+msgstr "{seed}第{year}年解决：{event}"
+
+msgid "ui.seed_open"
+msgstr "{seed}至第{year}年仍未解决。"
+
+msgid "ui.realms_end"
+msgstr "第{year}年的国度"
+
+msgid "ui.chronicle_summary"
+msgstr "{years}年间：{wars}场战争、{rebellions}次叛乱、{battles}场战斗，{successions}位新统治者，{captured}处地点易手，{founded}处新定居点，统治家族中诞生{births}人，{artifacts}件新杰作。{planted}个纷争中有{resolved}个得到解决，又出现了{new}个新纷争。"
+
+msgid "ui.status_chronicle"
+msgstr "纪事：{years}年，用时{ms}毫秒。"
+
+# Phase 4: the roguelike prototype (game-side text, rumours, monsters)
+
+msgid "ui.play"
+msgstr "游玩这个世界（地牢冒险）"
+
+msgid "rogue.title"
+msgstr "深入：你的世界历史中的地牢冒险"
+
+msgid "rogue.world_label"
+msgstr "世界种子"
+
+msgid "rogue.load"
+msgstr "载入世界"
+
+msgid "rogue.loading"
+msgstr "正在生成世界与历史……"
+
+msgid "rogue.loaded"
+msgstr "世界{seed}：{count}座地牢（遗迹与巢穴）。"
+
+msgid "rogue.error"
+msgstr "无法载入世界：{error}"
+
+msgid "rogue.dungeons"
+msgstr "地牢"
+
+msgid "rogue.no_dungeons"
+msgstr "这个世界没有遗迹或巢穴。"
+
+msgid "rogue.kind_ruin"
+msgstr "遗迹"
+
+msgid "rogue.kind_lair"
+msgstr "巢穴"
+
+msgid "rogue.dungeon_line"
+msgstr "{name}（{kind}，{floors}层）"
+
+msgid "rogue.pick_dungeon"
+msgstr "选择一座地牢，阅读它的历史。"
+
+msgid "rogue.enter"
+msgstr "进入地牢"
+
+msgid "rogue.history"
+msgstr "这里发生过的事"
+
+msgid "rogue.rumours"
+msgstr "传闻"
+
+msgid "rogue.boss_label"
+msgstr "在最深处等待的：{boss}"
+
+msgid "rogue.boss_story"
+msgstr "{boss}的故事"
+
+msgid "rogue.loot_label"
+msgstr "传说战利品：{loot}"
+
+msgid "rogue.no_loot"
+msgstr "据说这里没有遗物"
+
+msgid "rogue.hud"
+msgstr "生命{hp}/{max_hp}  攻击{atk}  防御{def}  等级{level}  金币{gold}  药水{potions}"
+
+msgid "rogue.hud_floor"
+msgstr "{site}，第{floor}层（共{floors}层）"
+
+msgid "rogue.btn_potion"
+msgstr "喝药水"
+
+msgid "rogue.btn_wait"
+msgstr "等待"
+
+msgid "rogue.btn_stairs"
+msgstr "楼梯"
+
+msgid "rogue.btn_back"
+msgstr "返回"
+
+msgid "rogue.btn_close"
+msgstr "关闭"
+
+msgid "rogue.btn_again"
+msgstr "选择其他地牢"
+
+msgid "rogue.help"
+msgstr "移动：方向键、WASD、小键盘或点击方向。撞向敌人即攻击。楼梯：回车或>。药水：Q。等待：空格。"
+
+msgid "rogue.help_touch"
+msgstr "移动：点击已探索的地方，或使用方向键盘（按住可连续行走）。点击身旁的敌人或朝它移动即可攻击。点击英雄可使用楼梯或等待。"
+
+msgid "rogue.back_again"
+msgstr "再按一次返回键离开此地牢，本次冒险将会丢失。"
+
+msgid "rogue.dead_title"
+msgstr "{hero}倒下了"
+
+msgid "rogue.dead_text"
+msgstr "在{site}第{floor}层阵亡。那里如今立着一座坟墓，下一位来到此地的英雄会发现它。"
+
+msgid "rogue.won_title"
+msgstr "胜利"
+
+msgid "rogue.won_text"
+msgstr "{hero}击败了{boss}。这一事迹已写入世界的历史。"
+
+msgid "rogue.left_title"
+msgstr "重见天日"
+
+msgid "rogue.left_text"
+msgstr "{hero}活着离开了{site}。"
+
+msgid "rogue.relics_carried"
+msgstr "带出的遗物：{list}"
+
+msgid "rogue.hero"
+msgstr "第{n}位英雄"
+
+msgid "rogue.boss_bones"
+msgstr "{name}的遗骨"
+
+msgid "rogue.boss_shade"
+msgstr "{name}的亡魂"
+
+msgid "rogue.boss_warden"
+msgstr "{site}的守墓者"
+
+msgid "rogue.artifact_named"
+msgstr "{type}「{name}」"
+
+msgid "rogue.stele_title"
+msgstr "古老的铭文"
+
+msgid "rogue.grave_title"
+msgstr "{hero}之墓"
+
+msgid "rogue.grave_text"
+msgstr "这里长眠着比你先来的{hero}。你拿走了他们身上的{gold}枚金币。"
+
+msgid "rogue.gain_atk"
+msgstr "攻击+{n}"
+
+msgid "rogue.gain_def"
+msgstr "防御+{n}"
+
+msgid "rogue.gain_hp"
+msgstr "生命上限+{n}"
+
+msgid "rogue.artifact_gain"
+msgstr "你感到它的力量：{gains}。它的故事："
+
+msgid "rogue.log_enter"
+msgstr "{hero}进入了{site}。"
+
+msgid "rogue.log_floor"
+msgstr "第{floor}层（共{floors}层）。"
+
+msgid "rogue.log_boss_near"
+msgstr "你感到{boss}就在这一层的某处。"
+
+msgid "rogue.log_hit"
+msgstr "你击中{target}，造成{dmg}点伤害。"
+
+msgid "rogue.log_kill"
+msgstr "你击败了{target}。"
+
+msgid "rogue.log_hurt"
+msgstr "{attacker}击中你，造成{dmg}点伤害。"
+
+msgid "rogue.log_died"
+msgstr "你被{attacker}杀死了。"
+
+msgid "rogue.log_save_failed"
+msgstr "无法保存这次冒险（设备存储空间是否已满？），这里发生的事可能会被遗忘。"
+
+msgid "rogue.log_potion"
+msgstr "你喝下药水，恢复了{hp}点生命。"
+
+msgid "rogue.log_got_potion"
+msgstr "你捡起一瓶药水。"
+
+msgid "rogue.log_got_gold"
+msgstr "你捡起{gold}枚金币。"
+
+msgid "rogue.log_opened_chest"
+msgstr "你打开宝箱：{gold}枚金币。"
+
+msgid "rogue.log_stele"
+msgstr "你读了一段古老的铭文。"
+
+msgid "rogue.log_level"
+msgstr "你升到了{level}级。"
+
+msgid "rogue.log_relic_dropped"
+msgstr "一件遗物掉落在地上。"
+
+msgid "rogue.log_no_relic"
+msgstr "这里没有传说中的宝物，但这一事迹将被铭记。"
+
+msgid "rogue.log_relic"
+msgstr "你拿起了{artifact}。"
+
+msgid "rogue.log_left"
+msgstr "你爬回了地面。"
+
+msgid "rumour.beast"
+msgstr "据说{name}仍盘踞在{site}，睡在它掠来的宝物上。"
+
+msgid "rumour.beast_bones"
+msgstr "据说{name}早已死去，但{site}里它的遗骨仍在蠢动。"
+
+msgid "rumour.shade"
+msgstr "据说{name}的亡魂仍在{site}的大厅里游荡。"
+
+msgid "rumour.warden"
+msgstr "没人记得如今谁在看守{site}，只知道确实有东西在那里。"
+
+msgid "rumour.artifact_lost"
+msgstr "据说{artifact}遗失在{site}附近。"
+
+msgid "rumour.artifact_here"
+msgstr "据说{artifact}就在{site}。"
+
+msgid "rumour.seed"
+msgstr "人们至今仍在谈论：{text}"
+
+msgid "rumour.hero_grave"
+msgstr "{hero}下去后再也没有回来，他们的坟墓在第{floor}层。"
+
+msgid "rumour.recovered"
+msgstr "{hero}从那里带出了{artifact}。"
+
+msgid "rumour.boss_slain"
+msgstr "{hero}在那里斩杀了{boss}。"
+
+msgid "monster.rat"
+msgstr "巨鼠"
+
+msgid "monster.bat"
+msgstr "洞穴蝙蝠"
+
+msgid "monster.spider"
+msgstr "墓穴蜘蛛"
+
+msgid "monster.slime"
+msgstr "沼泽史莱姆"
+
+msgid "monster.skeleton"
+msgstr "躁动的骷髅"
+
+msgid "monster.bandit"
+msgstr "遗迹拾荒者"
+
+msgid "monster.sentinel"
+msgstr "石哨兵"
+
+msgid "monster.wisp"
+msgstr "墓地鬼火"
+
+msgid "monster.boar"
+msgstr "獠牙野猪"
+
+msgid "monster.whelp"
+msgstr "幼龙"
+
+msgid "monster.adder"
+msgstr "沼泽蝰蛇"
+
+msgid "monster.spawn"
+msgstr "深渊幼体"
+
+msgid "monster.chick"
+msgstr "大鹏雏鸟"
+
+msgid "rogue.grave_text_empty"
+msgstr "这里长眠着比你先来的{hero}。他们身上的东西已经被人拿走了。"
+
+msgid "position.marshal"
+msgstr "元帅"
+
+msgid "position.high_priest"
+msgstr "大祭司"
+
+msgid "position.champion"
+msgstr "御前勇士"
+
+msgid "goal.office"
+msgstr "在朝中谋得一席之位"
+
+msgid "goal.glory"
+msgstr "博取荣耀"
+
+msgid "goal.wealth"
+msgstr "发财致富"
+
+msgid "goal.faith"
+msgstr "践行并传播信仰"
+
+msgid "goal.masterwork"
+msgstr "打造一件杰作"
+
+msgid "cause.pilgrimage"
+msgstr "朝圣路上的艰辛"
+
+msgid "cause.murder"
+msgstr "谋杀"
+
+msgid "event.appointed"
+msgstr "{date}，{ruler}任命{figure}为{civ}的{position}。"
+
+msgid "event.dismissed"
+msgstr "{date}，{ruler}罢免了{figure}的{civ}{position}之职。"
+
+msgid "event.slandered"
+msgstr "{date}，{figure}向{ruler}进谗言，中伤{civ}的{position}{target}。"
+
+msgid "event.slander_exposed"
+msgstr "{date}，{figure}在{civ}的{ruler}面前诽谤{target}，谎言被揭穿。"
+
+msgid "event.won_favour"
+msgstr "{date}，{figure}赢得了{civ}的{ruler}的宠信。"
+
+msgid "event.challenged"
+msgstr "{date}，{figure}向{target}发起决斗。"
+
+msgid "event.challenged.champion"
+msgstr "{date}，{figure}向御前勇士{target}挑战，欲夺其名号。"
+
+msgid "event.duel_fought"
+msgstr "{date}，{figure}在决斗中击败了{loser}，{loser}认输。"
+
+msgid "event.duel_fought.champions"
+msgstr "{date}，两军交锋之前，{figure}击败了敌方勇士{loser}，对方认输。"
+
+msgid "event.slain_in_duel.champions"
+msgstr "{date}，两军交锋之前，{slayer}在决斗中杀死了敌方勇士{figure}。"
+
+msgid "event.embezzled"
+msgstr "{date}，{civ}的{position}{figure}开始侵吞国库。"
+
+msgid "event.embezzlement_discovered"
+msgstr "{date}，{ruler}发现{civ}的{position}{figure}侵吞了国库{amount}金。"
+
+msgid "event.theft_foiled"
+msgstr "{date}，{figure}企图从{victim}处偷走{artifact}，被当场抓获。"
+
+msgid "event.fled_to"
+msgstr "{date}，{figure}逃离{from}，投奔了{civ}。"
+
+msgid "event.defected"
+msgstr "{date}，在{war}中，{figure}背叛了{from}，投向{civ}。"
+
+msgid "event.deed_in_battle"
+msgstr "{date}，{figure}在{site}为{civ}奋勇作战，立下战功。"
+
+msgid "event.pilgrimage"
+msgstr "{date}，{figure}前往{faith}的圣地{site}朝圣。"
+
+msgid "event.preached"
+msgstr "{date}，{figure}在{civ}传布{faith}。"
+
+msgid "event.martyred"
+msgstr "{date}，{civ}的{ruler}以传播异教之罪处死了{figure}。"
+
+msgid "event.ambition"
+msgstr "{date}，{civ}的{figure}立志{goal}。"
+
+msgid "event.quarrel"
+msgstr "{date}，{figure}与{other}在{civ}的宫廷中争吵，从此结仇。"
+
+msgid "event.befriended"
+msgstr "{date}，{figure}与{other}结为挚友。"
+
+msgid "event.murdered"
+msgstr "{date}，{murderer}在{site}谋杀了{figure}。"
+
+msgid "event.murder_discovered"
+msgstr "{date}，{civ}查明{figure}谋杀了{victim}。"
+
+msgid "event.murder_failed"
+msgstr "{date}，{figure}企图谋杀{target}，但未能得手。"
+
+msgid "seed.personal_feud"
+msgstr "{figure}与{rival}是不共戴天的仇敌，二人之中必有一人活不到恩怨了结之时。"
+
+msgid "ui.courts"
+msgstr "第{year}年的宫廷"
+
+msgid "ui.court_line"
+msgstr "{civ}：统治者{ruler}。元帅：{marshal}。大祭司：{priest}。御前勇士：{champion}。司库：{steward}。"
+
+msgid "ui.vacant"
+msgstr "空缺"
+
+msgid "ui.lives"
+msgstr "重要人物"
+
+msgid "ui.lives_intro"
+msgstr "{years}年间最有作为的人物：他们的官职、朋友与仇敌，以及他们所做的一切。"
+
+msgid "ui.life_title"
+msgstr "{name}，{civ}（{race}）"
+
+msgid "ui.life_title_house"
+msgstr "{house}的{name}，{civ}（{race}）"
+
+msgid "ui.life_title_free"
+msgstr "{name}（{race}）"
+
+msgid "ui.life_alive"
+msgstr "第{year}年仍在世，{age}岁。"
+
+msgid "ui.life_dead"
+msgstr "卒于第{year}年，享年{age}岁。"
+
+msgid "ui.life_dead_before"
+msgstr "卒于这{years}年开始之前。"
+
+msgid "ui.life_offices"
+msgstr "官职：{list}。"
+
+msgid "ui.office_term"
+msgstr "{civ}的{position}（第{from}至{to}年）"
+
+msgid "ui.office_term_open"
+msgstr "{civ}的{position}（自第{from}年起）"
+
+msgid "ui.life_friends"
+msgstr "朋友：{list}。"
+
+msgid "ui.life_rivals"
+msgstr "仇敌：{list}。"
+
+msgid "ui.bond_item"
+msgstr "{name}（自第{year}年起）"
+
+msgid "ui.bond_item_ended"
+msgstr "{name}（第{year}至{end}年）"
+
+msgid "ui.life_goal"
+msgstr "第{year}年时仍想{goal}。"
+
+msgid "ui.life_deeds"
+msgstr "生平事迹："
+
+msgid "ui.list_sep"
+msgstr "、"
+
+
+msgid "position.steward"
+msgstr "司库"
+
+msgid "good.food"
+msgstr "粮食"
+
+msgid "cause.war"
+msgstr "两国之间的战争"
+
+msgid "cause.hostility"
+msgstr "两国之间的敌意"
+
+msgid "cause.site_lost"
+msgstr "一端城镇的失陷"
+
+msgid "cause.no_profit"
+msgstr "无利可图"
+
+msgid "cause.resource"
+msgstr "其土地上的财富"
+
+msgid "work.walls"
+msgstr "新城墙"
+
+msgid "work.temple"
+msgstr "一座宏伟的神殿"
+
+msgid "work.road"
+msgstr "一条石板大道"
+
+msgid "work.hall"
+msgstr "一座宏伟的大殿"
+
+msgid "event.trade_route_opened"
+msgstr "{date}，商人开始把{good}从{from}的{site}运往{civ}的{market}。"
+
+msgid "event.trade_route_opened.steward"
+msgstr "{date}，{from}的司库{figure}开辟商路，把{good}从{site}运往{civ}的{market}。"
+
+msgid "event.trade_route_closed"
+msgstr "{date}，从{from}的{site}运往{civ}的{good}贸易因{cause}而中断。"
+
+msgid "event.treasury_empty"
+msgstr "{date}，{civ}国库空虚，士兵领不到军饷。"
+
+msgid "event.treasury_restored"
+msgstr "{date}，{civ}还清了债务，国库重新充盈。"
+
+msgid "event.taxes_raised"
+msgstr "{date}，{civ}的{ruler}向各城镇征收沉重的新税。"
+
+msgid "event.taxes_raised.no_ruler"
+msgstr "{date}，{civ}向各城镇征收沉重的新税。"
+
+msgid "event.works_built"
+msgstr "{date}，{civ}的{ruler}从国库拨出巨资，在{site}修建了{work}。"
+
+msgid "event.works_built.no_ruler"
+msgstr "{date}，{civ}从国库拨出巨资，在{site}修建了{work}。"
+
+msgid "ui.economy"
+msgstr "第{year}年的国库"
+
+msgid "ui.economy_line"
+msgstr "{civ}：国库存金{treasury}，每年收入{income}，支出{expenses}。富余：{spare}。短缺：{short}。"
+
+msgid "ui.trade_routes"
+msgstr "商路"
+
+msgid "ui.trade_open"
+msgstr "{good}：从{site}（{from}）运往{market}（{civ}），每年{volume}批，自第{start}年起。"
+
+msgid "ui.trade_closed"
+msgstr "{good}：从{site}（{from}）运往{market}（{civ}），第{start}年至第{end}年。"
+
+msgid "age.bronze"
+msgstr "青铜时代"
+
+msgid "age.iron"
+msgstr "铁器时代"
+
+msgid "age.steel"
+msgstr "钢铁时代"
+
+msgid "tech.bronze_casting"
+msgstr "青铜铸造"
+
+msgid "tech.plough"
+msgstr "犁耕"
+
+msgid "tech.writing"
+msgstr "文字"
+
+msgid "tech.stonework"
+msgstr "石工"
+
+msgid "tech.iron_working"
+msgstr "冶铁"
+
+msgid "tech.crop_rotation"
+msgstr "轮作"
+
+msgid "tech.watermill"
+msgstr "水磨"
+
+msgid "tech.coinage"
+msgstr "铸币"
+
+msgid "tech.longbow"
+msgstr "长弓"
+
+msgid "tech.castles"
+msgstr "筑城"
+
+msgid "tech.deep_shafts"
+msgstr "深井采矿"
+
+msgid "tech.astronomy"
+msgstr "天文学"
+
+msgid "tech.steel"
+msgstr "炼钢"
+
+msgid "tech.plate_armour"
+msgstr "板甲"
+
+msgid "tech.crossbow"
+msgstr "弩"
+
+msgid "tech.trebuchet"
+msgstr "配重投石机"
+
+msgid "tech.banking"
+msgstr "银号"
+
+msgid "tech.blast_furnace"
+msgstr "高炉"
+
+msgid "tech.herbal_lore"
+msgstr "草药学"
+
+msgid "event.tech_discovered"
+msgstr "{date}，{civ}的{figure}掌握了{tech}。"
+
+msgid "event.tech_discovered.no_sage"
+msgstr "{date}，{civ}的学者们掌握了{tech}。"
+
+msgid "event.tech_spread"
+msgstr "{date}，{civ}从{from}学会了{tech}。"
+
+msgid "event.tech_spread.captured"
+msgstr "{date}，{civ}从被其征服的{from}工匠那里学会了{tech}。"
+
+msgid "event.new_age"
+msgstr "{date}，{civ}进入了{age}。"
+
+msgid "ui.tech"
+msgstr "第{year}年的技术"
+
+msgid "ui.tech_line"
+msgstr "{civ}（{age}）：{list}。"
+
+msgid "domain.war"
+msgstr "战争"
+
+msgid "domain.harvest"
+msgstr "丰收"
+
+msgid "domain.forge"
+msgstr "锻造"
+
+msgid "domain.healing"
+msgstr "医治"
+
+msgid "domain.storm"
+msgstr "风暴与海洋"
+
+msgid "domain.death"
+msgstr "死亡"
+
+msgid "domain.stars"
+msgstr "星辰"
+
+msgid "domain.wild"
+msgstr "荒野"
+
+msgid "domain.hearth"
+msgstr "家园与炉火"
+
+msgid "holy.founding"
+msgstr "最初的圣地"
+
+msgid "holy.miracle"
+msgstr "神迹"
+
+msgid "holy.saint"
+msgstr "圣徒之墓"
+
+msgid "cause.holy_site"
+msgstr "落入对方手中的圣地"
+
+msgid "event.miracle.plague_stayed"
+msgstr "{date}，{god}听见了{civ}的祈祷，在{site}止住了瘟疫，垂死者有一半起身痊愈。"
+
+msgid "event.miracle.famine_ended"
+msgstr "{date}，{god}回应了{civ}饥民的祈求：{site}的粮仓一夜之间装满。"
+
+msgid "event.miracle.battle_turned"
+msgstr "{date}，在{site}，{god}降临助战{civ}，击溃了敌军阵线。"
+
+msgid "event.miracle.spring"
+msgstr "{date}，{god}在{civ}的{site}涌出一眼疗愈之泉，远方的朝圣者纷至沓来。"
+
+msgid "event.miracle.ruler_healed"
+msgstr "{date}，{civ}的{figure}奄奄一息，{god}使其痊愈起身。"
+
+msgid "event.divine_wrath.blight"
+msgstr "{date}，{god}降下枯萎病，摧毁了{civ}的田地。"
+
+msgid "event.divine_wrath.sickness"
+msgstr "{date}，{god}降疫于{civ}，始于{site}。"
+
+msgid "event.divine_wrath.storm"
+msgstr "{date}，{god}在{civ}上空降下狂风暴雨，{site}满目疮痍。"
+
+msgid "event.divine_wrath.struck_down"
+msgstr "{date}，{god}盛怒之下击毙了{civ}的统治者{figure}。"
+
+msgid "event.desecrated"
+msgstr "{date}，{attacker}亵渎了{faith}的圣地{site}，众神为之震怒。"
+
+msgid "event.saint_venerated"
+msgstr "{date}，{faith}尊{figure}为圣徒，其位于{site}的坟墓成为圣地。"
+
+msgid "event.fervour"
+msgstr "{date}，一股对{faith}的狂热席卷了{civ}。"
+
+msgid "event.faith_waned"
+msgstr "{date}，{civ}对{faith}日渐懈怠，神殿冷冷清清。"
+
+msgid "event.new_god"
+msgstr "{date}，{faith}的先知宣告了一位新神：{domain}之神{god}。"
+
+msgid "event.vision"
+msgstr "{date}，{domain}之神{god}在异象中向{civ}的{figure}显现。"
+
+msgid "ui.faiths"
+msgstr "第{year}年的诸神与信仰"
+
+msgid "ui.faith_line"
+msgstr "{faith}：崇拜{gods}。信奉者：{realms}。圣地：{holy}。"
+
+msgid "ui.god_item"
+msgstr "{god}（{domain}之神）"
+
+msgid "ui.follower_item"
+msgstr "{civ}（虔诚{devotion}，神恩{favour}）"
+
+msgid "ui.holy_item"
+msgstr "{site}（{reason}，第{year}年）"
+
+msgid "ui.holy_item_old"
+msgstr "{site}（{reason}）"
+
+msgid "severity.small"
+msgstr "小规模的"
+
+msgid "severity.great"
+msgstr "严重的"
+
+msgid "severity.terrible"
+msgstr "可怕的"
+
+msgid "disaster.earthquake"
+msgstr "地震"
+
+msgid "disaster.eruption"
+msgstr "火山喷发"
+
+msgid "disaster.flood"
+msgstr "洪水"
+
+msgid "disaster.drought"
+msgstr "旱灾"
+
+msgid "disaster.storm"
+msgstr "风暴"
+
+msgid "disaster.wildfire"
+msgstr "山火"
+
+msgid "cause.earthquake"
+msgstr "地震"
+
+msgid "cause.eruption"
+msgstr "火山喷发"
+
+msgid "cause.wildfire"
+msgstr "山火"
+
+msgid "plague.grey"
+msgstr "灰"
+
+msgid "plague.red"
+msgstr "赤"
+
+msgid "plague.black"
+msgstr "黑"
+
+msgid "plague.weeping"
+msgstr "泣血"
+
+msgid "plague.burning"
+msgstr "灼"
+
+msgid "plague.sleeping"
+msgstr "昏睡"
+
+msgid "plague.cough"
+msgstr "咳"
+
+msgid "plague.fever"
+msgstr "热"
+
+msgid "plague.rot"
+msgstr "腐病"
+
+msgid "plague.pox"
+msgstr "痘"
+
+msgid "plague.sweat"
+msgstr "汗病"
+
+msgid "event.plague.named"
+msgstr "{date}，一种被称为“{plague_adj}{plague_noun}”的疫病在{site}爆发，蔓延全{civ}，{deaths}人死亡。"
+
+msgid "event.plague.spread"
+msgstr "{date}，“{plague_adj}{plague_noun}”从{from}传入{civ}，首先出现在{site}，{deaths}人死亡。"
+
+msgid "event.disaster.earthquake"
+msgstr "{date}，一场{severity}地震撼动了{civ}的{site}，{deaths}人死亡。"
+
+msgid "event.disaster.eruption"
+msgstr "{date}，{civ}的{site}上方的火山{severity}喷发，火与灰烬夺去了{deaths}条性命。"
+
+msgid "event.disaster.flood"
+msgstr "{date}，一场{severity}洪水冲过{civ}的{site}，{deaths}人溺亡。"
+
+msgid "event.disaster.drought"
+msgstr "{date}，一场{severity}旱灾降临{civ}，始于{site}一带，田地龟裂，{deaths}人饿死。"
+
+msgid "event.disaster.storm"
+msgstr "{date}，一场{severity}风暴自海上袭来，席卷{civ}的{site}，{deaths}人死亡。"
+
+msgid "event.disaster.wildfire"
+msgstr "{date}，一场{severity}山火烧毁了{civ}的{site}周围的森林，{deaths}人死亡。"
+
+msgid "event.site_destroyed"
+msgstr "{date}，{civ}的{site}毁于{cause}，最后的居民也逃离了。"
+
+msgid "event.miracle.disaster_spared"
+msgstr "{date}，{god}使{disaster}避开了{civ}的{site}。"
+
+msgid "ui.disasters"
+msgstr "五十年间的天灾与瘟疫"
+
+msgid "bandform.wolves"
+msgstr "{name}狼群"
+
+msgid "bandform.goblins"
+msgstr "{name}哥布林战团"
+
+msgid "bandform.trolls"
+msgstr "{name}巨魔群"
+
+msgid "bandform.spiders"
+msgstr "{name}巨蛛巢群"
+
+msgid "bandform.undead"
+msgstr "{name}亡魂大军"
+
+msgid "event.band_gathered"
+msgstr "{date}，{band}在荒野中聚集。"
+
+msgid "event.band_gathered.wild"
+msgstr "{date}，{band}在荒野中聚集。"
+
+msgid "event.band_gathered.nest"
+msgstr "{date}，{band}在{site}的废墟中筑巢。"
+
+msgid "event.band_raid"
+msgstr "{date}，{band}袭击了{civ}的{site}，杀死{dead}人。"
+
+msgid "event.band_destroyed"
+msgstr "{date}，{figure}率领{civ}讨伐{band}并将其消灭。"
+
+msgid "event.band_destroyed.no_leader"
+msgstr "{date}，{civ}追剿{band}并将其消灭。"
+
+msgid "event.band_hunt_failed"
+msgstr "{date}，{figure}率领{civ}讨伐{band}，却被击退。"
+
+msgid "event.band_hunt_failed.repulsed"
+msgstr "{date}，{figure}率领{civ}讨伐{band}，却被击退。"
+
+msgid "event.band_hunt_failed.repulsed_no_leader"
+msgstr "{date}，{civ}派兵讨伐{band}，却被击退。"
+
+msgid "event.figure_slain_by_band"
+msgstr "{date}，{figure}死于{band}之手。"
+
+msgid "event.beast_awakened"
+msgstr "{date}，{beast}在荒野深处苏醒，并在{site}筑巢。"
+
+msgid "ui.wild"
+msgstr "第{year}年的荒野"
+
+msgid "ui.wild_beast"
+msgstr "{beast}仍盘踞在{site}。"
+
+msgid "ui.wild_band"
+msgstr "{band}在荒野中游荡（实力{strength}）。"
+
+msgid "ui.wild_band_nest"
+msgstr "{band}盘踞在{site}的废墟中（实力{strength}）。"
+
+msgid "monster.wolf"
+msgstr "一头瘦狼"
+
+msgid "monster.goblin"
+msgstr "一名哥布林掠夺者"
+
+msgid "monster.troll"
+msgstr "一个洞穴巨魔"
+
+msgid "monster.brood"
+msgstr "一只巢群蜘蛛"
+
+msgid "monster.risen"
+msgstr "一具复起的死者"
+
+msgid "monster.plague_dead"
+msgstr "一具疫病死者"
+
+msgid "rogue.god"
+msgstr "{domain}之神{god}"
+
+msgid "rogue.plague_name"
+msgstr "{plague_adj}{plague_noun}"
+
+msgid "rogue.person"
+msgstr "{civ}的{figure}"
+
+msgid "rogue.person_office"
+msgstr "{civ}的{position}{figure}"
+
+msgid "rogue.list_joiner"
+msgstr "、"
+
+msgid "rogue.band_leader"
+msgstr "{band}的首领"
+
+msgid "rogue.altar_label"
+msgstr "此处的祭坛：{god}（{power}）"
+
+msgid "rogue.power_1"
+msgstr "几乎被遗忘"
+
+msgid "rogue.power_2"
+msgstr "仍受供奉"
+
+msgid "rogue.power_3"
+msgstr "香火鼎盛"
+
+msgid "rogue.altar_title"
+msgstr "{god}的祭坛"
+
+msgid "rogue.altar_power_1"
+msgstr "石上积满灰尘。如今很少有人念起{god}的名字，回应也会很微弱。"
+
+msgid "rogue.altar_power_2"
+msgstr "石头被许多双手磨得光滑。{god}在世间仍有信众，也仍在倾听。"
+
+msgid "rogue.altar_power_3"
+msgstr "空气嗡嗡作响。世间信奉{god}的人虔诚祈祷，神力正盛。"
+
+msgid "rogue.altar_choice"
+msgstr "祭坛只回应一次。祈祷不需代价；献上{gold}金币可得更大的祝福。你带着{have}金币。"
+
+msgid "rogue.altar_used"
+msgstr "祭坛沉默无声。它已经回应过你了。"
+
+msgid "rogue.altar_answer"
+msgstr "{god}听见了你。"
+
+msgid "rogue.btn_pray"
+msgstr "祈祷"
+
+msgid "rogue.btn_offer"
+msgstr "献上{gold}金币"
+
+msgid "rogue.gain_potions"
+msgstr "药水+{n}"
+
+msgid "rogue.gain_heal"
+msgstr "恢复{n}生命"
+
+msgid "rogue.gain_smite"
+msgstr "闪电将击中接下来{n}个伤你的敌人"
+
+msgid "rogue.gain_ward"
+msgstr "亡者对你的伤害减少（对其防御+{n}）"
+
+msgid "rogue.gain_boss_atk"
+msgstr "对最深处的敌人攻击+{n}"
+
+msgid "rogue.gain_calm"
+msgstr "野兽不会惊动你，除非你先动手"
+
+msgid "rogue.gain_reveal"
+msgstr "星辰为你指路（显示楼层：{n}）"
+
+msgid "rogue.seeker_beast"
+msgstr "“我来{site}是为了{target}。你若也要下去，就把我所知的带上。”"
+
+msgid "rogue.seeker_band"
+msgstr "“必须把{target}赶出{site}。杀了首领，其余的就会四散。”"
+
+msgid "rogue.seeker_relic"
+msgstr "“我发誓要找到{target}，线索止于{site}。若你先得到它，愿它助你。”"
+
+msgid "rogue.seeker_pilgrim"
+msgstr "“下面有一座{target}的祭坛，古老得无人记得。我会在此为你祈祷。”"
+
+msgid "rogue.seeker_fortune"
+msgstr "“听说{site}里有财富与荣耀。我只敢走到这里，剩下的归你了。”"
+
+msgid "rogue.seeker_gift"
+msgstr "对方与你分享所有。{gains}"
+
+msgid "rogue.known_for"
+msgstr "编年史中的记载："
+
+msgid "rogue.helper_text"
+msgstr "此魂被{boss}所杀，只愿看它倒下。{gains}"
+
+msgid "rogue.echo_rest"
+msgstr "亡魂平静下来，终得安息。其生平："
+
+msgid "rogue.log_band_nest"
+msgstr "新的足迹和啃过的骨头：{band}在此筑巢。"
+
+msgid "rogue.log_band_near"
+msgstr "入口处有足迹：{band}来过这里。"
+
+msgid "rogue.log_plague"
+msgstr "空气污浊。{plague}的死者曾被弃置于此。"
+
+msgid "rogue.log_band_broken"
+msgstr "首领倒下，{band}四散而逃。"
+
+msgid "rogue.log_blessed"
+msgstr "{god}回应了你。{gains}"
+
+msgid "rogue.log_seeker"
+msgstr "你遇见了{person}。"
+
+msgid "rogue.log_helper"
+msgstr "{name}的亡魂将力量借给你。"
+
+msgid "rogue.log_sick"
+msgstr "你染上了{plague}。一瓶药水可以治愈。"
+
+msgid "rogue.log_cured"
+msgstr "你的病好了。"
+
+msgid "rogue.log_recovered"
+msgstr "病症已自行消退。"
+
+msgid "rogue.log_smite"
+msgstr "闪电击中{target}，造成{dmg}点伤害。"
+
+msgid "rogue.hud_sick"
+msgstr "染病"
+
+msgid "rumour.altar"
+msgstr "据说{site}中仍立着{god}的祭坛。"
+
+msgid "rumour.band_nest"
+msgstr "{band}在{site}筑了巢，必须除掉它的首领。"
+
+msgid "rumour.band_near"
+msgstr "有人在{site}附近见过{band}。"
+
+msgid "rumour.plague"
+msgstr "{plague}袭击{town}时，据说有些病人被送到{site}。他们死后并未安息。"
+
+msgid "rumour.echoes"
+msgstr "死在{site}的人仍在其中游荡：{names}。"
+
+msgid "rumour.helpers"
+msgstr "那巨兽的受害者没有忘记。在{site}，他们也许会帮你：{names}。"
+
+msgid "rumour.seeker"
+msgstr "有人看见{person}走在前往{site}的路上。"
+
+msgid "rumour.band_broken"
+msgstr "{hero}在那里杀死了{band}的首领。"
+
+msgid "rumour.laid_to_rest"
+msgstr "{hero}让{name}的亡魂在那里安息。"
+
+msgid "stage.breath"
+msgstr "炼气"
+
+msgid "stage.foundation"
+msgstr "筑基"
+
+msgid "stage.core"
+msgstr "金丹"
+
+msgid "stage.soul"
+msgstr "元婴"
+
+msgid "stage.threshold"
+msgstr "大乘"
+
+msgid "cultivation.walking"
+msgstr "仍在修行"
+
+msgid "cultivation.mad"
+msgstr "走火入魔"
+
+msgid "cultivation.dead"
+msgstr "已故"
+
+msgid "cultivation.ascended"
+msgstr "已飞升"
+
+msgid "event.path_taken"
+msgstr "{date}，{figure}离开{site}，入荒野修仙。"
+
+msgid "event.hermit_found"
+msgstr "{date}，旅人在{site}附近遇见隐士{figure}，年已{age}岁，早已修至{stage}境。"
+
+msgid "event.breakthrough"
+msgstr "{date}，{figure}在{site}附近的隐居之地突破至{stage}境。"
+
+msgid "event.breakthrough_failed"
+msgstr "{date}，{figure}在{site}附近冲击{stage}境失败，多年苦修付诸东流。"
+
+msgid "event.tribulation_death"
+msgstr "{date}，{figure}在{site}附近冲击{stage}境，天劫降下，化为灰烬。"
+
+msgid "event.cultivator_mad"
+msgstr "{date}，{figure}在{site}附近冲击{stage}境时走火入魔。"
+
+msgid "event.disciple_taken"
+msgstr "{date}，{master}收{site}的{figure}为弟子。"
+
+msgid "event.band_destroyed.cultivator"
+msgstr "{date}，{figure}独自走出隐居之地，剿灭了{band}。"
+
+msgid "event.cultivator_rampage"
+msgstr "{date}，走火入魔的{figure}袭击了{civ}的{site}，{dead}人丧生。"
+
+msgid "event.mad_cultivator_slain"
+msgstr "{date}，{civ}的{slayer}在{site}制伏并斩杀了走火入魔的{figure}。"
+
+msgid "event.slain_by_mad_cultivator"
+msgstr "{date}，{civ}的{figure}在{site}试图阻止走火入魔的{slayer}，不幸被杀。"
+
+msgid "event.heaven_challenged"
+msgstr "{date}，{figure}在{site}上空登天，挑战{domain}之神{god}。"
+
+msgid "event.struck_from_heaven"
+msgstr "{date}，{god}将{figure}击落天界，一颗燃烧的星辰坠落在{site}附近。"
+
+msgid "event.cast_down"
+msgstr "{date}，{god}将{figure}打落回{site}，重伤而未死。"
+
+msgid "event.ascended"
+msgstr "{date}，生于{site}的凡人{figure}推翻{old_god}，登上{domain}之神的神座。"
+
+msgid "event.god_fallen.beast"
+msgstr "{date}，{old_god}被逐出天界，坠落凡间，化为{beast}，盘踞于{site}。"
+
+msgid "event.god_fallen.relic"
+msgstr "{date}，{old_god}陨落，这位神祇仅存的遗物{artifact}坠入{site}。"
+
+msgid "event.god_fallen.relic_wilds"
+msgstr "{date}，{old_god}陨落，这位神祇仅存的遗物{artifact}坠落在荒野某处。"
+
+msgid "event.god_fallen.faded"
+msgstr "{date}，{old_god}不再是{domain}之神，渐渐消逝，只余其名。"
+
+msgid "event.god_accepted"
+msgstr "{date}，{civ}尊{god}为新的{domain}之神，{faith}的神庙改换了祷词。"
+
+msgid "event.old_rite"
+msgstr "{date}，{civ}不肯尊{god}取代{old_god}，脱离{old_faith}，另立{faith}。"
+
+msgid "cause.false_god"
+msgstr "天界神座上的伪神"
+
+msgid "holy.ascension"
+msgstr "凡人飞升之地"
+
+msgid "goal.ascend"
+msgstr "飞升成神"
+
+msgid "seed.heaven_challenger"
+msgstr "{challenger}已至飞升之境，正觊觎{god}的神座。"
+
+msgid "seed.mad_cultivator"
+msgstr "因修仙而走火入魔的{figure}仍在{site}附近游荡。"
+
+msgid "ui.cultivators"
+msgstr "修仙之路"
+
+msgid "ui.cultivator_walking"
+msgstr "{figure}自第{year}年起修行，现为{stage}境。"
+
+msgid "ui.cultivator_mad"
+msgstr "{figure}自第{year}年起修行，在{stage}境走火入魔，至今在逃。"
+
+msgid "ui.cultivator_dead"
+msgstr "{figure}自第{year}年起修行，第{death}年卒于{stage}境。"
+
+msgid "ui.cultivator_ascended"
+msgstr "{figure}自第{year}年起修行，第{death}年飞升，成为{domain}之神。"
+
+msgid "ui.god_item_ascended"
+msgstr "{god}（{domain}之神，曾为凡人，第{year}年登上神座）"
+
+msgid "ui.life_ascended"
+msgstr "第{year}年离开凡间，时年{age}岁。"
+
+msgid "ui.life_master"
+msgstr "师父：{list}。"
+
+msgid "ui.life_disciples"
+msgstr "弟子：{list}。"
+
+msgid "event.god_welcomed"
+msgstr "{date}，{civ}为本国出身的{domain}之神{god}兴建神庙，与{faith}诸神并祀。"

@@ -1,0 +1,2379 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "ui.title"
+msgstr "History Generator"
+
+msgid "ui.seed"
+msgstr "Seed (number or text)"
+
+msgid "ui.generate"
+msgstr "Generate"
+
+msgid "ui.check"
+msgstr "Check determinism"
+
+msgid "ui.open_folder"
+msgstr "Open output folder"
+
+msgid "ui.language"
+msgstr "Language"
+
+msgid "ui.status_done"
+msgstr "Done in {ms} ms (world {ms_world} ms, history {ms_state} ms). Content hash: {hash}"
+
+msgid "ui.saved_to"
+msgstr "Saved to: {path}"
+
+msgid "ui.check_pass"
+msgstr "PASS: the same seed gave the same output twice."
+
+msgid "ui.check_fail"
+msgstr "FAIL: the same seed gave different output."
+
+msgid "ui.sqlite_missing"
+msgstr "Warning: the SQLite addon did not load, so rows were saved as JSON."
+
+msgid "ui.legends"
+msgstr "Legends"
+
+msgid "ui.working"
+msgstr "Working..."
+
+msgid "ui.progress"
+msgstr "Step {n} of {total}: {step}..."
+
+msgid "ui.step_world"
+msgstr "shaping the land"
+
+msgid "ui.step_backstory"
+msgstr "writing the centuries before"
+
+msgid "ui.step_chronicle"
+msgstr "playing out the 50 years"
+
+msgid "ui.step_export"
+msgstr "saving the world"
+
+msgid "name.pattern"
+msgstr "{a}{b_lower}"
+
+msgid "slot.stone"
+msgstr "Stone"
+
+msgid "slot.crown"
+msgstr "Crown"
+
+msgid "slot.river"
+msgstr "River"
+
+msgid "slot.blood"
+msgstr "Blood"
+
+msgid "slot.oak"
+msgstr "Oak"
+
+msgid "slot.storm"
+msgstr "Storm"
+
+msgid "slot.wolf"
+msgstr "Wolf"
+
+msgid "slot.ash"
+msgstr "Ash"
+
+msgid "cause.old_age"
+msgstr "old age"
+
+msgid "cause.claim_to_throne"
+msgstr "a claim to the throne"
+
+msgid "position.monarch"
+msgstr "monarch"
+
+msgid "date.exact"
+msgstr "in year {year}, month {month}"
+
+msgid "date.about_ago"
+msgstr "about {years} years ago"
+
+msgid "event.site_founded"
+msgstr "{date}, {civ} founded {site}."
+
+msgid "event.figure_born"
+msgstr "{date}, {figure} was born to {parent} and {parent2}."
+
+msgid "event.figure_died"
+msgstr "{date}, {figure} died of {cause}."
+
+msgid "event.took_position"
+msgstr "{date}, {figure} became {position} of {civ}."
+
+msgid "event.rivalry_formed"
+msgstr "{date}, {figure} and {rival} became rivals over {cause}."
+
+msgid "ui.size"
+msgstr "World size"
+
+msgid "ui.size_small"
+msgstr "Small (129 × 129)"
+
+msgid "ui.size_medium"
+msgstr "Medium (257 × 257)"
+
+msgid "ui.size_large"
+msgstr "Large (513 × 513)"
+
+msgid "ui.climate"
+msgstr "Climate"
+
+msgid "ui.climate_cold"
+msgstr "Cold world"
+
+msgid "ui.climate_temperate"
+msgstr "Temperate world"
+
+msgid "ui.climate_hot"
+msgstr "Hot world"
+
+msgid "ui.map_mode"
+msgstr "Map view"
+
+msgid "map.biome"
+msgstr "Biomes and rivers"
+
+msgid "map.elevation"
+msgstr "Elevation"
+
+msgid "map.temperature"
+msgstr "Temperature"
+
+msgid "map.rainfall"
+msgstr "Rainfall"
+
+msgid "map.rivers"
+msgstr "Rivers and lakes"
+
+msgid "map.fertility"
+msgstr "Soil fertility"
+
+msgid "map.resources"
+msgstr "Geology and resources"
+
+msgid "map.regions"
+msgstr "Regions"
+
+msgid "ui.world_summary"
+msgstr "{regions} regions, {lakes} lakes, {rivers} river cells, {deposits} deposits."
+
+msgid "ui.cell_hint"
+msgstr "Point at the map to see a cell's data."
+
+msgid "ui.cell_info"
+msgstr "Cell ({x}, {y}): {biome}\nRegion: {region}\nElevation {elevation} m, {temperature} °C, rain {rainfall} mm/yr\nRiver {river} m³/s, fertility {fertility}, drainage {drainage}\nRock: {geology}\nDeposits: {resources}\nSavagery {savagery}, strangeness {strangeness}"
+
+msgid "slot.sun"
+msgstr "Sun"
+
+msgid "slot.moon"
+msgstr "Moon"
+
+msgid "slot.iron"
+msgstr "Iron"
+
+msgid "slot.raven"
+msgstr "Raven"
+
+msgid "slot.mist"
+msgstr "Mist"
+
+msgid "slot.thorn"
+msgstr "Thorn"
+
+msgid "slot.gold"
+msgstr "Gold"
+
+msgid "slot.bone"
+msgstr "Bone"
+
+msgid "biome.ocean"
+msgstr "ocean"
+
+msgid "biome.lake"
+msgstr "lake"
+
+msgid "biome.glacier"
+msgstr "glacier"
+
+msgid "biome.tundra"
+msgstr "tundra"
+
+msgid "biome.taiga"
+msgstr "taiga"
+
+msgid "biome.temperate_forest"
+msgstr "temperate forest"
+
+msgid "biome.temperate_rainforest"
+msgstr "temperate rainforest"
+
+msgid "biome.grassland"
+msgstr "grassland"
+
+msgid "biome.shrubland"
+msgstr "shrubland"
+
+msgid "biome.desert"
+msgstr "desert"
+
+msgid "biome.savanna"
+msgstr "savanna"
+
+msgid "biome.jungle"
+msgstr "jungle"
+
+msgid "biome.swamp"
+msgstr "swamp"
+
+msgid "biome.mountain"
+msgstr "mountain"
+
+msgid "geology.sedimentary"
+msgstr "sedimentary rock"
+
+msgid "geology.igneous_intrusive"
+msgstr "intrusive igneous rock"
+
+msgid "geology.igneous_extrusive"
+msgstr "volcanic rock"
+
+msgid "geology.metamorphic"
+msgstr "metamorphic rock"
+
+msgid "ore.iron"
+msgstr "iron ore"
+
+msgid "ore.copper"
+msgstr "copper ore"
+
+msgid "ore.tin"
+msgstr "tin ore"
+
+msgid "ore.silver"
+msgstr "silver ore"
+
+msgid "ore.gold"
+msgstr "gold ore"
+
+msgid "fuel.coal"
+msgstr "coal"
+
+msgid "mineral.salt"
+msgstr "salt"
+
+msgid "mineral.clay"
+msgstr "clay"
+
+msgid "mineral.obsidian"
+msgstr "obsidian"
+
+msgid "gem.quartz"
+msgstr "quartz"
+
+msgid "gem.ruby"
+msgstr "ruby"
+
+msgid "gem.sapphire"
+msgstr "sapphire"
+
+msgid "gem.emerald"
+msgstr "emerald"
+
+msgid "ui.history_summary"
+msgstr "{civs} realms, {fallen} fallen realms, {sites} sites, {figures} historical figures, {events} events."
+
+msgid "ui.name_mode"
+msgstr "Names"
+
+msgid "ui.names_translated"
+msgstr "Translated meaning"
+
+msgid "ui.names_native"
+msgstr "Native language"
+
+msgid "ui.names_both"
+msgstr "Both"
+
+msgid "ui.legends_filter"
+msgstr "Show"
+
+msgid "ui.filter_major"
+msgstr "World: major events"
+
+msgid "ui.filter_all"
+msgstr "World: all events"
+
+msgid "ui.filter_realm"
+msgstr "Realm: {civ}"
+
+msgid "ui.realms"
+msgstr "Realms"
+
+msgid "ui.story_seeds"
+msgstr "Unresolved tensions"
+
+msgid "ui.history"
+msgstr "History"
+
+msgid "ui.realm_summary"
+msgstr "{civ} ({race}). Seat: {site}. Ruler: {ruler} of {dynasty}. {sites} sites, {population} people."
+
+msgid "ui.fallen_summary"
+msgstr "{civ} ({race}), fallen {date}."
+
+msgid "ui.site_info"
+msgstr "{site}: {type}, {state}, {population} people, held by {owner}."
+
+msgid "ui.no_owner"
+msgstr "no one"
+
+msgid "ui.site_history"
+msgstr "History of {site}"
+
+msgid "ui.click_site"
+msgstr "Click a site on the map to read its history."
+
+msgid "ui.cell_site"
+msgstr "Site: {site}"
+
+msgid "ui.cell_realm"
+msgstr "Realm: {civ}"
+
+msgid "map.realms"
+msgstr "Realms and sites"
+
+msgid "name.both"
+msgstr "{native} ({meaning})"
+
+msgid "civform.kingdom"
+msgstr "the Kingdom of {name}"
+
+msgid "civform.hold"
+msgstr "the Hold of {name}"
+
+msgid "civform.grove"
+msgstr "the Grove of {name}"
+
+msgid "civform.clans"
+msgstr "the {name} Clans"
+
+msgid "faithform"
+msgstr "the {name} Faith"
+
+msgid "houseform"
+msgstr "House {name}"
+
+msgid "warform"
+msgstr "the {name} War"
+
+msgid "siteform.city"
+msgstr "the city of {name}"
+
+msgid "siteform.town"
+msgstr "the town of {name}"
+
+msgid "siteform.village"
+msgstr "the village of {name}"
+
+msgid "siteform.hamlet"
+msgstr "the hamlet of {name}"
+
+msgid "siteform.fortress"
+msgstr "the fortress of {name}"
+
+msgid "siteform.mine_hall"
+msgstr "the mine hall of {name}"
+
+msgid "siteform.forest_retreat"
+msgstr "the grove-hall of {name}"
+
+msgid "siteform.monastery"
+msgstr "the monastery of {name}"
+
+msgid "siteform.camp"
+msgstr "the camp of {name}"
+
+msgid "siteform.tower"
+msgstr "the tower of {name}"
+
+msgid "siteform.lair"
+msgstr "{name}"
+
+msgid "creatureform.wyrm"
+msgstr "{name} the Wyrm"
+
+msgid "creatureform.giant"
+msgstr "{name} the Giant"
+
+msgid "creatureform.serpent"
+msgstr "{name} the Serpent"
+
+msgid "creatureform.horror"
+msgstr "{name} the Horror"
+
+msgid "creatureform.roc"
+msgstr "{name} the Roc"
+
+msgid "race.human"
+msgstr "humans"
+
+msgid "race.dwarf"
+msgstr "dwarves"
+
+msgid "race.elf"
+msgstr "elves"
+
+msgid "race.orc"
+msgstr "orcs"
+
+msgid "creature.wyrm"
+msgstr "wyrm"
+
+msgid "creature.giant"
+msgstr "giant"
+
+msgid "creature.serpent"
+msgstr "great serpent"
+
+msgid "creature.horror"
+msgstr "horror"
+
+msgid "creature.roc"
+msgstr "roc"
+
+msgid "site.city"
+msgstr "city"
+
+msgid "site.town"
+msgstr "town"
+
+msgid "site.village"
+msgstr "village"
+
+msgid "site.hamlet"
+msgstr "hamlet"
+
+msgid "site.fortress"
+msgstr "fortress"
+
+msgid "site.mine_hall"
+msgstr "mine hall"
+
+msgid "site.forest_retreat"
+msgstr "grove-hall"
+
+msgid "site.monastery"
+msgstr "monastery"
+
+msgid "site.camp"
+msgstr "camp"
+
+msgid "site.tower"
+msgstr "tower"
+
+msgid "site.lair"
+msgstr "lair"
+
+msgid "state.thriving"
+msgstr "thriving"
+
+msgid "state.declining"
+msgstr "declining"
+
+msgid "state.ruined"
+msgstr "in ruins"
+
+msgid "state.abandoned"
+msgstr "abandoned"
+
+msgid "state.occupied"
+msgstr "occupied"
+
+msgid "position.hold_lord"
+msgstr "high thane"
+
+msgid "position.warden"
+msgstr "warden"
+
+msgid "position.warchief"
+msgstr "warchief"
+
+msgid "cause.illness"
+msgstr "an illness"
+
+msgid "cause.plague"
+msgstr "the plague"
+
+msgid "cause.realm_fell"
+msgstr "the fall of its realm"
+
+msgid "cause.border"
+msgstr "a border dispute"
+
+msgid "cause.plunder"
+msgstr "plunder"
+
+msgid "cause.claim"
+msgstr "an old claim to its land"
+
+msgid "cause.revenge"
+msgstr "revenge for the last war"
+
+msgid "cause.faith"
+msgstr "a matter of faith"
+
+msgid "cause.collapse_plague"
+msgstr "a great plague"
+
+msgid "cause.collapse_famine"
+msgstr "years of famine"
+
+msgid "cause.collapse_civil_war"
+msgstr "a long civil war"
+
+msgid "cause.collapse_beast"
+msgstr "the attacks of a great beast"
+
+msgid "outcome.attacker_won"
+msgstr "{party_a} won"
+
+msgid "outcome.defender_won"
+msgstr "{party_b} held firm"
+
+msgid "outcome.stalemate"
+msgstr "neither side could claim victory"
+
+msgid "outcome.conquest"
+msgstr "conquest"
+
+msgid "artifact.crown"
+msgstr "crown"
+
+msgid "artifact.circlet"
+msgstr "circlet"
+
+msgid "artifact.sword"
+msgstr "sword"
+
+msgid "artifact.spear"
+msgstr "spear"
+
+msgid "artifact.hammer"
+msgstr "hammer"
+
+msgid "artifact.helm"
+msgstr "helm"
+
+msgid "artifact.shield"
+msgstr "shield"
+
+msgid "artifact.bow"
+msgstr "bow"
+
+msgid "artifact.staff"
+msgstr "staff"
+
+msgid "artifact.banner"
+msgstr "banner"
+
+msgid "artifact.chalice"
+msgstr "chalice"
+
+msgid "artifact.tome"
+msgstr "tome"
+
+msgid "artifact.horn"
+msgstr "horn"
+
+msgid "artifact.drum"
+msgstr "drum"
+
+msgid "artifact.mask"
+msgstr "mask"
+
+msgid "material.gold"
+msgstr "gold"
+
+msgid "material.silver"
+msgstr "silver"
+
+msgid "material.iron"
+msgstr "iron"
+
+msgid "material.stone"
+msgstr "stone"
+
+msgid "material.wood"
+msgstr "wood"
+
+msgid "material.bone"
+msgstr "bone"
+
+msgid "material.hide"
+msgstr "hide"
+
+msgid "material.silk"
+msgstr "silk"
+
+msgid "date.years_ago"
+msgstr "{years} years ago"
+
+msgid "date.one_year_ago"
+msgstr "a year ago"
+
+msgid "date.this_year"
+msgstr "this year"
+
+msgid "event.civ_founded"
+msgstr "{date}, {race} founded {civ} and made {site} its seat."
+
+msgid "event.site_captured"
+msgstr "{date}, {civ} took {site} from {loser}."
+
+msgid "event.site_resettled"
+msgstr "{date}, settlers from {civ} moved into the ruins of {site}."
+
+msgid "event.site_sacked"
+msgstr "{date}, {attacker} sacked {site} and left it in ruins."
+
+msgid "event.site_abandoned"
+msgstr "{date}, {site} was abandoned after {cause}."
+
+msgid "event.site_destroyed_by_beast"
+msgstr "{date}, {beast} laid waste to {site}."
+
+msgid "event.religion_founded"
+msgstr "{date}, the prophet {figure} began to preach {faith}."
+
+msgid "event.schism"
+msgstr "{date}, {figure} broke away from {old_faith} and founded {faith}, which {civ} adopted."
+
+msgid "event.war_declared"
+msgstr "{date}, {attacker} went to war against {defender} over {cause}, beginning {war}."
+
+msgid "event.battle"
+msgstr "{date}, {victor} defeated {loser} at {site}, and {casualties} fell."
+
+msgid "event.peace_treaty"
+msgstr "{date}, {party_a} and {party_b} made peace, ending {war}: {outcome}."
+
+msgid "event.civ_conquered"
+msgstr "{date}, {conqueror} conquered {civ}, and the realm was no more."
+
+msgid "event.civ_collapsed"
+msgstr "{date}, {civ} fell apart after {cause}."
+
+msgid "event.plague"
+msgstr "{date}, a plague broke out in {site} and spread through {civ}; {deaths} died."
+
+msgid "event.beast_arrived"
+msgstr "{date}, {beast} made its lair at {site}."
+
+msgid "event.beast_attack"
+msgstr "{date}, {beast} attacked {site} and killed {deaths}."
+
+msgid "event.beast_slain"
+msgstr "{date}, {hero} slew {figure} at {site}."
+
+msgid "event.figure_slain"
+msgstr "{date}, {figure} was slain by {slayer} at {site}."
+
+msgid "event.figure_born.one_parent"
+msgstr "{date}, {figure} was born to {parent}."
+
+msgid "event.figure_born.no_parent"
+msgstr "{date}, {figure} was born."
+
+msgid "event.died_in_battle"
+msgstr "{date}, {figure} fell in battle against {enemy} at {site}."
+
+msgid "event.assassinated"
+msgstr "{date}, {figure} was murdered, and no one ever learned by whose hand."
+
+msgid "event.married"
+msgstr "{date}, {figure} married {spouse}."
+
+msgid "event.alliance_formed"
+msgstr "{date}, the marriage of {figure} and {spouse} bound {party_a} and {party_b} in alliance."
+
+msgid "event.dynasty_founded.with_realm"
+msgstr "{date}, {figure} became the first ruler of {civ} and founded {dynasty}."
+
+msgid "event.dynasty_founded.usurped"
+msgstr "{date}, {figure} seized power in {civ} and founded {dynasty}."
+
+msgid "event.dynasty_founded.line_ended"
+msgstr "{date}, the old ruling line of {civ} died out, and {figure} founded {dynasty} to rule in its place."
+
+msgid "event.usurpation"
+msgstr "{date}, {usurper} overthrew and killed {figure}, ruler of {civ}."
+
+msgid "event.succession_disputed"
+msgstr "{date}, {rival} disputed the right of {figure} to rule {civ}, but {figure} took the throne."
+
+msgid "event.artifact_created"
+msgstr "{date}, {figure} made {artifact}, a {artifact_type} of {material}, at {site}."
+
+msgid "event.artifact_lost"
+msgstr "{date}, {artifact} was lost in the ruins of {site}."
+
+msgid "event.artifact_lost_battle"
+msgstr "{date}, {artifact} was lost on the battlefield at {site} when {figure} fell."
+
+msgid "event.artifact_stolen"
+msgstr "{date}, {thief} carried off {artifact} from {victim}."
+
+msgid "event.artifact_buried"
+msgstr "{date}, {artifact} was buried with {figure} at {site}."
+
+msgid "seed.rival_claimant"
+msgstr "{claimant} still claims the throne of {civ} from {ruler}."
+
+msgid "seed.border_dispute"
+msgstr "{claimant} wants {site} back from {holder}."
+
+msgid "seed.religious_split"
+msgstr "{faith} and {old_faith} struggle for the faithful of {civ}."
+
+msgid "seed.stolen_relic"
+msgstr "{claimant} wants {artifact} back from {holder}."
+
+msgid "seed.lost_relic"
+msgstr "{artifact} still lies lost at {site}."
+
+msgid "seed.lost_relic.wilds"
+msgstr "{artifact} still lies lost in the wilds."
+
+msgid "seed.beast_hoard"
+msgstr "{artifact} lies in the hoard at {site}."
+
+msgid "seed.blood_feud"
+msgstr "{avenger} has sworn to avenge {slain} on {enemy}."
+
+msgid "seed.beast_threat"
+msgstr "{beast} still haunts {site} and threatens {civ}."
+
+msgid "slot.fire"
+msgstr "Fire"
+
+msgid "slot.shadow"
+msgstr "Shadow"
+
+msgid "slot.star"
+msgstr "Star"
+
+msgid "slot.dawn"
+msgstr "Dawn"
+
+msgid "slot.hammer"
+msgstr "Hammer"
+
+msgid "slot.shield"
+msgstr "Shield"
+
+msgid "slot.sword"
+msgstr "Sword"
+
+msgid "slot.spear"
+msgstr "Spear"
+
+msgid "slot.horn"
+msgstr "Horn"
+
+msgid "slot.fang"
+msgstr "Fang"
+
+msgid "slot.eagle"
+msgstr "Eagle"
+
+msgid "slot.bear"
+msgstr "Bear"
+
+msgid "slot.stag"
+msgstr "Stag"
+
+msgid "slot.serpent"
+msgstr "Serpent"
+
+msgid "slot.willow"
+msgstr "Willow"
+
+msgid "slot.pine"
+msgstr "Pine"
+
+msgid "slot.rose"
+msgstr "Rose"
+
+msgid "slot.hill"
+msgstr "Hill"
+
+msgid "slot.vale"
+msgstr "Vale"
+
+msgid "slot.peak"
+msgstr "Peak"
+
+msgid "slot.gate"
+msgstr "Gate"
+
+msgid "slot.hall"
+msgstr "Hall"
+
+msgid "slot.shore"
+msgstr "Shore"
+
+msgid "slot.field"
+msgstr "Field"
+
+msgid "slot.wind"
+msgstr "Wind"
+
+msgid "slot.snow"
+msgstr "Snow"
+
+msgid "slot.silver"
+msgstr "Silver"
+
+msgid "slot.salt"
+msgstr "Salt"
+
+msgid "slot.black"
+msgstr "Black"
+
+msgid "slot.white"
+msgstr "White"
+
+msgid "slot.red"
+msgstr "Red"
+
+msgid "slot.green"
+msgstr "Green"
+
+msgid "slot.grey"
+msgstr "Grey"
+
+msgid "slot.old"
+msgstr "Old"
+
+msgid "slot.high"
+msgstr "High"
+
+msgid "slot.deep"
+msgstr "Deep"
+
+msgid "slot.silent"
+msgstr "Silent"
+
+msgid "slot.bright"
+msgstr "Bright"
+
+msgid "slot.broken"
+msgstr "Broken"
+
+msgid "slot.frost"
+msgstr "Frost"
+
+msgid "slot.claw"
+msgstr "Claw"
+
+msgid "slot.leaf"
+msgstr "Leaf"
+
+msgid "slot.song"
+msgstr "Song"
+
+msgid "slot.glade"
+msgstr "Glade"
+
+msgid "slot.bow"
+msgstr "Bow"
+
+msgid "slot.anvil"
+msgstr "Anvil"
+
+msgid "slot.forge"
+msgstr "Forge"
+
+msgid "slot.beard"
+msgstr "Beard"
+
+msgid "slot.helm"
+msgstr "Helm"
+
+msgid "slot.skull"
+msgstr "Skull"
+
+msgid "slot.tusk"
+msgstr "Tusk"
+
+msgid "slot.axe"
+msgstr "Axe"
+
+msgid "slot.fist"
+msgstr "Fist"
+
+msgid "slot.banner"
+msgstr "Banner"
+
+msgid "ui.map_key"
+msgstr "Map: white squares are sites, yellow squares the seats of realms, grey crosses ruins, red crosses the lairs of great beasts."
+
+msgid "event.came_of_age"
+msgstr "{date}, {figure} of {dynasty} came of age."
+
+msgid "event.succeeded"
+msgstr "{date}, {figure} succeeded {predecessor} as {position} of {civ}."
+
+msgid "event.seized_throne"
+msgstr "{date}, {figure} took the seat of {position} of {civ} by force."
+
+msgid "event.plot_formed"
+msgstr "{date}, {figure} began to plot against {target}, {position} of {civ}."
+
+msgid "event.plot_discovered"
+msgstr "{date}, {ruler} uncovered the plot of {figure} in {civ}."
+
+msgid "event.executed"
+msgstr "{date}, {civ} put {figure} to death for {cause}."
+
+msgid "event.exiled"
+msgstr "{date}, {figure} was driven out of {civ} and went into exile."
+
+msgid "event.claim_renounced"
+msgstr "{date}, {figure} gave up the claim to rule {civ}."
+
+msgid "event.slain_in_duel"
+msgstr "{date}, {slayer} killed {figure} in single combat at {site}."
+
+msgid "event.oath_of_vengeance"
+msgstr "{date}, {figure} swore to avenge {slain} on {enemy}."
+
+msgid "event.alliance_sworn"
+msgstr "{date}, {party_a} and {party_b} swore an alliance."
+
+msgid "event.alliance_broken"
+msgstr "{date}, the alliance between {party_a} and {party_b} broke."
+
+msgid "event.raid"
+msgstr "{date}, raiders from {attacker} plundered {site} of {defender}; {deaths} died."
+
+msgid "event.war_joined"
+msgstr "{date}, {ally} joined {war} on the side of {side}."
+
+msgid "event.took_command"
+msgstr "{date}, {figure} took command of the armies of {civ}."
+
+msgid "event.site_ceded"
+msgstr "{date}, under the peace {loser} gave {site} to {civ}."
+
+msgid "event.capital_moved"
+msgstr "{date}, {civ} made {site} its new seat."
+
+msgid "event.refugees_arrived"
+msgstr "{date}, {refugees} people fled from {from_site} to {site}."
+
+msgid "event.rebellion"
+msgstr "{date}, {figure} rose in rebellion against {ruler} in {civ}, beginning {war}."
+
+msgid "event.rebel_victory"
+msgstr "{date}, the rebels of {figure} beat the army of {civ} at {site}, and {casualties} fell."
+
+msgid "event.rebel_defeat"
+msgstr "{date}, the army of {civ} beat the rebels of {figure} at {site}, and {casualties} fell."
+
+msgid "event.rebellion_crushed"
+msgstr "{date}, the rebellion of {figure} against {civ} came to an end."
+
+msgid "event.deposed"
+msgstr "{date}, {usurper} deposed {figure} and took power in {civ}; {figure} fled into exile."
+
+msgid "event.quest_begun"
+msgstr "{date}, {figure} set out from {site} to {quest}."
+
+msgid "event.quest_failed"
+msgstr "{date}, {figure} came home without success from the quest to {quest}."
+
+msgid "event.artifact_found"
+msgstr "{date}, {figure} found {artifact} at {site}."
+
+msgid "event.artifact_found.wilds"
+msgstr "{date}, {figure} found {artifact} in the wilds."
+
+msgid "event.artifact_found.settlers"
+msgstr "{date}, settlers of {civ} dug up {artifact} in {site}."
+
+msgid "event.artifact_recovered"
+msgstr "{date}, {figure} took {artifact} back for {civ}."
+
+msgid "event.artifact_inherited"
+msgstr "{date}, {artifact} passed from {from} to {figure}."
+
+msgid "event.artifact_inherited.realm"
+msgstr "{date}, after the death of {from}, {artifact} went to the treasury of {civ}."
+
+msgid "event.artifact_gifted"
+msgstr "{date}, {giver} gave {artifact} to {receiver}."
+
+msgid "event.faith_prevailed"
+msgstr "{date}, {faith} won the last faithful of {old_faith} in {civ}."
+
+msgid "event.conversion"
+msgstr "{date}, {civ} turned from {old_faith} to {faith}."
+
+msgid "event.famine"
+msgstr "{date}, famine struck {civ}; {deaths} died."
+
+msgid "event.site_grew"
+msgstr "{date}, {site} grew from a {old_type} into a {new_type}."
+
+msgid "event.colony_founded"
+msgstr "{date}, settlers from {from_site} founded {site} for {civ}."
+
+msgid "quest.slay_beast"
+msgstr "hunt {beast}"
+
+msgid "quest.find_relic"
+msgstr "find {artifact}"
+
+msgid "quest.reclaim_relic"
+msgstr "take back {artifact}"
+
+msgid "cause.lost_in_wilds"
+msgstr "hardship in the wilds"
+
+msgid "cause.decline"
+msgstr "its people drifted away"
+
+msgid "cause.treason"
+msgstr "treason"
+
+msgid "cause.theft"
+msgstr "theft"
+
+msgid "cause.conquest"
+msgstr "defying the conquerors"
+
+msgid "cause.relic"
+msgstr "a stolen relic"
+
+msgid "outcome.rebels_won"
+msgstr "the rebels won"
+
+msgid "outcome.rebels_lost"
+msgstr "the rebels lost"
+
+msgid "outcome.ongoing"
+msgstr "still being fought"
+
+msgid "outcome.claimant_died"
+msgstr "the claimant died"
+
+msgid "outcome.claimant_crowned"
+msgstr "the claimant took the throne"
+
+msgid "outcome.claim_renounced"
+msgstr "the claim was given up"
+
+msgid "outcome.realm_fell"
+msgstr "the realm fell"
+
+msgid "outcome.site_returned"
+msgstr "the site was won back"
+
+msgid "outcome.site_lost"
+msgstr "the site was destroyed"
+
+msgid "outcome.relic_found"
+msgstr "the relic was found"
+
+msgid "outcome.relic_returned"
+msgstr "the relic came home"
+
+msgid "outcome.relic_moved"
+msgstr "the relic changed hands"
+
+msgid "outcome.feud_avenged"
+msgstr "the death was avenged"
+
+msgid "outcome.avenger_died"
+msgstr "the avenger died"
+
+msgid "outcome.beast_slain"
+msgstr "the beast was slain"
+
+msgid "outcome.new_faith_prevailed"
+msgstr "the new faith prevailed"
+
+msgid "outcome.old_faith_restored"
+msgstr "the old faith returned"
+
+msgid "seed_status.open"
+msgstr "open"
+
+msgid "seed_status.resolved"
+msgstr "resolved"
+
+msgid "seed.ongoing_war"
+msgstr "{attacker} and {defender} are still fighting {war}."
+
+msgid "goal.rule"
+msgstr "rule the realm"
+
+msgid "goal.avenge"
+msgstr "avenge a death"
+
+msgid "goal.slay_beast"
+msgstr "slay a great beast"
+
+msgid "goal.find_relic"
+msgstr "find a lost relic"
+
+msgid "goal.reclaim_relic"
+msgstr "take back a stolen relic"
+
+msgid "collection.war"
+msgstr "war"
+
+msgid "collection.civil_war"
+msgstr "civil war"
+
+msgid "ui.filter_chronicle"
+msgstr "The 50 years (years 1 to 50)"
+
+msgid "ui.filter_backstory"
+msgstr "Backstory (before year 1)"
+
+msgid "ui.chronicle"
+msgstr "The 50 years"
+
+msgid "ui.seeds_start"
+msgstr "Tensions at the start, and how they ended"
+
+msgid "ui.seeds_end"
+msgstr "Unresolved tensions in year {year}"
+
+msgid "ui.seed_resolved"
+msgstr "{seed} Resolved in year {year}: {event}"
+
+msgid "ui.seed_open"
+msgstr "{seed} Still unresolved in year {year}."
+
+msgid "ui.realms_end"
+msgstr "Realms in year {year}"
+
+msgid "ui.chronicle_summary"
+msgstr "The {years} years in numbers: wars {wars}, rebellions {rebellions}, battles {battles}, new rulers {successions}, sites taken {captured}, new settlements {founded}, births in the ruling houses {births}, new masterworks {artifacts}. Tensions resolved: {resolved} of {planted}. New tensions: {new}."
+
+msgid "ui.status_chronicle"
+msgstr "Chronicle: {years} years in {ms} ms."
+
+# Phase 4: the roguelike prototype (game-side text, rumours, monsters)
+
+msgid "ui.play"
+msgstr "Play this world (roguelike)"
+
+msgid "rogue.title"
+msgstr "Delve: a roguelike in your world's history"
+
+msgid "rogue.world_label"
+msgstr "World seed"
+
+msgid "rogue.load"
+msgstr "Load world"
+
+msgid "rogue.loading"
+msgstr "Generating the world and its history..."
+
+msgid "rogue.loaded"
+msgstr "World {seed}: {count} dungeons (ruins and lairs)."
+
+msgid "rogue.error"
+msgstr "Could not load the world: {error}"
+
+msgid "rogue.dungeons"
+msgstr "Dungeons"
+
+msgid "rogue.no_dungeons"
+msgstr "This world has no ruins or lairs."
+
+msgid "rogue.kind_ruin"
+msgstr "ruin"
+
+msgid "rogue.kind_lair"
+msgstr "lair"
+
+msgid "rogue.dungeon_line"
+msgstr "{name} ({kind}, {floors} floors)"
+
+msgid "rogue.pick_dungeon"
+msgstr "Pick a dungeon to read its history."
+
+msgid "rogue.enter"
+msgstr "Enter the dungeon"
+
+msgid "rogue.history"
+msgstr "What happened here"
+
+msgid "rogue.rumours"
+msgstr "Rumours"
+
+msgid "rogue.boss_label"
+msgstr "Waiting at the bottom: {boss}"
+
+msgid "rogue.boss_story"
+msgstr "The story of {boss}"
+
+msgid "rogue.loot_label"
+msgstr "Legendary loot: {loot}"
+
+msgid "rogue.no_loot"
+msgstr "no relic is known to lie here"
+
+msgid "rogue.hud"
+msgstr "HP {hp}/{max_hp}  ATK {atk}  DEF {def}  LV {level}  Gold {gold}  Potions {potions}"
+
+msgid "rogue.hud_floor"
+msgstr "{site}, floor {floor} of {floors}"
+
+msgid "rogue.btn_potion"
+msgstr "Potion"
+
+msgid "rogue.btn_wait"
+msgstr "Wait"
+
+msgid "rogue.btn_stairs"
+msgstr "Stairs"
+
+msgid "rogue.btn_back"
+msgstr "Back"
+
+msgid "rogue.btn_close"
+msgstr "Close"
+
+msgid "rogue.btn_again"
+msgstr "Choose another dungeon"
+
+msgid "rogue.help"
+msgstr "Move: arrows, WASD, numpad or tap a direction. Bump to attack. Stairs: Enter or >. Potion: Q. Wait: space."
+
+msgid "rogue.help_touch"
+msgstr "Walk: tap a place you have seen, or use the pad (hold to keep going). Tap a monster next to you, or push toward it, to attack. Tap your hero to take the stairs or wait."
+
+msgid "rogue.back_again"
+msgstr "Press back again to leave this dungeon. The run will be lost."
+
+msgid "rogue.dead_title"
+msgstr "{hero} has fallen"
+
+msgid "rogue.dead_text"
+msgstr "Slain on floor {floor} of {site}. A grave now marks the spot; the next hero who comes this way will find it."
+
+msgid "rogue.won_title"
+msgstr "Victory"
+
+msgid "rogue.won_text"
+msgstr "{hero} defeated {boss}. This deed is written into the world's history."
+
+msgid "rogue.left_title"
+msgstr "Back in daylight"
+
+msgid "rogue.left_text"
+msgstr "{hero} left {site} alive."
+
+msgid "rogue.relics_carried"
+msgstr "Relics carried out: {list}"
+
+msgid "rogue.hero"
+msgstr "Hero #{n}"
+
+msgid "rogue.boss_bones"
+msgstr "the bones of {name}"
+
+msgid "rogue.boss_shade"
+msgstr "the shade of {name}"
+
+msgid "rogue.boss_warden"
+msgstr "the warden of {site}"
+
+msgid "rogue.artifact_named"
+msgstr "{name}, the {type}"
+
+msgid "rogue.stele_title"
+msgstr "An old inscription"
+
+msgid "rogue.grave_title"
+msgstr "The grave of {hero}"
+
+msgid "rogue.grave_text"
+msgstr "Here lies {hero}, who came before you. You take the {gold} gold they carried."
+
+msgid "rogue.gain_atk"
+msgstr "attack +{n}"
+
+msgid "rogue.gain_def"
+msgstr "defence +{n}"
+
+msgid "rogue.gain_hp"
+msgstr "max HP +{n}"
+
+msgid "rogue.artifact_gain"
+msgstr "You feel its power: {gains}. Its story:"
+
+msgid "rogue.log_enter"
+msgstr "{hero} enters {site}."
+
+msgid "rogue.log_floor"
+msgstr "Floor {floor} of {floors}."
+
+msgid "rogue.log_boss_near"
+msgstr "You sense {boss} somewhere on this floor."
+
+msgid "rogue.log_hit"
+msgstr "You hit {target} for {dmg}."
+
+msgid "rogue.log_kill"
+msgstr "You defeat {target}."
+
+msgid "rogue.log_hurt"
+msgstr "{attacker} hits you for {dmg}."
+
+msgid "rogue.log_died"
+msgstr "You are slain by {attacker}."
+
+msgid "rogue.log_save_failed"
+msgstr "The game could not save this run (is the device full?), so what happened here may be forgotten."
+
+msgid "rogue.log_potion"
+msgstr "You drink a potion and heal {hp}."
+
+msgid "rogue.log_got_potion"
+msgstr "You pick up a potion."
+
+msgid "rogue.log_got_gold"
+msgstr "You pick up {gold} gold."
+
+msgid "rogue.log_opened_chest"
+msgstr "You open a chest: {gold} gold."
+
+msgid "rogue.log_stele"
+msgstr "You read an old inscription."
+
+msgid "rogue.log_level"
+msgstr "You reach level {level}."
+
+msgid "rogue.log_relic_dropped"
+msgstr "A relic falls to the ground."
+
+msgid "rogue.log_no_relic"
+msgstr "Its hoard holds nothing of legend, but the deed will be remembered."
+
+msgid "rogue.log_relic"
+msgstr "You take {artifact}."
+
+msgid "rogue.log_left"
+msgstr "You climb back out into daylight."
+
+msgid "rumour.beast"
+msgstr "They say {name} still dwells in {site}, sleeping on what it took."
+
+msgid "rumour.beast_bones"
+msgstr "They say {name} died long ago, yet something still stirs in its bones at {site}."
+
+msgid "rumour.shade"
+msgstr "They say the shade of {name} still walks the halls of {site}."
+
+msgid "rumour.warden"
+msgstr "No one remembers who guards {site} now, only that something does."
+
+msgid "rumour.artifact_lost"
+msgstr "They say {artifact} was lost somewhere near {site}."
+
+msgid "rumour.artifact_here"
+msgstr "They say {artifact} lies in {site}."
+
+msgid "rumour.seed"
+msgstr "Folk still talk of it: {text}"
+
+msgid "rumour.hero_grave"
+msgstr "{hero} went down there and never came back; their grave is on floor {floor}."
+
+msgid "rumour.recovered"
+msgstr "{hero} carried {artifact} out of there."
+
+msgid "rumour.boss_slain"
+msgstr "{hero} slew {boss} there."
+
+msgid "monster.rat"
+msgstr "a giant rat"
+
+msgid "monster.bat"
+msgstr "a cave bat"
+
+msgid "monster.spider"
+msgstr "a tomb spider"
+
+msgid "monster.slime"
+msgstr "a bog slime"
+
+msgid "monster.skeleton"
+msgstr "a restless skeleton"
+
+msgid "monster.bandit"
+msgstr "a ruin scavenger"
+
+msgid "monster.sentinel"
+msgstr "a stone sentinel"
+
+msgid "monster.wisp"
+msgstr "a grave wisp"
+
+msgid "monster.boar"
+msgstr "a tusked boar"
+
+msgid "monster.whelp"
+msgstr "a wyrm whelp"
+
+msgid "monster.adder"
+msgstr "a marsh adder"
+
+msgid "monster.spawn"
+msgstr "a spawn of the deep"
+
+msgid "monster.chick"
+msgstr "a roc chick"
+
+msgid "rogue.grave_text_empty"
+msgstr "Here lies {hero}, who came before you. Someone has already taken what they carried."
+
+msgid "position.marshal"
+msgstr "marshal"
+
+msgid "position.high_priest"
+msgstr "high priest"
+
+msgid "position.champion"
+msgstr "champion"
+
+msgid "goal.office"
+msgstr "win a seat at court"
+
+msgid "goal.glory"
+msgstr "win glory"
+
+msgid "goal.wealth"
+msgstr "grow rich"
+
+msgid "goal.faith"
+msgstr "live and spread their faith"
+
+msgid "goal.masterwork"
+msgstr "make a masterwork"
+
+msgid "cause.pilgrimage"
+msgstr "the hardships of a pilgrimage"
+
+msgid "cause.murder"
+msgstr "murder"
+
+msgid "event.appointed"
+msgstr "{date}, {ruler} made {figure} {position} of {civ}."
+
+msgid "event.dismissed"
+msgstr "{date}, {ruler} stripped {figure} of the office of {position} of {civ}."
+
+msgid "event.slandered"
+msgstr "{date}, {figure} poisoned the ear of {ruler} against {target}, {position} of {civ}."
+
+msgid "event.slander_exposed"
+msgstr "{date}, {figure} slandered {target} before {ruler} of {civ}, and the lie came out."
+
+msgid "event.won_favour"
+msgstr "{date}, {figure} won the favour of {ruler} of {civ}."
+
+msgid "event.challenged"
+msgstr "{date}, {figure} challenged {target} to single combat."
+
+msgid "event.challenged.champion"
+msgstr "{date}, {figure} challenged {target}, the champion, for the title."
+
+msgid "event.duel_fought"
+msgstr "{date}, {figure} beat {loser} in single combat, and {loser} yielded."
+
+msgid "event.duel_fought.champions"
+msgstr "{date}, before the armies met, {figure} beat the enemy champion {loser}, who yielded."
+
+msgid "event.slain_in_duel.champions"
+msgstr "{date}, before the armies met, {slayer} killed the enemy champion {figure} in single combat."
+
+msgid "event.embezzled"
+msgstr "{date}, {figure}, {position} of {civ}, began to skim from the treasury."
+
+msgid "event.embezzlement_discovered"
+msgstr "{date}, {ruler} found that {figure}, {position} of {civ}, had robbed the treasury of {amount} gold."
+
+msgid "event.theft_foiled"
+msgstr "{date}, {figure} was caught trying to steal {artifact} from {victim}."
+
+msgid "event.fled_to"
+msgstr "{date}, {figure} fled {from} and found refuge in {civ}."
+
+msgid "event.defected"
+msgstr "{date}, during {war}, {figure} betrayed {from} and went over to {civ}."
+
+msgid "event.deed_in_battle"
+msgstr "{date}, {figure} fought with great distinction for {civ} at {site}."
+
+msgid "event.pilgrimage"
+msgstr "{date}, {figure} made a pilgrimage to {site}, holy to {faith}."
+
+msgid "event.preached"
+msgstr "{date}, {figure} preached {faith} in {civ}."
+
+msgid "event.martyred"
+msgstr "{date}, {ruler} of {civ} had {figure} put to death for preaching a foreign faith."
+
+msgid "event.ambition"
+msgstr "{date}, {figure} of {civ} set out to {goal}."
+
+msgid "event.quarrel"
+msgstr "{date}, {figure} and {other} quarrelled at the court of {civ} and became enemies."
+
+msgid "event.befriended"
+msgstr "{date}, {figure} and {other} became sworn friends."
+
+msgid "event.murdered"
+msgstr "{date}, {murderer} murdered {figure} at {site}."
+
+msgid "event.murder_discovered"
+msgstr "{date}, {civ} found out that {figure} had murdered {victim}."
+
+msgid "event.murder_failed"
+msgstr "{date}, {figure} tried to murder {target} and failed."
+
+msgid "seed.personal_feud"
+msgstr "{figure} and {rival} are sworn enemies, and one of them will not live to see it end."
+
+msgid "ui.courts"
+msgstr "Courts in year {year}"
+
+msgid "ui.court_line"
+msgstr "{civ}: {ruler} rules. Marshal: {marshal}. High priest: {priest}. Champion: {champion}. Steward: {steward}."
+
+msgid "ui.vacant"
+msgstr "none"
+
+msgid "ui.lives"
+msgstr "Notable lives"
+
+msgid "ui.lives_intro"
+msgstr "The people who did the most in the {years} years, with their offices, friends and rivals, and everything they did."
+
+msgid "ui.life_title"
+msgstr "{name}, of {civ} ({race})"
+
+msgid "ui.life_title_house"
+msgstr "{name} of {house}, of {civ} ({race})"
+
+msgid "ui.life_title_free"
+msgstr "{name} ({race})"
+
+msgid "ui.life_alive"
+msgstr "Alive in year {year}, aged {age}."
+
+msgid "ui.life_dead"
+msgstr "Died in year {year}, aged {age}."
+
+msgid "ui.life_dead_before"
+msgstr "Died before the {years} years began."
+
+msgid "ui.life_offices"
+msgstr "Offices: {list}."
+
+msgid "ui.office_term"
+msgstr "{position} of {civ} (years {from} to {to})"
+
+msgid "ui.office_term_open"
+msgstr "{position} of {civ} (since year {from})"
+
+msgid "ui.life_friends"
+msgstr "Friends: {list}."
+
+msgid "ui.life_rivals"
+msgstr "Rivals: {list}."
+
+msgid "ui.bond_item"
+msgstr "{name} (from year {year})"
+
+msgid "ui.bond_item_ended"
+msgstr "{name} (years {year} to {end})"
+
+msgid "ui.life_goal"
+msgstr "In year {year} still wants to {goal}."
+
+msgid "ui.life_deeds"
+msgstr "What they did:"
+
+msgid "ui.list_sep"
+msgstr ", "
+
+
+msgid "position.steward"
+msgstr "steward"
+
+msgid "good.food"
+msgstr "grain"
+
+msgid "cause.war"
+msgstr "the war between them"
+
+msgid "cause.hostility"
+msgstr "bad blood between the realms"
+
+msgid "cause.site_lost"
+msgstr "the loss of the town at one end"
+
+msgid "cause.no_profit"
+msgstr "a lack of profit"
+
+msgid "cause.resource"
+msgstr "the riches of its land"
+
+msgid "work.walls"
+msgstr "new walls"
+
+msgid "work.temple"
+msgstr "a great temple"
+
+msgid "work.road"
+msgstr "a paved road"
+
+msgid "work.hall"
+msgstr "a great hall"
+
+msgid "event.trade_route_opened"
+msgstr "{date}, merchants began carrying {good} from {site} in {from} to {market} in {civ}."
+
+msgid "event.trade_route_opened.steward"
+msgstr "{date}, {figure}, steward of {from}, opened a trade carrying {good} from {site} to {market} in {civ}."
+
+msgid "event.trade_route_closed"
+msgstr "{date}, the {good} trade from {site} in {from} to {civ} ended because of {cause}."
+
+msgid "event.treasury_empty"
+msgstr "{date}, the treasury of {civ} ran dry, and its soldiers went unpaid."
+
+msgid "event.treasury_restored"
+msgstr "{date}, {civ} paid its debts and filled its treasury again."
+
+msgid "event.taxes_raised"
+msgstr "{date}, {ruler} of {civ} squeezed the towns with heavy new taxes."
+
+msgid "event.taxes_raised.no_ruler"
+msgstr "{date}, {civ} squeezed its towns with heavy new taxes."
+
+msgid "event.works_built"
+msgstr "{date}, {ruler} of {civ} spent a fortune from the treasury on {work} in {site}."
+
+msgid "event.works_built.no_ruler"
+msgstr "{date}, {civ} spent a fortune from the treasury on {work} in {site}."
+
+msgid "ui.economy"
+msgstr "Purses in year {year}"
+
+msgid "ui.economy_line"
+msgstr "{civ}: {treasury} gold in the treasury, {income} coming in and {expenses} going out each year. Has to spare: {spare}. Short of: {short}."
+
+msgid "ui.trade_routes"
+msgstr "Trade routes"
+
+msgid "ui.trade_open"
+msgstr "{good} from {site} ({from}) to {market} ({civ}), {volume} loads a year, since year {start}."
+
+msgid "ui.trade_closed"
+msgstr "{good} from {site} ({from}) to {market} ({civ}), year {start} to year {end}."
+
+msgid "age.bronze"
+msgstr "Bronze Age"
+
+msgid "age.iron"
+msgstr "Iron Age"
+
+msgid "age.steel"
+msgstr "Age of Steel"
+
+msgid "tech.bronze_casting"
+msgstr "bronze casting"
+
+msgid "tech.plough"
+msgstr "the plough"
+
+msgid "tech.writing"
+msgstr "writing"
+
+msgid "tech.stonework"
+msgstr "stonework"
+
+msgid "tech.iron_working"
+msgstr "iron working"
+
+msgid "tech.crop_rotation"
+msgstr "crop rotation"
+
+msgid "tech.watermill"
+msgstr "the watermill"
+
+msgid "tech.coinage"
+msgstr "coinage"
+
+msgid "tech.longbow"
+msgstr "the longbow"
+
+msgid "tech.castles"
+msgstr "castle building"
+
+msgid "tech.deep_shafts"
+msgstr "deep mine shafts"
+
+msgid "tech.astronomy"
+msgstr "astronomy"
+
+msgid "tech.steel"
+msgstr "steel"
+
+msgid "tech.plate_armour"
+msgstr "plate armour"
+
+msgid "tech.crossbow"
+msgstr "the crossbow"
+
+msgid "tech.trebuchet"
+msgstr "the trebuchet"
+
+msgid "tech.banking"
+msgstr "banking"
+
+msgid "tech.blast_furnace"
+msgstr "the blast furnace"
+
+msgid "tech.herbal_lore"
+msgstr "herbal lore"
+
+msgid "event.tech_discovered"
+msgstr "{date}, {figure} of {civ} mastered {tech}."
+
+msgid "event.tech_discovered.no_sage"
+msgstr "{date}, the scholars of {civ} mastered {tech}."
+
+msgid "event.tech_spread"
+msgstr "{date}, {civ} learned {tech} from {from}."
+
+msgid "event.tech_spread.captured"
+msgstr "{date}, {civ} learned {tech} from the craftsmen of {from} it had conquered."
+
+msgid "event.new_age"
+msgstr "{date}, {civ} entered the {age}."
+
+msgid "ui.tech"
+msgstr "Knowledge in year {year}"
+
+msgid "ui.tech_line"
+msgstr "{civ}, in the {age}: {list}."
+
+msgid "domain.war"
+msgstr "war"
+
+msgid "domain.harvest"
+msgstr "the harvest"
+
+msgid "domain.forge"
+msgstr "the forge"
+
+msgid "domain.healing"
+msgstr "healing"
+
+msgid "domain.storm"
+msgstr "storms and the sea"
+
+msgid "domain.death"
+msgstr "death"
+
+msgid "domain.stars"
+msgstr "the stars"
+
+msgid "domain.wild"
+msgstr "the wild"
+
+msgid "domain.hearth"
+msgstr "hearth and home"
+
+msgid "holy.founding"
+msgstr "its first holy place"
+
+msgid "holy.miracle"
+msgstr "a miracle"
+
+msgid "holy.saint"
+msgstr "a saint's tomb"
+
+msgid "cause.holy_site"
+msgstr "a holy place in their hands"
+
+msgid "event.miracle.plague_stayed"
+msgstr "{date}, {god} heard the prayers of {civ} and stayed the plague at {site}; half the dying rose from their beds."
+
+msgid "event.miracle.famine_ended"
+msgstr "{date}, {god} answered the hungry of {civ}: the granaries of {site} filled overnight."
+
+msgid "event.miracle.battle_turned"
+msgstr "{date}, at {site}, {god} came down on the side of {civ} and broke the enemy line."
+
+msgid "event.miracle.spring"
+msgstr "{date}, {god} opened a spring of healing water at {site} in {civ}; pilgrims came from far away."
+
+msgid "event.miracle.ruler_healed"
+msgstr "{date}, {figure} of {civ} lay dying, and {god} raised them up whole."
+
+msgid "event.divine_wrath.blight"
+msgstr "{date}, {god} sent a blight on the fields of {civ}."
+
+msgid "event.divine_wrath.sickness"
+msgstr "{date}, {god} struck {civ} with a sickness, beginning at {site}."
+
+msgid "event.divine_wrath.storm"
+msgstr "{date}, {god} sent a great storm over {civ}; {site} lay in ruins of mud and timber."
+
+msgid "event.divine_wrath.struck_down"
+msgstr "{date}, {god} struck down {figure}, ruler of {civ}, in wrath."
+
+msgid "event.desecrated"
+msgstr "{date}, {attacker} desecrated {site}, holy to {faith}, and its gods were angered."
+
+msgid "event.saint_venerated"
+msgstr "{date}, {faith} venerated {figure} as a saint; their tomb at {site} became a holy place."
+
+msgid "event.fervour"
+msgstr "{date}, a great fervour for {faith} swept {civ}."
+
+msgid "event.faith_waned"
+msgstr "{date}, {civ} grew lax in {faith}; its temples stood half empty."
+
+msgid "event.new_god"
+msgstr "{date}, the prophets of {faith} proclaimed a new god, {god}, the god of {domain}."
+
+msgid "event.vision"
+msgstr "{date}, {god}, the god of {domain}, appeared to {figure} of {civ} in a vision."
+
+msgid "ui.faiths"
+msgstr "Gods and faiths in year {year}"
+
+msgid "ui.faith_line"
+msgstr "{faith}: worships {gods}. Followed by {realms}. Holy places: {holy}."
+
+msgid "ui.god_item"
+msgstr "{god} (god of {domain})"
+
+msgid "ui.follower_item"
+msgstr "{civ} (devotion {devotion}, favour of the gods {favour})"
+
+msgid "ui.holy_item"
+msgstr "{site} ({reason}, year {year})"
+
+msgid "ui.holy_item_old"
+msgstr "{site} ({reason})"
+
+msgid "severity.small"
+msgstr "small"
+
+msgid "severity.great"
+msgstr "great"
+
+msgid "severity.terrible"
+msgstr "terrible"
+
+msgid "disaster.earthquake"
+msgstr "an earthquake"
+
+msgid "disaster.eruption"
+msgstr "an eruption"
+
+msgid "disaster.flood"
+msgstr "a flood"
+
+msgid "disaster.drought"
+msgstr "a drought"
+
+msgid "disaster.storm"
+msgstr "a storm"
+
+msgid "disaster.wildfire"
+msgstr "a wildfire"
+
+msgid "cause.earthquake"
+msgstr "an earthquake"
+
+msgid "cause.eruption"
+msgstr "a fire-mountain's wrath"
+
+msgid "cause.wildfire"
+msgstr "a wildfire"
+
+msgid "plague.grey"
+msgstr "Grey"
+
+msgid "plague.red"
+msgstr "Red"
+
+msgid "plague.black"
+msgstr "Black"
+
+msgid "plague.weeping"
+msgstr "Weeping"
+
+msgid "plague.burning"
+msgstr "Burning"
+
+msgid "plague.sleeping"
+msgstr "Sleeping"
+
+msgid "plague.cough"
+msgstr "Cough"
+
+msgid "plague.fever"
+msgstr "Fever"
+
+msgid "plague.rot"
+msgstr "Rot"
+
+msgid "plague.pox"
+msgstr "Pox"
+
+msgid "plague.sweat"
+msgstr "Sweat"
+
+msgid "event.plague.named"
+msgstr "{date}, a sickness they named the {plague_adj} {plague_noun} broke out in {site} and spread through {civ}; {deaths} died."
+
+msgid "event.plague.spread"
+msgstr "{date}, the {plague_adj} {plague_noun} came from {from} to {civ}, first at {site}; {deaths} died."
+
+msgid "event.disaster.earthquake"
+msgstr "{date}, a {severity} earthquake shook {site} in {civ}; {deaths} died."
+
+msgid "event.disaster.eruption"
+msgstr "{date}, the fire-mountain above {site} in {civ} woke in a {severity} eruption; ash and fire killed {deaths}."
+
+msgid "event.disaster.flood"
+msgstr "{date}, a {severity} flood swept through {site} in {civ}; {deaths} drowned."
+
+msgid "event.disaster.drought"
+msgstr "{date}, a {severity} drought fell on {civ}, beginning around {site}; the fields cracked and {deaths} starved."
+
+msgid "event.disaster.storm"
+msgstr "{date}, a {severity} storm came in from the sea over {site} in {civ}; {deaths} died."
+
+msgid "event.disaster.wildfire"
+msgstr "{date}, a {severity} wildfire burned the forests around {site} in {civ}; {deaths} died."
+
+msgid "event.site_destroyed"
+msgstr "{date}, {site} in {civ} was left in ruins by {cause}; its last people fled."
+
+msgid "event.miracle.disaster_spared"
+msgstr "{date}, {god} turned {disaster} away from {site} in {civ}."
+
+msgid "ui.disasters"
+msgstr "Disasters and plagues of the 50 years"
+
+msgid "bandform.wolves"
+msgstr "the {name} wolf pack"
+
+msgid "bandform.goblins"
+msgstr "the {name} goblin warband"
+
+msgid "bandform.trolls"
+msgstr "the {name} trolls"
+
+msgid "bandform.spiders"
+msgstr "the {name} spider brood"
+
+msgid "bandform.undead"
+msgstr "the {name} restless dead"
+
+msgid "event.band_gathered"
+msgstr "{date}, {band} gathered in the wild."
+
+msgid "event.band_gathered.wild"
+msgstr "{date}, {band} gathered in the wild."
+
+msgid "event.band_gathered.nest"
+msgstr "{date}, {band} made a nest in the ruins of {site}."
+
+msgid "event.band_raid"
+msgstr "{date}, {band} raided {site} of {civ} and killed {dead}."
+
+msgid "event.band_destroyed"
+msgstr "{date}, {figure} led {civ} against {band} and destroyed it."
+
+msgid "event.band_destroyed.no_leader"
+msgstr "{date}, {civ} hunted down {band} and destroyed it."
+
+msgid "event.band_hunt_failed"
+msgstr "{date}, {figure} led {civ} against {band} but was driven back."
+
+msgid "event.band_hunt_failed.repulsed"
+msgstr "{date}, {figure} led {civ} against {band} but was driven back."
+
+msgid "event.band_hunt_failed.repulsed_no_leader"
+msgstr "{date}, {civ} sent warriors against {band} but they were driven back."
+
+msgid "event.figure_slain_by_band"
+msgstr "{date}, {figure} was slain by {band}."
+
+msgid "event.beast_awakened"
+msgstr "{date}, {beast} awoke in the deep wild and made its lair at {site}."
+
+msgid "ui.wild"
+msgstr "The wild in year {year}"
+
+msgid "ui.wild_beast"
+msgstr "{beast} still lairs at {site}."
+
+msgid "ui.wild_band"
+msgstr "{band}, still at large in the wild (strength {strength})."
+
+msgid "ui.wild_band_nest"
+msgstr "{band}, nesting in the ruins of {site} (strength {strength})."
+
+msgid "monster.wolf"
+msgstr "a gaunt wolf"
+
+msgid "monster.goblin"
+msgstr "a goblin raider"
+
+msgid "monster.troll"
+msgstr "a cave troll"
+
+msgid "monster.brood"
+msgstr "a brood spider"
+
+msgid "monster.risen"
+msgstr "one of the risen dead"
+
+msgid "monster.plague_dead"
+msgstr "one of the plague dead"
+
+msgid "rogue.god"
+msgstr "{god}, god of {domain}"
+
+msgid "rogue.plague_name"
+msgstr "the {plague_adj} {plague_noun}"
+
+msgid "rogue.person"
+msgstr "{figure} of {civ}"
+
+msgid "rogue.person_office"
+msgstr "{figure}, {position} of {civ}"
+
+msgid "rogue.list_joiner"
+msgstr ", "
+
+msgid "rogue.band_leader"
+msgstr "the leader of {band}"
+
+msgid "rogue.altar_label"
+msgstr "An altar here: {god} ({power})"
+
+msgid "rogue.power_1"
+msgstr "almost forgotten"
+
+msgid "rogue.power_2"
+msgstr "still worshipped"
+
+msgid "rogue.power_3"
+msgstr "worshipped with fervour"
+
+msgid "rogue.altar_title"
+msgstr "The altar of {god}"
+
+msgid "rogue.altar_power_1"
+msgstr "Dust lies thick on the stone. Few still speak the name of {god}, and the answer will be faint."
+
+msgid "rogue.altar_power_2"
+msgstr "The stone is worn by many hands. {god} still has faithful out in the world, and still listens."
+
+msgid "rogue.altar_power_3"
+msgstr "The air hums. Out in the world the faithful of {god} pray with fervour, and the god is strong."
+
+msgid "rogue.altar_choice"
+msgstr "The altar answers once. A prayer costs nothing; an offering of {gold} gold brings a greater blessing. You carry {have} gold."
+
+msgid "rogue.altar_used"
+msgstr "The altar is silent. It has already answered you."
+
+msgid "rogue.altar_answer"
+msgstr "{god} hears you."
+
+msgid "rogue.btn_pray"
+msgstr "Pray"
+
+msgid "rogue.btn_offer"
+msgstr "Offer {gold} gold"
+
+msgid "rogue.gain_potions"
+msgstr "potions +{n}"
+
+msgid "rogue.gain_heal"
+msgstr "{n} HP healed"
+
+msgid "rogue.gain_smite"
+msgstr "lightning will strike the next {n} foes that hurt you"
+
+msgid "rogue.gain_ward"
+msgstr "the dead hurt you less (defence +{n} against them)"
+
+msgid "rogue.gain_boss_atk"
+msgstr "attack +{n} against what waits at the bottom"
+
+msgid "rogue.gain_calm"
+msgstr "beasts will leave you alone until you strike them"
+
+msgid "rogue.gain_reveal"
+msgstr "the stars show you the way (floors revealed: {n})"
+
+msgid "rogue.seeker_beast"
+msgstr "\"I came to {site} for {target}. If you mean to go down there too, take what I know of it.\""
+
+msgid "rogue.seeker_band"
+msgstr "\"{target} must be driven out of {site}. Kill their leader and the rest will scatter.\""
+
+msgid "rogue.seeker_relic"
+msgstr "\"I have sworn to find {target}, and the trail ends at {site}. If you reach it first, may it serve you well.\""
+
+msgid "rogue.seeker_pilgrim"
+msgstr "\"There is an altar of {target} below, older than anyone remembers. I will pray here for you.\""
+
+msgid "rogue.seeker_fortune"
+msgstr "\"They say there is wealth and glory in {site}. I have gone as deep as I dare. The rest is yours.\""
+
+msgid "rogue.seeker_gift"
+msgstr "They share what they have. {gains}"
+
+msgid "rogue.known_for"
+msgstr "What the chronicle tells of them:"
+
+msgid "rogue.helper_text"
+msgstr "Slain by {boss}, this shade wants only to see it fall. {gains}"
+
+msgid "rogue.echo_rest"
+msgstr "The shade grows still, and is at rest. Who it was:"
+
+msgid "rogue.log_band_nest"
+msgstr "Fresh tracks and gnawed bones: this is the nest of {band}."
+
+msgid "rogue.log_band_near"
+msgstr "There are tracks at the entrance, left by {band}."
+
+msgid "rogue.log_plague"
+msgstr "The air is foul. Victims of {plague} were left here."
+
+msgid "rogue.log_band_broken"
+msgstr "The leader falls. That is the end of {band}."
+
+msgid "rogue.log_blessed"
+msgstr "{god} answers. {gains}"
+
+msgid "rogue.log_seeker"
+msgstr "You meet {person}."
+
+msgid "rogue.log_helper"
+msgstr "The shade of {name} lends you its strength."
+
+msgid "rogue.log_sick"
+msgstr "You have caught {plague}. A potion would cure it."
+
+msgid "rogue.log_cured"
+msgstr "The sickness leaves you."
+
+msgid "rogue.log_recovered"
+msgstr "The sickness has run its course."
+
+msgid "rogue.log_smite"
+msgstr "Lightning strikes {target} for {dmg}."
+
+msgid "rogue.hud_sick"
+msgstr "SICK"
+
+msgid "rumour.altar"
+msgstr "They say an altar of {god} still stands in {site}."
+
+msgid "rumour.band_nest"
+msgstr "This is the nest of {band}: someone must deal with the leader in {site}."
+
+msgid "rumour.band_near"
+msgstr "Folk have seen {band} close to {site}."
+
+msgid "rumour.plague"
+msgstr "When {plague} struck {town}, some of the sick are said to have been taken to {site}. They did not stay dead."
+
+msgid "rumour.echoes"
+msgstr "Those who died in {site} still wander it: {names}."
+
+msgid "rumour.helpers"
+msgstr "The beast's victims have not forgotten. In {site} they may help you: {names}."
+
+msgid "rumour.seeker"
+msgstr "{person} was seen on the road to {site}."
+
+msgid "rumour.band_broken"
+msgstr "{hero} killed the leader of {band} there."
+
+msgid "rumour.laid_to_rest"
+msgstr "{hero} laid the shade of {name} to rest there."
+
+msgid "stage.breath"
+msgstr "Breath Gathering"
+
+msgid "stage.foundation"
+msgstr "Foundation"
+
+msgid "stage.core"
+msgstr "Golden Core"
+
+msgid "stage.soul"
+msgstr "Nascent Soul"
+
+msgid "stage.threshold"
+msgstr "Heaven's Threshold"
+
+msgid "cultivation.walking"
+msgstr "still on the path"
+
+msgid "cultivation.mad"
+msgstr "mad"
+
+msgid "cultivation.dead"
+msgstr "dead"
+
+msgid "cultivation.ascended"
+msgstr "ascended"
+
+msgid "event.path_taken"
+msgstr "{date}, {figure} left {site} for the wilds to walk the path of ascension."
+
+msgid "event.hermit_found"
+msgstr "{date}, travellers near {site} came upon {figure}, a hermit {age} years old who had long since reached the stage of {stage}."
+
+msgid "event.breakthrough"
+msgstr "{date}, in a hermitage near {site}, {figure} broke through to the stage of {stage}."
+
+msgid "event.breakthrough_failed"
+msgstr "{date}, {figure} reached for the stage of {stage} near {site} and failed; years of work were lost."
+
+msgid "event.tribulation_death"
+msgstr "{date}, {figure} reached for the stage of {stage} near {site}, and the lightning of heaven left only ash."
+
+msgid "event.cultivator_mad"
+msgstr "{date}, {figure} reached for the stage of {stage} near {site} and came back mad."
+
+msgid "event.disciple_taken"
+msgstr "{date}, {master} took {figure} of {site} as a disciple."
+
+msgid "event.band_destroyed.cultivator"
+msgstr "{date}, {figure} came down from the hermitage alone and wiped out {band}."
+
+msgid "event.cultivator_rampage"
+msgstr "{date}, the mad {figure} fell upon {site} in {civ}; {dead} died."
+
+msgid "event.mad_cultivator_slain"
+msgstr "{date}, {slayer} of {civ} brought down the mad {figure} at {site}."
+
+msgid "event.slain_by_mad_cultivator"
+msgstr "{date}, {figure} of {civ} tried to stop the mad {slayer} at {site} and was slain."
+
+msgid "event.heaven_challenged"
+msgstr "{date}, above {site}, {figure} climbed to heaven and challenged {god}, the god of {domain}."
+
+msgid "event.struck_from_heaven"
+msgstr "{date}, {god} struck {figure} from heaven, and a burning star fell near {site}."
+
+msgid "event.cast_down"
+msgstr "{date}, {god} cast {figure} back down to {site}, broken but alive."
+
+msgid "event.ascended"
+msgstr "{date}, {figure}, born a mortal of {site}, overthrew {old_god} and took the throne of the god of {domain}."
+
+msgid "event.god_fallen.beast"
+msgstr "{date}, {old_god}, cast out of heaven, fell to earth and became {beast}, with a lair at {site}."
+
+msgid "event.god_fallen.relic"
+msgstr "{date}, {old_god} perished, and all that was left of the god, {artifact}, fell into {site}."
+
+msgid "event.god_fallen.relic_wilds"
+msgstr "{date}, {old_god} perished, and all that was left of the god, {artifact}, fell somewhere in the wilds."
+
+msgid "event.god_fallen.faded"
+msgstr "{date}, {old_god}, no longer the god of {domain}, faded until only the name was left."
+
+msgid "event.god_accepted"
+msgstr "{date}, {civ} knelt to {god} as the new god of {domain}, and the temples of {faith} changed their prayers."
+
+msgid "event.old_rite"
+msgstr "{date}, {civ} would not kneel to {god} in the place of {old_god}, and broke from {old_faith} to found {faith}."
+
+msgid "cause.false_god"
+msgstr "a false god on the throne of heaven"
+
+msgid "holy.ascension"
+msgstr "where a mortal rose to heaven"
+
+msgid "goal.ascend"
+msgstr "rise to heaven and become a god"
+
+msgid "seed.heaven_challenger"
+msgstr "{challenger} stands at the threshold of heaven and watches the throne of {god}."
+
+msgid "seed.mad_cultivator"
+msgstr "{figure}, driven mad by the path of ascension, still roams near {site}."
+
+msgid "ui.cultivators"
+msgstr "The path of ascension"
+
+msgid "ui.cultivator_walking"
+msgstr "{figure}, on the path since year {year}, has reached {stage}."
+
+msgid "ui.cultivator_mad"
+msgstr "{figure}, on the path since year {year}, went mad at {stage} and is still at large."
+
+msgid "ui.cultivator_dead"
+msgstr "{figure}, on the path since year {year}, died in year {death} at {stage}."
+
+msgid "ui.cultivator_ascended"
+msgstr "{figure}, on the path since year {year}, rose to heaven in year {death} as the god of {domain}."
+
+msgid "ui.god_item_ascended"
+msgstr "{god} (god of {domain}, once a mortal, on the throne since year {year})"
+
+msgid "ui.life_ascended"
+msgstr "Left the mortal world in year {year}, aged {age}."
+
+msgid "ui.life_master"
+msgstr "Master: {list}."
+
+msgid "ui.life_disciples"
+msgstr "Disciples: {list}."
+
+msgid "event.god_welcomed"
+msgstr "{date}, {civ} raised temples to {god}, one of its own and now the god of {domain}, beside the gods of {faith}."

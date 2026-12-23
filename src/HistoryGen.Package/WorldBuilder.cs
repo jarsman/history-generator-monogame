@@ -1,0 +1,139 @@
+using System.Text.Json.Nodes;
+using HistoryGen.Core.Chronicles;
+using HistoryGen.Core.Definitions;
+using HistoryGen.Core.History;
+using HistoryGen.Core.Schema;
+using HistoryGen.Core.World;
+
+namespace HistoryGen.Package;
+
+/// <summary>Makes a whole world: the land, its past and its chronicle, ready to be written to a folder.</summary>
+public static class WorldBuilder
+{
+    /// <summary>
+    /// The version of the rules. It changes whenever a seed gives another world than
+    /// before. It began as that of the Godot version, which gives the same worlds.
+    /// </summary>
+    public const string GeneratorVersion = "0.10.0";
+
+    private const string CalendarNote =
+        "Years before the chronicle are 0 or negative (-250 = 250 years before it starts). The backstory (event.era 0) ends at "
+        + "year 0; the chronicle (event.era 1) runs from year 1 to simulated_to_year, month by month. Every table holds the "
+        + "world as it stands at the end.";
+
+    /// <param name="definitions">File name without ".json" to text. A copy goes into the package.</param>
+    /// <param name="years">How long the chronicle is. 0 stops at the end of the backstory.</param>
+    public static WorldPackage Build(
+        WorldSettings settings, IReadOnlyDictionary<string, string> definitions, int years = Chronicle.DefaultYears)
+    {
+        WorldMap map = WorldGenerator.Generate(settings, WorldDefinitions.Parse(definitions));
+        HistoryState state = Backstory.Write(map, HistoryDefinitions.Parse(definitions));
+        JsonObject statistics = StatisticsOfLand(map);
+        statistics["history"] = StatisticsOfBackstory(state);
+        Chronicle.Run(state, years);
+        statistics["chronicle"] = StatisticsOfChronicle(state, years);
+
+        GridCell[] cells = map.ToCells();
+        IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>> tables = HistoryRows.Build(state);
+        return new WorldPackage
+        {
+            Cells = cells,
+            Tables = tables,
+            Definitions = definitions,
+            Manifest = new Manifest
+            {
+                FormatVersion = WorldSchema.FormatVersion,
+                GeneratorVersion = GeneratorVersion,
+                Seed = $"{settings.Seed}",
+                WorldSize = [settings.Size, settings.Size],
+                ContentHash = ContentHash.Compute(cells, tables),
+                Parameters = new WorldParameters
+                {
+                    WorldSize = settings.Size,
+                    LandPercent = settings.LandPercent,
+                    TempOffset = settings.TempOffset,
+                },
+                Calendar = new CalendarInfo
+                {
+                    BackstoryYears = state.Scale.Depth,
+                    ChronicleStartYear = 1,
+                    ChronicleYears = Chronicle.DefaultYears,
+                    SimulatedToYear = years,
+                    NowYear = 0,
+                    Note = CalendarNote,
+                },
+                Grid = GridFile.Describe(),
+                DefsVersions = VersionsOf(definitions),
+                WorldStats = statistics,
+            },
+        };
+    }
+
+    private static SortedDictionary<string, int> VersionsOf(IReadOnlyDictionary<string, string> definitions) =>
+        new(definitions.ToDictionary(d => d.Key, d => JsonNode.Parse(d.Value)!["version"]!.GetValue<int>()), StringComparer.Ordinal);
+
+    private static JsonObject StatisticsOfLand(WorldMap map)
+    {
+        int land = map.Water.Count(w => w == Water.Land);
+        var statistics = new JsonObject
+        {
+            ["attempt"] = map.Attempt,
+            ["biomes"] = Counts(map.Biome.Select(b => map.Definitions.Biomes[b].Key)),
+            ["deposits"] = Counts(map.Deposits.Select(d => d.ResourceKey)),
+            ["lakes"] = map.Rivers.Lakes,
+            ["land_cells"] = land,
+            ["land_permille"] = land * 1000 / map.CellCount,
+            ["max_river_flow"] = map.Rivers.MaxFlow,
+            ["regions"] = map.Regions.Count,
+            ["river_cells"] = map.Rivers.RiverCells,
+            ["river_mouths"] = map.Rivers.RiverMouths,
+        };
+        // Only if no attempt gave good land, which happens to tiny worlds and to those with little land.
+        if (WorldGenerator.Problems(map) is { Count: > 0 } problems)
+        {
+            statistics["last_problems"] = new JsonArray([.. problems.Select(p => (JsonNode)p)]);
+        }
+        return statistics;
+    }
+
+    private static JsonObject StatisticsOfBackstory(HistoryState state) => new()
+    {
+        ["artifacts"] = state.Artifacts.Count,
+        ["backstory_years"] = state.Scale.Depth,
+        ["civilizations"] = state.LivingRealms.Count,
+        ["dynasties"] = state.Dynasties.Count,
+        ["events"] = state.Events.Count,
+        ["fallen_civilizations"] = state.FallenRealms.Count,
+        ["figures"] = state.Figures.Count,
+        ["lairs"] = state.Lairs.Count,
+        ["living_figures"] = state.Figures.Count(f => f.IsAlive),
+        ["ruins"] = state.Sites.Count(s => s.IsRuined),
+        ["sites"] = state.Sites.Count,
+        ["story_seeds"] = state.StorySeeds.Count,
+        ["territory_cells"] = state.Territory.Count(owner => owner > 0),
+        ["wars"] = state.Wars.Count,
+    };
+
+    private static JsonObject StatisticsOfChronicle(HistoryState state, int years)
+    {
+        HistoryEvent[] events = [.. state.Events.Where(e => e.Era == Era.Chronicle)];
+        StorySeed[] planted = [.. state.StorySeeds.Where(s => s.Era == Era.Backstory)];
+        return new JsonObject
+        {
+            ["event_counts"] = Counts(events.Select(e => e.Type)),
+            ["events"] = events.Length,
+            ["figures"] = state.Figures.Count,
+            ["living_figures"] = state.Figures.Count(f => f.IsAlive),
+            ["living_realms"] = state.LivingRealms.Count,
+            ["seeds_new"] = state.StorySeeds.Count - planted.Length,
+            ["seeds_planted"] = planted.Length,
+            ["seeds_resolved"] = planted.Count(s => !s.IsOpen),
+            ["sites"] = state.Sites.Count,
+            ["years"] = years,
+        };
+    }
+
+    /// <summary>How often each key is there, sorted by key.</summary>
+    private static JsonObject Counts(IEnumerable<string> keys) =>
+        new(keys.CountBy(k => k).OrderBy(k => k.Key, StringComparer.Ordinal).Select(k => KeyValuePair.Create(k.Key, (JsonNode?)k.Value)));
+}

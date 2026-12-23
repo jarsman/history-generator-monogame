@@ -1,0 +1,193 @@
+using System.Text.Json;
+using HistoryGen.Core.Definitions;
+using HistoryGen.Core.History;
+
+namespace HistoryGen.Core.Legends;
+
+/// <summary>How the names of people and places are shown.</summary>
+public enum NameStyle
+{
+    /// <summary>"Stonecrown", in the language of the reader.</summary>
+    Translated,
+
+    /// <summary>"Durak-Azun", in the language of those who gave the name.</summary>
+    Native,
+
+    Both,
+}
+
+/// <summary>
+/// Tells the history of a world in one language. A world holds no sentences, only
+/// facts: keys, meanings and numbers. They become text here, when someone reads them,
+/// so one world reads in every language.
+/// </summary>
+public sealed partial class LegendBook
+{
+    private const string Unknown = "?";
+
+    private readonly HistoryDefinitions _definitions;
+    private readonly Dictionary<string, Dictionary<string, string>> _words;
+    private readonly Dictionary<string, string> _joiners;
+    private readonly Dictionary<string, string> _creatureForms;
+
+    public LegendBook(Facts facts, HistoryDefinitions definitions, Phrasebook phrases)
+    {
+        Facts = facts;
+        Phrases = phrases;
+        _definitions = definitions;
+        _words = facts["lang_word"].GroupBy(w => w.Text("lang_key"))
+            .ToDictionary(g => g.Key, g => g.ToDictionary(w => w.Text("slot_key"), w => w.Text("word")));
+        _joiners = definitions.Races.Select(r => r.Language).Append(definitions.CreatureLanguage)
+            .ToDictionary(l => l.Key, l => l.Joiner);
+        _creatureForms = definitions.Creatures.ToDictionary(c => c.Key, c => c.Form);
+    }
+
+    public Facts Facts { get; }
+
+    public Phrasebook Phrases { get; }
+
+    public NameStyle NameStyle { get; init; } = NameStyle.Translated;
+
+    // Names.
+
+    /// <summary>The name in a name_slots column.</summary>
+    public string NameOf(string nameSlots)
+    {
+        Name name = Name.Parse(nameSlots);
+        string second = Phrases[name.Second];
+        string meaning = Phrases.Fill("name.pattern",
+            ("a", Phrases[name.First]), ("b", second), ("b_lower", second.ToLowerInvariant()));
+        if (NameStyle == NameStyle.Translated || !_words.TryGetValue(name.Language, out Dictionary<string, string>? words))
+        {
+            return meaning;
+        }
+        string joiner = _joiners.GetValueOrDefault(name.Language, "");
+        string last = words.GetValueOrDefault(name.Second, Unknown);
+        string native = Capitalize(words.GetValueOrDefault(name.First, Unknown)) + joiner + (joiner == "" ? last : Capitalize(last));
+        return NameStyle == NameStyle.Native ? native : Phrases.Fill("name.both", ("native", native), ("meaning", meaning));
+    }
+
+    /// <summary>A name with its kind: "the Kingdom of Stonecrown", "the village of Ashmere", "Vyrax the Wyrm".</summary>
+    /// <param name="kind">entity, site, figure, artifact, dynasty or collection.</param>
+    public string Display(string kind, int id)
+    {
+        if (Facts.Find(kind, id) is not { } fact)
+        {
+            return Unknown;
+        }
+        string? form = kind switch
+        {
+            "entity" => FormOfEntity(fact),
+            "site" => _definitions.SiteType(fact.Text("type")).Form,
+            "figure" => _creatureForms.GetValueOrDefault(fact.Text("race_id")),
+            "dynasty" => "houseform",
+            "collection" => "warform",
+            _ => null,
+        };
+        string name = NameOf(fact.Text("name_slots"));
+        return form is null ? name : Phrases.Fill(form, ("name", name));
+    }
+
+    // Events.
+
+    /// <summary>"Year 12, month 3" in the chronicle, and "about 250 years ago" before it.</summary>
+    public string DateOf(Fact e)
+    {
+        int year = e.Number("year");
+        if (year >= 1)
+        {
+            return Phrases.Fill("date.exact", ("year", year), ("month", e.Number("month")));
+        }
+        int ago = Facts.EndYear - year;
+        switch ((DatePrecision)e.Number("date_precision"))
+        {
+            case DatePrecision.Decade:
+                return Phrases.Fill("date.about_ago", ("years", Math.Max(10, (ago + 5) / 10 * 10)));
+            case DatePrecision.Century:
+                return Phrases.Fill("date.about_ago", ("years", Math.Max(50, (ago + 25) / 50 * 50)));
+            default:
+                return ago switch
+                {
+                    0 => Phrases["date.this_year"],
+                    1 => Phrases["date.one_year_ago"],
+                    _ => Phrases.Fill("date.years_ago", ("years", ago)),
+                };
+        }
+    }
+
+    public string Tell(Fact e)
+    {
+        var values = new Dictionary<string, string> { ["date"] = DateOf(e) };
+        var roles = new HashSet<string>();
+        foreach (Fact participant in Facts.ParticipantsOf(e))
+        {
+            string role = participant.Text("role");
+            roles.Add(role);
+            values[role] = Display(participant);
+        }
+        if (!roles.Contains("site") && e.NumberOrNull("site_id") is { } site)
+        {
+            values["site"] = Display("site", site);
+        }
+        if (e.NumberOrNull("collection_id") is { } war)
+        {
+            values["war"] = Display("collection", war);
+        }
+        JsonProperty[] details = [.. e.Json("params_json").EnumerateObject()];
+        foreach (JsonProperty detail in details.Where(d => !IsKey(d)))
+        {
+            values[detail.Name] = detail.Value.ToString();
+        }
+        // The text of a key may have places of its own, such as "{party_a} won".
+        foreach (JsonProperty detail in details.Where(IsKey))
+        {
+            values[detail.Name[..^"_key".Length]] = Phrases.Fill(detail.Value.GetString()!, values);
+        }
+        return Capitalize(Phrases.Fill(TemplateOf(e, details, roles), values));
+    }
+
+    // Story seeds.
+
+    /// <summary>A tension of the world, as a sentence.</summary>
+    public string TellSeed(Fact seed)
+    {
+        Dictionary<string, string> values = Facts.PartiesOf(seed).ToDictionary(p => p.Text("role"), Display);
+        string type = seed.Text("type");
+        return Capitalize(Phrases.Fill(type == "seed.lost_relic" && !values.ContainsKey("site") ? type + ".wilds" : type, values));
+    }
+
+    private static bool IsKey(JsonProperty detail) => detail.Name.EndsWith("_key", StringComparison.Ordinal);
+
+    /// <summary>Some events are told in other words, by how they came about or by how much is known.</summary>
+    private static string TemplateOf(Fact e, JsonProperty[] details, HashSet<string> roles)
+    {
+        string type = e.Text("type");
+        foreach (string choice in (ReadOnlySpan<string>)["variant", "how_key"])
+        {
+            if (Array.Find(details, d => d.Name == choice) is { Value.ValueKind: JsonValueKind.String } detail)
+            {
+                string value = detail.Value.GetString()!;
+                return type + "." + (choice == "how_key" ? Site.WithoutPrefix(value) : value);
+            }
+        }
+        if (type == "event.figure_born" && !roles.Contains("parent2"))
+        {
+            return type + (roles.Contains("parent") ? ".one_parent" : ".no_parent");
+        }
+        return type;
+    }
+
+    private static string Capitalize(string text) => text == "" ? text : char.ToUpperInvariant(text[0]) + text[1..];
+
+    private string Display(Fact party) => Display(party.Text("kind"), party.Number("ref_id"));
+
+    private string? FormOfEntity(Fact entity) => entity.Text("type") switch
+    {
+        "entity.religion" => "faithform",
+        "entity.deity" => null,
+        "entity.band" => "bandform." + Site.WithoutPrefix(entity.Text("race_id")),
+        _ => _definitions.FindRace(entity.Text("race_id"))?.CivForm ?? "civform.kingdom",
+    };
+
+    private string Sentence(string key, params (string Name, Word Value)[] values) => Capitalize(Phrases.Fill(key, values));
+}

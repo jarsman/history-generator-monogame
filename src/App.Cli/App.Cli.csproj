@@ -9,5 +9,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="../../data/**" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../locale/*.po" LinkBase="locale" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

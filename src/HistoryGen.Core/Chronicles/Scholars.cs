@@ -49,9 +49,7 @@ internal sealed class Scholars(Chronicle story) : Chapter(story)
     public void OnSiteTaken(Realm victor, Realm loser, HistoryEvent cause) =>
         LearnFrom(victor, loser, 250, "means.captured", [("variant", "captured")], cause);
 
-    /// <summary>The highest age of which a realm knows two technologies.</summary>
-    private int AgeOf(Realm realm) =>
-        realm.Technologies.CountBy(key => Rules.Technology(key).Era).Where(e => e.Value >= 2).Select(e => e.Key).DefaultIfEmpty(1).Max();
+    private int AgeOf(Realm realm) => Rules.Tech.AgeOf(realm.Technologies.Select(Rules.Technology));
 
     private void Learn(Realm realm, Technology technology, string means, HistoryEvent? why, Realm? source)
     {
