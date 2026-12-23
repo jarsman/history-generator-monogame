@@ -5,6 +5,7 @@ using HistoryGen.Core.Random;
 using HistoryGen.Core.World;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Input.Touch;
 using Myra.Graphics2D.UI;
 
 namespace Client.Screens;
@@ -36,6 +37,14 @@ public sealed class WorldScreen : Screen
     private readonly TextPane _info = new();
     private readonly TextPane _legends = new();
     private readonly MapPane _map;
+    private readonly Panel _root = new();
+    private readonly List<Container> _boxes = [];
+    private readonly Button _legendsTab;
+    private readonly Label _legendsTabText;
+    private readonly Button _worldTab;
+    private readonly Label _worldTabText;
+    private bool _isUpright;
+    private bool _isOnLegends;
     private Task<WorldView>? _making;
     private WorldView? _world;
     private LegendBook? _book;
@@ -68,11 +77,13 @@ public sealed class WorldScreen : Screen
                 Generate();
             }
         };
-        Root = Build();
+        _seed.TouchDown += (_, _) => AskSeed();
+        _legendsTab = Theme.Button(() => Open(legends: true), out _legendsTabText);
+        _worldTab = Theme.Button(() => Open(legends: false), out _worldTabText);
         Generate();
     }
 
-    public override Widget Root { get; }
+    public override Widget Root => _root;
 
     /// <summary>Whether a world is being made.</summary>
     public bool IsBusy => _making is not null;
@@ -81,6 +92,8 @@ public sealed class WorldScreen : Screen
     {
         _title.Write(phrases["ui.title"]);
         _seedCaption.Write(phrases["ui.seed"]);
+        _legendsTabText.Write(phrases["ui.legends"]);
+        _worldTabText.Write(phrases["ui.world"]);
         _generateText.Write(phrases["ui.generate"]);
         _language.Fill(phrases["ui.language"], LanguageNames, Phrasebook.Languages.ToList().IndexOf(_game.Language));
         _size.Fill(phrases["ui.size"], Sizes.Select(s => phrases[s.Key]), _size.Index);
@@ -88,6 +101,18 @@ public sealed class WorldScreen : Screen
         _view.Fill(phrases["ui.map_mode"], Enum.GetNames<MapView>().Select(v => phrases["map." + v.ToLowerInvariant()]), _view.Index);
         _names.Fill(phrases["ui.name_mode"], NameStyles.Select(n => phrases[n]), _names.Index);
         TellAnew();
+    }
+
+    public override void Arrange(bool isUpright)
+    {
+        _isUpright = isUpright;
+        foreach (Container box in _boxes)
+        {
+            box.Widgets.Clear();
+        }
+        _boxes.Clear();
+        _root.Widgets.Clear();
+        _root.Widgets.Add(isUpright ? BuildUpright() : BuildWide());
     }
 
     public override void Update(GameTime time, bool areKeysFree)
@@ -106,45 +131,114 @@ public sealed class WorldScreen : Screen
                 ShowInfo();
             }
         }
+        _map.UpdateFingers(TouchPanel.GetState());
         if (areKeysFree)
         {
             _map.UpdateKeys(Keyboard.GetState(), (float)time.ElapsedGameTime.TotalSeconds);
         }
     }
 
-    private Grid Build()
+    /// <summary>The map in the middle, with the controls on its left and the legends on its right.</summary>
+    private Grid BuildWide()
     {
-        var top = new VerticalStackPanel { Spacing = 8 };
-        foreach (Widget widget in (Widget[])
-            [_title, _language.Root, _seedCaption, _seed, _size.Root, _climate.Root, _generate, _view.Root, _names.Root])
+        Grid left = Rows([ProportionType.Auto, ProportionType.Fill],
+            Stack(_title, _language.Root, SeedField(), _size.Root, _climate.Root, _generate, _view.Root, _names.Root), _info).AsPanel();
+        left.Width = 310;
+        Grid right = Rows([ProportionType.Auto, ProportionType.Fill], _filter.Root, _legends).AsPanel();
+        right.Width = 400;
+        return Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto], left, _map, right);
+    }
+
+    /// <summary>The map above, and below it either the legends or the controls.</summary>
+    private Grid BuildUpright()
+    {
+        ProportionType[] halves = [ProportionType.Part, ProportionType.Part];
+        Grid tabs = Columns(halves, _legendsTab, _worldTab);
+        Theme.MarkTab(_legendsTab, _legendsTabText, _isOnLegends);
+        Theme.MarkTab(_worldTab, _worldTabText, !_isOnLegends);
+        Grid page = _isOnLegends
+            ? Rows([ProportionType.Auto, ProportionType.Fill], _filter.Root, _legends)
+            : Rows([ProportionType.Auto, ProportionType.Fill],
+                Stack(
+                    Columns(halves, SeedField(), Bottom(_generate)),
+                    Columns(halves, _size.Root, _climate.Root),
+                    Columns(halves, _view.Root, _names.Root),
+                    _language.Root),
+                _info);
+        page.AsPanel();
+        return Rows([ProportionType.Part, ProportionType.Auto, ProportionType.Part], _map, tabs, page);
+    }
+
+    private VerticalStackPanel SeedField() => Stack(3, _seedCaption, _seed);
+
+    private static Button Bottom(Button button)
+    {
+        button.VerticalAlignment = VerticalAlignment.Bottom;
+        return button;
+    }
+
+    private VerticalStackPanel Stack(params Widget[] widgets) => Stack(8, widgets);
+
+    private VerticalStackPanel Stack(int spacing, params Widget[] widgets) => Fill(new VerticalStackPanel { Spacing = spacing }, widgets);
+
+    private Grid Rows(ProportionType[] heights, params Widget[] widgets)
+    {
+        var grid = new Grid { RowSpacing = widgets.Contains(_map) ? 0 : 10 };
+        for (int i = 0; i < widgets.Length; i++)
         {
-            top.Widgets.Add(widget);
+            grid.RowsProportions.Add(new Proportion(heights[i]));
+            Grid.SetRow(widgets[i], i);
+            Grid.SetColumn(widgets[i], 0);
         }
-        var left = new Grid { RowSpacing = 12, Width = 310 }.AsPanel();
-        left.RowsProportions.Add(new Proportion(ProportionType.Auto));
-        left.RowsProportions.Add(new Proportion(ProportionType.Fill));
-        left.Widgets.Add(top);
-        left.Widgets.Add(_info);
-        Grid.SetRow(_info, 1);
+        return Fill(grid, widgets);
+    }
 
-        var right = new Grid { RowSpacing = 10, Width = 400 }.AsPanel();
-        right.RowsProportions.Add(new Proportion(ProportionType.Auto));
-        right.RowsProportions.Add(new Proportion(ProportionType.Fill));
-        right.Widgets.Add(_filter.Root);
-        right.Widgets.Add(_legends);
-        Grid.SetRow(_legends, 1);
+    private Grid Columns(ProportionType[] widths, params Widget[] widgets)
+    {
+        var grid = new Grid { ColumnSpacing = widgets.Contains(_map) ? 0 : 8 };
+        for (int i = 0; i < widgets.Length; i++)
+        {
+            grid.ColumnsProportions.Add(new Proportion(widths[i]));
+            Grid.SetRow(widgets[i], 0);
+            Grid.SetColumn(widgets[i], i);
+        }
+        if (widgets.Contains(_map))
+        {
+            grid.DefaultRowProportion = new Proportion(ProportionType.Fill);
+        }
+        return Fill(grid, widgets);
+    }
 
-        var root = new Grid();
-        root.ColumnsProportions.Add(new Proportion(ProportionType.Auto));
-        root.ColumnsProportions.Add(new Proportion(ProportionType.Fill));
-        root.ColumnsProportions.Add(new Proportion(ProportionType.Auto));
-        root.DefaultRowProportion = new Proportion(ProportionType.Fill);
-        root.Widgets.Add(left);
-        root.Widgets.Add(_map);
-        root.Widgets.Add(right);
-        Grid.SetColumn(_map, 1);
-        Grid.SetColumn(right, 2);
-        return root;
+    /// <summary>Puts widgets in a box, and remembers it, as a widget must leave its old box before it enters a new one.</summary>
+    private T Fill<T>(T box, Widget[] widgets)
+        where T : Container
+    {
+        foreach (Widget widget in widgets)
+        {
+            box.Widgets.Add(widget);
+        }
+        _boxes.Add(box);
+        return box;
+    }
+
+    private void Open(bool legends)
+    {
+        _isOnLegends = legends;
+        Arrange(_isUpright);
+    }
+
+    /// <summary>A finger on the seed opens the keyboard of the phone, which a text box of ours does not.</summary>
+    private async void AskSeed()
+    {
+        if (TouchPanel.GetState().Count == 0 || KeyboardInput.IsVisible)
+        {
+            return;
+        }
+        string? seed = await KeyboardInput.Show(_game.Phrases["ui.seed"], "", _seed.Text ?? "");
+        if (seed is not null)
+        {
+            _seed.Text = seed.Trim();
+        }
     }
 
     private void Generate()
@@ -195,6 +289,10 @@ public sealed class WorldScreen : Screen
         {
             _site = site.Number("site_id");
             ShowLegends();
+            if (_isUpright && !_isOnLegends)
+            {
+                Open(legends: true);
+            }
         }
     }
 

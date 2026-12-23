@@ -38,6 +38,9 @@ msgstr "失败：同一个种子生成了不同的结果。"
 msgid "ui.sqlite_missing"
 msgstr "警告：SQLite插件未加载，数据已保存为JSON。"
 
+msgid "ui.world"
+msgstr "世界"
+
 msgid "ui.legends"
 msgstr "传说"
 

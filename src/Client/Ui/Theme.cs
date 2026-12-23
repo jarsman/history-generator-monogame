@@ -57,6 +57,13 @@ public static class Theme
         return button;
     }
 
+    /// <summary>Shows whether the page of this tab is the open one.</summary>
+    public static void MarkTab(Button tab, Label text, bool isOpen)
+    {
+        tab.Background = new SolidBrush(isOpen ? FieldLit : Panel);
+        text.TextColor = isOpen ? Gold : Faded;
+    }
+
     public static TextBox TextBox(string text)
     {
         var box = new TextBox { Font = Font(17), TextColor = Paper, Text = text, Padding = new Thickness(8, 6) };

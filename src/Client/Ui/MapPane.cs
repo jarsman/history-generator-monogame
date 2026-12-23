@@ -3,12 +3,16 @@ using FontStashSharp;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Input.Touch;
 using Myra.Graphics2D;
 using Myra.Graphics2D.UI;
 
 namespace Client.Ui;
 
-/// <summary>The map of a world. Drag to move it, use the wheel or the keys + and - to zoom, and click or tap a cell to pick it.</summary>
+/// <summary>
+/// The map of a world. Drag to move it, use the wheel, two fingers or the keys + and - to zoom,
+/// and click or tap a cell to pick it.
+/// </summary>
 public sealed class MapPane : Widget
 {
     /// <summary>How far the pointer may slip, in pixels, for a press to count as a click.</summary>
@@ -29,6 +33,7 @@ public sealed class MapPane : Widget
     private Point? _pressedAt;
     private Point _lastTouch;
     private bool _isDragging;
+    private (Vector2 Middle, float Distance)? _pinch;
 
     public MapPane(GraphicsDevice device)
     {
@@ -93,6 +98,27 @@ public sealed class MapPane : Widget
         }
     }
 
+    /// <summary>Moves and zooms by two fingers. One finger works as the mouse does.</summary>
+    public void UpdateFingers(TouchCollection touches)
+    {
+        Vector2[] fingers = [.. touches
+            .Where(t => t.State is TouchLocationState.Pressed or TouchLocationState.Moved)
+            .Select(t => ToLocal(t.Position) - Inset.ToVector2())];
+        if (fingers.Length != 2 || (_pinch is null && !fingers.All(Camera.IsInView)))
+        {
+            _pinch = null;
+            return;
+        }
+        (Vector2 Middle, float Distance) now = ((fingers[0] + fingers[1]) / 2f, Math.Max(1f, Vector2.Distance(fingers[0], fingers[1])));
+        if (_pinch is { } last)
+        {
+            Camera.Drag(now.Middle - last.Middle);
+            Camera.ZoomAt(now.Middle, now.Distance / last.Distance);
+        }
+        _pinch = now;
+        _pressedAt = null; // the first finger no longer drags or picks
+    }
+
     public override void InternalRender(RenderContext context)
     {
         if (_map is null || _texture is null)
@@ -134,11 +160,7 @@ public sealed class MapPane : Widget
     public override void OnMouseMoved()
     {
         base.OnMouseMoved();
-        if (LocalMousePosition is { } mouse && CellAt(mouse) is { } cell && cell != PointedCell)
-        {
-            PointedCell = cell;
-            CellPointed?.Invoke(cell);
-        }
+        PointAt(LocalMousePosition);
     }
 
     public override void OnTouchDown()
@@ -149,6 +171,7 @@ public sealed class MapPane : Widget
         {
             _pressedAt = _lastTouch = touch;
             _isDragging = false;
+            PointAt(touch); // a finger comes down without having moved there
         }
     }
 
@@ -179,6 +202,15 @@ public sealed class MapPane : Widget
 
     /// <summary>From the corner of the widget to that of the map in it.</summary>
     private Point Inset => ActualBounds.Location;
+
+    private void PointAt(Point? place)
+    {
+        if (place is { } spot && CellAt(spot) is { } cell && cell != PointedCell)
+        {
+            PointedCell = cell;
+            CellPointed?.Invoke(cell);
+        }
+    }
 
     private Point? CellAt(Point place)
     {

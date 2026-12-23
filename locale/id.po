@@ -38,6 +38,9 @@ msgstr "GAGAL: seed yang sama menghasilkan output yang berbeda."
 msgid "ui.sqlite_missing"
 msgstr "Peringatan: addon SQLite tidak termuat, jadi data disimpan sebagai JSON."
 
+msgid "ui.world"
+msgstr "Dunia"
+
 msgid "ui.legends"
 msgstr "Legenda"
 

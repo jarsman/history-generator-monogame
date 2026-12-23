@@ -38,6 +38,9 @@ msgstr "FAIL: the same seed gave different output."
 msgid "ui.sqlite_missing"
 msgstr "Warning: the SQLite addon did not load, so rows were saved as JSON."
 
+msgid "ui.world"
+msgstr "World"
+
 msgid "ui.legends"
 msgstr "Legends"
 
