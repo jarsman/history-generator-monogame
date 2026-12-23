@@ -165,10 +165,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
             {
                 if (standing < 0 && realm.Dice.ChancePermille(150))
                 {
-                    realm.SwornAllies.Remove(other);
-                    other.SwornAllies.Remove(realm);
-                    Tell("event.alliance_broken", 55, [("party_a", realm), ("party_b", other)], cell: realm.Capital.Cell);
-                    Story.ShiftStanding(realm, other, -20);
+                    BreakAlliance(realm, other);
                 }
                 continue;
             }
@@ -179,12 +176,25 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
             int chance = ShareAnEnemy(realm, other) ? 40 : realm.Faith == other.Faith ? 12 : 4;
             if (realm.Dice.ChancePermille(chance))
             {
-                realm.SwornAllies.Add(other);
-                other.SwornAllies.Add(realm);
-                Tell("event.alliance_sworn", 55, [("party_a", realm), ("party_b", other)], cell: realm.Capital.Cell);
-                Story.ShiftStanding(realm, other, 10);
+                SwearAlliance(realm, other);
             }
         }
+    }
+
+    public void SwearAlliance(Realm realm, Realm other, HistoryEvent? why = null)
+    {
+        realm.SwornAllies.Add(other);
+        other.SwornAllies.Add(realm);
+        Tell("event.alliance_sworn", 55, [("party_a", realm), ("party_b", other)], causes: [why], cell: realm.Capital.Cell);
+        Story.ShiftStanding(realm, other, 10);
+    }
+
+    public void BreakAlliance(Realm realm, Realm other, HistoryEvent? why = null)
+    {
+        realm.SwornAllies.Remove(other);
+        other.SwornAllies.Remove(realm);
+        Tell("event.alliance_broken", 55, [("party_a", realm), ("party_b", other)], causes: [why], cell: realm.Capital.Cell);
+        Story.ShiftStanding(realm, other, -20);
     }
 
     private bool ShareAnEnemy(Realm a, Realm b) =>
@@ -299,11 +309,12 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
 
     // Wars.
 
-    private void Declare(Realm attacker, Realm defender, string cause, Site? prize)
+    /// <param name="why">What drove them to it, if not only their own will.</param>
+    public void Declare(Realm attacker, Realm defender, string cause, Site? prize, HistoryEvent? why = null)
     {
         EventCollection collection = State.AddCollection("collection.war", attacker.Dice, attacker, Year, Year);
         HistoryEvent declaration = Tell("event.war_declared", 70, [("attacker", attacker), ("defender", defender)],
-            [("cause_key", cause)], cell: defender.Capital.Cell, collection: collection);
+            [("cause_key", cause)], [why], cell: defender.Capital.Cell, collection: collection);
         var war = new OpenWar(new Side(attacker), new Side(defender), collection, Story.Tick, declaration, prize);
         Begin(war);
         Story.SetStanding(attacker, defender, Math.Min(-60, Story.StandingOf(attacker, defender)));

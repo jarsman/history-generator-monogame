@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/HistoryGen.Core/HistoryGen.Core.csproj" />
     <Project Path="src/HistoryGen.Package/HistoryGen.Package.csproj" />
+    <Project Path="src/Game.Fate/Game.Fate.csproj" />
     <Project Path="src/Client/Client.csproj" />
     <Project Path="src/App.Cli/App.Cli.csproj" />
     <Project Path="src/App.Desktop/App.Desktop.csproj" />

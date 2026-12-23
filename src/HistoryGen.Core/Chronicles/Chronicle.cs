@@ -53,7 +53,9 @@ public sealed class Chronicle
         Ascension = new Ascension(this);
         Disasters = new Disasters(this);
         Wild = new Wild(this);
+        Fate = new HandOfFate(this);
         SetUp();
+        Fate.CountThePeople();
     }
 
     public HistoryState State { get; }
@@ -65,6 +67,9 @@ public sealed class Chronicle
     public int Year { get; private set; }
 
     public int Month { get; private set; }
+
+    /// <summary>What a player can change. Until it is used, the history is that of the generator.</summary>
+    public HandOfFate Fate { get; }
 
     internal ChronicleRecords Records { get; }
 
@@ -152,6 +157,7 @@ public sealed class Chronicle
         {
             EndYear();
         }
+        Fate.EndMonth();
     }
 
     /// <summary>Closes the books: what is still open becomes story seeds, and the last markets are written down.</summary>
@@ -215,9 +221,9 @@ public sealed class Chronicle
 
     // Realms.
 
-    /// <summary>The percent bonus a realm has from what it knows and from its gods.</summary>
+    /// <summary>The percent bonus a realm has from what it knows, from its gods and from fate.</summary>
     internal static int BonusOf(Realm realm, string effect) =>
-        realm.TechEffects.GetValueOrDefault(effect) + Religion.BonusOf(realm, effect);
+        realm.TechEffects.GetValueOrDefault(effect) + Religion.BonusOf(realm, effect) + (effect == "war" ? realm.HostBlessing : 0);
 
     /// <summary>Null unless both are realms that lived when the chronicle began.</summary>
     internal Relation? RelationOf(Realm? a, Realm? b) =>

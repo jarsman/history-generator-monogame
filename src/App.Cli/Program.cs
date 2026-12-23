@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
+using Game.Fate;
 using HistoryGen.Core.Chronicles;
 using HistoryGen.Core.Definitions;
 using HistoryGen.Core.History;
@@ -23,6 +24,9 @@ const string Usage = """
         Makes the land and its past, and prints a summary and the hash of every table.
     historygen chronicle <seed> [size]
         Makes the land and its past, plays 50 years of history, and prints the same.
+    historygen fate [worlds] [crossroads per visit]
+        Plays the idle game in many worlds with simulated players, and prints how often each
+        ending comes true. 100 worlds, and an answer to every crossroads at once, unless given.
 
     The seed is a number or any text. The size is 129 (Small), 257 (Medium) or 513 (Large)
     or anything from 65 to 1025, and 129 unless given.
@@ -42,6 +46,8 @@ switch (args)
         return Terrain(seed, size);
     case ["backstory" or "chronicle", string seed, .. string[] rest] when ReadSize(rest) is { } size:
         return Past(seed, size, withChronicle: args[0] == "chronicle");
+    case ["fate", .. string[] rest] when ReadCounts(rest) is var (worlds, visitEvery):
+        return PlayFate(worlds, visitEvery);
     default:
         Console.Error.WriteLine(Usage);
         return 2;
@@ -154,5 +160,47 @@ static int Past(string seed, int size, bool withChronicle)
         Console.WriteLine($"  {name,-18} {rows.Count,6} rows  {ContentHash.OfTable(rows)}");
     }
     Console.WriteLine($"Content hash {ContentHash.Compute(map.ToCells(), tables)}");
+    return 0;
+}
+
+static (int Worlds, int VisitEvery)? ReadCounts(string[] rest)
+{
+    int worlds = 100;
+    int visitEvery = 1;
+    bool isRead = rest.Length <= 2
+        && (rest.Length < 1 || int.TryParse(rest[0], CultureInfo.InvariantCulture, out worlds))
+        && (rest.Length < 2 || int.TryParse(rest[1], CultureInfo.InvariantCulture, out visitEvery));
+    return isRead && worlds is >= 1 and <= 10_000 && visitEvery is >= 1 and <= FateGame.MostWaiting ? (worlds, visitEvery) : null;
+}
+
+static int PlayFate(int worlds, int visitEvery)
+{
+    Dictionary<string, string> files = ReadDefinitions();
+    WorldDefinitions land = WorldDefinitions.Parse(files);
+    HistoryDefinitions history = HistoryDefinitions.Parse(files);
+    (string Name, PlayStyle Style, Destiny Aim)[] players =
+    [
+        ("Only watches", PlayStyle.Watch, Destiny.OneCrown),
+        ("Any card", PlayStyle.Random, Destiny.OneCrown),
+        .. Enum.GetValues<Destiny>().Select(d => ($"Aims for {d}", PlayStyle.Aim, d)),
+    ];
+    var clock = Stopwatch.StartNew();
+    Console.WriteLine($"{worlds} worlds, in percent; in brackets the median year");
+    Console.WriteLine($"{"",-24}{string.Join("", Enum.GetNames<Destiny>().Append("Unwritten").Select(n => $"{n,16}"))}");
+    foreach ((string name, PlayStyle style, Destiny aim) in players)
+    {
+        Ending[] endings = [.. Enumerable.Range(1, worlds).AsParallel().Select(seed =>
+        {
+            HistoryState past = Backstory.Write(WorldGenerator.Generate(new WorldSettings(seed), land), history);
+            return SimulatedPlayer.Play(new FateGame(past, aim), style, visitEvery);
+        })];
+        IEnumerable<string> shares = Enum.GetValues<Destiny>().Cast<Destiny?>().Append(null).Select(d =>
+        {
+            int[] years = [.. endings.Where(e => e.Destiny == d).Select(e => e.Year).Order()];
+            return years.Length == 0 ? "0" : $"{years.Length * 100 / worlds} ({years[years.Length / 2]})";
+        });
+        Console.WriteLine($"{name,-24}{string.Join("", shares.Select(s => $"{s,16}"))}");
+    }
+    Console.WriteLine($"{clock.ElapsedMilliseconds} ms");
     return 0;
 }
