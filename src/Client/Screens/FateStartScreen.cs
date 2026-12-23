@@ -27,20 +27,30 @@ public sealed class FateStartScreen : Screen
     private readonly Label _seedCaption = Theme.Caption();
     private readonly TextBox _seed = Theme.TextBox($"{Random.Shared.Next(1, 100_000)}");
     private readonly Picker _language;
+    private readonly Button _continue;
+    private readonly Label _continueText;
     private readonly Button _begin;
     private readonly Label _beginText;
     private readonly Button _viewer;
     private readonly Label _viewerText;
+    private readonly FateSave? _save;
+    private readonly bool _isSaveTooOld;
     private Destiny _aim;
+    private bool _isContinuing;
+    private bool _isGivingUp;
     private Task<FateStory>? _making;
     private int? _framesToWait;
-    private string? _problem;
+    private bool _hasFailed;
 
     public FateStartScreen(GameClient game)
     {
         _game = game;
         _aims = [.. Aims.Select(aim => new ChoiceCard(() => PickAim(aim)))];
         _language = new Picker(() => _game.Language = Phrasebook.Languages[_language!.Index]).AsTall();
+        _save = game.Saves.Read(FateStory.SaveName) is { } text ? FateSave.Parse(text) : null;
+        _isSaveTooOld = _save is not null && _save.Rules != FateStory.Rules;
+        _continue = Theme.TallButton(Continue, out _continueText);
+        _continue.Visible = CanContinue;
         _begin = Theme.TallButton(Begin, out _beginText);
         _viewer = Theme.TallButton(() => _game.Show(new WorldScreen(_game, _game.Definitions)), out _viewerText);
         _seed.Height = Theme.FingerSize;
@@ -56,7 +66,7 @@ public sealed class FateStartScreen : Screen
 
         var layout = new Layout();
         VerticalStackPanel page = layout.Stack(10,
-            [_title, .. _aims, layout.Even(8, layout.Stack(3, _seedCaption, _seed), _language.Root), _begin, _viewer]);
+            [_title, _continue, .. _aims, layout.Even(8, layout.Stack(3, _seedCaption, _seed), _language.Root), _begin, _viewer]);
         page.Padding = new Thickness(12);
         page.MaxWidth = Width;
         page.HorizontalAlignment = HorizontalAlignment.Center;
@@ -67,13 +77,16 @@ public sealed class FateStartScreen : Screen
 
     public override Widget Root => _root;
 
+    private bool CanContinue => _save is not null && !_isSaveTooOld;
+
     private bool IsBusy => _framesToWait is not null || _making is not null;
 
     public override void Translate(Phrasebook phrases)
     {
         _title.Write(
             new TextPart(phrases["fate.title"], 26, Theme.Gold),
-            new TextPart(_problem ?? phrases["fate.intro"], 16, Theme.Paper));
+            new TextPart(
+                phrases[_hasFailed ? "fate.failed" : _isSaveTooOld ? "fate.save_too_old" : "fate.intro"], 16, Theme.Paper));
         for (int i = 0; i < Aims.Length; i++)
         {
             _aims[i].Write(
@@ -82,8 +95,14 @@ public sealed class FateStartScreen : Screen
         }
         _seedCaption.Write(phrases["ui.seed"]);
         _language.Fill(phrases["ui.language"], Picker.LanguageNames, Phrasebook.Languages.ToList().IndexOf(_game.Language));
-        _beginText.Write(phrases[IsBusy ? "ui.working" : "fate.begin"]);
-        Theme.MarkMain(_begin, _beginText);
+        if (_save is not null)
+        {
+            _continueText.Write(IsBusy && _isContinuing ? phrases["ui.working"] : phrases.Fill(
+                _save.HasEnded ? "fate.see_ending" : "fate.continue",
+                ("destiny", FateTexts.NameOf(_save.Aim, phrases)), ("year", 1 + (_save.HasEnded ? _save.Months - 1 : _save.Months) / 12)));
+        }
+        _beginText.Write(phrases[IsBusy && !_isContinuing ? "ui.working" : _isGivingUp ? "fate.give_up" : "fate.begin"]);
+        Theme.MarkMain(CanContinue ? _continue : _begin, CanContinue ? _continueText : _beginText);
         _viewerText.Write(phrases["fate.viewer"]);
     }
 
@@ -96,17 +115,19 @@ public sealed class FateStartScreen : Screen
         else if (_framesToWait == 0)
         {
             _framesToWait = null;
-            _making = FateStory.BeginAsync(SeedStreams.SeedFromText(_seed.Text ?? ""), _aim, _game.Definitions);
+            _making = _isContinuing
+                ? FateStory.ContinueAsync(_save!, _game.Definitions)
+                : FateStory.BeginAsync(SeedStreams.SeedFromText(_seed.Text ?? ""), _aim, _game.Definitions);
         }
         else if (_making is { IsCompleted: true } done)
         {
             _making = null;
             if (done.IsCompletedSuccessfully)
             {
-                _game.Show(new FateScreen(_game, done.Result));
+                _game.Show(new FateScreen(_game, done.Result, _isContinuing ? _save : null));
                 return;
             }
-            _problem = done.Exception!.GetBaseException().Message;
+            _hasFailed = true;
             Enable(true);
         }
     }
@@ -124,11 +145,26 @@ public sealed class FateStartScreen : Screen
         }
     }
 
+    private void Continue() => Start(isContinuing: true);
+
+    /// <summary>There is one save, so a world that still runs is only given up at the second press.</summary>
     private void Begin()
+    {
+        if (CanContinue && !_save!.HasEnded && !_isGivingUp)
+        {
+            _isGivingUp = true;
+            Translate(_game.Phrases);
+            return;
+        }
+        Start(isContinuing: false);
+    }
+
+    private void Start(bool isContinuing)
     {
         if (!IsBusy)
         {
-            _problem = null;
+            _isContinuing = isContinuing;
+            _isGivingUp = _hasFailed = false;
             _framesToWait = FramesToShowWait;
             Enable(false);
         }
@@ -136,7 +172,7 @@ public sealed class FateStartScreen : Screen
 
     private void Enable(bool isEnabled)
     {
-        _begin.Enabled = _viewer.Enabled = _seed.Enabled = isEnabled;
+        _continue.Enabled = _begin.Enabled = _viewer.Enabled = _seed.Enabled = isEnabled;
         Translate(_game.Phrases);
     }
 

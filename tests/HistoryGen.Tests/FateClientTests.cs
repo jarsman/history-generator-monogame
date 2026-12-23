@@ -1,3 +1,4 @@
+using Client;
 using Client.Maps;
 using Client.Screens;
 using Client.Ui;
@@ -125,6 +126,68 @@ public class FateClientTests
             Assert.All(texts, t => Assert.DoesNotMatch(Untold, t.Text));
             Assert.Contains($"{story.Game.Ending!.Year}", FateTexts.Status(story.Game, false, phrases).Year);
         }
+    }
+
+    /// <summary>Closed in the middle of a run and opened again: the same world, with the time away still to come.</summary>
+    [Fact]
+    public async Task A_saved_world_goes_on_where_it_was()
+    {
+        FateStory story = await Begin(3, Destiny.MortalHeaven);
+        var clock = new WorldClock(story.Game, 0, 100);
+        clock.CatchUp(6 * 12 * 100);
+        story.Game.Choose(1);
+        clock.CatchUp(12 * 12 * 100 + 50);
+        string text = FateSave.Of(story.Game, clock, isPaused: true, FateStory.Rules).ToText();
+
+        FateSave save = FateSave.Parse(text)!;
+        Assert.Equal((FateStory.Rules, 100, true, false), (save.Rules, save.TimePerMonth, save.IsPaused, save.HasEnded));
+        FateStory again = await FateStory.ContinueAsync(save, Reference.ReadDefinitions());
+        Assert.Equal((story.Game.Months, story.Game.Waiting, story.Game.Aim), (again.Game.Months, again.Game.Waiting, again.Game.Aim));
+        story.Refresh();
+        Assert.Equal(story.News.Count, again.News.Count);
+
+        var clockAgain = new WorldClock(again.Game, save.PlayedUntil, save.TimePerMonth);
+        const int Later = 17 * 12 * 100;
+        Assert.Equal(60, clockAgain.MonthsBehind(Later));
+        while (clockAgain.MonthsBehind(Later) > 0)
+        {
+            Assert.Equal(1, clockAgain.CatchUp(Later, most: 1));
+        }
+        clock.CatchUp(Later);
+        Assert.Equal(clock.PlayedUntil, clockAgain.PlayedUntil);
+        Assert.Equal(story.Game.World.State.Territory, again.Game.World.State.Territory);
+        Assert.Equal(story.Game.World.State.Events.Count, again.Game.World.State.Events.Count);
+
+        again.Refresh();
+        foreach (Phrasebook phrases in Languages)
+        {
+            var book = new LegendBook(again.Facts, again.History, phrases);
+            IReadOnlyList<TextBlock> away = FateTexts.Away(again, book, save.Months);
+            Assert.InRange(away.Count, 2, 6);
+            Assert.All(away, t => Assert.DoesNotMatch(Untold, t.Text));
+        }
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("{}")]
+    [InlineData("[1]")]
+    [InlineData("{\"rules\":\"x\",\"seed\":\"1\",\"aim\":9,\"months\":1")]
+    public void A_damaged_save_is_no_save(string text) => Assert.Null(FateSave.Parse(text));
+
+    [Fact]
+    public void Saves_are_kept_in_a_folder()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        var saves = new FolderSaves(folder);
+        Assert.Null(saves.Read("world"));
+        Assert.True(saves.Write("world", "one"));
+        Assert.True(saves.Write("world", "two"));
+        Assert.Equal("two", new FolderSaves(folder).Read("world"));
+        Directory.Delete(folder, recursive: true);
+        File.WriteAllText(folder, "a file where the folder should be");
+        Assert.False(saves.Write("world", "three"));
+        File.Delete(folder);
     }
 
     private static Task<FateStory> Begin(long seed, Destiny aim = Destiny.OneCrown) =>

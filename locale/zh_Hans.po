@@ -2549,9 +2549,6 @@ msgstr "世界自决：开"
 msgid "fate.leave"
 msgstr "新的世界"
 
-msgid "fate.leave_sure"
-msgstr "放弃这个世界？"
-
 msgid "nudge.war"
 msgstr "煽动战争"
 
@@ -2641,3 +2638,36 @@ msgstr "{civ}的人口增加一成二。"
 
 msgid "nudge.rain.price"
 msgstr "代价：这也养活了它的军队。"
+
+msgid "fate.continue"
+msgstr "继续：{destiny}，第{year}年"
+
+msgid "fate.see_ending"
+msgstr "查看第{year}年的结局"
+
+msgid "fate.give_up"
+msgstr "放弃已保存的世界？"
+
+msgid "fate.save_too_old"
+msgstr "你保存的世界使用旧规则，无法继续。在新的世界里，你希望迎来哪种结局？"
+
+msgid "fate.failed"
+msgstr "无法创建这个世界。请重试，或换一个种子开始。"
+
+msgid "fate.not_saved"
+msgstr "此设备不允许游戏存档。关闭游戏后，这个世界就会消失。"
+
+msgid "fate.menu"
+msgstr "菜单"
+
+msgid "fate.skip"
+msgstr "跳过"
+
+msgid "fate.away"
+msgstr "离开期间"
+
+msgid "fate.away_replay"
+msgstr "你离开时，世界仍在前进。这些是你错过的岁月。"
+
+msgid "fate.away_heading"
+msgstr "你离开期间：第{from}年至第{to}年"

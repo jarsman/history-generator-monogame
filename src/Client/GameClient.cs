@@ -18,6 +18,8 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
     /// <summary>The same for a window that is taller than wide, as on a phone.</summary>
     private static readonly Point UprightDesign = new(360, 760);
 
+    private const string LanguageSave = "language";
+
     private readonly GameFiles _files;
     private readonly GraphicsDeviceManager _graphics;
     private readonly Dictionary<string, Phrasebook> _phrases;
@@ -27,9 +29,10 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
     private Point? _finger;
     private Point _mouse;
 
-    public GameClient(GameFiles files)
+    public GameClient(GameFiles files, ISaves saves)
     {
         _files = files;
+        Saves = saves;
         _phrases = Phrasebook.Languages.ToDictionary(l => l, files.ReadPhrases);
         _graphics = new GraphicsDeviceManager(this)
         {
@@ -39,7 +42,7 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
         };
         Window.AllowUserResizing = true;
         IsMouseVisible = true;
-        Language = Phrasebook.Languages[0];
+        Language = saves.Read(LanguageSave) is { } last && Phrasebook.Languages.Contains(last) ? last : Phrasebook.Languages[0];
     }
 
     /// <summary>One of Phrasebook.Languages. Every text on the screen follows it.</summary>
@@ -51,12 +54,18 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
             field = value;
             Window.Title = Phrases["ui.title"];
             _screen?.Translate(Phrases);
+            if (_screen is not null)
+            {
+                Saves.Write(LanguageSave, value); // the player picked it
+            }
         }
     }
 
     public Phrasebook Phrases => _phrases[Language];
 
     public Screen? Screen => _screen;
+
+    public ISaves Saves { get; }
 
     /// <summary>The definition files by name. Ready when the first screen is made.</summary>
     public IReadOnlyDictionary<string, string> Definitions { get; private set; } = new Dictionary<string, string>();
