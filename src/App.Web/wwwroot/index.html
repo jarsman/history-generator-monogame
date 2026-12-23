@@ -36,22 +36,31 @@ dialog div { display: flex; justify-content: flex-end; gap: 8px; }
 </main>
 <script type="module">
 const get = (id) => document.getElementById(id);
+let isRunning = false;
 const fail = (text) => {
     get("message").textContent = text;
     get("reload").hidden = get("status").hidden = false;
 };
 get("reload").addEventListener("click", () => location.reload());
-// tools/make_web_page.py renames these folders for hosts that do not take a leading underscore.
-const [HOST, RUNTIME] = ["./_monogame/", "./_framework/"];
+// A file that does not load would otherwise leave the page at "Loading" for ever.
+addEventListener("unhandledrejection", ({ reason }) => { if (!isRunning) fail(String(reason?.message ?? reason)); });
+// tools/make_web_page.py renames these folders for hosts that do not take a leading underscore, and fills in BUILD.
+const [HOST, RUNTIME, BUILD] = ["./_monogame/", "./_framework/", ""];
 try {
+    // After an update the browser may still hold old files, and old and new do not run together.
+    // So the address of each file changes with what is in it.
+    const runtime = new URL(`${RUNTIME}dotnet.js?v=${BUILD}`, document.baseURI).href;
+    const { dotnet } = await import(runtime);
+    dotnet.withResourceLoader((type, name, address, integrity) =>
+        integrity ? `${address}?v=${encodeURIComponent(integrity)}` : address);
     const { start } = await import(HOST + "monogame-web-host.js");
     start({
         root: get("host"),
         canvas: get("canvas"),
-        runtimeScriptUri: RUNTIME + "dotnet.js",
+        runtimeScriptUri: runtime,
         startupContentManifestUri: HOST + "content-manifest.txt",
         keyboardDialog: get("keyboard"),
-        onFirstFrame: () => { get("status").hidden = true; },
+        onFirstFrame: () => { isRunning = get("status").hidden = true; },
         onError: ({ stage, code, message }) => fail(`${stage}: ${code} - ${message}`),
     });
 } catch (error) {
