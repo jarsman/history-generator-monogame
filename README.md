@@ -25,6 +25,12 @@ a year, which is for testing; the settings have the real one of 30 minutes. "Wor
 a world from a seed to look at, with the history of its realms and towns. Drag to move the map, use the wheel to zoom, and click a town to read about it.
 The others are the command line tool.
 
+It also runs in a web browser, on a phone too:
+
+    dotnet workload install wasm-tools
+    python3 tools/make_web_page.py web
+    python3 -m http.server --directory web
+
 `generate` makes a whole world and writes it to a folder. `legends` tells its history as
 Markdown; add `zh_Hans` or `id` for Chinese or Indonesian. `verify` checks a world against
 its content hash. `terrain`, `backstory` and `chronicle` print the hashes of each layer and
@@ -52,9 +58,11 @@ table of a seed, to find where two versions differ.
 | `Game.Delve` | Roguelike rules, without drawing |
 | `Game.Base` | Base-building rules, without drawing |
 | `Client` | Screens, input, rendering and UI. The only project that uses MonoGame |
-| `App.Desktop`, `App.Android`, `App.Cli` | The programs people run |
+| `App.Desktop`, `App.Web`, `App.Android`, `App.Cli` | The programs people run |
 
 Built on .NET 10. The client uses MonoGame 3.8.6 to draw, and Myra for buttons and lists.
+The browser needs the preview of MonoGame 3.8.7. `App.Web` is not in the solution, so the
+rest builds without the WebAssembly tools.
 
 | Folder | Contents |
 |---|---|

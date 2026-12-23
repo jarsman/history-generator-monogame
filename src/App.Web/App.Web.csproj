@@ -14,6 +14,8 @@
     <PackageReference Include="MonoGame.Runtime.Browser.WebGL2" />
     <TrimmerRootAssembly Include="Myra" />
     <ProjectReference Include="../Client/Client.csproj" />
+    <!-- The alias hides its namespace, "Game", from the code of MonoGame, which means its own class by that name. -->
+    <ProjectReference Include="../Game.Fate/Game.Fate.csproj" Aliases="fate" />
   </ItemGroup>
   <ItemGroup>
     <!-- Program.cs writes these to the file system of the page, which exists only in memory. -->
