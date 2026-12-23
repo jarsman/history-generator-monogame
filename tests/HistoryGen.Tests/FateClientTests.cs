@@ -168,6 +168,31 @@ public class FateClientTests
         }
     }
 
+    [Fact]
+    public async Task A_finished_world_can_be_taken_from_the_shelf()
+    {
+        var saves = new MemorySaves();
+        Assert.Empty(FateShelf.Read(saves));
+        FateStory story = await Begin(2, Destiny.LongSilence);
+        SimulatedPlayer.Play(story.Game, PlayStyle.Aim);
+        FateSave save = FateSave.Of(story.Game, new WorldClock(story.Game, 0), isPaused: false, FateStory.Rules);
+        Assert.True(FateShelf.Add(saves, new FinishedWorld(save, story.Game.Ending!)));
+        Assert.True(FateShelf.Add(saves, new FinishedWorld(save with { Rules = "old" }, new Ending(null, 200))));
+
+        IReadOnlyList<FinishedWorld> shelf = FateShelf.Read(saves);
+        Assert.Equal([new Ending(null, 200), story.Game.Ending!], shelf.Select(w => w.Ending));
+        FateStory again = await FateStory.ContinueAsync(shelf[1].Save, Reference.ReadDefinitions());
+        Assert.Equal(story.Game.Ending, again.Game.Ending);
+        Assert.Equal(story.Game.World.State.Territory, again.Game.World.State.Territory);
+        foreach (Phrasebook phrases in Languages)
+        {
+            Assert.All(shelf.SelectMany(w => FateTexts.OnShelf(w, canOpen: false, phrases)), t => Assert.DoesNotMatch(Untold, t.Text + t.Aside));
+        }
+
+        saves.Write("fate-shelf", "[{\"destiny\":7},3,");
+        Assert.Empty(FateShelf.Read(saves));
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("{}")]
@@ -188,6 +213,19 @@ public class FateClientTests
         File.WriteAllText(folder, "a file where the folder should be");
         Assert.False(saves.Write("world", "three"));
         File.Delete(folder);
+    }
+
+    private sealed class MemorySaves : ISaves
+    {
+        private readonly Dictionary<string, string> _texts = [];
+
+        public string? Read(string name) => _texts.GetValueOrDefault(name);
+
+        public bool Write(string name, string text)
+        {
+            _texts[name] = text;
+            return true;
+        }
     }
 
     private static Task<FateStory> Begin(long seed, Destiny aim = Destiny.OneCrown) =>

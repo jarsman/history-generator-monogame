@@ -31,6 +31,9 @@ public sealed class FateStartScreen : Screen
     private readonly Label _continueText;
     private readonly Button _begin;
     private readonly Label _beginText;
+    private readonly int _finished;
+    private readonly Button _shelf;
+    private readonly Label _shelfText;
     private readonly Button _viewer;
     private readonly Label _viewerText;
     private readonly FateSave? _save;
@@ -53,6 +56,8 @@ public sealed class FateStartScreen : Screen
         _continue.Visible = CanContinue;
         _begin = Theme.TallButton(Begin, out _beginText);
         _viewer = Theme.TallButton(() => _game.Show(new WorldScreen(_game, _game.Definitions)), out _viewerText);
+        _finished = FateShelf.Read(game.Saves).Count;
+        _shelf = Theme.TallButton(() => _game.Show(new FateShelfScreen(_game)), out _shelfText);
         _seed.Height = Theme.FingerSize;
         _seed.Padding = new Thickness(8, 12);
         _seed.TouchDown += (_, _) => AskSeed();
@@ -66,7 +71,7 @@ public sealed class FateStartScreen : Screen
 
         var layout = new Layout();
         VerticalStackPanel page = layout.Stack(10,
-            [_title, _continue, .. _aims, layout.Even(8, layout.Stack(3, _seedCaption, _seed), _language.Root), _begin, _viewer]);
+            [_title, _continue, .. _aims, layout.Even(8, layout.Stack(3, _seedCaption, _seed), _language.Root), _begin, _finished > 0 ? layout.Even(8, _shelf, _viewer) : _viewer]);
         page.Padding = new Thickness(12);
         page.MaxWidth = Width;
         page.HorizontalAlignment = HorizontalAlignment.Center;
@@ -103,6 +108,7 @@ public sealed class FateStartScreen : Screen
         }
         _beginText.Write(phrases[IsBusy && !_isContinuing ? "ui.working" : _isGivingUp ? "fate.give_up" : "fate.begin"]);
         Theme.MarkMain(CanContinue ? _continue : _begin, CanContinue ? _continueText : _beginText);
+        _shelfText.Write(phrases.Fill("fate.shelf_count", ("count", _finished)));
         _viewerText.Write(phrases["fate.viewer"]);
     }
 
@@ -172,7 +178,7 @@ public sealed class FateStartScreen : Screen
 
     private void Enable(bool isEnabled)
     {
-        _continue.Enabled = _begin.Enabled = _viewer.Enabled = _seed.Enabled = isEnabled;
+        _continue.Enabled = _begin.Enabled = _shelf.Enabled = _viewer.Enabled = _seed.Enabled = isEnabled;
         Translate(_game.Phrases);
     }
 

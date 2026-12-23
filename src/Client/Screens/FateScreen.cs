@@ -60,6 +60,7 @@ public sealed class FateScreen : Screen
         Summary,
     }
 
+    private readonly bool _isFromShelf;
     private readonly GameClient _game;
     private readonly FateStory _story;
     private readonly Layout _layout = new();
@@ -102,6 +103,7 @@ public sealed class FateScreen : Screen
     private long _nextStep;
     private long _savedAt;
     private bool _isSaved = true;
+    private bool _isOnShelf;
     private bool _isStale;
     private int? _picked;
     private bool _isLetBePicked;
@@ -112,8 +114,10 @@ public sealed class FateScreen : Screen
     private bool _hasShownEnding;
 
     /// <param name="save">What the story was made from, if it goes on.</param>
-    public FateScreen(GameClient game, FateStory story, FateSave? save = null)
+    /// <param name="isFromShelf">The world has ended before, and is only looked at.</param>
+    public FateScreen(GameClient game, FateStory story, FateSave? save = null, bool isFromShelf = false)
     {
+        _isFromShelf = isFromShelf;
         _game = game;
         _story = story;
         _book = OpenBook();
@@ -316,9 +320,16 @@ public sealed class FateScreen : Screen
         WriteAll();
     }
 
+    /// <summary>A world that ended moves from the save slot to the shelf. If that fails, it stays in its slot.</summary>
     private void Save()
     {
-        _isSaved = _game.Saves.Write(FateStory.SaveName, FateSave.Of(Game, _clock, _isPaused, FateStory.Rules).ToText());
+        if (_isFromShelf || _isOnShelf)
+        {
+            return;
+        }
+        FateSave save = FateSave.Of(Game, _clock, _isPaused, FateStory.Rules);
+        _isOnShelf = Game.Ending is { } ending && FateShelf.Add(_game.Saves, new FinishedWorld(save, ending));
+        _isSaved = _game.Saves.Write(FateStory.SaveName, _isOnShelf ? "" : save.ToText()) || _isOnShelf;
         _savedAt = Ticks;
     }
 
@@ -330,6 +341,10 @@ public sealed class FateScreen : Screen
         if ((isFirst && _choices.Count > 0) || (Game.HasEnded && !_hasShownEnding))
         {
             _hasShownEnding = Game.HasEnded;
+            if (Game.HasEnded)
+            {
+                Save();
+            }
             _page = Page.Crossroads;
         }
         Arrange(_isUpright);
@@ -441,7 +456,7 @@ public sealed class FateScreen : Screen
     private void Leave()
     {
         Save();
-        _game.Show(new FateStartScreen(_game));
+        _game.Show(_isFromShelf ? new FateShelfScreen(_game) : new FateStartScreen(_game));
     }
 
     private void Open(Page page)
@@ -545,7 +560,7 @@ public sealed class FateScreen : Screen
     {
         Phrasebook phrases = _game.Phrases;
         _decideText.Write(phrases[Game.LetsWorldDecide ? "fate.decide_on" : "fate.decide_off"]);
-        _leaveText.Write(phrases[Game.HasEnded ? "fate.leave" : "fate.menu"]);
+        _leaveText.Write(phrases[_isFromShelf ? "ui.back" : Game.HasEnded ? "fate.leave" : "fate.menu"]);
         _goOnText.Write(phrases["fate.resume"]);
     }
 }

@@ -91,8 +91,8 @@ A world must come out the same on every computer, so in `HistoryGen.Core`:
 5. Legends in three languages, and the command line tool (done)
 6. MonoGame client (the window, the map and the texts are done) and the roguelike (postponed)
 7. Base-building game (postponed)
-8. Idle game: the rules and the first playable screens and saving are done; the shelf of
-   finished worlds and more save slots come next. `historygen fate` plays it in many
+8. Idle game: the rules and the first playable screens, saving and the shelf of finished
+   worlds are done; more save slots come next. `historygen fate` plays it in many
    worlds with simulated players and prints how often each ending comes true
 
 ## License
