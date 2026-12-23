@@ -226,8 +226,7 @@ public sealed class FateScreen : Screen
     private void MeetCrossroads()
     {
         bool isFirst = _choices.Count == 0;
-        Unpick();
-        Refresh();
+        Refresh(); // a card that is picked stays so, unless there are other cards now
         if ((isFirst && _choices.Count > 0) || (Game.HasEnded && !_hasShownEnding))
         {
             _hasShownEnding = Game.HasEnded;
@@ -306,6 +305,7 @@ public sealed class FateScreen : Screen
         {
             return;
         }
+        Unpick();
         MeetCrossroads();
     }
 
