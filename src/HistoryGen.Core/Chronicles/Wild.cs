@@ -12,7 +12,7 @@ namespace HistoryGen.Core.Chronicles;
 /// </summary>
 internal sealed class Wild(Chronicle story) : Chapter(story)
 {
-    private const int MaxStrength = 130;
+    public const int MaxStrength = 130;
 
     /// <summary>A band attacks towns once it is this strong.</summary>
     private const int RaidStrength = 40;
@@ -187,7 +187,7 @@ internal sealed class Wild(Chronicle story) : Chapter(story)
         Chronicle.AddWealth(town, -5);
         band.Raids++;
         HistoryEvent raid = Tell("event.band_raid", band.Raids <= 2 ? 40 : 30, [("band", band), ("site", town), ("civ", realm)],
-            [("dead", Math.Max(dead, 1))], [band.FoundedEvent], town);
+            [("dead", Math.Max(dead, 1))], [band.FoundedEvent, band.RousedEvent], town);
         if (band.BandKind.Loot)
         {
             realm.Treasury = Math.Max(0, realm.Treasury - band.Strength * 5);

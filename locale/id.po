@@ -2380,3 +2380,36 @@ msgstr "Murid: {list}."
 
 msgid "event.god_welcomed"
 msgstr "{date}, {civ} mendirikan kuil bagi {god}, warganya sendiri yang kini menjadi dewa {domain}, di samping dewa-dewa {faith}."
+
+msgid "event.fate.war"
+msgstr "{date}, tangan takdir menghasut {civ} melawan {other}, dengan tuntutan atas {site}."
+
+msgid "event.fate.host"
+msgstr "{date}, takdir memberkati bala tentara {civ}. Para tetangganya memandang dengan iri."
+
+msgid "event.fate.peace"
+msgstr "{date}, oleh kehendak takdir {civ} dan {other} mengesampingkan perselisihan mereka."
+
+msgid "event.fate.guide"
+msgstr "{date}, takdir menunjukkan kepada {figure} langkah berikutnya di jalan kenaikan."
+
+msgid "event.fate.call"
+msgstr "{date}, {figure} dari {site} mendengar panggilan yang tak didengar orang lain, lalu berjalan ke alam liar."
+
+msgid "event.fate.altar"
+msgstr "{date}, cahaya di altar {god} meredup, dan doa-doa tak terjawab."
+
+msgid "event.fate.plague"
+msgstr "{date}, angin buruk berembus ke {civ}."
+
+msgid "event.fate.earth"
+msgstr "{date}, takdir meletakkan tangannya di tanah di bawah {site} di {civ}."
+
+msgid "event.fate.wild"
+msgstr "{date}, lolongan menggema di alam liar, dan setiap kawanan menjawabnya. Yang terkuat adalah {band}."
+
+msgid "event.fate.rain"
+msgstr "{date}, hujan lembut turun di {civ}, dan hasil panen memenuhi setiap lumbung."
+
+msgid "cause.envy"
+msgstr "rasa iri pada tentara yang diberkati"

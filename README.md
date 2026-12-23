@@ -34,7 +34,8 @@ table of a seed, to find where two versions differ.
 - Give it a past: races, realms, dynasties, faiths, wars, ruins and relics.
 - Play 50 years of history month by month, and store it in a SQLite database.
 - Tell that history in English, Simplified Chinese and Indonesian.
-- Let games read it: a roguelike set in the world's ruins, and a
+- Let games use it: an idle game in which you are Fate and push a history that runs by
+  itself towards an ending, a roguelike set in the world's ruins, and a
   base-building game whose neighbours keep making history.
 
 ## Structure
@@ -45,6 +46,7 @@ table of a seed, to find where two versions differ.
 |---|---|
 | `HistoryGen.Core` | World, backstory, chronicle and text. Integer maths only, no dependencies |
 | `HistoryGen.Package` | Reads and writes a world: SQLite, compressed grid, manifest, content hash |
+| `Game.Fate` | Idle game rules, without drawing |
 | `Game.Delve` | Roguelike rules, without drawing |
 | `Game.Base` | Base-building rules, without drawing |
 | `Client` | Screens, input, rendering and UI. The only project that uses MonoGame |
@@ -78,6 +80,8 @@ A world must come out the same on every computer, so in `HistoryGen.Core`:
 5. Legends in three languages, and the command line tool (done)
 6. MonoGame client (the window, the map and the texts are done) and the roguelike (postponed)
 7. Base-building game (postponed)
+8. Idle game: the rules are done, the screens come next. `historygen fate` plays it in many
+   worlds with simulated players and prints how often each ending comes true
 
 ## License
 

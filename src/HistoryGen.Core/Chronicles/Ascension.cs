@@ -32,7 +32,7 @@ internal sealed class Ascension : Chapter
         _dice = State.Stream("ascension");
     }
 
-    private IEnumerable<Cultivator> Walking => Records.Cultivators.Where(c => c.State == CultivatorState.Walking);
+    public IEnumerable<Cultivator> Walking => Records.Cultivators.Where(c => c.State == CultivatorState.Walking);
 
     /// <summary>The lifespan of a figure in percent of that of the race.</summary>
     public int LifePercentOf(Figure figure) =>
@@ -53,7 +53,7 @@ internal sealed class Ascension : Chapter
             {
                 RevealHermit();
             }
-            if (Walking.Count() < _rules.MaxWalkers && _dice.ChancePermille(_rules.PathPermille))
+            if (!IsFull && _dice.ChancePermille(_rules.PathPermille))
             {
                 SetOut();
             }
@@ -90,9 +90,11 @@ internal sealed class Ascension : Chapter
         }
     }
 
+    public bool IsFull => Walking.Count() >= _rules.MaxWalkers;
+
     public bool IsAtThreshold(Cultivator cultivator) => cultivator.Stage == _rules.Stages.Length - 1;
 
-    private Stage StageOf(Cultivator cultivator) => _rules.Stages[cultivator.Stage];
+    public Stage StageOf(Cultivator cultivator) => _rules.Stages[cultivator.Stage];
 
     // Setting out.
 
@@ -133,7 +135,7 @@ internal sealed class Ascension : Chapter
         Harden(figure, stage * 8);
     }
 
-    private Cultivator Begin(Figure figure, int stage, Cultivator? master)
+    public Cultivator Begin(Figure figure, int stage, Cultivator? master)
     {
         Pcg32 dice = State.Stream("cultivator", figure.Id);
         (int, int) hermitage = FindHermitage(figure.Home!, dice);
@@ -229,13 +231,14 @@ internal sealed class Ascension : Chapter
         }
     }
 
-    private void BreakThrough(Cultivator cultivator)
+    /// <param name="luck">Added to the odds, in permille.</param>
+    public void BreakThrough(Cultivator cultivator, int luck = 0)
     {
         Figure figure = cultivator.Figure;
         Stage stage = StageOf(cultivator);
         Stage next = _rules.Stages[cultivator.Stage + 1];
         (string, DbValue)[] details = [("stage_key", next.Key)];
-        if (cultivator.Dice.ChancePermille(stage.Odds + cultivator.Talent * 2))
+        if (cultivator.Dice.ChancePermille(stage.Odds + cultivator.Talent * 2 + luck))
         {
             cultivator.Stage++;
             cultivator.Progress = 0;
@@ -264,7 +267,7 @@ internal sealed class Ascension : Chapter
         }
     }
 
-    private static void Harden(Figure figure, int amount)
+    public static void Harden(Figure figure, int amount)
     {
         foreach (string trait in (string[])["skill_war", "skill_lore", "bravery"])
         {
@@ -276,7 +279,7 @@ internal sealed class Ascension : Chapter
     private void TakeDisciple(Cultivator master)
     {
         Site home = master.Figure.Home!;
-        if (Walking.Count() >= _rules.MaxWalkers || Walking.Any(c => c.Master == master) || !IsLive(home.Owner))
+        if (IsFull || Walking.Any(c => c.Master == master) || !IsLive(home.Owner))
         {
             return;
         }
@@ -355,7 +358,7 @@ internal sealed class Ascension : Chapter
 
     // Heaven.
 
-    private IEnumerable<Realm> FollowersOf(Deity god) => State.LivingRealms.Where(r => r.Faith.Gods.Contains(god));
+    public IEnumerable<Realm> FollowersOf(Deity god) => State.LivingRealms.Where(r => r.Faith.Gods.Contains(god));
 
     /// <summary>The strength of a god is the devotion of the realms that pray to it.</summary>
     private int MightOf(Deity god) => _rules.GodStrength + FollowersOf(god).Sum(r => r.Devotion) / 2;

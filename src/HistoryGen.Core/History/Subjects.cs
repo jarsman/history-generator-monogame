@@ -78,6 +78,9 @@ public sealed class Band(int id, BandKind kind, Name name, int x, int y, Site? n
     public int KnownStrength { get; internal set; }
 
     public int Raids { get; internal set; }
+
+    /// <summary>When fate last made it stronger.</summary>
+    internal HistoryEvent? RousedEvent { get; set; }
 }
 
 /// <summary>A living realm, or one that fell.</summary>

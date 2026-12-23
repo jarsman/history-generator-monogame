@@ -140,8 +140,14 @@ internal sealed class Towns(Chronicle story) : Chapter(story)
             roll -= people[first];
             first++;
         }
+        BreakOut(realms[first], null, dice);
+    }
+
+    /// <summary>A new sickness with a name, which will travel on from this realm.</summary>
+    public void BreakOut(Realm realm, HistoryEvent? cause, Pcg32 dice)
+    {
         var plague = new Outbreak(dice.Pick(PlagueAdjectives), dice.Pick(PlagueNouns), Year);
-        plague.Event = SpreadSickness(realms[first], null, dice, plague);
+        plague.Event = SpreadSickness(realm, cause, dice, plague);
         Story.Disasters.Outbreaks.Add(plague);
     }
 

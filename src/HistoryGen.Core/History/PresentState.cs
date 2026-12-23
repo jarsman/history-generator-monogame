@@ -27,6 +27,9 @@ public sealed partial class Realm
     /// <summary>The realms it has a score to settle with, and why (a text key).</summary>
     internal Dictionary<Realm, string> Grudges { get; } = [];
 
+    /// <summary>How many percent stronger fate makes its armies.</summary>
+    internal int HostBlessing { get; set; }
+
     /// <summary>Sites of others that it says are its own.</summary>
     internal List<Site> Claims { get; } = [];
 

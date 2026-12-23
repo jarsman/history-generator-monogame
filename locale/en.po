@@ -2380,3 +2380,36 @@ msgstr "Disciples: {list}."
 
 msgid "event.god_welcomed"
 msgstr "{date}, {civ} raised temples to {god}, one of its own and now the god of {domain}, beside the gods of {faith}."
+
+msgid "event.fate.war"
+msgstr "{date}, the hand of fate stirred {civ} against {other}, with a claim to {site}."
+
+msgid "event.fate.host"
+msgstr "{date}, fate blessed the host of {civ}. Its neighbours looked on with envy."
+
+msgid "event.fate.peace"
+msgstr "{date}, by a turn of fate {civ} and {other} laid their quarrels aside."
+
+msgid "event.fate.guide"
+msgstr "{date}, fate showed {figure} the next step on the path of ascension."
+
+msgid "event.fate.call"
+msgstr "{date}, {figure} of {site} heard a call no one else could hear, and walked into the wilds."
+
+msgid "event.fate.altar"
+msgstr "{date}, the light on the altars of {god} grew dim, and prayers went unanswered."
+
+msgid "event.fate.plague"
+msgstr "{date}, an ill wind blew into {civ}."
+
+msgid "event.fate.earth"
+msgstr "{date}, fate laid its hand on the ground beneath {site} in {civ}."
+
+msgid "event.fate.wild"
+msgstr "{date}, a howl went through the wilds, and every pack and warband answered. The strongest was {band}."
+
+msgid "event.fate.rain"
+msgstr "{date}, gentle rains fell on {civ}, and the harvest filled every barn."
+
+msgid "cause.envy"
+msgstr "envy of a blessed host"
