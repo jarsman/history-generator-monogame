@@ -18,6 +18,26 @@ public static class CanonicalJson
         return output.ToString();
     }
 
+    /// <summary>A flat object as text, such as the details of an event. The keys are sorted.</summary>
+    public static string Object(IEnumerable<(string Key, DbValue Value)> members)
+    {
+        var output = new StringBuilder("{");
+        foreach ((string key, DbValue value) in members.OrderBy(m => m.Key, StringComparer.Ordinal))
+        {
+            if (output.Length > 1)
+            {
+                output.Append(',');
+            }
+            AppendString(output, key);
+            output.Append(':');
+            AppendValue(output, value);
+        }
+        return output.Append('}').ToString();
+    }
+
+    public static string Object(IEnumerable<KeyValuePair<string, int>> members) =>
+        Object(members.Select(m => (m.Key, (DbValue)m.Value)));
+
     public static void AppendRow(StringBuilder output, ReadOnlySpan<DbValue> row)
     {
         output.Append('[');
@@ -27,20 +47,25 @@ public static class CanonicalJson
             {
                 output.Append(',');
             }
-            if (row[i].IsNull)
-            {
-                output.Append("null");
-            }
-            else if (row[i].Text is { } text)
-            {
-                AppendString(output, text);
-            }
-            else
-            {
-                output.Append(CultureInfo.InvariantCulture, $"{row[i].Number}");
-            }
+            AppendValue(output, row[i]);
         }
         output.Append(']');
+    }
+
+    private static void AppendValue(StringBuilder output, DbValue value)
+    {
+        if (value.IsNull)
+        {
+            output.Append("null");
+        }
+        else if (value.Text is { } text)
+        {
+            AppendString(output, text);
+        }
+        else
+        {
+            output.Append(CultureInfo.InvariantCulture, $"{value.Number}");
+        }
     }
 
     public static void AppendString(StringBuilder output, string text)

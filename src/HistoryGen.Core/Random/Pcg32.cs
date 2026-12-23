@@ -54,9 +54,15 @@ public sealed class Pcg32
         return (int)(low + NextBounded((uint)((long)high - low + 1)));
     }
 
+    /// <summary>Uniform value in a range from a definition file.</summary>
+    public int Range(IntRange range) => Range(range.Low, range.High);
+
+    /// <summary>Uniform index into a list of this length.</summary>
+    public int Index(int count) => (int)NextBounded((uint)count);
+
     /// <summary>True with probability permille / 1000.</summary>
     public bool ChancePermille(int permille) => NextBounded(1000) < permille;
 
     /// <summary>One element of a list that is not empty.</summary>
-    public T Pick<T>(IReadOnlyList<T> items) => items[(int)NextBounded((uint)items.Count)];
+    public T Pick<T>(IReadOnlyList<T> items) => items[Index(items.Count)];
 }

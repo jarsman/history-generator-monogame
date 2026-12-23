@@ -60,9 +60,7 @@ public class WorldTests
 
     private static bool Matches(JsonProperty world)
     {
-        string[] name = world.Name.Split('_');
-        var settings = new WorldSettings(long.Parse(name[0]), int.Parse(name[1]), int.Parse(name[2]), int.Parse(name[3]));
-        WorldMap map = WorldGenerator.Generate(settings, Definitions);
+        WorldMap map = WorldGenerator.Generate(Reference.SettingsOf(world.Name), Definitions);
         string grid = Convert.ToHexStringLower(SHA256.HashData(MemoryMarshal.AsBytes<GridCell>(map.ToCells())))[..16];
         return map.Attempt == world.Value.GetProperty("attempt").GetInt32()
             && grid == world.Value.GetProperty("grid").GetString()
