@@ -1,0 +1,83 @@
+using HistoryGen.Core.Definitions;
+using HistoryGen.Core.Legends;
+using HistoryGen.Core.World;
+using HistoryGen.Package;
+
+namespace Client.Maps;
+
+public enum MarkerKind
+{
+    Town,
+
+    /// <summary>The seat of a living realm.</summary>
+    Seat,
+    Ruin,
+
+    /// <summary>The home of a living beast.</summary>
+    Lair,
+    EmptyLair,
+}
+
+/// <param name="Rank">How large the site is: 0 for the smallest kinds.</param>
+public sealed record MapMarker(int SiteId, int X, int Y, MarkerKind Kind, int Rank);
+
+/// <summary>What the map shows of a world, ready to be painted.</summary>
+public sealed class MapData
+{
+    private readonly int[] _owners;
+    private readonly Dictionary<int, int> _realmNumbers;
+
+    public MapData(WorldPackage world, WorldDefinitions land, HistoryDefinitions history, Facts facts)
+    {
+        Cells = world.Cells;
+        Size = world.Manifest.WorldSize[0];
+        Land = land;
+        _owners = new int[Cells.Count];
+        foreach (Fact run in facts["territory_run"])
+        {
+            int row = run.Number("cell_y") * Size;
+            _owners.AsSpan(row + run.Number("x0"), run.Number("x1") - run.Number("x0") + 1).Fill(run.Number("entity_id"));
+        }
+        _realmNumbers = facts.Realms.Select((r, i) => (Id: r.Number("entity_id"), Number: i)).ToDictionary(r => r.Id, r => r.Number);
+        HashSet<int> seats = [.. facts.LivingRealms.Select(r => r.NumberOrNull("capital_site_id")).OfType<int>()];
+        Markers =
+        [
+            .. facts["site"].Select(s => new MapMarker(
+                s.Number("site_id"), s.Number("cell_x"), s.Number("cell_y"),
+                KindOf(s, seats), history.SiteType(s.Text("type")).Rank)),
+        ];
+    }
+
+    /// <summary>Width and height in cells.</summary>
+    public int Size { get; }
+
+    /// <summary>Row by row.</summary>
+    public IReadOnlyList<GridCell> Cells { get; }
+
+    public WorldDefinitions Land { get; }
+
+    public IReadOnlyList<MapMarker> Markers { get; }
+
+    public bool Contains(int x, int y) => x >= 0 && y >= 0 && x < Size && y < Size;
+
+    /// <summary>The realm that owns a cell, or 0.</summary>
+    public int OwnerOf(int cell) => _owners[cell];
+
+    /// <summary>The place of a realm in the list of realms, for its colour.</summary>
+    public int NumberOf(int realm) => _realmNumbers[realm];
+
+    public Water WaterOf(int cell) => Land.Biomes[Cells[cell].BiomeId].Key switch
+    {
+        "biome.ocean" => Water.Ocean,
+        "biome.lake" => Water.Lake,
+        _ => Water.Land,
+    };
+
+    private static MarkerKind KindOf(Fact site, HashSet<int> seats) => (site.Text("type"), site.Text("state")) switch
+    {
+        ("site.lair", "state.occupied") => MarkerKind.Lair,
+        ("site.lair", _) => MarkerKind.EmptyLair,
+        (_, "state.ruined") => MarkerKind.Ruin,
+        _ => seats.Contains(site.Number("site_id")) ? MarkerKind.Seat : MarkerKind.Town,
+    };
+}

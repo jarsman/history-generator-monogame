@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- Only to compile against. Each program brings the MonoGame of its own platform. -->
+    <PackageReference Include="MonoGame.Framework.DesktopGL" PrivateAssets="all" />
+    <PackageReference Include="Myra" />
+    <ProjectReference Include="../HistoryGen.Package/HistoryGen.Package.csproj" />
+  </ItemGroup>
+</Project>

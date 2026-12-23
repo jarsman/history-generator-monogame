@@ -5,10 +5,13 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
+    <PackageReference Include="MonoGame.Framework.DesktopGL" />
     <ProjectReference Include="../../src/HistoryGen.Package/HistoryGen.Package.csproj" />
+    <ProjectReference Include="../../src/Client/Client.csproj" />
     <Using Include="Xunit" />
     <None Include="../reference/**" LinkBase="reference" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../data/**" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../assets/**" LinkBase="assets" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../locale/*.po" LinkBase="locale" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

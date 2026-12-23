@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>HistoryGenerator</AssemblyName>
+    <RootNamespace>App.Desktop</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.DesktopGL" />
+    <ProjectReference Include="../Client/Client.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../assets/**" LinkBase="assets" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../data/**" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../locale/*.po" LinkBase="locale" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
