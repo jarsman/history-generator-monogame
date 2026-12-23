@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "comment": "Meaning slots for generated names. A name is [first, second]: first comes from a pool's 'first' list, second from its 'second' list, never the same slot twice. Adjectives (black, old, ...) only go first. Every slot is a localization key (slot.*), and every race's language gets its own native word for it. A race can replace the person, place and house pools with its own (name_pools in races.json).",
+  "slots": [
+    "slot.stone", "slot.crown", "slot.river", "slot.blood", "slot.oak", "slot.storm", "slot.wolf", "slot.ash",
+    "slot.sun", "slot.moon", "slot.iron", "slot.raven", "slot.mist", "slot.thorn", "slot.gold", "slot.bone",
+    "slot.fire", "slot.shadow", "slot.star", "slot.dawn", "slot.hammer", "slot.shield", "slot.sword", "slot.spear",
+    "slot.horn", "slot.fang", "slot.eagle", "slot.bear", "slot.stag", "slot.serpent", "slot.willow", "slot.pine",
+    "slot.rose", "slot.hill", "slot.vale", "slot.peak", "slot.gate", "slot.hall", "slot.shore", "slot.field",
+    "slot.wind", "slot.snow", "slot.silver", "slot.salt", "slot.claw",
+    "slot.leaf", "slot.song", "slot.glade", "slot.bow", "slot.anvil", "slot.forge", "slot.beard", "slot.helm",
+    "slot.skull", "slot.tusk", "slot.axe", "slot.fist", "slot.banner",
+    "slot.black", "slot.white", "slot.red", "slot.green", "slot.grey", "slot.old", "slot.high", "slot.deep",
+    "slot.silent", "slot.bright", "slot.broken", "slot.frost"
+  ],
+  "pools": {
+    "place": {
+      "first": ["slot.stone", "slot.river", "slot.oak", "slot.storm", "slot.wolf", "slot.ash", "slot.sun", "slot.moon", "slot.iron", "slot.raven", "slot.mist", "slot.thorn", "slot.gold", "slot.willow", "slot.pine", "slot.rose", "slot.salt", "slot.silver", "slot.snow", "slot.wind", "slot.eagle", "slot.stag", "slot.black", "slot.white", "slot.red", "slot.green", "slot.grey", "slot.old", "slot.high", "slot.deep", "slot.silent", "slot.bright", "slot.frost"],
+      "second": ["slot.stone", "slot.crown", "slot.river", "slot.oak", "slot.hill", "slot.vale", "slot.peak", "slot.gate", "slot.hall", "slot.shore", "slot.field", "slot.willow", "slot.pine", "slot.thorn", "slot.horn", "slot.shield", "slot.moon", "slot.star", "slot.mist"]
+    },
+    "person": {
+      "first": ["slot.stone", "slot.storm", "slot.wolf", "slot.ash", "slot.sun", "slot.moon", "slot.iron", "slot.raven", "slot.thorn", "slot.gold", "slot.fire", "slot.star", "slot.dawn", "slot.bear", "slot.stag", "slot.eagle", "slot.rose", "slot.silver", "slot.snow", "slot.wind", "slot.oak", "slot.black", "slot.white", "slot.red", "slot.grey", "slot.bright", "slot.silent", "slot.high", "slot.frost"],
+      "second": ["slot.crown", "slot.hammer", "slot.shield", "slot.sword", "slot.spear", "slot.horn", "slot.fang", "slot.wolf", "slot.raven", "slot.eagle", "slot.bear", "slot.stag", "slot.star", "slot.storm", "slot.wind", "slot.rose", "slot.thorn", "slot.dawn", "slot.oak", "slot.stone", "slot.fire", "slot.moon"]
+    },
+    "house": {
+      "first": ["slot.stone", "slot.iron", "slot.gold", "slot.silver", "slot.oak", "slot.raven", "slot.wolf", "slot.stag", "slot.eagle", "slot.bear", "slot.sun", "slot.moon", "slot.star", "slot.black", "slot.white", "slot.red", "slot.old", "slot.high", "slot.bright"],
+      "second": ["slot.crown", "slot.shield", "slot.sword", "slot.hammer", "slot.horn", "slot.hall", "slot.gate", "slot.spear", "slot.rose", "slot.thorn", "slot.star"]
+    },
+    "beast": {
+      "first": ["slot.ash", "slot.blood", "slot.bone", "slot.shadow", "slot.storm", "slot.fire", "slot.black", "slot.red", "slot.grey", "slot.frost", "slot.mist", "slot.iron", "slot.salt"],
+      "second": ["slot.fang", "slot.horn", "slot.bone", "slot.blood", "slot.storm", "slot.shadow", "slot.fire", "slot.thorn", "slot.claw"]
+    },
+    "faith": {
+      "first": ["slot.sun", "slot.moon", "slot.star", "slot.dawn", "slot.fire", "slot.storm", "slot.mist", "slot.white", "slot.bright", "slot.silent", "slot.deep", "slot.old", "slot.high"],
+      "second": ["slot.sun", "slot.moon", "slot.star", "slot.dawn", "slot.fire", "slot.storm", "slot.crown", "slot.gate", "slot.hall", "slot.rose", "slot.wind"]
+    },
+    "artifact": {
+      "first": ["slot.sun", "slot.moon", "slot.star", "slot.dawn", "slot.storm", "slot.blood", "slot.frost", "slot.fire", "slot.shadow", "slot.bright", "slot.black", "slot.white", "slot.red", "slot.silent", "slot.broken", "slot.old"],
+      "second": ["slot.fang", "slot.star", "slot.storm", "slot.fire", "slot.thorn", "slot.dawn", "slot.wind", "slot.moon", "slot.rose", "slot.shadow", "slot.mist"]
+    },
+    "war": {
+      "first": ["slot.blood", "slot.ash", "slot.iron", "slot.broken", "slot.red", "slot.black", "slot.grey", "slot.frost", "slot.silent", "slot.storm", "slot.raven", "slot.wolf", "slot.bone", "slot.fire"],
+      "second": ["slot.crown", "slot.river", "slot.field", "slot.gate", "slot.shield", "slot.spear", "slot.sword", "slot.vale", "slot.hill", "slot.thorn", "slot.storm", "slot.moon"]
+    }
+  }
+}

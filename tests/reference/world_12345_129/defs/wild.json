@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "comment": "The wild of the 50-year chronicle. Bands of lesser monsters gather in savage land and in ruins, grow, raid the towns nearby and are hunted down by the realms. biomes: where a band can gather (empty = anywhere wild). strength: at first sight; growth: per year. Great beasts may also awaken in the wilds and make new lairs.",
+  "bands": [
+    {"key": "band.wolves", "weight": 30, "biomes": ["biome.taiga", "biome.temperate_forest", "biome.tundra", "biome.grassland", "biome.shrubland"], "strength": [15, 40], "growth": [3, 10]},
+    {"key": "band.goblins", "weight": 30, "biomes": ["biome.mountain", "biome.taiga", "biome.temperate_forest", "biome.shrubland"], "strength": [20, 50], "growth": [4, 12], "loot": true},
+    {"key": "band.trolls", "weight": 15, "biomes": ["biome.mountain", "biome.swamp", "biome.tundra"], "strength": [35, 70], "growth": [2, 6]},
+    {"key": "band.spiders", "weight": 15, "biomes": ["biome.jungle", "biome.temperate_rainforest", "biome.swamp", "biome.temperate_forest"], "strength": [20, 45], "growth": [3, 9]},
+    {"key": "band.undead", "weight": 0, "biomes": [], "strength": [25, 60], "growth": [2, 8]}
+  ],
+  "spawn_permille": 450,
+  "max_bands": 7,
+  "raid_reach": 6,
+  "awaken_permille": 60
+}

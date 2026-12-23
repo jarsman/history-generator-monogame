@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HistoryGen.Core/HistoryGen.Core.csproj" />
+    <Project Path="src/HistoryGen.Package/HistoryGen.Package.csproj" />
+    <Project Path="src/App.Cli/App.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HistoryGen.Tests/HistoryGen.Tests.csproj" />
+  </Folder>
+</Solution>

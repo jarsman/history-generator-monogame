@@ -1,0 +1,116 @@
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using HistoryGen.Core.Schema;
+using HistoryGen.Core.World;
+using HistoryGen.Package;
+
+namespace HistoryGen.Tests;
+
+public sealed class PackageTests : IDisposable
+{
+    private readonly string _folder = Directory.CreateTempSubdirectory("historygen-test-").FullName;
+
+    public void Dispose() => Directory.Delete(_folder, recursive: true);
+
+    /// <summary>The gate of porting step 1: a world made by Godot reads back whole.</summary>
+    [Fact]
+    public void A_Godot_world_has_the_content_hash_of_its_manifest()
+    {
+        WorldPackage world = WorldPackageFolder.Read(Reference.World);
+        Assert.Equal(world.Manifest.ContentHash, world.ComputeContentHash());
+    }
+
+    [Fact]
+    public void Every_table_matches_its_golden_hash()
+    {
+        WorldPackage world = WorldPackageFolder.Read(Reference.World);
+        using var golden = JsonDocument.Parse(File.ReadAllText(Reference.GoldenFile));
+        var expected = golden.RootElement.GetProperty("worlds").GetProperty("12345_129").GetProperty("tables")
+            .EnumerateObject().ToDictionary(t => t.Name, t => t.Value.GetString());
+        Assert.Equal(expected, world.Tables.ToDictionary(t => t.Key, t => (string?)ContentHash.OfTable(t.Value)));
+    }
+
+    [Fact]
+    public void The_terrain_in_a_Godot_world_is_the_terrain_we_make()
+    {
+        WorldPackage world = WorldPackageFolder.Read(Reference.World);
+        int[] elevation = Heightmap.Generate(12345, 129, landPercent: 40);
+        Assert.Equal(elevation, world.Cells.Select(c => (int)c.Elevation));
+    }
+
+    [Fact]
+    public void A_world_written_by_us_reads_back_the_same()
+    {
+        WorldPackage original = WorldPackageFolder.Read(Reference.World);
+        WorldPackageFolder.Write(_folder, original);
+        WorldPackageFolder.Write(_folder, original); // replacing a package works too
+        WorldPackage copy = WorldPackageFolder.Read(_folder);
+
+        Assert.Equal(original.Manifest.ContentHash, copy.ComputeContentHash());
+        Assert.Equal(original.Definitions, copy.Definitions);
+        Assert.True(JsonNode.DeepEquals(ManifestOf(Reference.World), ManifestOf(_folder)), "the manifests differ");
+    }
+
+    [Fact]
+    public void The_world_uses_the_definition_files_of_this_repository()
+    {
+        WorldPackage world = WorldPackageFolder.Read(Reference.World);
+        var ours = Directory.EnumerateFiles(Reference.Definitions, "*.json")
+            .ToDictionary(f => Path.GetFileNameWithoutExtension(f), File.ReadAllText);
+        Assert.Equal(ours, world.Definitions);
+    }
+
+    [Fact]
+    public void Changed_data_changes_the_hash()
+    {
+        WorldPackage world = WorldPackageFolder.Read(Reference.World);
+        world.Cells[500] = world.Cells[500] with { Fertility = (byte)(world.Cells[500].Fertility ^ 1) };
+        Assert.NotEqual(world.Manifest.ContentHash, world.ComputeContentHash());
+    }
+
+    [Fact]
+    public void An_unfinished_package_is_refused() =>
+        Assert.Throws<WorldPackageException>(() => WorldPackageFolder.Read(_folder));
+
+    [Fact]
+    public void Another_format_is_refused()
+    {
+        WorldPackage world = WorldPackageFolder.Read(Reference.World);
+        WorldPackageFolder.Write(_folder, world);
+        string manifest = Path.Combine(_folder, "manifest.json");
+        File.WriteAllText(manifest, File.ReadAllText(manifest).Replace("\"format_version\": \"0.10.0\"", "\"format_version\": \"0.11.0\""));
+        var e = Assert.Throws<WorldPackageException>(() => WorldPackageFolder.Read(_folder));
+        Assert.Contains("0.11.0", e.Message);
+    }
+
+    [Fact]
+    public void A_damaged_grid_is_refused()
+    {
+        byte[] file = File.ReadAllBytes(Path.Combine(Reference.World, "grid.bin"));
+        Assert.Throws<WorldPackageException>(() => GridFile.Read(file.AsSpan(0, 10), out _, out _));
+        Assert.Throws<WorldPackageException>(() => GridFile.Read(file.AsSpan(0, file.Length / 2), out _, out _));
+        byte[] huge = [.. file];
+        huge[10] = 255; // a width of millions
+        Assert.Throws<WorldPackageException>(() => GridFile.Read(huge, out _, out _));
+    }
+
+    [Fact]
+    public void A_damaged_database_is_refused()
+    {
+        WorldPackageFolder.Write(_folder, WorldPackageFolder.Read(Reference.World));
+        File.WriteAllText(Path.Combine(_folder, "world.histdb"), "not a database, whatever its name says");
+        Assert.Throws<WorldPackageException>(() => WorldPackageFolder.Read(_folder));
+    }
+
+    [Fact]
+    public void Rows_are_written_the_way_Godot_writes_them()
+    {
+        var text = new StringBuilder();
+        CanonicalJson.AppendRow(text, [1, "a\"b\\c\n<é石>", DbValue.Null, -5]);
+        Assert.Equal("[1,\"a\\\"b\\\\c\\n<é石>\",null,-5]", text.ToString());
+    }
+
+    private static JsonNode? ManifestOf(string folder) =>
+        JsonNode.Parse(File.ReadAllText(Path.Combine(folder, "manifest.json")));
+}

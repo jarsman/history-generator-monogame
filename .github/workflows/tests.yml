@@ -1,0 +1,32 @@
+# The generator must give the same worlds on every system. Changes are tested on
+# Linux; Windows and macOS (Apple Silicon) run once a week and when started by hand.
+name: Tests
+
+on:
+  pull_request:
+    paths-ignore: ["**.md"]
+  schedule:
+    - cron: "17 20 * * 0" # Monday 04:17 in Makassar
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "windows-latest", "macos-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet test --configuration Release

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "comment": "Underground deposits. bit is the bit in grid.bin resource_mask (0-31, only append). permille: chance per land cell with a matching geology, before the local mineral richness. abundance: units in the deposit (stored in the cell_resource table).",
+  "resources": [
+    {"bit": 0,  "key": "ore.iron",     "kind": "ore",  "geology": ["geology.sedimentary", "geology.igneous_extrusive", "geology.metamorphic"], "permille": 60, "abundance": [200, 2000]},
+    {"bit": 1,  "key": "ore.copper",   "kind": "ore",  "geology": ["geology.igneous_intrusive", "geology.igneous_extrusive", "geology.sedimentary"], "permille": 40, "abundance": [150, 1500]},
+    {"bit": 2,  "key": "ore.tin",      "kind": "ore",  "geology": ["geology.igneous_intrusive"], "permille": 30, "abundance": [100, 800]},
+    {"bit": 3,  "key": "ore.silver",   "kind": "ore",  "geology": ["geology.igneous_intrusive", "geology.metamorphic"], "permille": 15, "abundance": [50, 400]},
+    {"bit": 4,  "key": "ore.gold",     "kind": "ore",  "geology": ["geology.igneous_intrusive", "geology.metamorphic"], "permille": 8, "abundance": [20, 200]},
+    {"bit": 5,  "key": "fuel.coal",    "kind": "fuel", "geology": ["geology.sedimentary"], "permille": 45, "abundance": [300, 3000]},
+    {"bit": 6,  "key": "mineral.salt", "kind": "mineral", "geology": ["geology.sedimentary"], "permille": 20, "abundance": [200, 2000]},
+    {"bit": 7,  "key": "mineral.clay", "kind": "mineral", "geology": ["geology.sedimentary"], "permille": 50, "abundance": [500, 5000]},
+    {"bit": 8,  "key": "gem.quartz",   "kind": "gem",  "geology": ["geology.igneous_intrusive", "geology.metamorphic"], "permille": 20, "abundance": [10, 100]},
+    {"bit": 9,  "key": "gem.ruby",     "kind": "gem",  "geology": ["geology.metamorphic"], "permille": 5, "abundance": [3, 30]},
+    {"bit": 10, "key": "gem.sapphire", "kind": "gem",  "geology": ["geology.metamorphic", "geology.igneous_extrusive"], "permille": 5, "abundance": [3, 30]},
+    {"bit": 11, "key": "gem.emerald",  "kind": "gem",  "geology": ["geology.metamorphic"], "permille": 4, "abundance": [2, 20]},
+    {"bit": 12, "key": "mineral.obsidian", "kind": "mineral", "geology": ["geology.igneous_extrusive"], "permille": 30, "abundance": [100, 1000]}
+  ]
+}

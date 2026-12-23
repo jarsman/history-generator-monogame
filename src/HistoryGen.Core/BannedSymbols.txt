@@ -1,0 +1,11 @@
+T:System.Random;Use a SeedStreams stream
+T:System.DateTime;The generator has no clock
+T:System.DateTimeOffset;The generator has no clock
+T:System.Diagnostics.Stopwatch;The generator has no clock
+P:System.Environment.TickCount;The generator has no clock
+P:System.Environment.TickCount64;The generator has no clock
+T:System.HashCode;Differs on every run. Use SeedStreams.Hash64
+M:System.String.GetHashCode;Differs on every run. Use SeedStreams.Hash64
+M:System.Object.GetHashCode;May differ on every run. Use SeedStreams.Hash64
+M:System.Guid.NewGuid;Differs on every run
+N:System.IO;Files belong in HistoryGen.Package

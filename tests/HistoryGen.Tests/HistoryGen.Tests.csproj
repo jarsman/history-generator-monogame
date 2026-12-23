@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <ProjectReference Include="../../src/HistoryGen.Package/HistoryGen.Package.csproj" />
+    <Using Include="Xunit" />
+    <None Include="../reference/**" LinkBase="reference" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../data/**" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

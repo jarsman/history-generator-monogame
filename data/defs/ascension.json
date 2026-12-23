@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "comment": "The path of ascension: how ordinary mortals become gods. All numbers are integers; every key has text in locale/. A stage: need = progress to gather before the next breakthrough can be tried; life = lifespan in percent of the race's own; power = strength in a fight; odds = permille chance that the breakthrough out of this stage succeeds (talent adds up to 200); death and madness = shares in permille of the failures that end so (the rest are setbacks). The last stage has no breakthrough: from there a mortal challenges a god.",
+  "stages": [
+    {"key": "stage.breath", "need": 40, "life": 120, "power": 5, "odds": 550, "death": 50, "madness": 0},
+    {"key": "stage.foundation", "need": 60, "life": 170, "power": 15, "odds": 400, "death": 150, "madness": 100},
+    {"key": "stage.core", "need": 90, "life": 300, "power": 30, "odds": 340, "death": 250, "madness": 250},
+    {"key": "stage.soul", "need": 100, "life": 500, "power": 50, "odds": 250, "death": 450, "madness": 250},
+    {"key": "stage.threshold", "need": 30, "life": 800, "power": 80}
+  ],
+  "max_walkers": 5,
+  "path_permille": 130,
+  "commoner_permille": 450,
+  "hermit_permille": 600,
+  "disciple_permille": 80,
+  "band_permille": 200,
+  "band_reach": 12,
+  "rampage_permille": 450,
+  "rampage_reach": 10,
+  "heaven_rest": 20,
+  "god_strength": 100,
+  "patience": 4,
+  "beast_permille": 500,
+  "relic_permille": 700,
+  "refuse_permille": 550
+}

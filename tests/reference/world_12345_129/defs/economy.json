@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "comment": "The economy of the chronicle (design: Economy). goods: every map resource in resources.json plus food. value: base price in coins per unit. demand: units a year per 1,000 people, before the race's taste. taste: which race value raises demand (demand x (50 + value) / 100); none = x 1. yield: abundance per unit of output at full labour (a site's labour is its people / 20, at most 100, so output = abundance x labour / yield / 100 per deposit within reach). Food comes from soil fertility instead of deposits. All integers.",
+  "reach": 3,
+  "mine_hall_factor": 2,
+  "goods": [
+    {"key": "good.food",        "value": 2,   "demand": 900, "taste": "none",  "yield": 0},
+    {"key": "ore.iron",         "value": 10,  "demand": 12,  "taste": "war",   "yield": 30},
+    {"key": "ore.copper",       "value": 8,   "demand": 8,   "taste": "craft", "yield": 25},
+    {"key": "ore.tin",          "value": 14,  "demand": 4,   "taste": "craft", "yield": 15},
+    {"key": "ore.silver",       "value": 40,  "demand": 2,   "taste": "trade", "yield": 8},
+    {"key": "ore.gold",         "value": 100, "demand": 1,   "taste": "trade", "yield": 4},
+    {"key": "fuel.coal",        "value": 4,   "demand": 15,  "taste": "craft", "yield": 45},
+    {"key": "mineral.salt",     "value": 6,   "demand": 10,  "taste": "none",  "yield": 30},
+    {"key": "mineral.clay",     "value": 2,   "demand": 15,  "taste": "none",  "yield": 70},
+    {"key": "gem.quartz",       "value": 20,  "demand": 2,   "taste": "trade", "yield": 2},
+    {"key": "gem.ruby",         "value": 150, "demand": 1,   "taste": "trade", "yield": 1},
+    {"key": "gem.sapphire",     "value": 150, "demand": 1,   "taste": "trade", "yield": 1},
+    {"key": "gem.emerald",      "value": 200, "demand": 1,   "taste": "trade", "yield": 1},
+    {"key": "mineral.obsidian", "value": 15,  "demand": 3,   "taste": "craft", "yield": 15}
+  ]
+}

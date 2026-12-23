@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "comment": "The gods are real. Each faith worships 1 to 3 gods, each with one domain. A domain blesses the faithful (percent bonuses scaled by devotion: full at devotion 50) and decides which miracles the god works. Race weights pick the domains of a race's faiths.",
+  "domains": [
+    {"key": "domain.war", "effects": {"war": 10}, "miracles": ["miracle.battle_turned"]},
+    {"key": "domain.harvest", "effects": {"food": 10}, "miracles": ["miracle.famine_ended", "miracle.spring"]},
+    {"key": "domain.forge", "effects": {"mine": 10}, "miracles": ["miracle.battle_turned"]},
+    {"key": "domain.healing", "effects": {"growth": 2}, "miracles": ["miracle.plague_stayed", "miracle.ruler_healed", "miracle.spring"]},
+    {"key": "domain.storm", "effects": {"defense": 10}, "miracles": ["miracle.battle_turned"]},
+    {"key": "domain.death", "effects": {"war": 5}, "miracles": ["miracle.plague_stayed"], "wrath": 2},
+    {"key": "domain.stars", "effects": {"research": 15}, "miracles": ["miracle.ruler_healed"]},
+    {"key": "domain.wild", "effects": {"food": 5}, "miracles": ["miracle.spring", "miracle.famine_ended"]},
+    {"key": "domain.hearth", "effects": {"order": 1, "tax": 5}, "miracles": ["miracle.famine_ended", "miracle.ruler_healed"]}
+  ],
+  "race_domains": {
+    "race.human": {"domain.war": 3, "domain.harvest": 4, "domain.hearth": 3, "domain.stars": 2, "domain.storm": 2, "domain.healing": 2},
+    "race.dwarf": {"domain.forge": 5, "domain.hearth": 4, "domain.death": 2, "domain.war": 2, "domain.stars": 1},
+    "race.elf": {"domain.wild": 5, "domain.stars": 4, "domain.healing": 3, "domain.harvest": 2},
+    "race.orc": {"domain.war": 5, "domain.death": 3, "domain.storm": 3, "domain.wild": 2}
+  }
+}

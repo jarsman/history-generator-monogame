@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "comment": "Site types. population: residents when the site is thriving. form: localization key of the display pattern ({name} = the site's name). rank: bigger sites are placed on better land first. needs: placement rule (ore = a deposit within 2 cells or mountain, forest = a forest biome, border = near another realm or the wild, remote = far from the capital).",
+  "sites": [
+    {"key": "site.city",           "population": [3000, 12000], "form": "siteform.city",           "rank": 6},
+    {"key": "site.town",           "population": [800, 3000],   "form": "siteform.town",           "rank": 5},
+    {"key": "site.mine_hall",      "population": [300, 2500],   "form": "siteform.mine_hall",      "rank": 5, "needs": "ore"},
+    {"key": "site.forest_retreat", "population": [150, 1200],   "form": "siteform.forest_retreat", "rank": 4, "needs": "forest"},
+    {"key": "site.camp",           "population": [150, 900],    "form": "siteform.camp",           "rank": 3},
+    {"key": "site.fortress",       "population": [150, 900],    "form": "siteform.fortress",       "rank": 3, "needs": "border"},
+    {"key": "site.village",        "population": [150, 800],    "form": "siteform.village",        "rank": 2},
+    {"key": "site.monastery",      "population": [30, 200],     "form": "siteform.monastery",      "rank": 1, "needs": "remote"},
+    {"key": "site.tower",          "population": [10, 80],      "form": "siteform.tower",          "rank": 1, "needs": "remote"},
+    {"key": "site.hamlet",         "population": [30, 150],     "form": "siteform.hamlet",         "rank": 1},
+    {"key": "site.lair",           "population": [0, 0],        "form": "siteform.lair",           "rank": 0}
+  ]
+}

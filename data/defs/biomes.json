@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "comment": "Biome definitions. id is the number stored in grid.bin (never renumber, only append). Rules are tried top to bottom; the first rule whose limits all hold wins. Limits: temp in deg C (annual mean), rain in mm per year, elev in metres, drainage 0-100. A missing limit means no limit. woods, plants and animals are the wild resources of the biome (keys into resources).",
+  "biomes": [
+    {"id": 0,  "key": "biome.ocean",                "color": "#1f4e8c", "fertility": 0,  "woods": [], "plants": ["plant.kelp"], "animals": ["animal.fish", "animal.whale"]},
+    {"id": 1,  "key": "biome.lake",                 "color": "#3f7fc4", "fertility": 0,  "woods": [], "plants": ["plant.reed"], "animals": ["animal.fish"]},
+    {"id": 2,  "key": "biome.glacier",              "color": "#eef3f7", "fertility": 0,  "woods": [], "plants": [], "animals": ["animal.seal"]},
+    {"id": 3,  "key": "biome.tundra",               "color": "#a9b5a2", "fertility": 10, "woods": [], "plants": ["plant.moss", "plant.berry"], "animals": ["animal.reindeer", "animal.wolf"]},
+    {"id": 4,  "key": "biome.taiga",                "color": "#3e6b4f", "fertility": 30, "woods": ["wood.pine", "wood.spruce"], "plants": ["plant.berry", "plant.mushroom"], "animals": ["animal.elk", "animal.bear", "animal.wolf"]},
+    {"id": 5,  "key": "biome.temperate_forest",     "color": "#4f8a3c", "fertility": 60, "woods": ["wood.oak", "wood.birch", "wood.maple"], "plants": ["plant.mushroom", "plant.herb"], "animals": ["animal.deer", "animal.boar", "animal.bear"]},
+    {"id": 6,  "key": "biome.temperate_rainforest", "color": "#2f7350", "fertility": 55, "woods": ["wood.cedar", "wood.spruce"], "plants": ["plant.fern", "plant.mushroom"], "animals": ["animal.deer", "animal.bear"]},
+    {"id": 7,  "key": "biome.grassland",            "color": "#9cbf5a", "fertility": 75, "woods": [], "plants": ["plant.grain", "plant.herb"], "animals": ["animal.horse", "animal.bison"]},
+    {"id": 8,  "key": "biome.shrubland",            "color": "#b7b169", "fertility": 40, "woods": ["wood.olive"], "plants": ["plant.herb"], "animals": ["animal.goat", "animal.boar"]},
+    {"id": 9,  "key": "biome.desert",               "color": "#e3cf8f", "fertility": 5,  "woods": [], "plants": ["plant.cactus"], "animals": ["animal.camel", "animal.scorpion"]},
+    {"id": 10, "key": "biome.savanna",              "color": "#c9b65a", "fertility": 50, "woods": ["wood.acacia"], "plants": ["plant.grain"], "animals": ["animal.antelope", "animal.lion", "animal.elephant"]},
+    {"id": 11, "key": "biome.jungle",               "color": "#1f6b2a", "fertility": 55, "woods": ["wood.mahogany", "wood.teak", "wood.bamboo"], "plants": ["plant.fruit", "plant.spice"], "animals": ["animal.tiger", "animal.monkey", "animal.snake"]},
+    {"id": 12, "key": "biome.swamp",                "color": "#5b7a55", "fertility": 40, "woods": ["wood.willow", "wood.mangrove"], "plants": ["plant.reed", "plant.herb"], "animals": ["animal.crocodile", "animal.frog"]},
+    {"id": 13, "key": "biome.mountain",             "color": "#8a7d70", "fertility": 5,  "woods": [], "plants": ["plant.herb"], "animals": ["animal.goat", "animal.eagle"]}
+  ],
+  "rules": [
+    {"biome": "biome.ocean",   "water": "ocean"},
+    {"biome": "biome.lake",    "water": "lake"},
+    {"biome": "biome.glacier", "temp_max": -11},
+    {"biome": "biome.mountain", "elev_min": 2100},
+    {"biome": "biome.tundra",  "temp_max": -1},
+    {"biome": "biome.swamp",   "temp_min": 3, "rain_min": 800, "drainage_max": 18, "elev_max": 500},
+    {"biome": "biome.taiga",   "temp_max": 5, "rain_min": 350},
+    {"biome": "biome.grassland", "temp_max": 5},
+    {"biome": "biome.desert",  "rain_max": 249},
+    {"biome": "biome.shrubland", "temp_max": 19, "rain_max": 499},
+    {"biome": "biome.grassland", "temp_max": 19, "rain_max": 749},
+    {"biome": "biome.temperate_forest", "temp_max": 19, "rain_max": 1599},
+    {"biome": "biome.temperate_rainforest", "temp_max": 19},
+    {"biome": "biome.savanna", "rain_max": 1199},
+    {"biome": "biome.jungle"}
+  ]
+}
