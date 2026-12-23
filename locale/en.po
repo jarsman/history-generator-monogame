@@ -38,6 +38,9 @@ msgstr "FAIL: the same seed gave different output."
 msgid "ui.sqlite_missing"
 msgstr "Warning: the SQLite addon did not load, so rows were saved as JSON."
 
+msgid "ui.world"
+msgstr "World"
+
 msgid "ui.legends"
 msgstr "Legends"
 
@@ -2410,3 +2413,231 @@ msgstr "{date}, gentle rains fell on {civ}, and the harvest filled every barn."
 
 msgid "cause.envy"
 msgstr "envy of a blessed host"
+
+msgid "ui.back"
+msgstr "Back"
+
+msgid "fate.title"
+msgstr "Idle fate game"
+
+msgid "fate.intro"
+msgstr "You are Fate. The world lives by itself for up to 200 years. Every five years you may push it. Which ending do you hope for?"
+
+msgid "fate.begin"
+msgstr "Begin"
+
+msgid "fate.viewer"
+msgstr "World viewer"
+
+msgid "destiny.crown"
+msgstr "One Crown"
+
+msgid "destiny.crown.rule"
+msgstr "One realm holds 55% of all settled land."
+
+msgid "destiny.crown.ending"
+msgstr "In year {year} one realm held most of the settled land, and no neighbour was left who could say no to it."
+
+msgid "destiny.heaven"
+msgstr "Mortal Heaven"
+
+msgid "destiny.heaven.rule"
+msgstr "Four mortals take the thrones of gods."
+
+msgid "destiny.heaven.ending"
+msgstr "In year {year} a fourth mortal took the throne of a god. Heaven now belongs to those who were born to die."
+
+msgid "destiny.silence"
+msgstr "Long Silence"
+
+msgid "destiny.silence.rule"
+msgstr "The world has half the people it began with."
+
+msgid "destiny.silence.ending"
+msgstr "In year {year} half of the people were gone. The roads grew over, and the bells had no one to ring them."
+
+msgid "destiny.none"
+msgstr "The Unwritten Age"
+
+msgid "destiny.none.ending"
+msgstr "Year {year} came, and no destiny had come true. The world goes on, and its story is its own."
+
+msgid "fate.aim_met"
+msgstr "This is the ending you hoped for."
+
+msgid "fate.aim_missed"
+msgstr "You had hoped for another ending."
+
+msgid "fate.your_hand"
+msgstr "What your hand did"
+
+msgid "fate.no_push"
+msgstr "Nothing. You let the world be."
+
+msgid "fate.year"
+msgstr "Year {year}, month {month}"
+
+msgid "fate.next"
+msgstr "Next crossroads: end of year {year}"
+
+msgid "fate.held"
+msgstr "The world waits for your answer"
+
+msgid "fate.paused"
+msgstr "Paused by you"
+
+msgid "fate.ended"
+msgstr "This world has ended"
+
+msgid "fate.pause"
+msgstr "Pause"
+
+msgid "fate.resume"
+msgstr "Go on"
+
+msgid "fate.quiet"
+msgstr "No crossroads now. The world goes its own way until the end of year {year}. Watch the map, or read the chronicle."
+
+msgid "fate.quiet_decides"
+msgstr "The world decides for itself, and crossroads pass by. You can change this in the settings."
+
+msgid "fate.crossroads"
+msgstr "Crossroads"
+
+msgid "fate.crossroads_waiting"
+msgstr "Choose ({count})"
+
+msgid "fate.ending"
+msgstr "Ending"
+
+msgid "fate.chronicle"
+msgstr "Chronicle"
+
+msgid "fate.settings"
+msgstr "Settings"
+
+msgid "fate.let_be"
+msgstr "Let it be"
+
+msgid "fate.confirm"
+msgstr "Confirm"
+
+msgid "fate.by_you"
+msgstr "Your hand: {event}"
+
+msgid "fate.no_news"
+msgstr "No great news yet."
+
+msgid "fate.pace"
+msgstr "Pace"
+
+msgid "fate.pace_normal"
+msgstr "Normal: 30 minutes a year"
+
+msgid "fate.pace_fast"
+msgstr "Test: 6 seconds a year"
+
+msgid "fate.pace_fastest"
+msgstr "Test: 2 seconds a year"
+
+msgid "fate.decide_off"
+msgstr "World decides: no"
+
+msgid "fate.decide_on"
+msgstr "World decides: yes"
+
+msgid "fate.leave"
+msgstr "New world"
+
+msgid "fate.leave_sure"
+msgstr "Lose this world?"
+
+msgid "nudge.war"
+msgstr "Fan a war"
+
+msgid "nudge.war.effect"
+msgstr "{civ} marches on {other} to take {site}."
+
+msgid "nudge.war.price"
+msgstr "Price: both are weary for years after the peace."
+
+msgid "nudge.host"
+msgstr "Bless a host"
+
+msgid "nudge.host.effect"
+msgstr "The armies of {civ} are 40% stronger for 15 years."
+
+msgid "nudge.host.price"
+msgstr "Price: unfriendly neighbours gain a grudge."
+
+msgid "nudge.peace"
+msgstr "Swear a peace"
+
+msgid "nudge.peace.effect"
+msgstr "{civ} and {other} become allies."
+
+msgid "nudge.peace.price"
+msgstr "Price: they will hardly fight each other while it holds."
+
+msgid "nudge.guide"
+msgstr "Guide a seeker"
+
+msgid "nudge.guide.effect"
+msgstr "{figure} tries the next step on the path of ascension, with your help."
+
+msgid "nudge.guide.price"
+msgstr "Risk: a failed step can kill them or drive them mad."
+
+msgid "nudge.call"
+msgstr "Call a seeker"
+
+msgid "nudge.call.effect"
+msgstr "Someone in {site} leaves home for the path of ascension."
+
+msgid "nudge.call.price"
+msgstr "Risk: if they go mad, they attack nearby towns."
+
+msgid "nudge.altar"
+msgstr "Dim an altar"
+
+msgid "nudge.altar.effect"
+msgstr "The followers of {god} lose much of their faith, and the god grows weaker."
+
+msgid "nudge.altar.price"
+msgstr "Price: their realms can count less on miracles."
+
+msgid "nudge.plague"
+msgstr "Loose a plague"
+
+msgid "nudge.plague.effect"
+msgstr "A plague breaks out in {civ} and travels along its trade routes."
+
+msgid "nudge.plague.price"
+msgstr "Risk: it can kill people you still need."
+
+msgid "nudge.earth"
+msgstr "Break the earth"
+
+msgid "nudge.earth.effect"
+msgstr "An earthquake around {site} kills 12% of the people of {civ}."
+
+msgid "nudge.earth.price"
+msgstr "Price: their faith is shaken, which weakens their gods."
+
+msgid "nudge.wild"
+msgstr "Rouse the wild"
+
+msgid "nudge.wild.effect"
+msgstr "Every monster band grows much stronger. The strongest is {band}."
+
+msgid "nudge.wild.price"
+msgstr "Price: those who slay them become famous."
+
+msgid "nudge.rain"
+msgstr "Send rain"
+
+msgid "nudge.rain.effect"
+msgstr "{civ} gains 12% more people."
+
+msgid "nudge.rain.price"
+msgstr "Price: it also feeds their armies."

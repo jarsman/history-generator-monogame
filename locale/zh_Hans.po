@@ -38,6 +38,9 @@ msgstr "失败：同一个种子生成了不同的结果。"
 msgid "ui.sqlite_missing"
 msgstr "警告：SQLite插件未加载，数据已保存为JSON。"
 
+msgid "ui.world"
+msgstr "世界"
+
 msgid "ui.legends"
 msgstr "传说"
 
@@ -2410,3 +2413,231 @@ msgstr "{date}，细雨润泽{civ}，粮仓装得满满当当。"
 
 msgid "cause.envy"
 msgstr "对受福大军的嫉妒"
+
+msgid "ui.back"
+msgstr "返回"
+
+msgid "fate.title"
+msgstr "命运放置游戏"
+
+msgid "fate.intro"
+msgstr "你就是命运。世界会自行运转，最长两百年。每隔五年，你可以推它一把。你希望迎来哪种结局？"
+
+msgid "fate.begin"
+msgstr "开始"
+
+msgid "fate.viewer"
+msgstr "观看世界"
+
+msgid "destiny.crown"
+msgstr "天下一统"
+
+msgid "destiny.crown.rule"
+msgstr "一个国家占有五成五的有主之地。"
+
+msgid "destiny.crown.ending"
+msgstr "第{year}年，一个国家占有了大半有主之地，再没有邻国能对它说不。"
+
+msgid "destiny.heaven"
+msgstr "凡人登天"
+
+msgid "destiny.heaven.rule"
+msgstr "四位凡人夺得神的宝座。"
+
+msgid "destiny.heaven.ending"
+msgstr "第{year}年，第四位凡人登上了神的宝座。从此，天界属于生而必死之人。"
+
+msgid "destiny.silence"
+msgstr "漫长寂静"
+
+msgid "destiny.silence.rule"
+msgstr "世界人口只剩最初的一半。"
+
+msgid "destiny.silence.ending"
+msgstr "第{year}年，世上的人只剩一半。道路长满荒草，钟也无人再敲。"
+
+msgid "destiny.none"
+msgstr "未书之世"
+
+msgid "destiny.none.ending"
+msgstr "到了第{year}年，没有一种命运成真。世界继续向前，它的故事属于它自己。"
+
+msgid "fate.aim_met"
+msgstr "这正是你所希望的结局。"
+
+msgid "fate.aim_missed"
+msgstr "你原本希望的是另一种结局。"
+
+msgid "fate.your_hand"
+msgstr "你的手做过的事"
+
+msgid "fate.no_push"
+msgstr "什么也没做。你任由世界自行运转。"
+
+msgid "fate.year"
+msgstr "第{year}年{month}月"
+
+msgid "fate.next"
+msgstr "下一个路口：第{year}年末"
+
+msgid "fate.held"
+msgstr "世界在等你的回答"
+
+msgid "fate.paused"
+msgstr "你已暂停"
+
+msgid "fate.ended"
+msgstr "这个世界已经落幕"
+
+msgid "fate.pause"
+msgstr "暂停"
+
+msgid "fate.resume"
+msgstr "继续"
+
+msgid "fate.quiet"
+msgstr "现在没有路口。世界会自行前进，直到第{year}年末。看看地图，或读读编年史吧。"
+
+msgid "fate.quiet_decides"
+msgstr "世界自行决定，路口会直接过去。你可以在设置里更改。"
+
+msgid "fate.crossroads"
+msgstr "路口"
+
+msgid "fate.crossroads_waiting"
+msgstr "抉择（{count}）"
+
+msgid "fate.ending"
+msgstr "结局"
+
+msgid "fate.chronicle"
+msgstr "编年史"
+
+msgid "fate.settings"
+msgstr "设置"
+
+msgid "fate.let_be"
+msgstr "顺其自然"
+
+msgid "fate.confirm"
+msgstr "确定"
+
+msgid "fate.by_you"
+msgstr "你的手：{event}"
+
+msgid "fate.no_news"
+msgstr "还没有大事发生。"
+
+msgid "fate.pace"
+msgstr "速度"
+
+msgid "fate.pace_normal"
+msgstr "正常：每年30分钟"
+
+msgid "fate.pace_fast"
+msgstr "测试：每年6秒"
+
+msgid "fate.pace_fastest"
+msgstr "测试：每年2秒"
+
+msgid "fate.decide_off"
+msgstr "世界自决：关"
+
+msgid "fate.decide_on"
+msgstr "世界自决：开"
+
+msgid "fate.leave"
+msgstr "新的世界"
+
+msgid "fate.leave_sure"
+msgstr "放弃这个世界？"
+
+msgid "nudge.war"
+msgstr "煽动战争"
+
+msgid "nudge.war.effect"
+msgstr "{civ}向{other}进军，夺取{site}。"
+
+msgid "nudge.war.price"
+msgstr "代价：停战之后，两国多年疲惫不堪。"
+
+msgid "nudge.host"
+msgstr "赐福大军"
+
+msgid "nudge.host.effect"
+msgstr "{civ}的军队在十五年内强四成。"
+
+msgid "nudge.host.price"
+msgstr "代价：不友好的邻国会怀恨在心。"
+
+msgid "nudge.peace"
+msgstr "缔结和约"
+
+msgid "nudge.peace.effect"
+msgstr "{civ}与{other}结为盟友。"
+
+msgid "nudge.peace.price"
+msgstr "代价：盟约存续期间，两国很难再交战。"
+
+msgid "nudge.guide"
+msgstr "指引修行者"
+
+msgid "nudge.guide.effect"
+msgstr "{figure}在你的帮助下，尝试修仙路上的下一步。"
+
+msgid "nudge.guide.price"
+msgstr "风险：一旦失败，可能丧命或发疯。"
+
+msgid "nudge.call"
+msgstr "召唤修行者"
+
+msgid "nudge.call.effect"
+msgstr "{site}有人离家，踏上修仙之路。"
+
+msgid "nudge.call.price"
+msgstr "风险：若其发疯，会袭击附近的城镇。"
+
+msgid "nudge.altar"
+msgstr "暗淡祭坛"
+
+msgid "nudge.altar.effect"
+msgstr "{god}的信徒大失信心，神力随之衰弱。"
+
+msgid "nudge.altar.price"
+msgstr "代价：信奉此神的国家更难得到神迹。"
+
+msgid "nudge.plague"
+msgstr "散布瘟疫"
+
+msgid "nudge.plague.effect"
+msgstr "瘟疫在{civ}爆发，并沿商路蔓延。"
+
+msgid "nudge.plague.price"
+msgstr "风险：可能夺走你还需要的人。"
+
+msgid "nudge.earth"
+msgstr "撼动大地"
+
+msgid "nudge.earth.effect"
+msgstr "{site}一带地震，{civ}一成二的人丧生。"
+
+msgid "nudge.earth.price"
+msgstr "代价：信仰动摇，诸神随之衰弱。"
+
+msgid "nudge.wild"
+msgstr "唤醒荒野"
+
+msgid "nudge.wild.effect"
+msgstr "所有怪物群都大为增强，其中最强的是{band}。"
+
+msgid "nudge.wild.price"
+msgstr "代价：斩杀怪物的人会声名远扬。"
+
+msgid "nudge.rain"
+msgstr "降下甘霖"
+
+msgid "nudge.rain.effect"
+msgstr "{civ}的人口增加一成二。"
+
+msgid "nudge.rain.price"
+msgstr "代价：这也养活了它的军队。"

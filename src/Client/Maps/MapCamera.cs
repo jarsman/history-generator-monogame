@@ -56,6 +56,8 @@ public sealed class MapCamera
         KeepInside();
     }
 
+    public bool IsInView(Vector2 place) => place.X >= 0 && place.Y >= 0 && place.X < _view.X && place.Y < _view.Y;
+
     public Vector2 ToView(Vector2 cell) => (cell - Center) * Zoom + _view.ToVector2() / 2f;
 
     public Vector2 ToCell(Vector2 place) => (place - _view.ToVector2() / 2f) / Zoom + Center;

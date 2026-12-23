@@ -12,6 +12,12 @@ public abstract class Screen
     /// <summary>Writes every text in the language of these phrases. Called when the screen is shown, and when the language changes.</summary>
     public abstract void Translate(Phrasebook phrases);
 
+    /// <summary>Puts everything in its place. Called when the screen is shown, and when the window is turned.</summary>
+    /// <param name="isUpright">Whether the window is taller than wide, as on a phone.</param>
+    public virtual void Arrange(bool isUpright)
+    {
+    }
+
     /// <param name="areKeysFree">Whether the screen may read the keyboard.</param>
     public virtual void Update(GameTime time, bool areKeysFree)
     {

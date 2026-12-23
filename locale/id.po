@@ -38,6 +38,9 @@ msgstr "GAGAL: seed yang sama menghasilkan output yang berbeda."
 msgid "ui.sqlite_missing"
 msgstr "Peringatan: addon SQLite tidak termuat, jadi data disimpan sebagai JSON."
 
+msgid "ui.world"
+msgstr "Dunia"
+
 msgid "ui.legends"
 msgstr "Legenda"
 
@@ -2410,3 +2413,231 @@ msgstr "{date}, hujan lembut turun di {civ}, dan hasil panen memenuhi setiap lum
 
 msgid "cause.envy"
 msgstr "rasa iri pada tentara yang diberkati"
+
+msgid "ui.back"
+msgstr "Kembali"
+
+msgid "fate.title"
+msgstr "Game takdir idle"
+
+msgid "fate.intro"
+msgstr "Anda adalah Takdir. Dunia berjalan sendiri sampai 200 tahun. Setiap lima tahun Anda boleh mendorongnya. Akhir mana yang Anda harapkan?"
+
+msgid "fate.begin"
+msgstr "Mulai"
+
+msgid "fate.viewer"
+msgstr "Penampil dunia"
+
+msgid "destiny.crown"
+msgstr "Satu Mahkota"
+
+msgid "destiny.crown.rule"
+msgstr "Satu kerajaan menguasai 55% dari seluruh tanah berpenghuni."
+
+msgid "destiny.crown.ending"
+msgstr "Pada tahun {year} satu kerajaan menguasai sebagian besar tanah berpenghuni, dan tak ada lagi tetangga yang sanggup menolaknya."
+
+msgid "destiny.heaven"
+msgstr "Surga Fana"
+
+msgid "destiny.heaven.rule"
+msgstr "Empat manusia fana merebut takhta para dewa."
+
+msgid "destiny.heaven.ending"
+msgstr "Pada tahun {year} manusia fana keempat merebut takhta dewa. Kini surga milik mereka yang dilahirkan untuk mati."
+
+msgid "destiny.silence"
+msgstr "Sunyi Panjang"
+
+msgid "destiny.silence.rule"
+msgstr "Penduduk dunia tinggal separuh dari semula."
+
+msgid "destiny.silence.ending"
+msgstr "Pada tahun {year} separuh penduduk telah tiada. Jalan-jalan tertutup semak, dan tak ada lagi yang membunyikan lonceng."
+
+msgid "destiny.none"
+msgstr "Zaman Tak Tertulis"
+
+msgid "destiny.none.ending"
+msgstr "Tahun {year} tiba, dan tak satu pun takdir menjadi nyata. Dunia terus berjalan, dan kisahnya miliknya sendiri."
+
+msgid "fate.aim_met"
+msgstr "Inilah akhir yang Anda harapkan."
+
+msgid "fate.aim_missed"
+msgstr "Anda mengharapkan akhir yang lain."
+
+msgid "fate.your_hand"
+msgstr "Yang dilakukan tangan Anda"
+
+msgid "fate.no_push"
+msgstr "Tidak ada. Anda membiarkan dunia berjalan sendiri."
+
+msgid "fate.year"
+msgstr "Tahun {year}, bulan {month}"
+
+msgid "fate.next"
+msgstr "Persimpangan berikutnya: akhir tahun {year}"
+
+msgid "fate.held"
+msgstr "Dunia menunggu jawaban Anda"
+
+msgid "fate.paused"
+msgstr "Anda menjedanya"
+
+msgid "fate.ended"
+msgstr "Dunia ini telah berakhir"
+
+msgid "fate.pause"
+msgstr "Jeda"
+
+msgid "fate.resume"
+msgstr "Lanjut"
+
+msgid "fate.quiet"
+msgstr "Belum ada persimpangan. Dunia berjalan sendiri sampai akhir tahun {year}. Lihat petanya, atau baca kroniknya."
+
+msgid "fate.quiet_decides"
+msgstr "Dunia memutuskan sendiri, dan persimpangan berlalu begitu saja. Anda bisa mengubahnya di pengaturan."
+
+msgid "fate.crossroads"
+msgstr "Persimpangan"
+
+msgid "fate.crossroads_waiting"
+msgstr "Pilih ({count})"
+
+msgid "fate.ending"
+msgstr "Akhir"
+
+msgid "fate.chronicle"
+msgstr "Kronik"
+
+msgid "fate.settings"
+msgstr "Pengaturan"
+
+msgid "fate.let_be"
+msgstr "Biarkan saja"
+
+msgid "fate.confirm"
+msgstr "Pastikan"
+
+msgid "fate.by_you"
+msgstr "Tangan Anda: {event}"
+
+msgid "fate.no_news"
+msgstr "Belum ada kabar besar."
+
+msgid "fate.pace"
+msgstr "Tempo"
+
+msgid "fate.pace_normal"
+msgstr "Normal: 30 menit per tahun"
+
+msgid "fate.pace_fast"
+msgstr "Uji coba: 6 detik per tahun"
+
+msgid "fate.pace_fastest"
+msgstr "Uji coba: 2 detik per tahun"
+
+msgid "fate.decide_off"
+msgstr "Dunia memutuskan: tidak"
+
+msgid "fate.decide_on"
+msgstr "Dunia memutuskan: ya"
+
+msgid "fate.leave"
+msgstr "Dunia baru"
+
+msgid "fate.leave_sure"
+msgstr "Buang dunia ini?"
+
+msgid "nudge.war"
+msgstr "Kobarkan perang"
+
+msgid "nudge.war.effect"
+msgstr "{civ} menyerbu {other} untuk merebut {site}."
+
+msgid "nudge.war.price"
+msgstr "Harga: keduanya lelah bertahun-tahun setelah damai."
+
+msgid "nudge.host"
+msgstr "Berkati tentara"
+
+msgid "nudge.host.effect"
+msgstr "Tentara {civ} 40% lebih kuat selama 15 tahun."
+
+msgid "nudge.host.price"
+msgstr "Harga: tetangga yang tak bersahabat menaruh dendam."
+
+msgid "nudge.peace"
+msgstr "Ikrarkan damai"
+
+msgid "nudge.peace.effect"
+msgstr "{civ} dan {other} menjadi sekutu."
+
+msgid "nudge.peace.price"
+msgstr "Harga: selama ikrar berlaku, keduanya sulit diadu."
+
+msgid "nudge.guide"
+msgstr "Tuntun pencari"
+
+msgid "nudge.guide.effect"
+msgstr "{figure} mencoba langkah berikutnya di jalan kenaikan, dengan bantuan Anda."
+
+msgid "nudge.guide.price"
+msgstr "Risiko: langkah yang gagal bisa membunuh atau membuat gila."
+
+msgid "nudge.call"
+msgstr "Panggil pencari"
+
+msgid "nudge.call.effect"
+msgstr "Seseorang di {site} meninggalkan rumah menuju jalan kenaikan."
+
+msgid "nudge.call.price"
+msgstr "Risiko: jika menjadi gila, ia menyerang kota sekitar."
+
+msgid "nudge.altar"
+msgstr "Redupkan altar"
+
+msgid "nudge.altar.effect"
+msgstr "Para pengikut {god} kehilangan banyak iman, dan sang dewa melemah."
+
+msgid "nudge.altar.price"
+msgstr "Harga: kerajaan mereka makin sulit mendapat mukjizat."
+
+msgid "nudge.plague"
+msgstr "Lepaskan wabah"
+
+msgid "nudge.plague.effect"
+msgstr "Wabah pecah di {civ} dan menyebar lewat jalur dagangnya."
+
+msgid "nudge.plague.price"
+msgstr "Risiko: bisa membunuh orang yang masih Anda perlukan."
+
+msgid "nudge.earth"
+msgstr "Guncang bumi"
+
+msgid "nudge.earth.effect"
+msgstr "Gempa di sekitar {site} menewaskan 12% penduduk {civ}."
+
+msgid "nudge.earth.price"
+msgstr "Harga: iman mereka goyah, dan dewa mereka melemah."
+
+msgid "nudge.wild"
+msgstr "Bangkitkan alam liar"
+
+msgid "nudge.wild.effect"
+msgstr "Semua kawanan monster menjadi jauh lebih kuat. Yang terkuat adalah {band}."
+
+msgid "nudge.wild.price"
+msgstr "Harga: para pembasminya menjadi termasyhur."
+
+msgid "nudge.rain"
+msgstr "Turunkan hujan"
+
+msgid "nudge.rain.effect"
+msgstr "Penduduk {civ} bertambah 12%."
+
+msgid "nudge.rain.price"
+msgstr "Harga: hujan itu juga memberi makan tentaranya."

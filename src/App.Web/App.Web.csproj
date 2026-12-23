@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- Needs "dotnet workload install wasm-tools". It is not part of the solution, so the other projects build without it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <WasmBuildNative>true</WasmBuildNative>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Myra finds its styles by reflection, so it is kept whole below. -->
+    <NoWarn>$(NoWarn);IL2104</NoWarn>
+    <RootNamespace>App.Web</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.Native" />
+    <PackageReference Include="MonoGame.Runtime.Browser.WebGL2" />
+    <TrimmerRootAssembly Include="Myra" />
+    <ProjectReference Include="../Client/Client.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Program.cs writes these to the file system of the page, which exists only in memory. -->
+    <EmbeddedResource Include="../../assets/fonts/*.ttf" LogicalName="assets/fonts/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../data/defs/*.json" LogicalName="data/defs/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../locale/*.po" LogicalName="locale/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

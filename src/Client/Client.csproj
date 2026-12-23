@@ -3,6 +3,7 @@
     <!-- Only to compile against. Each program brings the MonoGame of its own platform. -->
     <PackageReference Include="MonoGame.Framework.DesktopGL" PrivateAssets="all" />
     <PackageReference Include="Myra" />
+    <ProjectReference Include="../Game.Fate/Game.Fate.csproj" />
     <ProjectReference Include="../HistoryGen.Package/HistoryGen.Package.csproj" />
   </ItemGroup>
 </Project>
