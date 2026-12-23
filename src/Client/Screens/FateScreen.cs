@@ -490,7 +490,9 @@ public sealed class FateScreen : Screen
         bool isReplay = _awayState == Away.Replay;
         _pauseText.Write(phrases[isReplay ? "fate.skip" : _isPaused ? "fate.resume" : "fate.pause"]);
         _pause.Enabled = !Game.HasEnded;
-        _quiet.Write(new TextPart(isReplay ? phrases["fate.away_replay"] : FateTexts.Quiet(Game, phrases), 16, Theme.Paper));
+        var notSaved = new TextPart(_isSaved ? "" : phrases["fate.not_saved"], 14, Theme.Gold);
+        _notSaved.Write(notSaved);
+        _quiet.Write(new TextPart(isReplay ? phrases["fate.away_replay"] : FateTexts.Quiet(Game, phrases), 16, Theme.Paper), notSaved);
     }
 
     private void WriteTabs()
@@ -545,6 +547,5 @@ public sealed class FateScreen : Screen
         _decideText.Write(phrases[Game.LetsWorldDecide ? "fate.decide_on" : "fate.decide_off"]);
         _leaveText.Write(phrases[Game.HasEnded ? "fate.leave" : "fate.menu"]);
         _goOnText.Write(phrases["fate.resume"]);
-        _notSaved.Write(new TextPart(_isSaved ? "" : phrases["fate.not_saved"], 14, Theme.Gold));
     }
 }
