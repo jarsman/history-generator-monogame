@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
+using HistoryGen.Core.Definitions;
 using HistoryGen.Core.Random;
 using HistoryGen.Core.World;
 using HistoryGen.Package;
@@ -8,7 +9,7 @@ const string Usage = """
     historygen verify <world folder>
         Reads a world package and checks its data against its content hash.
     historygen terrain <seed> [size]
-        Makes the elevation layer of a world and prints its hash.
+        Makes the land of a world and prints a summary and the hash of every layer.
         The seed is a number or any text. The size is 129 unless given.
     """;
 
@@ -47,9 +48,21 @@ static int Verify(string folder)
 
 static int Terrain(string seedText, int size)
 {
-    long seed = SeedStreams.SeedFromText(seedText);
+    string folder = Path.Combine(AppContext.BaseDirectory, "data", "defs");
+    WorldDefinitions definitions = WorldDefinitions.Parse(
+        Directory.GetFiles(folder, "*.json").ToDictionary(f => Path.GetFileNameWithoutExtension(f), File.ReadAllText));
+    var settings = new WorldSettings(SeedStreams.SeedFromText(seedText), size);
+
     var clock = Stopwatch.StartNew();
-    int[] elevation = Heightmap.Generate(seed, size, landPercent: 40);
-    Console.WriteLine($"Seed {seed}, {size} x {size}: elevation {ContentHash.OfLayer(elevation)} in {clock.ElapsedMilliseconds} ms");
+    WorldMap map = WorldGenerator.Generate(settings, definitions);
+    clock.Stop();
+
+    Console.WriteLine($"Seed {settings.Seed}, {size} x {size} cells, made in {clock.ElapsedMilliseconds} ms, {map.Attempt} attempts rejected");
+    Console.WriteLine($"{map.Regions.Count} regions, {map.Rivers.Lakes} lakes, {map.Rivers.RiverCells} river cells, "
+        + $"{map.Rivers.RiverMouths} river mouths, {map.Deposits.Count} deposits");
+    foreach ((string name, int[] layer) in map.Layers)
+    {
+        Console.WriteLine($"  {name,-14} {ContentHash.OfLayer(layer)}");
+    }
     return 0;
 }
