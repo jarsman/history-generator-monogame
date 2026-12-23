@@ -1,0 +1,20 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+/publish/
+
+# Signing keys and local settings
+*.keystore
+*.jks
+*.pfx
+.env
+
+# Generated worlds and saves
+/worlds/
+/saves/
+
+.DS_Store
+Thumbs.db
