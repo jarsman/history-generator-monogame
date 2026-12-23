@@ -6,3 +6,4 @@ data/** text eol=lf
 tests/reference/** text eol=lf
 tests/reference/**/grid.bin binary
 tests/reference/**/world.histdb binary
+*.ttf binary

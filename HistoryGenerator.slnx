@@ -2,7 +2,9 @@
   <Folder Name="/src/">
     <Project Path="src/HistoryGen.Core/HistoryGen.Core.csproj" />
     <Project Path="src/HistoryGen.Package/HistoryGen.Package.csproj" />
+    <Project Path="src/Client/Client.csproj" />
     <Project Path="src/App.Cli/App.Cli.csproj" />
+    <Project Path="src/App.Desktop/App.Desktop.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/HistoryGen.Tests/HistoryGen.Tests.csproj" />
