@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "comment": "Rock column templates. id is the number stored in grid.bin (only append). layers are listed from the surface down; the base-building game uses them for digging.",
+  "geology": [
+    {"id": 0, "key": "geology.sedimentary",        "layers": ["stone.sandstone", "stone.limestone", "stone.shale", "stone.granite"]},
+    {"id": 1, "key": "geology.igneous_intrusive",  "layers": ["stone.granite", "stone.diorite", "stone.gabbro"]},
+    {"id": 2, "key": "geology.igneous_extrusive",  "layers": ["stone.basalt", "stone.andesite", "stone.gabbro"]},
+    {"id": 3, "key": "geology.metamorphic",        "layers": ["stone.slate", "stone.marble", "stone.schist", "stone.gneiss"]}
+  ]
+}

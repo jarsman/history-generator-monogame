@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "comment": "Technology of a pre-gunpowder world, in three ages. cost = research points; needs = goods that must be in the realm's market (any one of needs_any); effects are percent bonuses: food, mine (non-food output), tax, trade (tolls), war (army strength), attack, defense, research.",
+  "ages": [
+    {"key": "age.bronze", "era": 1},
+    {"key": "age.iron", "era": 2},
+    {"key": "age.steel", "era": 3}
+  ],
+  "cost": {"1": 120, "2": 450, "3": 1100},
+  "field_value": {"war": "war", "craft": "craft", "farm": "nature", "trade": "trade", "lore": "tradition", "build": "honor"},
+  "techs": [
+    {"key": "tech.bronze_casting", "era": 1, "field": "craft", "requires": [], "needs": ["ore.copper", "ore.tin"], "effects": {"war": 5}},
+    {"key": "tech.plough", "era": 1, "field": "farm", "requires": [], "effects": {"food": 10}},
+    {"key": "tech.writing", "era": 1, "field": "lore", "requires": [], "effects": {"research": 15, "tax": 5}},
+    {"key": "tech.stonework", "era": 1, "field": "build", "requires": [], "effects": {"defense": 10}},
+
+    {"key": "tech.iron_working", "era": 2, "field": "war", "requires": ["tech.bronze_casting"], "needs": ["ore.iron"], "effects": {"war": 10}},
+    {"key": "tech.crop_rotation", "era": 2, "field": "farm", "requires": ["tech.plough"], "effects": {"food": 15}},
+    {"key": "tech.watermill", "era": 2, "field": "craft", "requires": ["tech.plough", "tech.stonework"], "effects": {"food": 10, "mine": 10}},
+    {"key": "tech.coinage", "era": 2, "field": "trade", "requires": ["tech.writing"], "needs_any": ["ore.silver", "ore.gold", "ore.copper"], "effects": {"tax": 15}},
+    {"key": "tech.longbow", "era": 2, "field": "war", "requires": ["tech.bronze_casting"], "effects": {"war": 5, "defense": 10}},
+    {"key": "tech.castles", "era": 2, "field": "build", "requires": ["tech.stonework"], "effects": {"defense": 20}},
+    {"key": "tech.deep_shafts", "era": 2, "field": "craft", "requires": ["tech.bronze_casting"], "effects": {"mine": 20}},
+    {"key": "tech.astronomy", "era": 2, "field": "lore", "requires": ["tech.writing"], "effects": {"research": 20}},
+
+    {"key": "tech.steel", "era": 3, "field": "craft", "requires": ["tech.iron_working"], "needs": ["ore.iron", "fuel.coal"], "effects": {"war": 10}},
+    {"key": "tech.plate_armour", "era": 3, "field": "war", "requires": ["tech.steel"], "effects": {"war": 10, "defense": 5}},
+    {"key": "tech.crossbow", "era": 3, "field": "war", "requires": ["tech.iron_working", "tech.longbow"], "effects": {"war": 5, "defense": 10}},
+    {"key": "tech.trebuchet", "era": 3, "field": "build", "requires": ["tech.castles", "tech.iron_working"], "effects": {"attack": 20}},
+    {"key": "tech.banking", "era": 3, "field": "trade", "requires": ["tech.coinage", "tech.astronomy"], "effects": {"tax": 10, "trade": 40}},
+    {"key": "tech.blast_furnace", "era": 3, "field": "craft", "requires": ["tech.steel", "tech.watermill"], "needs": ["fuel.coal"], "effects": {"mine": 20}},
+    {"key": "tech.herbal_lore", "era": 3, "field": "lore", "requires": ["tech.astronomy", "tech.crop_rotation"], "effects": {"food": 5, "research": 10}}
+  ],
+  "start": {
+    "race.human": ["tech.plough", "tech.writing", "tech.bronze_casting"],
+    "race.dwarf": ["tech.bronze_casting", "tech.stonework", "tech.writing", "tech.deep_shafts"],
+    "race.elf": ["tech.plough", "tech.writing", "tech.stonework", "tech.longbow"],
+    "race.orc": ["tech.bronze_casting", "tech.stonework"]
+  }
+}

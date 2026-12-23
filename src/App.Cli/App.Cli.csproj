@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>historygen</AssemblyName>
+    <RootNamespace>HistoryGen.App.Cli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../HistoryGen.Package/HistoryGen.Package.csproj" />
+  </ItemGroup>
+</Project>

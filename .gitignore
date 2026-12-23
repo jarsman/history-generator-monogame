@@ -4,6 +4,7 @@ obj/
 .vscode/
 .idea/
 *.user
+TestResults/
 /publish/
 
 # Signing keys and local settings

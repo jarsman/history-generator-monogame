@@ -1,0 +1,90 @@
+{
+  "version": 2,
+  "comment": "Races and creatures. Every display string is a localization key. All numbers are integers: values, aggression, expansion and cohesion are 0-100; biome preferences are 0-100 (missing biome = 0, never settles there). generation is the age range at which rulers have their heir. language: syllable rules for the race's generated language; each world builds its own word for every meaning slot from these rules. succession: succession.eldest_child, succession.council (the house picks its ablest adult) or succession.strongest (any strong claimant, so dynasties change often). name_pools (optional): the race's own meaning-slot pools for names of people, places and houses, replacing the shared pools of the same name in names.json; races without it (humans) use the shared pools.",
+  "races": [
+    {
+      "key": "race.human", "civilized": true, "weight": 40,
+      "lifespan": [50, 80], "maturity_age": 16, "generation": [20, 32], "children": [1, 4],
+      "preferred_biomes": {"biome.grassland": 100, "biome.temperate_forest": 85, "biome.shrubland": 65, "biome.savanna": 60, "biome.temperate_rainforest": 50, "biome.taiga": 35, "biome.jungle": 25, "biome.swamp": 20, "biome.desert": 10, "biome.tundra": 10, "biome.mountain": 5},
+      "likes": {"river": 40, "coast": 20, "fertility": 40, "ore": 5},
+      "capital_type": "site.city",
+      "site_types": {"site.town": 18, "site.village": 42, "site.hamlet": 28, "site.fortress": 8, "site.monastery": 4},
+      "values": {"craft": 50, "honor": 55, "trade": 75, "tradition": 45, "nature": 30, "war": 50},
+      "aggression": 45, "expansion": 80, "cohesion": 45,
+      "civ_form": "civform.kingdom", "position": "position.monarch", "succession": "succession.eldest_child",
+      "diet": ["diet.grain", "diet.meat", "diet.fish"], "materials": ["material.wood", "material.stone", "material.iron"],
+      "artifact_types": ["artifact.crown", "artifact.sword", "artifact.banner", "artifact.chalice", "artifact.tome"],
+      "language": {"key": "lang.human", "onsets": ["b", "d", "g", "h", "k", "l", "m", "n", "r", "s", "t", "v", "w", "br", "dr", "gr", "st", "th"], "nuclei": ["a", "e", "i", "o", "u", "a", "e", "ae", "ea"], "codas": ["", "", "", "n", "r", "l", "s", "th", "nd", "rd", "m", "ck"], "syllables": [1, 2], "joiner": ""}
+    },
+    {
+      "key": "race.dwarf", "civilized": true, "weight": 25,
+      "lifespan": [120, 240], "maturity_age": 30, "generation": [45, 75], "children": [1, 3],
+      "preferred_biomes": {"biome.mountain": 100, "biome.tundra": 55, "biome.taiga": 55, "biome.shrubland": 40, "biome.grassland": 30, "biome.temperate_forest": 30, "biome.desert": 20, "biome.glacier": 10},
+      "likes": {"river": 10, "coast": 0, "fertility": 5, "ore": 60, "height": 40},
+      "capital_type": "site.mine_hall",
+      "site_types": {"site.mine_hall": 35, "site.fortress": 25, "site.town": 10, "site.village": 20, "site.hamlet": 10},
+      "values": {"craft": 90, "honor": 75, "trade": 45, "tradition": 80, "nature": 15, "war": 55},
+      "aggression": 40, "expansion": 45, "cohesion": 75,
+      "civ_form": "civform.hold", "position": "position.hold_lord", "succession": "succession.council",
+      "diet": ["diet.meat", "diet.mushroom"], "materials": ["material.stone", "material.iron", "material.gold"],
+      "artifact_types": ["artifact.hammer", "artifact.helm", "artifact.crown", "artifact.shield", "artifact.horn"],
+      "language": {"key": "lang.dwarf", "onsets": ["b", "d", "g", "k", "kh", "r", "t", "th", "z", "dr", "gr", "br", "bh"], "nuclei": ["a", "u", "o", "i", "a", "u", "au"], "codas": ["k", "r", "n", "m", "d", "g", "rk", "rn", "z", "l", "th"], "syllables": [1, 2], "joiner": "-"},
+      "name_pools": {"person": {"first": ["slot.stone", "slot.iron", "slot.gold", "slot.silver", "slot.deep", "slot.grey", "slot.black", "slot.old", "slot.frost", "slot.fire", "slot.bear", "slot.salt", "slot.high", "slot.bright"], "second": ["slot.hammer", "slot.anvil", "slot.shield", "slot.beard", "slot.helm", "slot.horn", "slot.forge", "slot.stone", "slot.crown", "slot.fire", "slot.peak"]}, "place": {"first": ["slot.stone", "slot.iron", "slot.gold", "slot.silver", "slot.salt", "slot.deep", "slot.high", "slot.grey", "slot.black", "slot.old", "slot.frost", "slot.bright", "slot.silent", "slot.snow", "slot.storm"], "second": ["slot.hall", "slot.gate", "slot.peak", "slot.forge", "slot.anvil", "slot.hill", "slot.stone", "slot.crown", "slot.shield", "slot.horn", "slot.vale"]}, "house": {"first": ["slot.stone", "slot.iron", "slot.gold", "slot.silver", "slot.deep", "slot.grey", "slot.black", "slot.old", "slot.high", "slot.bright", "slot.frost", "slot.bear"], "second": ["slot.hammer", "slot.anvil", "slot.forge", "slot.beard", "slot.helm", "slot.shield", "slot.hall", "slot.gate", "slot.crown", "slot.horn"]}}
+    },
+    {
+      "key": "race.elf", "civilized": true, "weight": 20,
+      "lifespan": [180, 360], "maturity_age": 40, "generation": [60, 95], "children": [1, 2],
+      "preferred_biomes": {"biome.temperate_forest": 100, "biome.temperate_rainforest": 100, "biome.jungle": 80, "biome.taiga": 60, "biome.swamp": 35, "biome.grassland": 15, "biome.savanna": 15},
+      "likes": {"river": 25, "coast": 10, "fertility": 20, "ore": 0},
+      "capital_type": "site.forest_retreat",
+      "site_types": {"site.forest_retreat": 45, "site.village": 25, "site.hamlet": 15, "site.tower": 10, "site.monastery": 5},
+      "values": {"craft": 65, "honor": 60, "trade": 30, "tradition": 85, "nature": 95, "war": 25},
+      "aggression": 25, "expansion": 30, "cohesion": 65,
+      "civ_form": "civform.grove", "position": "position.warden", "succession": "succession.council",
+      "diet": ["diet.fruit", "diet.grain"], "materials": ["material.wood", "material.silver"],
+      "artifact_types": ["artifact.bow", "artifact.staff", "artifact.circlet", "artifact.tome", "artifact.horn"],
+      "language": {"key": "lang.elf", "onsets": ["l", "s", "f", "n", "m", "v", "y", "th", "el", "il", "c", "r"], "nuclei": ["a", "e", "i", "ia", "ae", "ei", "ou", "i"], "codas": ["", "", "", "l", "n", "s", "th", "r", "nn"], "syllables": [2, 3], "joiner": ""},
+      "name_pools": {"person": {"first": ["slot.star", "slot.moon", "slot.silver", "slot.dawn", "slot.mist", "slot.willow", "slot.leaf", "slot.rose", "slot.wind", "slot.white", "slot.bright", "slot.silent", "slot.high", "slot.green", "slot.sun", "slot.stag", "slot.eagle"], "second": ["slot.song", "slot.leaf", "slot.star", "slot.moon", "slot.dawn", "slot.wind", "slot.rose", "slot.willow", "slot.bow", "slot.mist", "slot.shore", "slot.thorn"]}, "place": {"first": ["slot.star", "slot.moon", "slot.silver", "slot.mist", "slot.willow", "slot.leaf", "slot.rose", "slot.oak", "slot.pine", "slot.green", "slot.white", "slot.silent", "slot.bright", "slot.high", "slot.dawn", "slot.stag", "slot.wind"], "second": ["slot.vale", "slot.shore", "slot.glade", "slot.willow", "slot.leaf", "slot.river", "slot.mist", "slot.star", "slot.moon", "slot.oak", "slot.song", "slot.hall"]}, "house": {"first": ["slot.star", "slot.moon", "slot.silver", "slot.dawn", "slot.leaf", "slot.willow", "slot.rose", "slot.white", "slot.bright", "slot.high", "slot.green", "slot.stag", "slot.eagle"], "second": ["slot.song", "slot.leaf", "slot.star", "slot.bow", "slot.glade", "slot.rose", "slot.crown", "slot.thorn", "slot.dawn"]}}
+    },
+    {
+      "key": "race.orc", "civilized": true, "weight": 15,
+      "lifespan": [35, 60], "maturity_age": 12, "generation": [16, 26], "children": [2, 5],
+      "preferred_biomes": {"biome.savanna": 100, "biome.shrubland": 85, "biome.grassland": 75, "biome.desert": 55, "biome.tundra": 45, "biome.swamp": 45, "biome.jungle": 40, "biome.taiga": 35, "biome.mountain": 15},
+      "likes": {"river": 20, "coast": 5, "fertility": 10, "ore": 5},
+      "capital_type": "site.camp",
+      "site_types": {"site.camp": 55, "site.village": 20, "site.hamlet": 10, "site.fortress": 15},
+      "values": {"craft": 30, "honor": 50, "trade": 25, "tradition": 60, "nature": 60, "war": 90},
+      "aggression": 85, "expansion": 65, "cohesion": 30,
+      "civ_form": "civform.clans", "position": "position.warchief", "succession": "succession.strongest",
+      "diet": ["diet.meat"], "materials": ["material.bone", "material.hide", "material.iron"],
+      "artifact_types": ["artifact.spear", "artifact.drum", "artifact.mask", "artifact.banner", "artifact.horn"],
+      "language": {"key": "lang.orc", "onsets": ["g", "gr", "k", "kr", "r", "t", "sh", "z", "m", "h", "b", "u"], "nuclei": ["a", "u", "o", "a", "aa", "u"], "codas": ["k", "g", "r", "sh", "kk", "z", "rr", "t", "m"], "syllables": [1, 2], "joiner": " "},
+      "name_pools": {"person": {"first": ["slot.blood", "slot.bone", "slot.skull", "slot.ash", "slot.black", "slot.red", "slot.iron", "slot.storm", "slot.fire", "slot.wolf", "slot.broken", "slot.grey", "slot.frost", "slot.shadow"], "second": ["slot.tusk", "slot.fang", "slot.claw", "slot.skull", "slot.axe", "slot.spear", "slot.bone", "slot.blood", "slot.fist", "slot.wolf", "slot.horn", "slot.fire"]}, "place": {"first": ["slot.blood", "slot.bone", "slot.skull", "slot.ash", "slot.black", "slot.red", "slot.iron", "slot.broken", "slot.storm", "slot.fire", "slot.wolf", "slot.grey", "slot.salt", "slot.thorn"], "second": ["slot.field", "slot.hill", "slot.gate", "slot.vale", "slot.peak", "slot.thorn", "slot.bone", "slot.skull", "slot.fang", "slot.river", "slot.stone"]}, "house": {"first": ["slot.blood", "slot.bone", "slot.skull", "slot.black", "slot.red", "slot.iron", "slot.broken", "slot.ash", "slot.wolf", "slot.storm", "slot.fire"], "second": ["slot.tusk", "slot.fang", "slot.claw", "slot.skull", "slot.axe", "slot.fist", "slot.spear", "slot.horn", "slot.banner"]}}
+    }
+  ],
+  "creature_language": {"key": "lang.creature", "onsets": ["v", "x", "z", "s", "th", "kr", "vr", "sz", "m", "n"], "nuclei": ["a", "y", "o", "ae", "u", "i"], "codas": ["x", "th", "r", "s", "n", "rr", "l"], "syllables": [2, 2], "joiner": ""},
+  "creatures": [
+    {"key": "creature.wyrm", "weight": 30, "lair_biomes": ["biome.mountain", "biome.glacier", "biome.tundra", "biome.desert"], "form": "creatureform.wyrm"},
+    {"key": "creature.giant", "weight": 25, "lair_biomes": ["biome.tundra", "biome.taiga", "biome.mountain", "biome.shrubland", "biome.grassland"], "form": "creatureform.giant"},
+    {"key": "creature.serpent", "weight": 20, "lair_biomes": ["biome.swamp", "biome.jungle", "biome.temperate_rainforest", "biome.savanna"], "form": "creatureform.serpent"},
+    {"key": "creature.horror", "weight": 15, "lair_biomes": [], "min_strangeness": 65, "form": "creatureform.horror"},
+    {"key": "creature.roc", "weight": 10, "lair_biomes": ["biome.mountain", "biome.desert", "biome.savanna"], "form": "creatureform.roc"}
+  ],
+  "artifact_materials": {
+    "artifact.crown": ["material.gold", "material.silver", "material.iron"],
+    "artifact.circlet": ["material.silver", "material.gold"],
+    "artifact.sword": ["material.iron", "material.silver"],
+    "artifact.spear": ["material.iron", "material.bone", "material.wood"],
+    "artifact.hammer": ["material.iron", "material.stone"],
+    "artifact.helm": ["material.iron", "material.gold"],
+    "artifact.shield": ["material.iron", "material.wood"],
+    "artifact.bow": ["material.wood", "material.bone"],
+    "artifact.staff": ["material.wood", "material.silver"],
+    "artifact.banner": ["material.hide", "material.silk"],
+    "artifact.chalice": ["material.gold", "material.silver"],
+    "artifact.tome": ["material.hide"],
+    "artifact.horn": ["material.bone", "material.silver", "material.gold"],
+    "artifact.drum": ["material.hide", "material.wood"],
+    "artifact.mask": ["material.bone", "material.wood", "material.gold"]
+  }
+}

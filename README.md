@@ -4,8 +4,20 @@ A deterministic fantasy world and history generator, and the games played in
 its worlds. The same seed always gives the same world, bit for bit, on every
 operating system.
 
-**Status: planning.** There is no playable code here yet. This is a C# port of
-an existing Godot prototype.
+**Status: step 1 of 7 is done** (see the porting plan). There is nothing to play
+yet. This is a C# port of an existing Godot prototype, which stays the reference:
+a step counts as done when its output matches the prototype exactly.
+
+## Try it
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
+    dotnet test
+    dotnet run --project src/App.Cli -- terrain 12345
+    dotnet run --project src/App.Cli -- verify tests/reference/world_12345_129
+
+`terrain` makes the elevation layer of a seed and prints its hash. `verify` reads
+a whole world and checks it against its content hash.
 
 ## What it will do
 
@@ -16,7 +28,9 @@ an existing Godot prototype.
 - Let games read it: a roguelike set in the world's ruins, and a
   base-building game whose neighbours keep making history.
 
-## Planned structure
+## Structure
+
+`HistoryGen.Core`, `HistoryGen.Package` and `App.Cli` exist; the others are planned.
 
 | Project | Purpose |
 |---|---|
@@ -27,19 +41,32 @@ an existing Godot prototype.
 | `Client` | Screens, input, rendering and UI. The only project that uses MonoGame |
 | `App.Desktop`, `App.Android`, `App.Cli` | The programs people run |
 
-Planned on .NET 10 and MonoGame 3.8.6.
+Built on .NET 10, with MonoGame 3.8.6 planned for the client.
+
+| Folder | Contents |
+|---|---|
+| `src/` | The projects |
+| `data/defs/` | Races, biomes, goods, techs and other definitions, as JSON |
+| `tests/reference/` | Made by the Godot prototype (generator 0.10.0): the golden hashes and one whole world |
+
+## Rules of the core
+
+A world must come out the same on every computer, so in `HistoryGen.Core`:
+
+- All maths is on whole numbers. A test fails on any `float`, `double` or `decimal`.
+- Random numbers come only from `SeedStreams`. The build refuses `System.Random`,
+  clocks, `GetHashCode()` and file access.
+- Integer overflow is an error, except in the random number code, where it is intended.
 
 ## Porting plan
 
-1. Random streams, noise, and the world package reader and writer
-2. World passes
+1. Random streams, noise, elevation, and the world package reader and writer (done)
+2. The other world passes
 3. Backstory
 4. The 50-year chronicle
 5. Legends in three languages, and the command line tool
 6. MonoGame client and the roguelike
 7. Base-building game
-
-Each step is finished only when its output matches the prototype exactly.
 
 ## License
 
