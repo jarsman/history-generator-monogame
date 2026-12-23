@@ -5,6 +5,7 @@ using HistoryGen.Core.Definitions;
 using HistoryGen.Core.History;
 using HistoryGen.Core.Legends;
 using HistoryGen.Core.World;
+using HistoryGen.Package;
 using Microsoft.Xna.Framework;
 
 namespace Client.Screens;
@@ -25,6 +26,12 @@ public sealed class FateStory
     /// <summary>How many steps from a choice its effects still count as the player's work: a war, its battles, the towns taken, the fall of a realm.</summary>
     private const int LongestChain = 4;
 
+    /// <summary>The name of the save. The free game has one.</summary>
+    public const string SaveName = "fate-1";
+
+    /// <summary>Under other rules a seed and its answers would tell another history.</summary>
+    public static readonly string Rules = $"{WorldBuilder.GeneratorVersion}/{FateGame.RulesVersion}";
+
     private int _eventsSeen;
 
     public FateStory(FateGame game, WorldDefinitions land, HistoryDefinitions history)
@@ -35,6 +42,7 @@ public sealed class FateStory
         _eventsSeen = state.Events.Count;
         Facts = new Facts(HistoryRows.Build(state));
         Map = new MapData(state.Map.ToCells(), state.Map.Size, land, history, Facts);
+        News = FindNews();
     }
 
     public FateGame Game { get; }
@@ -50,12 +58,20 @@ public sealed class FateStory
     public IReadOnlyList<News> News { get; private set; } = [];
 
     /// <summary>Makes a world away from the thread that draws. In a browser there is no other, so there it waits.</summary>
-    public static Task<FateStory> BeginAsync(long seed, Destiny aim, IReadOnlyDictionary<string, string> definitions) => Task.Run(() =>
+    public static Task<FateStory> BeginAsync(long seed, Destiny aim, IReadOnlyDictionary<string, string> definitions) =>
+        MakeAsync(seed, past => new FateGame(past, aim), definitions);
+
+    /// <summary>Makes the world of a save again and plays it up to where it was. The time since then has not passed in it yet.</summary>
+    public static Task<FateStory> ContinueAsync(FateSave save, IReadOnlyDictionary<string, string> definitions) =>
+        MakeAsync(save.Seed, past => FateGame.Replay(past, save.Aim, save.Answers, save.Months, save.LetsWorldDecide), definitions);
+
+    private static Task<FateStory> MakeAsync(
+        long seed, Func<HistoryState, FateGame> play, IReadOnlyDictionary<string, string> definitions) => Task.Run(() =>
     {
         WorldDefinitions land = WorldDefinitions.Parse(definitions);
         HistoryDefinitions history = HistoryDefinitions.Parse(definitions);
         HistoryState past = Backstory.Write(WorldGenerator.Generate(new WorldSettings(seed), land), history);
-        return new FateStory(new FateGame(past, aim), land, history);
+        return new FateStory(play(past), land, history);
     });
 
     /// <summary>Whether something happened since the last time this was asked that the player should see at once.</summary>

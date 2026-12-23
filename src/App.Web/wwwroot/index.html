@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>History Generator</title>
+<meta name="claude:search" content="A world viewer in the browser. Type a seed to make a fantasy world, look at its map, and read the history of its realms and towns in English, Chinese or Indonesian. A pixel map fills the upper half on a phone, over dark panels.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <style>
@@ -40,11 +41,15 @@ const fail = (text) => {
     get("reload").hidden = get("status").hidden = false;
 };
 get("reload").addEventListener("click", () => location.reload());
+// tools/make_web_page.py renames these folders for hosts that do not take a leading underscore.
+const [HOST, RUNTIME] = ["./_monogame/", "./_framework/"];
 try {
-    const { start } = await import("./_monogame/monogame-web-host.js");
+    const { start } = await import(HOST + "monogame-web-host.js");
     start({
         root: get("host"),
         canvas: get("canvas"),
+        runtimeScriptUri: RUNTIME + "dotnet.js",
+        startupContentManifestUri: HOST + "content-manifest.txt",
         keyboardDialog: get("keyboard"),
         onFirstFrame: () => { get("status").hidden = true; },
         onError: ({ stage, code, message }) => fail(`${stage}: ${code} - ${message}`),

@@ -16,4 +16,4 @@ foreach (string name in program.GetManifestResourceNames().Where(n => n.Contains
     from.CopyTo(to);
 }
 
-await BrowserGame.RunAsync(new GameClient(new GameFiles(Root)));
+await BrowserGame.RunAsync(new GameClient(new GameFiles(Root), new BrowserSaves()));

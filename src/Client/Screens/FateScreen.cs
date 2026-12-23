@@ -26,6 +26,19 @@ public sealed class FateScreen : Screen
     /// <summary>How long the place of the newest event is shown.</summary>
     private const int HighlightTime = 5000;
 
+    /// <summary>Months that were missed are shown one by one if they are at least so many, and took at least so long.</summary>
+    private const int LeastMonthsAway = 12;
+    private const int LeastTimeAway = 60_000;
+
+    /// <summary>Milliseconds for each step of that, which makes 3 seconds a year.</summary>
+    private const int StepTime = 250;
+
+    /// <summary>The most steps, one minute. This is as far as a world goes that waits for the player.</summary>
+    private const int MostSteps = 240;
+
+    /// <summary>The least time between two saves that no choice made necessary.</summary>
+    private const int SavePause = 5000;
+
     private const int UprightPageHeight = 296;
 
     private enum Page
@@ -33,6 +46,18 @@ public sealed class FateScreen : Screen
         Crossroads,
         Chronicle,
         Settings,
+    }
+
+    /// <summary>What the player sees of the time in which the game was closed.</summary>
+    private enum Away
+    {
+        No,
+
+        /// <summary>The years that were missed pass quickly.</summary>
+        Replay,
+
+        /// <summary>The greatest events of those years.</summary>
+        Summary,
     }
 
     private readonly GameClient _game;
@@ -54,6 +79,10 @@ public sealed class FateScreen : Screen
     private readonly Paragraph _quiet = new();
     private readonly TextPane _chronicle = new();
     private readonly TextPane _ending = new();
+    private readonly TextPane _away = new();
+    private readonly Button _goOn;
+    private readonly Label _goOnText;
+    private readonly Paragraph _notSaved = new();
     private readonly Picker _pace;
     private readonly Picker _language;
     private readonly Button _decide;
@@ -67,7 +96,12 @@ public sealed class FateScreen : Screen
     private Page _page;
     private bool _isUpright;
     private bool _isPaused;
-    private bool _isLeaving;
+    private Away _awayState;
+    private int _awaySince;
+    private int _monthsPerStep;
+    private long _nextStep;
+    private long _savedAt;
+    private bool _isSaved = true;
     private bool _isStale;
     private int? _picked;
     private bool _isLetBePicked;
@@ -77,7 +111,8 @@ public sealed class FateScreen : Screen
     private long _highlightUntil;
     private bool _hasShownEnding;
 
-    public FateScreen(GameClient game, FateStory story)
+    /// <param name="save">What the story was made from, if it goes on.</param>
+    public FateScreen(GameClient game, FateStory story, FateSave? save = null)
     {
         _game = game;
         _story = story;
@@ -89,18 +124,25 @@ public sealed class FateScreen : Screen
         _cards = [.. Enumerable.Range(0, FateGame.CardsAtCrossroads).Select(i => new ChoiceCard(() => Pick(i)))];
         _letBe = Theme.TallButton(() => Pick(null), out _letBeText);
         _confirm = Theme.TallButton(Confirm, out _confirmText);
-        _pace = new Picker(SetClock, index: 1).AsTall();
+        _pace = new Picker(PickPace, index: save is null ? 1 : Math.Max(0, Array.FindIndex(Paces, p => p.TimePerMonth == save.TimePerMonth))).AsTall();
         _language = new Picker(() => _game.Language = Phrasebook.Languages[_language!.Index]).AsTall();
         _decide = Theme.TallButton(ToggleDecide, out _decideText);
         _leave = Theme.TallButton(Leave, out _leaveText);
-        _clock = NewClock();
+        _goOn = Theme.TallButton(CloseSummary, out _goOnText);
+        _isPaused = save?.IsPaused ?? false;
+        _clock = NewClock(save?.PlayedUntil ?? Now);
+        Save();
     }
 
     public override Widget Root => _root;
 
     private FateGame Game => _story.Game;
 
-    private static long Now => Environment.TickCount64;
+    /// <summary>The time of day, which goes on while the game is closed.</summary>
+    private static long Now => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+    /// <summary>A clock that nobody can set back, for what happens on the screen.</summary>
+    private static long Ticks => Environment.TickCount64;
 
     public override void Translate(Phrasebook phrases)
     {
@@ -133,21 +175,25 @@ public sealed class FateScreen : Screen
 
     public override void Update(GameTime time, bool areKeysFree)
     {
-        if (!_isPaused && _clock.CatchUp(Now) > 0)
+        if (!_isPaused && PassTime() > 0)
         {
             // The new year moves borders and bars. News cannot wait for it.
             _isStale |= _story.HasNews() | Game.Months / 12 != _yearShown | Game.HasEnded;
             WriteStatus();
+            if (Ticks - _savedAt >= SavePause)
+            {
+                Save();
+            }
         }
         if (Game.Waiting != _waiting || (Game.HasEnded && !_hasShownEnding))
         {
             MeetCrossroads();
         }
-        else if (_isStale && Now - _refreshedAt >= RefreshPause)
+        else if (_isStale && Ticks - _refreshedAt >= RefreshPause)
         {
             Refresh();
         }
-        if (Now > _highlightUntil && _picked is null)
+        if (Ticks > _highlightUntil && _picked is null)
         {
             _map.Highlights = [];
         }
@@ -210,7 +256,9 @@ public sealed class FateScreen : Screen
         Grid page = _page switch
         {
             Page.Chronicle => _layout.Rows(0, (ProportionType.Fill, _chronicle)),
-            Page.Settings => _layout.Rows(0, (ProportionType.Auto, _layout.Stack(8, _pace.Root, _language.Root, _layout.Even(8, _decide, _leave)))),
+            Page.Settings => _layout.Rows(0, (ProportionType.Auto, _layout.Stack(8, _pace.Root, _language.Root, _layout.Even(8, _decide, _leave), _notSaved))),
+            _ when _awayState == Away.Replay => _layout.Rows(0, (ProportionType.Auto, _quiet)),
+            _ when _awayState == Away.Summary => _layout.Rows(8, (ProportionType.Fill, _away), (ProportionType.Auto, _goOn)),
             _ when Game.HasEnded => _layout.Rows(8, (ProportionType.Fill, _ending), (ProportionType.Auto, _leave)),
             _ when _choices.Count == 0 => _layout.Rows(0, (ProportionType.Auto, _quiet)),
             _ => _layout.Rows(6,
@@ -222,6 +270,58 @@ public sealed class FateScreen : Screen
 
     // What happens.
 
+    /// <returns>How many months passed.</returns>
+    private int PassTime()
+    {
+        long behind = _clock.MonthsBehind(Now);
+        if (_awayState != Away.Replay && behind >= LeastMonthsAway && behind * _clock.TimePerMonth >= LeastTimeAway)
+        {
+            _awaySince = Game.Months;
+            _monthsPerStep = (int)Math.Min(FateGame.LastYear * 12, (behind + MostSteps - 1) / MostSteps);
+            ShowAway(Away.Replay);
+        }
+        if (_awayState != Away.Replay)
+        {
+            return _clock.CatchUp(Now);
+        }
+        if (Ticks < _nextStep)
+        {
+            return 0;
+        }
+        _nextStep = Ticks + StepTime;
+        int months = _clock.CatchUp(Now, _monthsPerStep);
+        if (_clock.MonthsBehind(Now) == 0)
+        {
+            EndReplay();
+        }
+        return months;
+    }
+
+    private void EndReplay()
+    {
+        _clock.CatchUp(Now);
+        Refresh();
+        ShowAway(Away.Summary);
+        Save();
+    }
+
+    private void CloseSummary() => ShowAway(Away.No);
+
+    private void ShowAway(Away state)
+    {
+        _awayState = state;
+        _page = Page.Crossroads;
+        Unpick();
+        Arrange(_isUpright);
+        WriteAll();
+    }
+
+    private void Save()
+    {
+        _isSaved = _game.Saves.Write(FateStory.SaveName, FateSave.Of(Game, _clock, _isPaused, FateStory.Rules).ToText());
+        _savedAt = Ticks;
+    }
+
     /// <summary>The world came to a crossroads, left one, or ended.</summary>
     private void MeetCrossroads()
     {
@@ -230,7 +330,6 @@ public sealed class FateScreen : Screen
         if ((isFirst && _choices.Count > 0) || (Game.HasEnded && !_hasShownEnding))
         {
             _hasShownEnding = Game.HasEnded;
-            _isLeaving = false;
             _page = Page.Crossroads;
         }
         Arrange(_isUpright);
@@ -248,7 +347,7 @@ public sealed class FateScreen : Screen
         _story.Refresh();
         _book = OpenBook();
         _isStale = false;
-        _refreshedAt = Now;
+        _refreshedAt = Ticks;
         _yearShown = Game.Months / 12;
         _map.SetView(MapView.Realms);
         if (!isSame)
@@ -266,7 +365,7 @@ public sealed class FateScreen : Screen
     private void Highlight(Fact e)
     {
         _map.Highlights = FateStory.PlaceOf(e) is { } place ? [place] : [];
-        _highlightUntil = Now + HighlightTime;
+        _highlightUntil = Ticks + HighlightTime;
     }
 
     /// <param name="card">Null for "let it be".</param>
@@ -307,42 +406,47 @@ public sealed class FateScreen : Screen
         }
         Unpick();
         MeetCrossroads();
+        Save();
     }
 
+    /// <summary>While the years away are shown, the same button skips to their end.</summary>
     private void TogglePause()
     {
+        if (_awayState == Away.Replay)
+        {
+            EndReplay();
+            return;
+        }
         _isPaused = !_isPaused;
-        SetClock();
+        PickPace();
         WriteStatus();
     }
 
-    private void SetClock() => _clock = NewClock();
+    private void PickPace()
+    {
+        _clock = NewClock(Now);
+        Save();
+    }
 
-    private WorldClock NewClock() => new(Game, Now, Paces[_pace.Index].TimePerMonth);
+    private WorldClock NewClock(long playedUntil) => new(Game, playedUntil, Paces[_pace.Index].TimePerMonth);
 
     private void ToggleDecide()
     {
         Game.LetsWorldDecide = !Game.LetsWorldDecide;
         Unpick();
         Refresh();
+        Save();
     }
 
-    /// <summary>Nothing is saved yet, so a world that still runs is only left at the second press.</summary>
     private void Leave()
     {
-        if (Game.HasEnded || _isLeaving)
-        {
-            _game.Show(new FateStartScreen(_game));
-            return;
-        }
-        _isLeaving = true;
-        WriteSettings();
+        Save();
+        _game.Show(new FateStartScreen(_game));
     }
 
     private void Open(Page page)
     {
         _page = page;
-        _isLeaving = false;
         Arrange(_isUpright);
         WriteAll();
     }
@@ -370,6 +474,10 @@ public sealed class FateScreen : Screen
         {
             _ending.Show(FateTexts.EndingOf(_story, _book));
         }
+        if (_awayState == Away.Summary)
+        {
+            _away.Show(FateTexts.Away(_story, _book, _awaySince));
+        }
     }
 
     private void WriteStatus()
@@ -379,9 +487,12 @@ public sealed class FateScreen : Screen
         _status.Write(
             new TextPart(year, 18, Theme.Gold),
             new TextPart(state, 14, Game.IsHeld || _isPaused ? Theme.Gold : Theme.Paper));
-        _pauseText.Write(phrases[_isPaused ? "fate.resume" : "fate.pause"]);
+        bool isReplay = _awayState == Away.Replay;
+        _pauseText.Write(phrases[isReplay ? "fate.skip" : _isPaused ? "fate.resume" : "fate.pause"]);
         _pause.Enabled = !Game.HasEnded;
-        _quiet.Write(new TextPart(FateTexts.Quiet(Game, phrases), 16, Theme.Paper));
+        var notSaved = new TextPart(_isSaved ? "" : phrases["fate.not_saved"], 14, Theme.Gold);
+        _notSaved.Write(notSaved);
+        _quiet.Write(new TextPart(isReplay ? phrases["fate.away_replay"] : FateTexts.Quiet(Game, phrases), 16, Theme.Paper), notSaved);
     }
 
     private void WriteTabs()
@@ -389,7 +500,8 @@ public sealed class FateScreen : Screen
         Phrasebook phrases = _game.Phrases;
         string[] names =
         [
-            Game.HasEnded ? phrases["fate.ending"]
+            _awayState != Away.No ? phrases["fate.away"]
+                : Game.HasEnded ? phrases["fate.ending"]
                 : _choices.Count > 0 ? phrases.Fill("fate.crossroads_waiting", ("count", Game.Waiting))
                 : phrases["fate.crossroads"],
             phrases["fate.chronicle"],
@@ -433,6 +545,7 @@ public sealed class FateScreen : Screen
     {
         Phrasebook phrases = _game.Phrases;
         _decideText.Write(phrases[Game.LetsWorldDecide ? "fate.decide_on" : "fate.decide_off"]);
-        _leaveText.Write(phrases[_isLeaving ? "fate.leave_sure" : "fate.leave"]);
+        _leaveText.Write(phrases[Game.HasEnded ? "fate.leave" : "fate.menu"]);
+        _goOnText.Write(phrases["fate.resume"]);
     }
 }

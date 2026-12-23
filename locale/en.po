@@ -2549,9 +2549,6 @@ msgstr "World decides: yes"
 msgid "fate.leave"
 msgstr "New world"
 
-msgid "fate.leave_sure"
-msgstr "Lose this world?"
-
 msgid "nudge.war"
 msgstr "Fan a war"
 
@@ -2641,3 +2638,36 @@ msgstr "{civ} gains 12% more people."
 
 msgid "nudge.rain.price"
 msgstr "Price: it also feeds their armies."
+
+msgid "fate.continue"
+msgstr "Continue: {destiny}, year {year}"
+
+msgid "fate.see_ending"
+msgstr "See the ending of year {year}"
+
+msgid "fate.give_up"
+msgstr "Give up the saved world?"
+
+msgid "fate.save_too_old"
+msgstr "Your saved world was made under older rules and cannot go on. Which ending do you hope for in a new one?"
+
+msgid "fate.failed"
+msgstr "This world could not be made. Try again, or begin with another seed."
+
+msgid "fate.not_saved"
+msgstr "This device does not let the game save. If you close it, this world is lost."
+
+msgid "fate.menu"
+msgstr "Menu"
+
+msgid "fate.skip"
+msgstr "Skip"
+
+msgid "fate.away"
+msgstr "Away"
+
+msgid "fate.away_replay"
+msgstr "While you were away, the world went on. These are the years you missed."
+
+msgid "fate.away_heading"
+msgstr "While you were away: years {from} to {to}"

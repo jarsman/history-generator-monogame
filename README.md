@@ -5,7 +5,7 @@ its worlds. The same seed always gives the same world, bit for bit, on every
 operating system.
 
 **Status: the generator is complete, and a window shows its worlds** (steps 1 to 5 of the
-porting plan, and part of 6). The idle game can be played, but not saved yet. This is a
+porting plan, and part of 6). The idle game can be played and saved. This is a
 C# port of an existing Godot prototype, which stays the reference: a step counts as done
 when its output matches the prototype exactly.
 
@@ -21,9 +21,16 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 The first is the window. It opens with the idle game: pick the ending you hope for, watch the
 world live by itself, and push it at a crossroads every five years. The pace starts at 6 seconds
-a year, which is for testing; the settings have the real one of 30 minutes. "World viewer" makes
+a year, which is for testing; the settings have the real one of 30 minutes. The world is saved
+as you play, and goes on while the game is closed. "World viewer" makes
 a world from a seed to look at, with the history of its realms and towns. Drag to move the map, use the wheel to zoom, and click a town to read about it.
 The others are the command line tool.
+
+It also runs in a web browser, on a phone too:
+
+    dotnet workload install wasm-tools
+    python3 tools/make_web_page.py web
+    python3 -m http.server --directory web
 
 `generate` makes a whole world and writes it to a folder. `legends` tells its history as
 Markdown; add `zh_Hans` or `id` for Chinese or Indonesian. `verify` checks a world against
@@ -52,9 +59,11 @@ table of a seed, to find where two versions differ.
 | `Game.Delve` | Roguelike rules, without drawing |
 | `Game.Base` | Base-building rules, without drawing |
 | `Client` | Screens, input, rendering and UI. The only project that uses MonoGame |
-| `App.Desktop`, `App.Android`, `App.Cli` | The programs people run |
+| `App.Desktop`, `App.Web`, `App.Android`, `App.Cli` | The programs people run |
 
 Built on .NET 10. The client uses MonoGame 3.8.6 to draw, and Myra for buttons and lists.
+The browser needs the preview of MonoGame 3.8.7. `App.Web` is not in the solution, so the
+rest builds without the WebAssembly tools.
 
 | Folder | Contents |
 |---|---|
@@ -82,7 +91,8 @@ A world must come out the same on every computer, so in `HistoryGen.Core`:
 5. Legends in three languages, and the command line tool (done)
 6. MonoGame client (the window, the map and the texts are done) and the roguelike (postponed)
 7. Base-building game (postponed)
-8. Idle game: the rules and the first playable screens are done, saving comes next. `historygen fate` plays it in many
+8. Idle game: the rules and the first playable screens and saving are done; the shelf of
+   finished worlds and more save slots come next. `historygen fate` plays it in many
    worlds with simulated players and prints how often each ending comes true
 
 ## License
