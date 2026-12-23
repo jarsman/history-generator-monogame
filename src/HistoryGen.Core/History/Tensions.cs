@@ -45,7 +45,7 @@ internal static class Tensions
             {
                 countOfType[c.Type] = count + 1;
                 state.StorySeeds.Add(new StorySeed(
-                    state.StorySeeds.Count + 1, c.Type, Math.Clamp(c.Importance, 0, 100), c.Cause, c.Parties, c.Details));
+                    state.StorySeeds.Count + 1, c.Type, Math.Clamp(c.Importance, 0, 100), c.Cause, c.Parties, c.Details, Era.Backstory));
             }
         }
     }
@@ -168,7 +168,7 @@ internal static class Tensions
             else if (artifact.IsLost)
             {
                 candidates.Add(new Candidate("seed.lost_relic", 50 + artifact.Quality / 10, artifact.CreatedEvent,
-                    [("artifact", artifact), ("site", artifact.LastSeen)],
+                    [("artifact", artifact), ("site", state.SiteAt(artifact.LastSeen)!)],
                     ("cell_x", artifact.LastSeen.X), ("cell_y", artifact.LastSeen.Y)));
             }
         }

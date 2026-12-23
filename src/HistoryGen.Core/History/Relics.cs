@@ -159,9 +159,7 @@ internal static class Relics
         string type = rng.Pick(realm.Race.ArtifactTypes);
         string material = rng.Pick(state.Definitions.ArtifactMaterials[type]);
         int quality = rng.Range(60, 100);
-        Name name = state.Names.Pick("artifact", rng, "artifact", realm.Race.Language);
-        var artifact = new Artifact(state.Artifacts.Count + 1, type, material, quality, maker, name);
-        state.Artifacts.Add(artifact);
+        Artifact artifact = state.AddArtifact(rng, type, material, quality, maker, realm.Race);
         artifact.CreatedEvent = state.AddEvent("event.artifact_created", year, 55,
             [("artifact", artifact), ("figure", maker), ("site", site)],
             [("artifact_type_key", type), ("material_key", material)], site: site, month: HistoryState.Month(rng));

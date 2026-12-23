@@ -25,10 +25,11 @@ public sealed class HistoryRows
         }
     }
 
-    /// <summary>All 27 tables. Those that only the chronicle fills are empty.</summary>
+    /// <summary>All 27 tables. Those that only the chronicle fills are empty if there was none.</summary>
     public static IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>> Build(HistoryState state)
     {
         var rows = new HistoryRows(state);
+        ChronicleRecords records = state.Records ?? new ChronicleRecords();
         var tables = new Dictionary<string, IReadOnlyList<DbValue[]>>
         {
             ["region"] = WorldRows.Regions(state.Map),
@@ -38,17 +39,20 @@ public sealed class HistoryRows
             ["event_participant"] = Rows(rows._events.SelectMany(rows.Participants), r => r),
             ["event_cause"] = Rows(rows._events.SelectMany(rows.Causes), r => r),
             ["event_collection"] = Rows(state.Collections, c =>
-                [c.Id, c.Type, c.Name.ToJson(), c.StartYear, c.EndYear, c.OutcomeKey]),
+                [c.Id, c.Type, c.Name.ToJson(), c.StartYear, Number(c.EndYear), c.OutcomeKey]),
             ["entity"] = Rows(state.Entities, rows.Entity),
             ["entity_relation"] = Rows(state.Relations.OrderBy(r => r.A.Id).ThenBy(r => r.B.Id), r =>
                 [r.A.Id, r.B.Id, r.Standing, r.SinceYear]),
             ["site"] = Rows(state.Sites, rows.Site),
-            ["site_snapshot"] = Rows(state.Sites, s => [s.Id, 0, s.TotalPopulation, s.Wealth, Id(s.Owner)]),
+            ["site_snapshot"] = state.Records is null
+                ? Rows(state.Sites, s => [s.Id, 0, s.TotalPopulation, s.Wealth, Id(s.Owner)])
+                : Rows(records.Snapshots.OrderBy(s => s.Site.Id).ThenBy(s => s.Year), s =>
+                    [s.Site.Id, s.Year, s.Population, s.Wealth, Id(s.Owner)]),
             ["territory_run"] = Territory(state),
             ["figure"] = Rows(state.Figures, rows.Figure),
             ["figure_link"] = Rows(
                 state.Links.OrderBy(l => l.Figure.Id).ThenBy(l => l.Other.Id).ThenBy(l => l.Type, StringComparer.Ordinal),
-                l => [l.Figure.Id, l.Other.Id, l.Type, l.StartYear, DbValue.Null, DbValue.Null, DbValue.Null]),
+                l => [l.Figure.Id, l.Other.Id, l.Type, l.StartYear, Number(l.EndYear), Number(l.Strength), rows.EventId(l.Cause)]),
             ["position_held"] = Rows(
                 state.Positions.OrderBy(p => p.Figure.Id).ThenBy(p => p.Realm.Id)
                     .ThenBy(p => p.Key, StringComparer.Ordinal).ThenBy(p => p.StartYear),
@@ -60,6 +64,24 @@ public sealed class HistoryRows
             ["story_seed_party"] = Rows(
                 state.StorySeeds.SelectMany(s => s.Parties, (s, p) => (s.Id, p.Role, p.Subject)),
                 p => [p.Id, p.Role, p.Subject.Kind, p.Subject.Id]),
+            ["realm_economy"] = Rows(records.Books.OrderBy(b => b.Realm.Id).ThenBy(b => b.Year), b =>
+                [b.Realm.Id, b.Year, b.Treasury, b.Income, b.Expenses, b.Population]),
+            ["trade_route"] = Rows(records.TradeRoutes, r =>
+                [r.Id, r.From.Id, r.To.Id, r.Source.Id, r.Market.Id, r.GoodKey, r.Volume, r.StartYear, Number(r.EndYear),
+                    rows.EventId(r.OpenedEvent), rows.EventId(r.ClosedEvent)]),
+            ["market"] = Rows(records.Markets.OrderBy(m => m.Realm.Id).ThenBy(m => m.GoodKey, StringComparer.Ordinal), m =>
+                [m.Realm.Id, m.GoodKey, m.Supply, m.Demand, m.Price]),
+            ["site_output"] = Rows(records.SiteOutputs.OrderBy(o => o.Site.Id).ThenBy(o => o.GoodKey, StringComparer.Ordinal), o =>
+                [o.Site.Id, o.GoodKey, o.Amount]),
+            ["realm_tech"] = Rows(records.Technologies.OrderBy(t => t.Realm.Id).ThenBy(t => t.Key, StringComparer.Ordinal), t =>
+                [t.Realm.Id, t.Key, t.Year, t.Means, rows.EventId(t.Event), Id(t.Source)]),
+            ["realm_faith"] = Rows(records.Faiths.OrderBy(f => f.Realm.Id).ThenBy(f => f.Year), f =>
+                [f.Realm.Id, f.Year, f.Faith.Id, f.Devotion, f.Favour]),
+            ["holy_site"] = Rows(records.HolySites.OrderBy(h => h.Faith.Id).ThenBy(h => h.Site.Id), h =>
+                [h.Faith.Id, h.Site.Id, h.Reason, h.Year, rows.EventId(h.Event)]),
+            ["cultivator"] = Rows(records.Cultivators.OrderBy(c => c.Figure.Id), c =>
+                [c.Figure.Id, c.StateKey, c.Stage + 1, state.Definitions.Chronicle.Ascension.Stages[c.Stage].Key, c.Talent, c.SetOut,
+                    Id(c.Master?.Figure), c.Hermitage.X, c.Hermitage.Y, Id(c.God)]),
         };
         foreach (Table table in WorldSchema.Tables)
         {
@@ -105,11 +127,32 @@ public sealed class HistoryRows
         e.RaceKey,
         Id(e.Parent),
         e.Name.ToJson(),
-        CanonicalJson.Object(e.Values),
+        ValuesOf(e),
         EventId(e.FoundedEvent),
         EventId(e.EndedEvent),
         Id((e as Realm)?.Capital),
     ];
+
+    private static string ValuesOf(Entity entity)
+    {
+        switch (entity)
+        {
+            case Faith { Gods: { Count: > 0 } gods } faith:
+                return CanonicalJson.ObjectOfJson(
+                    ("gods", CanonicalJson.Row([.. gods.Select(g => (DbValue)g.Id)])), ("piety", $"{faith.Piety}"));
+            case Band band:
+                return CanonicalJson.ObjectOfJson(
+                    ("cell", CanonicalJson.Row(band.X, band.Y)),
+                    ("site", band.Nest is { } nest ? $"{nest.Id}" : "null"),
+                    ("strength", $"{band.KnownStrength}"));
+            case Deity { Ascent: { } ascent } god:
+                return CanonicalJson.Object([("domain", god.Domain), ("mortal", ascent.Mortal.Id), ("replaced", ascent.Replaced.Id), ("since", ascent.Year)]);
+            case Deity god:
+                return CanonicalJson.Object([("domain", god.Domain)]);
+            default:
+                return CanonicalJson.Object(entity.Values);
+        }
+    }
 
     private DbValue[] Site(Site s) =>
     [
@@ -127,24 +170,27 @@ public sealed class HistoryRows
         s.Name.ToJson(),
     ];
 
-    /// <summary>The realm and the goal of a figure are set by the chronicle.</summary>
-    private DbValue[] Figure(Figure f) =>
-    [
-        f.Id,
-        f.RaceKey,
-        f.Sex,
-        f.BirthYear,
-        Number(f.DeathYear),
-        EventId(f.DeathEvent),
-        f.Name.ToJson(),
-        CanonicalJson.Object(f.Traits),
-        Id(f.Home),
-        Id(f.House),
-        DbValue.Null,
-        DbValue.Null,
-        DbValue.Null,
-        DbValue.Null,
-    ];
+    private DbValue[] Figure(Figure f)
+    {
+        Goal? goal = f.IsAlive ? f.Goal : null;
+        return
+        [
+            f.Id,
+            f.RaceKey,
+            f.Sex,
+            f.BirthYear,
+            Number(f.DeathYear),
+            EventId(f.DeathEvent),
+            f.Name.ToJson(),
+            CanonicalJson.Object(f.Traits),
+            Id(f.Home),
+            Id(f.House),
+            Id(f.Realm),
+            goal?.Key,
+            goal?.Target?.Kind,
+            Id(goal?.Target),
+        ];
+    }
 
     private DbValue[] Artifact(Artifact a) =>
     [
@@ -152,7 +198,7 @@ public sealed class HistoryRows
         a.Type,
         CanonicalJson.Row(a.Material),
         a.Quality,
-        a.Creator.Id,
+        Id(a.Creator),
         EventId(a.CreatedEvent),
         a.Holder?.Kind,
         Id(a.Holder),
@@ -168,11 +214,11 @@ public sealed class HistoryRows
         s.Importance,
         EventId(s.Cause),
         CanonicalJson.Object(s.Details),
-        (int)Era.Backstory,
-        "seed_status.open",
-        DbValue.Null,
-        DbValue.Null,
-        DbValue.Null,
+        (int)s.Era,
+        s.IsOpen ? "seed_status.open" : "seed_status.resolved",
+        EventId(s.ResolvedEvent),
+        Number(s.ResolvedEvent?.Year),
+        s.OutcomeKey,
     ];
 
     /// <summary>Who owns which cells, as runs along each row of the map.</summary>

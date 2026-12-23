@@ -330,13 +330,7 @@ internal sealed class Dynasties
         _realm.Ruler = last;
     }
 
-    private Dynasty AddHouse(int founded)
-    {
-        Name name = _state.Names.Pick("dynasty", _rng, "house", _race.Language);
-        var house = new Dynasty(_state.Dynasties.Count + 1, _realm, name) { FoundedYear = founded };
-        _state.Dynasties.Add(house);
-        return house;
-    }
+    private Dynasty AddHouse(int founded) => _state.AddHouse(_rng, _realm, founded);
 
     private HistoryEvent FallInBattle(Figure figure, Battle battle, Realm enemy, int importance) =>
         _state.Kill(figure, battle.Year, "event.died_in_battle", importance, _rng,

@@ -4,7 +4,7 @@ A deterministic fantasy world and history generator, and the games played in
 its worlds. The same seed always gives the same world, bit for bit, on every
 operating system.
 
-**Status: steps 1 to 3 of 7 are done** (see the porting plan). There is nothing to play
+**Status: steps 1 to 4 of 7 are done** (see the porting plan). There is nothing to play
 yet. This is a C# port of an existing Godot prototype, which stays the reference:
 a step counts as done when its output matches the prototype exactly.
 
@@ -15,11 +15,13 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
     dotnet test
     dotnet run --project src/App.Cli -- terrain 12345
     dotnet run --project src/App.Cli -- backstory 12345
+    dotnet run --project src/App.Cli -- chronicle 12345
     dotnet run --project src/App.Cli -- verify tests/reference/world_12345_129
 
 `terrain` makes the land of a seed and prints a summary and the hash of each layer.
-`backstory` also writes its past, and prints the hash of each table. `verify` reads
-a whole world and checks it against its content hash.
+`backstory` also writes its past, and prints the hash of each table. `chronicle` plays
+50 years of history on top. `verify` reads a whole world and checks it against its
+content hash.
 
 ## What it will do
 
@@ -49,7 +51,7 @@ Built on .NET 10, with MonoGame 3.8.6 planned for the client.
 |---|---|
 | `src/` | The projects |
 | `data/defs/` | Races, biomes, goods, techs and other definitions, as JSON |
-| `tests/reference/` | Made by the Godot prototype (generator 0.10.0): the golden hashes, the hashes of 102 other lands and 162 backstories, and one whole world |
+| `tests/reference/` | Made by the Godot prototype (generator 0.10.0): the golden hashes, the hashes of 102 other lands, 162 backstories and 158 chronicles, and one whole world |
 
 ## Rules of the core
 
@@ -65,7 +67,7 @@ A world must come out the same on every computer, so in `HistoryGen.Core`:
 1. Random streams, noise, elevation, and the world package reader and writer (done)
 2. The other world passes: climate, water, biomes, regions and resources (done)
 3. Backstory: realms, ruins, wars, faiths, dynasties, relics and story seeds (done)
-4. The 50-year chronicle
+4. The 50-year chronicle: courts, wars, trade, technology, gods, disasters and monsters (done)
 5. Legends in three languages, and the command line tool
 6. MonoGame client and the roguelike
 7. Base-building game

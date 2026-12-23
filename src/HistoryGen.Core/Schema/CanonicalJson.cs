@@ -38,6 +38,22 @@ public static class CanonicalJson
     public static string Object(IEnumerable<KeyValuePair<string, int>> members) =>
         Object(members.Select(m => (m.Key, (DbValue)m.Value)));
 
+    /// <summary>A flat object whose values are JSON text already, for the few that hold a list. The keys must be sorted.</summary>
+    public static string ObjectOfJson(params ReadOnlySpan<(string Key, string Json)> members)
+    {
+        var output = new StringBuilder("{");
+        foreach ((string key, string json) in members)
+        {
+            if (output.Length > 1)
+            {
+                output.Append(',');
+            }
+            AppendString(output, key);
+            output.Append(':').Append(json);
+        }
+        return output.Append('}').ToString();
+    }
+
     public static void AppendRow(StringBuilder output, ReadOnlySpan<DbValue> row)
     {
         output.Append('[');

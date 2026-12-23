@@ -29,13 +29,11 @@ internal static class Wars
         HistoryState state, Pcg32 rng, Realm attacker, Realm defender, int start, int end, string causeKey,
         HistoryEvent? causedBy = null, Site? lastStand = null)
     {
-        Name name = state.Names.Pick("collection", rng, "war", attacker.Race.Language);
-        var collection = new EventCollection(state.Collections.Count + 1, "collection.war", name, start, end);
-        state.Collections.Add(collection);
+        EventCollection collection = state.AddCollection("collection.war", rng, attacker, start, end);
         var war = new War(attacker, defender, collection)
         {
             LastEvent = state.AddEvent("event.war_declared", start, 70, [("attacker", attacker), ("defender", defender)],
-                [("cause_key", causeKey)], [causedBy], near: defender.Capital, collection: collection, month: HistoryState.Month(rng)),
+                [("cause_key", causeKey)], [causedBy], cell: defender.Capital.Cell, collection: collection, month: HistoryState.Month(rng)),
         };
         int battles = rng.Range(1, 3) + (end - start > 6 ? 1 : 0);
         int wonByAttacker = 0;
@@ -114,7 +112,7 @@ internal static class Wars
             }
             war.Collection.OutcomeKey = outcome;
             war.PeaceEvent = state.AddEvent("event.peace_treaty", end, 55, [("party_a", attacker), ("party_b", defender)],
-                [("outcome_key", outcome)], [war.LastEvent], near: attacker.Capital, collection: war.Collection,
+                [("outcome_key", outcome)], [war.LastEvent], cell: attacker.Capital.Cell, collection: war.Collection,
                 month: HistoryState.Month(rng));
             previous = war;
             year = end;

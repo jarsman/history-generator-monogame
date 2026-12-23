@@ -8,11 +8,11 @@ public abstract class Subject(int id)
 {
     public int Id { get; } = id;
 
-    /// <summary>The word for it in the database: entity, site, figure, dynasty or artifact.</summary>
+    /// <summary>The word for it in the database: entity, site, figure, dynasty, artifact or collection.</summary>
     public abstract string Kind { get; }
 }
 
-/// <summary>A realm, a faith, or another group that acts in history.</summary>
+/// <summary>A realm, a faith, a god, or another group that acts in history.</summary>
 public class Entity(int id, string type, string raceKey, Name name) : Subject(id)
 {
     public override string Kind => "entity";
@@ -23,7 +23,7 @@ public class Entity(int id, string type, string raceKey, Name name) : Subject(id
 
     public Name Name { get; } = name;
 
-    /// <summary>For a sect, the faith it broke away from.</summary>
+    /// <summary>For a sect the faith it broke away from, and for a god the faith that prays to it.</summary>
     public Entity? Parent { get; init; }
 
     /// <summary>What it holds dear, 0 to 100 each.</summary>
@@ -34,19 +34,65 @@ public class Entity(int id, string type, string raceKey, Name name) : Subject(id
     public HistoryEvent? EndedEvent { get; set; }
 }
 
-/// <summary>A living realm, or one that fell before the present.</summary>
-public sealed class Realm(int id, Race race, Name name, int seat) : Entity(id, "entity.civilization", race.Key, name)
+/// <summary>What the people of a realm believe.</summary>
+public sealed class Faith(int id, string raceKey, Name name) : Entity(id, "entity.religion", raceKey, name)
+{
+    /// <summary>Who they pray to. Only the chronicle names the gods.</summary>
+    public List<Deity> Gods { get; set; } = [];
+
+    /// <summary>0 to 100.</summary>
+    public int Piety => Values["piety"];
+}
+
+/// <summary>A god. A mortal who took a god's place is one too.</summary>
+public sealed class Deity(int id, string raceKey, Name name, Domain domain) : Entity(id, "entity.deity", raceKey, name)
+{
+    /// <summary>What the god rules, such as domain.war.</summary>
+    public string Domain => DomainRules.Key;
+
+    /// <summary>What the god can do.</summary>
+    public Domain DomainRules { get; } = domain;
+
+    /// <summary>How the god came to the throne, if it was not born a god.</summary>
+    public Ascent? Ascent { get; init; }
+}
+
+public sealed record Ascent(Figure Mortal, Deity Replaced, int Year);
+
+/// <summary>A band of lesser monsters.</summary>
+public sealed class Band(int id, BandKind kind, Name name, int x, int y, Site? nest, int strength)
+    : Entity(id, "entity.band", kind.Key, name)
+{
+    public BandKind BandKind { get; } = kind;
+
+    public int X { get; internal set; } = x;
+
+    public int Y { get; internal set; } = y;
+
+    /// <summary>The ruin it lives in, if any.</summary>
+    public Site? Nest { get; } = nest;
+
+    public int Strength { get; internal set; } = strength;
+
+    /// <summary>The strength it was last seen with, which is what gets written down.</summary>
+    public int KnownStrength { get; internal set; }
+
+    public int Raids { get; internal set; }
+}
+
+/// <summary>A living realm, or one that fell.</summary>
+public sealed partial class Realm(int id, Race race, Name name, int seat) : Entity(id, "entity.civilization", race.Key, name)
 {
     public Race Race { get; } = race;
 
     /// <summary>The cell picked for its capital.</summary>
     public int Seat { get; } = seat;
 
-    public required bool IsFallen { get; init; }
+    public required bool IsFallen { get; set; }
 
     public Site Capital { get; set; } = null!;
 
-    public Entity Faith { get; set; } = null!;
+    public Faith Faith { get; set; } = null!;
 
     public int Founded { get; set; }
 
@@ -88,15 +134,17 @@ public sealed class Realm(int id, Race race, Name name, int seat) : Entity(id, "
 /// <summary>Someone of the ruling house who also wants the throne.</summary>
 public sealed record Claim(Figure Figure, HistoryEvent Event);
 
-public sealed record Schism(HistoryEvent Event, Entity OldFaith, Entity NewFaith, int Year, Figure Prophet);
+public sealed record Schism(HistoryEvent Event, Faith OldFaith, Faith NewFaith, int Year, Figure Prophet);
 
-public sealed class Site(int id, int x, int y, string type, Name name) : Subject(id)
+public sealed partial class Site(int id, int x, int y, string type, Name name) : Subject(id)
 {
     public override string Kind => "site";
 
     public int X { get; } = x;
 
     public int Y { get; } = y;
+
+    public (int X, int Y) Cell => (X, Y);
 
     public string Type { get; set; } = type;
 
@@ -155,10 +203,12 @@ public sealed class Site(int id, int x, int y, string type, Name name) : Subject
     public Realm? OwnerIn(int year) => ChangedYear is { } changed && year >= changed ? Owner : Founder;
 
     /// <summary>The distance in cells, squared.</summary>
-    public int SquaredDistanceTo(Site other)
+    public int SquaredDistanceTo(Site other) => SquaredDistanceTo(other.X, other.Y);
+
+    public int SquaredDistanceTo(int x, int y)
     {
-        int dx = X - other.X;
-        int dy = Y - other.Y;
+        int dx = X - x;
+        int dy = Y - y;
         return dx * dx + dy * dy;
     }
 
@@ -174,7 +224,7 @@ public sealed class Site(int id, int x, int y, string type, Name name) : Subject
 }
 
 /// <summary>A person, or a great beast.</summary>
-public sealed class Figure(int id, string raceKey, string sex, int birthYear, Name name) : Subject(id)
+public sealed partial class Figure(int id, string raceKey, string sex, int birthYear, Name name) : Subject(id)
 {
     public override string Kind => "figure";
 
@@ -182,16 +232,16 @@ public sealed class Figure(int id, string raceKey, string sex, int birthYear, Na
 
     public string Sex { get; } = sex;
 
-    public int BirthYear { get; } = birthYear;
+    public int BirthYear { get; internal set; } = birthYear;
 
-    public Name Name { get; } = name;
+    public Name Name { get; internal set; } = name;
 
     /// <summary>0 to 100 each.</summary>
     public required Dictionary<string, int> Traits { get; init; }
 
-    public Site? Home { get; init; }
+    public Site? Home { get; set; }
 
-    public Dynasty? House { get; init; }
+    public Dynasty? House { get; set; }
 
     public int? DeathYear { get; set; }
 
@@ -219,7 +269,7 @@ public sealed class Dynasty(int id, Realm realm, Name name) : Subject(id)
     public HistoryEvent? FoundedEvent { get; set; }
 }
 
-public sealed class Artifact(int id, string type, string material, int quality, Figure creator, Name name) : Subject(id)
+public sealed class Artifact(int id, string type, string material, int quality, Figure? creator, Name name) : Subject(id)
 {
     public override string Kind => "artifact";
 
@@ -229,7 +279,8 @@ public sealed class Artifact(int id, string type, string material, int quality, 
 
     public int Quality { get; } = quality;
 
-    public Figure Creator { get; } = creator;
+    /// <summary>Nobody made what fell from heaven.</summary>
+    public Figure? Creator { get; } = creator;
 
     public Name Name { get; } = name;
 
@@ -239,7 +290,7 @@ public sealed class Artifact(int id, string type, string material, int quality, 
     public Subject? Holder { get; private set; }
 
     /// <summary>Where it was last seen.</summary>
-    public Site LastSeen { get; private set; } = null!;
+    public (int X, int Y) LastSeen { get; private set; }
 
     /// <summary>Lost, and waiting to be found.</summary>
     public bool IsLost { get; private set; }
@@ -247,9 +298,25 @@ public sealed class Artifact(int id, string type, string material, int quality, 
     /// <summary>The realm that wants it back from the thief. Not set for what a beast took from a fallen realm.</summary>
     public Realm? TakenFrom { get; set; }
 
-    public void GiveTo(Subject holder, Site place) => (Holder, LastSeen) = (holder, place);
+    /// <summary>The realm of the holder at the time it got there. Kept by the chronicle.</summary>
+    public Realm? HolderRealm { get; internal set; }
 
-    public void LoseAt(Site place) => (Holder, LastSeen, IsLost) = (null, place, true);
+    /// <summary>The event that moved it, if it moved in the chronicle.</summary>
+    public HistoryEvent? CustodyEvent { get; internal set; }
+
+    /// <summary>Someone is on the way to find it or to take it back.</summary>
+    public bool IsSought { get; internal set; }
+
+    /// <summary>In the hands of nobody, or lying in a ruin or an empty lair.</summary>
+    public bool IsUnclaimed => Holder is null or Site { Owner: null };
+
+    public void GiveTo(Subject holder, Site place) => GiveTo(holder, place.Cell);
+
+    public void GiveTo(Subject holder, (int X, int Y) place) => (Holder, LastSeen, IsLost) = (holder, place, false);
+
+    public void LoseAt(Site place) => LoseAt(place.Cell);
+
+    public void LoseAt((int X, int Y) place) => (Holder, LastSeen, IsLost) = (null, place, true);
 }
 
 /// <summary>The home of a great beast.</summary>
@@ -267,6 +334,9 @@ public sealed class Lair(Site site, Creature creature)
 
     public List<BeastAttack> Attacks { get; } = [];
 
+    /// <summary>The newest attack of the chronicle.</summary>
+    public HistoryEvent? LastAttack { get; internal set; }
+
     /// <summary>The year a hero slew the beast.</summary>
     public int? SlainYear { get; set; }
 }
@@ -274,9 +344,9 @@ public sealed class Lair(Site site, Creature creature)
 public sealed record BeastAttack(int Year, Site Site, HistoryEvent Event, Realm? Owner);
 
 /// <summary>Events told as one story, such as a war.</summary>
-public sealed class EventCollection(int id, string type, Name name, int startYear, int endYear)
+public sealed class EventCollection(int id, string type, Name name, int startYear, int endYear) : Subject(id)
 {
-    public int Id { get; } = id;
+    public override string Kind => "collection";
 
     public string Type { get; } = type;
 
@@ -284,7 +354,8 @@ public sealed class EventCollection(int id, string type, Name name, int startYea
 
     public int StartYear { get; } = startYear;
 
-    public int EndYear { get; } = endYear;
+    /// <summary>Null while it goes on.</summary>
+    public int? EndYear { get; set; } = endYear;
 
     public string OutcomeKey { get; set; } = "";
 }
@@ -299,7 +370,7 @@ public sealed class War(Realm attacker, Realm defender, EventCollection collecti
 
     public int Start => Collection.StartYear;
 
-    public int End => Collection.EndYear;
+    public int End => Collection.EndYear!.Value;
 
     public List<Battle> Battles { get; } = [];
 
@@ -319,11 +390,65 @@ public sealed record Battle(int Year, Site Site, HistoryEvent Event);
 
 public sealed record Plague(Realm Realm, int Year, HistoryEvent Event);
 
-/// <summary>A tension the backstory leaves open, for the chronicle to play out.</summary>
-public sealed record StorySeed(
-    int Id, string Type, int Importance, HistoryEvent Cause, (string Role, Subject Subject)[] Parties, (string Key, DbValue Value)[] Details);
+/// <summary>A tension that history leaves open, for the chronicle or a game to play out.</summary>
+public sealed class StorySeed(
+    int id, string type, int importance, HistoryEvent? cause, (string Role, Subject Subject)[] parties,
+    (string Key, DbValue Value)[] details, Era era)
+{
+    public int Id { get; } = id;
 
-public sealed record FigureLink(Figure Figure, Figure Other, string Type, int StartYear);
+    public string Type { get; } = type;
+
+    public int Importance { get; } = importance;
+
+    public HistoryEvent? Cause { get; } = cause;
+
+    public (string Role, Subject Subject)[] Parties { get; } = parties;
+
+    public (string Key, DbValue Value)[] Details { get; } = details;
+
+    /// <summary>Whether the backstory or the chronicle left it.</summary>
+    public Era Era { get; } = era;
+
+    /// <summary>What settled it. Null while it is open.</summary>
+    public HistoryEvent? ResolvedEvent { get; private set; }
+
+    public string? OutcomeKey { get; private set; }
+
+    public bool IsOpen => ResolvedEvent is null;
+
+    /// <summary>Does nothing if it is settled already, or if there is no event to settle it.</summary>
+    public void Resolve(HistoryEvent? why, string outcome)
+    {
+        if (IsOpen && why is not null)
+        {
+            (ResolvedEvent, OutcomeKey) = (why, outcome);
+        }
+    }
+
+    /// <summary>The one who plays a part, such as "claimant".</summary>
+    public T Party<T>(string role)
+        where T : Subject => (T)Parties.First(p => p.Role == role).Subject;
+}
+
+/// <summary>What one figure is to another: a parent, a spouse, a rival.</summary>
+public sealed class FigureLink(Figure figure, Figure other, string type, int startYear)
+{
+    public Figure Figure { get; } = figure;
+
+    public Figure Other { get; } = other;
+
+    public string Type { get; } = type;
+
+    public int StartYear { get; } = startYear;
+
+    public int? EndYear { get; set; }
+
+    /// <summary>1 to 100, for friends and rivals in the chronicle.</summary>
+    public int? Strength { get; set; }
+
+    public HistoryEvent? Cause { get; set; }
+}
 
 /// <summary>A throne or an office, and how long someone held it.</summary>
 public sealed class PositionHeld(Figure figure, Realm realm, string key, int startYear)
@@ -339,5 +464,18 @@ public sealed class PositionHeld(Figure figure, Realm realm, string key, int sta
     public int? EndYear { get; set; }
 }
 
-/// <param name="Standing">-100 (war) to 100 (alliance).</param>
-public sealed record Relation(Realm A, Realm B, int Standing, int SinceYear);
+/// <summary>How two living realms feel about each other.</summary>
+/// <param name="standing">-100 (war) to 100 (alliance).</param>
+public sealed class Relation(Realm a, Realm b, int standing, int sinceYear)
+{
+    public Realm A { get; } = a;
+
+    public Realm B { get; } = b;
+
+    public int Standing { get; set; } = standing;
+
+    public int SinceYear { get; set; } = sinceYear;
+
+    /// <summary>What the standing drifts back to in the chronicle.</summary>
+    public int Usual { get; set; } = standing;
+}

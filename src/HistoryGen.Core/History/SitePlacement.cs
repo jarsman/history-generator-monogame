@@ -14,7 +14,6 @@ internal sealed class SitePlacement
     private readonly HistoryState _state;
     private readonly LandFacts _land;
     private readonly WorldMap _map;
-    private readonly int _spacing;
 
     /// <summary>Cells too close to a site for another one.</summary>
     private readonly bool[] _blocked;
@@ -26,8 +25,11 @@ internal sealed class SitePlacement
         _map = state.Map;
         _blocked = new bool[_map.CellCount];
         int landPerSite = Math.Max(20, land.LandCells / state.Scale.Sites);
-        _spacing = Math.Max(3, RealmPlacement.SquareRoot(landPerSite) / 2);
+        Spacing = Math.Max(3, RealmPlacement.SquareRoot(landPerSite) / 2);
     }
+
+    /// <summary>The least distance between two sites.</summary>
+    public int Spacing { get; }
 
     public void PlaceSitesOfLivingRealms()
     {
@@ -36,7 +38,7 @@ internal sealed class SitePlacement
         foreach (Realm realm in _state.LivingRealms)
         {
             AddCapital(rng, realm, realm.Seat);
-            Block(realm.Seat, _spacing);
+            Block(realm.Seat, Spacing);
         }
 
         int[] area = new int[_state.Entities.Count + 1];
@@ -87,12 +89,12 @@ internal sealed class SitePlacement
         if (!_blocked[realm.Seat])
         {
             sites.Add(AddCapital(rng, realm, realm.Seat));
-            Block(realm.Seat, _spacing);
+            Block(realm.Seat, Spacing);
         }
         int want = rng.Range(2, 4) + 1;
         foreach (int widen in (int[])[3, 6, 12])
         {
-            foreach ((_, int cell) in BestFirst(CellsAround(realm, _spacing * widen)))
+            foreach ((_, int cell) in BestFirst(CellsAround(realm, Spacing * widen)))
             {
                 if (sites.Count >= want)
                 {
@@ -102,7 +104,7 @@ internal sealed class SitePlacement
                 {
                     string type = PickType(rng, realm.Race, cell, sites.Count, want, remotePercent: 50);
                     sites.Add(AddSite(rng, realm, cell, type));
-                    Block(cell, _spacing);
+                    Block(cell, Spacing);
                 }
             }
             if (sites.Count > 0)
@@ -178,7 +180,7 @@ internal sealed class SitePlacement
             if (!_blocked[cell])
             {
                 cells.Add(cell);
-                Block(cell, _spacing);
+                Block(cell, Spacing);
             }
         }
         int farthest = Math.Max(1, cells.Select(c => SquaredDistance(c, realm.Seat)).DefaultIfEmpty().Max());
@@ -242,7 +244,7 @@ internal sealed class SitePlacement
         return site;
     }
 
-    private Site AddSite(Pcg32 rng, Realm realm, int cell, string type)
+    public Site AddSite(Pcg32 rng, Realm realm, int cell, string type)
     {
         Name name = _state.Names.Pick("site", rng, "place", realm.Race.Language);
         var site = new Site(_state.Sites.Count + 1, cell % _map.Size, cell / _map.Size, type, name)
@@ -255,7 +257,7 @@ internal sealed class SitePlacement
         return site;
     }
 
-    private Site AddLair(Pcg32 rng, Creature creature, int cell)
+    public Site AddLair(Pcg32 rng, Creature creature, int cell)
     {
         // The first version named a lair as a town and then again as a beast.
         // Both draws stay, because the first one uses up a name.
@@ -273,7 +275,7 @@ internal sealed class SitePlacement
         return site;
     }
 
-    private bool SuitsBeast(Creature creature, int cell) =>
+    public bool SuitsBeast(Creature creature, int cell) =>
         (creature.LairBiomes.Length == 0 || creature.LairBiomes.Contains(_map.Definitions.Biomes[_map.Biome[cell]].Key))
         && _map.Strangeness[cell] >= creature.MinStrangeness;
 

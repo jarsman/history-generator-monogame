@@ -132,4 +132,10 @@ internal sealed record ResourceFile(ResourceDefinition[] Resources);
 [JsonSerializable(typeof(RaceFile))]
 [JsonSerializable(typeof(NameFile))]
 [JsonSerializable(typeof(SiteFile))]
+[JsonSerializable(typeof(EconomyRules))]
+[JsonSerializable(typeof(TechRules))]
+[JsonSerializable(typeof(FaithRules))]
+[JsonSerializable(typeof(DisasterRules))]
+[JsonSerializable(typeof(WildRules))]
+[JsonSerializable(typeof(AscensionRules))]
 internal sealed partial class DefinitionJson : JsonSerializerContext;

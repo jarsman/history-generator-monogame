@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
+using HistoryGen.Core.Chronicles;
 using HistoryGen.Core.Definitions;
 using HistoryGen.Core.History;
 using HistoryGen.Core.Random;
@@ -14,6 +15,8 @@ const string Usage = """
         Makes the land of a world and prints a summary and the hash of every layer.
     historygen backstory <seed> [size]
         Makes the land and its past, and prints a summary and the hash of every table.
+    historygen chronicle <seed> [size]
+        Makes the land and its past, plays 50 years of history, and prints the same.
         The seed is a number or any text. The size is 129 unless given.
     """;
 
@@ -21,8 +24,10 @@ switch (args)
 {
     case ["verify", string folder]:
         return Verify(folder);
-    case ["terrain" or "backstory", string seed, .. string[] rest] when ReadSize(rest) is { } size:
-        return args[0] == "terrain" ? Terrain(seed, size) : Past(seed, size);
+    case ["terrain", string seed, .. string[] rest] when ReadSize(rest) is { } size:
+        return Terrain(seed, size);
+    case ["backstory" or "chronicle", string seed, .. string[] rest] when ReadSize(rest) is { } size:
+        return Past(seed, size, withChronicle: args[0] == "chronicle");
     default:
         Console.Error.WriteLine(Usage);
         return 2;
@@ -78,7 +83,7 @@ static int Terrain(string seed, int size)
     return 0;
 }
 
-static int Past(string seed, int size)
+static int Past(string seed, int size, bool withChronicle)
 {
     Dictionary<string, string> files = ReadDefinitions();
     WorldDefinitions world = WorldDefinitions.Parse(files);
@@ -87,16 +92,24 @@ static int Past(string seed, int size)
     WorldMap map = MakeLand(seed, size, world);
     long landTime = clock.ElapsedMilliseconds;
     HistoryState state = Backstory.Write(map, history);
+    long pastTime = clock.ElapsedMilliseconds - landTime;
+    if (withChronicle)
+    {
+        Chronicle.Run(state);
+    }
     clock.Stop();
 
     Console.WriteLine($"Seed {map.Settings.Seed}, {size} x {size} cells: land in {landTime} ms, "
-        + $"{state.Scale.Depth} years of backstory in {clock.ElapsedMilliseconds - landTime} ms");
+        + $"{state.Scale.Depth} years of backstory in {pastTime} ms"
+        + (withChronicle ? $", {Chronicle.DefaultYears} years of chronicle in {clock.ElapsedMilliseconds - landTime - pastTime} ms" : ""));
     Console.WriteLine($"{state.LivingRealms.Count} living and {state.FallenRealms.Count} fallen realms, "
         + $"{state.Sites.Count} sites, {state.Sites.Count(s => s.IsRuined)} of them ruined, {state.Figures.Count} figures, "
-        + $"{state.Events.Count} events, {state.Wars.Count} wars, {state.Artifacts.Count} artifacts, {state.StorySeeds.Count} story seeds");
-    foreach ((string name, IReadOnlyList<DbValue[]> rows) in HistoryRows.Build(state).Where(t => t.Value.Count > 0))
+        + $"{state.Events.Count} events, {state.Collections.Count} wars, {state.Artifacts.Count} artifacts, {state.StorySeeds.Count} story seeds");
+    IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>> tables = HistoryRows.Build(state);
+    foreach ((string name, IReadOnlyList<DbValue[]> rows) in tables.Where(t => t.Value.Count > 0))
     {
         Console.WriteLine($"  {name,-18} {rows.Count,6} rows  {ContentHash.OfTable(rows)}");
     }
+    Console.WriteLine($"Content hash {ContentHash.Compute(map.ToCells(), tables)}");
     return 0;
 }
