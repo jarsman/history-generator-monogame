@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../HistoryGen.Package/HistoryGen.Package.csproj" />
+    <ProjectReference Include="../Game.Fate/Game.Fate.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../../data/**" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />

@@ -2377,3 +2377,36 @@ msgstr "弟子：{list}。"
 
 msgid "event.god_welcomed"
 msgstr "{date}，{civ}为本国出身的{domain}之神{god}兴建神庙，与{faith}诸神并祀。"
+
+msgid "event.fate.war"
+msgstr "{date}，命运之手挑动{civ}与{other}为敌，争夺{site}。"
+
+msgid "event.fate.host"
+msgstr "{date}，命运赐福于{civ}的大军，邻国无不眼红。"
+
+msgid "event.fate.peace"
+msgstr "{date}，命运一转，{civ}与{other}放下了旧怨。"
+
+msgid "event.fate.guide"
+msgstr "{date}，命运为{figure}指明了修仙路上的下一步。"
+
+msgid "event.fate.call"
+msgstr "{date}，{site}的{figure}听见了旁人听不见的召唤，走入荒野。"
+
+msgid "event.fate.altar"
+msgstr "{date}，{god}祭坛上的光芒暗淡下去，祈祷再无回应。"
+
+msgid "event.fate.plague"
+msgstr "{date}，一阵不祥之风吹入{civ}。"
+
+msgid "event.fate.earth"
+msgstr "{date}，命运之手按在了{civ}的{site}脚下的大地上。"
+
+msgid "event.fate.wild"
+msgstr "{date}，一声长嚎传遍荒野，群兽与匪帮纷纷响应，其中最强的是{band}。"
+
+msgid "event.fate.rain"
+msgstr "{date}，细雨润泽{civ}，粮仓装得满满当当。"
+
+msgid "cause.envy"
+msgstr "对受福大军的嫉妒"
