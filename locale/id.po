@@ -2671,3 +2671,33 @@ msgstr "Selama Anda pergi, dunia terus berjalan. Inilah tahun-tahun yang Anda le
 
 msgid "fate.away_heading"
 msgstr "Selama Anda pergi: tahun {from} sampai {to}"
+
+msgid "fate.shelf"
+msgstr "Dunia yang tamat"
+
+msgid "fate.shelf_count"
+msgstr "Dunia tamat ({count})"
+
+msgid "fate.shelf_intro"
+msgstr "Buka salah satu untuk melihat lagi petanya dan membaca kroniknya."
+
+msgid "fate.shelf_empty"
+msgstr "Belum ada dunia yang tamat."
+
+msgid "fate.shelf_year"
+msgstr "tahun {year}"
+
+msgid "fate.shelf_aim"
+msgstr "Anda mengharapkan: {destiny}"
+
+msgid "fate.shelf_old"
+msgstr "Memakai aturan lama, jadi tidak bisa dibuka."
+
+msgid "fate.failed_open"
+msgstr "Dunia ini gagal dibuka."
+
+msgid "fate.newer"
+msgstr "Lebih baru"
+
+msgid "fate.older"
+msgstr "Lebih lama"

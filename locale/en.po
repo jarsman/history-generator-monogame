@@ -2671,3 +2671,33 @@ msgstr "While you were away, the world went on. These are the years you missed."
 
 msgid "fate.away_heading"
 msgstr "While you were away: years {from} to {to}"
+
+msgid "fate.shelf"
+msgstr "Finished worlds"
+
+msgid "fate.shelf_count"
+msgstr "Finished worlds ({count})"
+
+msgid "fate.shelf_intro"
+msgstr "Open one to see its map again and read its chronicle."
+
+msgid "fate.shelf_empty"
+msgstr "No world has ended yet."
+
+msgid "fate.shelf_year"
+msgstr "year {year}"
+
+msgid "fate.shelf_aim"
+msgstr "You had hoped for: {destiny}"
+
+msgid "fate.shelf_old"
+msgstr "Made under older rules, so it cannot be opened."
+
+msgid "fate.failed_open"
+msgstr "This world could not be opened."
+
+msgid "fate.newer"
+msgstr "Newer"
+
+msgid "fate.older"
+msgstr "Older"

@@ -2671,3 +2671,33 @@ msgstr "你离开时，世界仍在前进。这些是你错过的岁月。"
 
 msgid "fate.away_heading"
 msgstr "你离开期间：第{from}年至第{to}年"
+
+msgid "fate.shelf"
+msgstr "落幕的世界"
+
+msgid "fate.shelf_count"
+msgstr "落幕的世界（{count}）"
+
+msgid "fate.shelf_intro"
+msgstr "打开一个，重看它的地图，重读它的编年史。"
+
+msgid "fate.shelf_empty"
+msgstr "还没有世界落幕。"
+
+msgid "fate.shelf_year"
+msgstr "第{year}年"
+
+msgid "fate.shelf_aim"
+msgstr "你原本希望：{destiny}"
+
+msgid "fate.shelf_old"
+msgstr "使用旧规则，无法打开。"
+
+msgid "fate.failed_open"
+msgstr "无法打开这个世界。"
+
+msgid "fate.newer"
+msgstr "较新"
+
+msgid "fate.older"
+msgstr "较旧"

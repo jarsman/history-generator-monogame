@@ -87,6 +87,24 @@ public static class FateTexts
             .Select(n => new TextBlock(n.IsByPlayer ? TextStyle.MarkedItem : TextStyle.Item, Tell(n, book)))];
     }
 
+    /// <summary>A finished world, in two or three lines.</summary>
+    public static IReadOnlyList<TextPart> OnShelf(FinishedWorld world, bool canOpen, Phrasebook phrases)
+    {
+        string ending = world.Ending.Destiny is { } destiny ? KeyOf(destiny) : "destiny.none";
+        var parts = new List<TextPart>
+        {
+            new(phrases[ending], 16, Theme.Gold, phrases.Fill("fate.shelf_year", ("year", world.Ending.Year))),
+            new(world.Ending.Destiny == world.Save.Aim
+                ? phrases["fate.aim_met"]
+                : phrases.Fill("fate.shelf_aim", ("destiny", NameOf(world.Save.Aim, phrases))), 14, Theme.Paper),
+        };
+        if (!canOpen)
+        {
+            parts.Add(new(phrases["fate.shelf_old"], 14, Theme.Paper));
+        }
+        return parts;
+    }
+
     /// <summary>What a player missed.</summary>
     /// <param name="since">The month from which on they were away.</param>
     public static IReadOnlyList<TextBlock> Away(FateStory story, LegendBook book, int since)
