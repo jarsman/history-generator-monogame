@@ -80,12 +80,31 @@ public static class GridFile
         return written == rawBytes ? cells : throw new WorldPackageException("grid.bin is cut short.");
     }
 
+    /// <summary>The layout of the file, for the manifest.</summary>
+    internal static GridInfo Describe() => new()
+    {
+        File = "grid.bin",
+        HeaderBytes = HeaderBytes,
+        CellBytes = GridCell.Bytes,
+        Order = "row-major, index = y * width + x, little-endian",
+        Compression = "zstd",
+        Fields =
+        [
+            Field("elevation", 0, "s16"), Field("temperature", 2, "s8"), Field("drainage", 3, "u8"), Field("rainfall", 4, "u16"),
+            Field("river_flow", 6, "u16"), Field("biome_id", 8, "u16"), Field("geology_id", 10, "u16"), Field("region_id", 12, "u32"),
+            Field("resource_mask", 16, "u32"), Field("savagery", 20, "u8"), Field("strangeness", 21, "u8"), Field("fertility", 22, "u8"),
+            Field("flow_dir", 23, "u8"),
+        ],
+    };
+
     /// <summary>The cells as the bytes of the file format, without copying.</summary>
     internal static ReadOnlySpan<byte> AsBytes(ReadOnlySpan<GridCell> cells)
     {
         RequireLittleEndian();
         return MemoryMarshal.AsBytes(cells);
     }
+
+    private static GridField Field(string name, int offset, string type) => new() { Name = name, Offset = offset, Type = type };
 
     private static Span<byte> AsBytes(Span<GridCell> cells)
     {

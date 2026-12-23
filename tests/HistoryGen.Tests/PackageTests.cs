@@ -52,6 +52,16 @@ public sealed class PackageTests : IDisposable
         Assert.True(JsonNode.DeepEquals(ManifestOf(Reference.World), ManifestOf(_folder)), "the manifests differ");
     }
 
+    /// <summary>The whole package is the same as that of the Godot version: data, definitions and manifest.</summary>
+    [Fact]
+    public void A_world_made_by_us_is_the_same_package()
+    {
+        WorldPackageFolder.Write(_folder, WorldBuilder.Build(new WorldSettings(12345), Reference.ReadDefinitions()));
+        WorldPackage copy = WorldPackageFolder.Read(_folder);
+        Assert.Equal(copy.Manifest.ContentHash, copy.ComputeContentHash());
+        Assert.True(JsonNode.DeepEquals(ManifestOf(Reference.World), ManifestOf(_folder)), "the manifests differ");
+    }
+
     [Fact]
     public void The_world_uses_the_definition_files_of_this_repository()
     {

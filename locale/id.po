@@ -1,0 +1,2379 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "ui.title"
+msgstr "History Generator"
+
+msgid "ui.seed"
+msgstr "Seed (angka atau teks)"
+
+msgid "ui.generate"
+msgstr "Buat dunia"
+
+msgid "ui.check"
+msgstr "Cek determinisme"
+
+msgid "ui.open_folder"
+msgstr "Buka folder hasil"
+
+msgid "ui.language"
+msgstr "Bahasa"
+
+msgid "ui.status_done"
+msgstr "Selesai dalam {ms} ms (dunia {ms_world} ms, sejarah {ms_state} ms). Hash isi: {hash}"
+
+msgid "ui.saved_to"
+msgstr "Disimpan di: {path}"
+
+msgid "ui.check_pass"
+msgstr "LULUS: seed yang sama menghasilkan output yang sama dua kali."
+
+msgid "ui.check_fail"
+msgstr "GAGAL: seed yang sama menghasilkan output yang berbeda."
+
+msgid "ui.sqlite_missing"
+msgstr "Peringatan: addon SQLite tidak termuat, jadi data disimpan sebagai JSON."
+
+msgid "ui.legends"
+msgstr "Legenda"
+
+msgid "ui.working"
+msgstr "Sedang diproses..."
+
+msgid "ui.progress"
+msgstr "Langkah {n} dari {total}: {step}..."
+
+msgid "ui.step_world"
+msgstr "membentuk daratan"
+
+msgid "ui.step_backstory"
+msgstr "menulis sejarah berabad-abad sebelumnya"
+
+msgid "ui.step_chronicle"
+msgstr "memainkan 50 tahun"
+
+msgid "ui.step_export"
+msgstr "menyimpan dunia"
+
+msgid "name.pattern"
+msgstr "{b} {a}"
+
+msgid "slot.stone"
+msgstr "Batu"
+
+msgid "slot.crown"
+msgstr "Mahkota"
+
+msgid "slot.river"
+msgstr "Sungai"
+
+msgid "slot.blood"
+msgstr "Darah"
+
+msgid "slot.oak"
+msgstr "Ek"
+
+msgid "slot.storm"
+msgstr "Badai"
+
+msgid "slot.wolf"
+msgstr "Serigala"
+
+msgid "slot.ash"
+msgstr "Abu"
+
+msgid "cause.old_age"
+msgstr "usia tua"
+
+msgid "cause.claim_to_throne"
+msgstr "perebutan takhta"
+
+msgid "position.monarch"
+msgstr "penguasa"
+
+msgid "date.exact"
+msgstr "pada tahun {year} bulan {month}"
+
+msgid "date.about_ago"
+msgstr "sekitar {years} tahun yang lalu"
+
+msgid "event.site_founded"
+msgstr "{date}, {civ} mendirikan {site}."
+
+msgid "event.figure_born"
+msgstr "{date}, {figure} lahir dari {parent} dan {parent2}."
+
+msgid "event.figure_died"
+msgstr "{date}, {figure} meninggal karena {cause}."
+
+msgid "event.took_position"
+msgstr "{date}, {figure} menjadi {position} {civ}."
+
+msgid "event.rivalry_formed"
+msgstr "{date}, {figure} dan {rival} menjadi musuh karena {cause}."
+
+msgid "ui.size"
+msgstr "Ukuran dunia"
+
+msgid "ui.size_small"
+msgstr "Kecil (129 × 129)"
+
+msgid "ui.size_medium"
+msgstr "Sedang (257 × 257)"
+
+msgid "ui.size_large"
+msgstr "Besar (513 × 513)"
+
+msgid "ui.climate"
+msgstr "Iklim"
+
+msgid "ui.climate_cold"
+msgstr "Dunia dingin"
+
+msgid "ui.climate_temperate"
+msgstr "Dunia sedang"
+
+msgid "ui.climate_hot"
+msgstr "Dunia panas"
+
+msgid "ui.map_mode"
+msgstr "Tampilan peta"
+
+msgid "map.biome"
+msgstr "Biome dan sungai"
+
+msgid "map.elevation"
+msgstr "Ketinggian"
+
+msgid "map.temperature"
+msgstr "Suhu"
+
+msgid "map.rainfall"
+msgstr "Curah hujan"
+
+msgid "map.rivers"
+msgstr "Sungai dan danau"
+
+msgid "map.fertility"
+msgstr "Kesuburan tanah"
+
+msgid "map.resources"
+msgstr "Geologi dan sumber daya"
+
+msgid "map.regions"
+msgstr "Wilayah"
+
+msgid "ui.world_summary"
+msgstr "{regions} wilayah, {lakes} danau, {rivers} sel sungai, {deposits} deposit."
+
+msgid "ui.cell_hint"
+msgstr "Arahkan kursor ke peta untuk melihat data sel."
+
+msgid "ui.cell_info"
+msgstr "Sel ({x}, {y}): {biome}\nWilayah: {region}\nKetinggian {elevation} m, {temperature} °C, hujan {rainfall} mm/tahun\nSungai {river} m³/detik, kesuburan {fertility}, drainase {drainage}\nBatuan: {geology}\nDeposit: {resources}\nKeliaran {savagery}, keanehan {strangeness}"
+
+msgid "slot.sun"
+msgstr "Matahari"
+
+msgid "slot.moon"
+msgstr "Bulan"
+
+msgid "slot.iron"
+msgstr "Besi"
+
+msgid "slot.raven"
+msgstr "Gagak"
+
+msgid "slot.mist"
+msgstr "Kabut"
+
+msgid "slot.thorn"
+msgstr "Duri"
+
+msgid "slot.gold"
+msgstr "Emas"
+
+msgid "slot.bone"
+msgstr "Tulang"
+
+msgid "biome.ocean"
+msgstr "samudra"
+
+msgid "biome.lake"
+msgstr "danau"
+
+msgid "biome.glacier"
+msgstr "gletser"
+
+msgid "biome.tundra"
+msgstr "tundra"
+
+msgid "biome.taiga"
+msgstr "taiga"
+
+msgid "biome.temperate_forest"
+msgstr "hutan beriklim sedang"
+
+msgid "biome.temperate_rainforest"
+msgstr "hutan hujan beriklim sedang"
+
+msgid "biome.grassland"
+msgstr "padang rumput"
+
+msgid "biome.shrubland"
+msgstr "semak belukar"
+
+msgid "biome.desert"
+msgstr "gurun"
+
+msgid "biome.savanna"
+msgstr "sabana"
+
+msgid "biome.jungle"
+msgstr "hutan rimba"
+
+msgid "biome.swamp"
+msgstr "rawa"
+
+msgid "biome.mountain"
+msgstr "pegunungan"
+
+msgid "geology.sedimentary"
+msgstr "batuan sedimen"
+
+msgid "geology.igneous_intrusive"
+msgstr "batuan beku intrusif"
+
+msgid "geology.igneous_extrusive"
+msgstr "batuan vulkanik"
+
+msgid "geology.metamorphic"
+msgstr "batuan metamorf"
+
+msgid "ore.iron"
+msgstr "bijih besi"
+
+msgid "ore.copper"
+msgstr "bijih tembaga"
+
+msgid "ore.tin"
+msgstr "bijih timah"
+
+msgid "ore.silver"
+msgstr "bijih perak"
+
+msgid "ore.gold"
+msgstr "bijih emas"
+
+msgid "fuel.coal"
+msgstr "batu bara"
+
+msgid "mineral.salt"
+msgstr "garam"
+
+msgid "mineral.clay"
+msgstr "tanah liat"
+
+msgid "mineral.obsidian"
+msgstr "obsidian"
+
+msgid "gem.quartz"
+msgstr "kuarsa"
+
+msgid "gem.ruby"
+msgstr "rubi"
+
+msgid "gem.sapphire"
+msgstr "safir"
+
+msgid "gem.emerald"
+msgstr "zamrud"
+
+msgid "ui.history_summary"
+msgstr "{civs} negeri, {fallen} negeri yang telah runtuh, {sites} tempat, {figures} tokoh sejarah, {events} peristiwa."
+
+msgid "ui.name_mode"
+msgstr "Nama"
+
+msgid "ui.names_translated"
+msgstr "Arti terjemahan"
+
+msgid "ui.names_native"
+msgstr "Bahasa asli"
+
+msgid "ui.names_both"
+msgstr "Keduanya"
+
+msgid "ui.legends_filter"
+msgstr "Tampilkan"
+
+msgid "ui.filter_major"
+msgstr "Dunia: peristiwa besar"
+
+msgid "ui.filter_all"
+msgstr "Dunia: semua peristiwa"
+
+msgid "ui.filter_realm"
+msgstr "Negeri: {civ}"
+
+msgid "ui.realms"
+msgstr "Negeri-negeri"
+
+msgid "ui.story_seeds"
+msgstr "Ketegangan yang belum selesai"
+
+msgid "ui.history"
+msgstr "Sejarah"
+
+msgid "ui.realm_summary"
+msgstr "{civ} ({race}). Pusat: {site}. Penguasa: {ruler} dari {dynasty}. {sites} tempat, {population} jiwa."
+
+msgid "ui.fallen_summary"
+msgstr "{civ} ({race}), runtuh {date}."
+
+msgid "ui.site_info"
+msgstr "{site}: {type}, {state}, {population} jiwa, dikuasai {owner}."
+
+msgid "ui.no_owner"
+msgstr "tak seorang pun"
+
+msgid "ui.site_history"
+msgstr "Sejarah {site}"
+
+msgid "ui.click_site"
+msgstr "Klik sebuah tempat di peta untuk membaca sejarahnya."
+
+msgid "ui.cell_site"
+msgstr "Tempat: {site}"
+
+msgid "ui.cell_realm"
+msgstr "Negeri: {civ}"
+
+msgid "map.realms"
+msgstr "Negeri dan tempat"
+
+msgid "name.both"
+msgstr "{native} ({meaning})"
+
+msgid "civform.kingdom"
+msgstr "Kerajaan {name}"
+
+msgid "civform.hold"
+msgstr "Negeri Gunung {name}"
+
+msgid "civform.grove"
+msgstr "Negeri Rimba {name}"
+
+msgid "civform.clans"
+msgstr "Suku {name}"
+
+msgid "faithform"
+msgstr "Ajaran {name}"
+
+msgid "houseform"
+msgstr "Wangsa {name}"
+
+msgid "warform"
+msgstr "Perang {name}"
+
+msgid "siteform.city"
+msgstr "kota {name}"
+
+msgid "siteform.town"
+msgstr "kota kecil {name}"
+
+msgid "siteform.village"
+msgstr "desa {name}"
+
+msgid "siteform.hamlet"
+msgstr "dusun {name}"
+
+msgid "siteform.fortress"
+msgstr "benteng {name}"
+
+msgid "siteform.mine_hall"
+msgstr "balai tambang {name}"
+
+msgid "siteform.forest_retreat"
+msgstr "balai rimba {name}"
+
+msgid "siteform.monastery"
+msgstr "biara {name}"
+
+msgid "siteform.camp"
+msgstr "perkemahan {name}"
+
+msgid "siteform.tower"
+msgstr "menara {name}"
+
+msgid "siteform.lair"
+msgstr "sarang {name}"
+
+msgid "creatureform.wyrm"
+msgstr "naga {name}"
+
+msgid "creatureform.giant"
+msgstr "raksasa {name}"
+
+msgid "creatureform.serpent"
+msgstr "ular raksasa {name}"
+
+msgid "creatureform.horror"
+msgstr "makhluk ngeri {name}"
+
+msgid "creatureform.roc"
+msgstr "burung raksasa {name}"
+
+msgid "race.human"
+msgstr "manusia"
+
+msgid "race.dwarf"
+msgstr "kurcaci"
+
+msgid "race.elf"
+msgstr "elf"
+
+msgid "race.orc"
+msgstr "orc"
+
+msgid "creature.wyrm"
+msgstr "naga"
+
+msgid "creature.giant"
+msgstr "raksasa"
+
+msgid "creature.serpent"
+msgstr "ular raksasa"
+
+msgid "creature.horror"
+msgstr "makhluk ngeri"
+
+msgid "creature.roc"
+msgstr "burung raksasa"
+
+msgid "site.city"
+msgstr "kota"
+
+msgid "site.town"
+msgstr "kota kecil"
+
+msgid "site.village"
+msgstr "desa"
+
+msgid "site.hamlet"
+msgstr "dusun"
+
+msgid "site.fortress"
+msgstr "benteng"
+
+msgid "site.mine_hall"
+msgstr "balai tambang"
+
+msgid "site.forest_retreat"
+msgstr "balai rimba"
+
+msgid "site.monastery"
+msgstr "biara"
+
+msgid "site.camp"
+msgstr "perkemahan"
+
+msgid "site.tower"
+msgstr "menara"
+
+msgid "site.lair"
+msgstr "sarang"
+
+msgid "state.thriving"
+msgstr "makmur"
+
+msgid "state.declining"
+msgstr "merosot"
+
+msgid "state.ruined"
+msgstr "tinggal reruntuhan"
+
+msgid "state.abandoned"
+msgstr "ditinggalkan"
+
+msgid "state.occupied"
+msgstr "berpenghuni"
+
+msgid "position.hold_lord"
+msgstr "raja gunung"
+
+msgid "position.warden"
+msgstr "penjaga rimba"
+
+msgid "position.warchief"
+msgstr "kepala perang"
+
+msgid "cause.illness"
+msgstr "sakit"
+
+msgid "cause.plague"
+msgstr "wabah"
+
+msgid "cause.realm_fell"
+msgstr "runtuhnya negerinya"
+
+msgid "cause.border"
+msgstr "sengketa perbatasan"
+
+msgid "cause.plunder"
+msgstr "rampasan"
+
+msgid "cause.claim"
+msgstr "klaim lama atas tanahnya"
+
+msgid "cause.revenge"
+msgstr "balas dendam atas perang sebelumnya"
+
+msgid "cause.faith"
+msgstr "perkara iman"
+
+msgid "cause.collapse_plague"
+msgstr "wabah besar"
+
+msgid "cause.collapse_famine"
+msgstr "kelaparan bertahun-tahun"
+
+msgid "cause.collapse_civil_war"
+msgstr "perang saudara yang panjang"
+
+msgid "cause.collapse_beast"
+msgstr "serangan seekor binatang raksasa"
+
+msgid "outcome.attacker_won"
+msgstr "{party_a} menang"
+
+msgid "outcome.defender_won"
+msgstr "{party_b} berhasil bertahan"
+
+msgid "outcome.stalemate"
+msgstr "tak satu pihak pun menang"
+
+msgid "outcome.conquest"
+msgstr "penaklukan"
+
+msgid "artifact.crown"
+msgstr "mahkota"
+
+msgid "artifact.circlet"
+msgstr "diadem"
+
+msgid "artifact.sword"
+msgstr "pedang"
+
+msgid "artifact.spear"
+msgstr "tombak"
+
+msgid "artifact.hammer"
+msgstr "palu"
+
+msgid "artifact.helm"
+msgstr "helm"
+
+msgid "artifact.shield"
+msgstr "perisai"
+
+msgid "artifact.bow"
+msgstr "busur"
+
+msgid "artifact.staff"
+msgstr "tongkat"
+
+msgid "artifact.banner"
+msgstr "panji"
+
+msgid "artifact.chalice"
+msgstr "piala"
+
+msgid "artifact.tome"
+msgstr "kitab"
+
+msgid "artifact.horn"
+msgstr "terompet tanduk"
+
+msgid "artifact.drum"
+msgstr "genderang"
+
+msgid "artifact.mask"
+msgstr "topeng"
+
+msgid "material.gold"
+msgstr "emas"
+
+msgid "material.silver"
+msgstr "perak"
+
+msgid "material.iron"
+msgstr "besi"
+
+msgid "material.stone"
+msgstr "batu"
+
+msgid "material.wood"
+msgstr "kayu"
+
+msgid "material.bone"
+msgstr "tulang"
+
+msgid "material.hide"
+msgstr "kulit"
+
+msgid "material.silk"
+msgstr "sutra"
+
+msgid "date.years_ago"
+msgstr "{years} tahun yang lalu"
+
+msgid "date.one_year_ago"
+msgstr "setahun yang lalu"
+
+msgid "date.this_year"
+msgstr "tahun ini"
+
+msgid "event.civ_founded"
+msgstr "{date}, {race} mendirikan {civ} dan menjadikan {site} pusatnya."
+
+msgid "event.site_captured"
+msgstr "{date}, {civ} merebut {site} dari {loser}."
+
+msgid "event.site_resettled"
+msgstr "{date}, pemukim dari {civ} pindah ke reruntuhan {site}."
+
+msgid "event.site_sacked"
+msgstr "{date}, {attacker} menjarah {site} hingga tinggal reruntuhan."
+
+msgid "event.site_abandoned"
+msgstr "{date}, {site} ditinggalkan akibat {cause}."
+
+msgid "event.site_destroyed_by_beast"
+msgstr "{date}, {beast} meluluhlantakkan {site}."
+
+msgid "event.religion_founded"
+msgstr "{date}, nabi {figure} mulai mengajarkan {faith}."
+
+msgid "event.schism"
+msgstr "{date}, {figure} memisahkan diri dari {old_faith} dan mendirikan {faith}, yang kemudian dianut {civ}."
+
+msgid "event.war_declared"
+msgstr "{date}, {attacker} berperang melawan {defender} karena {cause}. Maka pecahlah {war}."
+
+msgid "event.battle"
+msgstr "{date}, {victor} mengalahkan {loser} di {site}, dan {casualties} orang gugur."
+
+msgid "event.peace_treaty"
+msgstr "{date}, {party_a} dan {party_b} berdamai dan {war} pun berakhir: {outcome}."
+
+msgid "event.civ_conquered"
+msgstr "{date}, {conqueror} menaklukkan {civ}, dan negeri itu pun lenyap."
+
+msgid "event.civ_collapsed"
+msgstr "{date}, {civ} runtuh setelah {cause}."
+
+msgid "event.plague"
+msgstr "{date}, wabah merebak di {site} dan menyebar ke seluruh {civ}; {deaths} orang meninggal."
+
+msgid "event.beast_arrived"
+msgstr "{date}, {beast} bersarang di {site}."
+
+msgid "event.beast_attack"
+msgstr "{date}, {beast} menyerang {site} dan menewaskan {deaths} orang."
+
+msgid "event.beast_slain"
+msgstr "{date}, {hero} membunuh {figure} di {site}."
+
+msgid "event.figure_slain"
+msgstr "{date}, {figure} tewas dibunuh {slayer} di {site}."
+
+msgid "event.figure_born.one_parent"
+msgstr "{date}, {figure} lahir sebagai anak {parent}."
+
+msgid "event.figure_born.no_parent"
+msgstr "{date}, {figure} lahir."
+
+msgid "event.died_in_battle"
+msgstr "{date}, {figure} gugur melawan {enemy} di {site}."
+
+msgid "event.assassinated"
+msgstr "{date}, {figure} dibunuh, dan tak seorang pun tahu siapa pelakunya."
+
+msgid "event.married"
+msgstr "{date}, {figure} menikah dengan {spouse}."
+
+msgid "event.alliance_formed"
+msgstr "{date}, pernikahan {figure} dan {spouse} menyatukan {party_a} dan {party_b} dalam persekutuan."
+
+msgid "event.dynasty_founded.with_realm"
+msgstr "{date}, {figure} menjadi penguasa pertama {civ} dan mendirikan {dynasty}."
+
+msgid "event.dynasty_founded.usurped"
+msgstr "{date}, {figure} merebut kekuasaan di {civ} dan mendirikan {dynasty}."
+
+msgid "event.dynasty_founded.line_ended"
+msgstr "{date}, garis penguasa lama {civ} punah, lalu {figure} mendirikan {dynasty} untuk menggantikannya."
+
+msgid "event.usurpation"
+msgstr "{date}, {usurper} menggulingkan dan membunuh {figure}, penguasa {civ}."
+
+msgid "event.succession_disputed"
+msgstr "{date}, {rival} menggugat hak {figure} untuk memerintah {civ}, tetapi {figure} tetap naik takhta."
+
+msgid "event.artifact_created"
+msgstr "{date}, {figure} membuat {artifact}, sebuah {artifact_type} dari {material}, di {site}."
+
+msgid "event.artifact_lost"
+msgstr "{date}, {artifact} hilang di reruntuhan {site}."
+
+msgid "event.artifact_lost_battle"
+msgstr "{date}, {artifact} hilang di medan perang {site} saat {figure} gugur."
+
+msgid "event.artifact_stolen"
+msgstr "{date}, {thief} merampas {artifact} dari {victim}."
+
+msgid "event.artifact_buried"
+msgstr "{date}, {artifact} dikuburkan bersama {figure} di {site}."
+
+msgid "seed.rival_claimant"
+msgstr "{claimant} masih menuntut takhta {civ} dari {ruler}."
+
+msgid "seed.border_dispute"
+msgstr "{claimant} ingin merebut kembali {site} dari {holder}."
+
+msgid "seed.religious_split"
+msgstr "{faith} dan {old_faith} berebut pengikut di {civ}."
+
+msgid "seed.stolen_relic"
+msgstr "{claimant} ingin merebut kembali {artifact} dari {holder}."
+
+msgid "seed.lost_relic"
+msgstr "{artifact} masih hilang di {site}."
+
+msgid "seed.lost_relic.wilds"
+msgstr "{artifact} masih hilang di alam liar."
+
+msgid "seed.beast_hoard"
+msgstr "{artifact} tersimpan di timbunan harta di {site}."
+
+msgid "seed.blood_feud"
+msgstr "{avenger} bersumpah membalas kematian {slain} kepada {enemy}."
+
+msgid "seed.beast_threat"
+msgstr "{beast} masih menghuni {site} dan mengancam {civ}."
+
+msgid "slot.fire"
+msgstr "Api"
+
+msgid "slot.shadow"
+msgstr "Bayang"
+
+msgid "slot.star"
+msgstr "Bintang"
+
+msgid "slot.dawn"
+msgstr "Fajar"
+
+msgid "slot.hammer"
+msgstr "Palu"
+
+msgid "slot.shield"
+msgstr "Perisai"
+
+msgid "slot.sword"
+msgstr "Pedang"
+
+msgid "slot.spear"
+msgstr "Tombak"
+
+msgid "slot.horn"
+msgstr "Tanduk"
+
+msgid "slot.fang"
+msgstr "Taring"
+
+msgid "slot.eagle"
+msgstr "Elang"
+
+msgid "slot.bear"
+msgstr "Beruang"
+
+msgid "slot.stag"
+msgstr "Rusa"
+
+msgid "slot.serpent"
+msgstr "Ular"
+
+msgid "slot.willow"
+msgstr "Dedalu"
+
+msgid "slot.pine"
+msgstr "Cemara"
+
+msgid "slot.rose"
+msgstr "Mawar"
+
+msgid "slot.hill"
+msgstr "Bukit"
+
+msgid "slot.vale"
+msgstr "Lembah"
+
+msgid "slot.peak"
+msgstr "Puncak"
+
+msgid "slot.gate"
+msgstr "Gerbang"
+
+msgid "slot.hall"
+msgstr "Balai"
+
+msgid "slot.shore"
+msgstr "Pantai"
+
+msgid "slot.field"
+msgstr "Padang"
+
+msgid "slot.wind"
+msgstr "Angin"
+
+msgid "slot.snow"
+msgstr "Salju"
+
+msgid "slot.silver"
+msgstr "Perak"
+
+msgid "slot.salt"
+msgstr "Garam"
+
+msgid "slot.black"
+msgstr "Hitam"
+
+msgid "slot.white"
+msgstr "Putih"
+
+msgid "slot.red"
+msgstr "Merah"
+
+msgid "slot.green"
+msgstr "Hijau"
+
+msgid "slot.grey"
+msgstr "Kelabu"
+
+msgid "slot.old"
+msgstr "Tua"
+
+msgid "slot.high"
+msgstr "Tinggi"
+
+msgid "slot.deep"
+msgstr "Dalam"
+
+msgid "slot.silent"
+msgstr "Sunyi"
+
+msgid "slot.bright"
+msgstr "Terang"
+
+msgid "slot.broken"
+msgstr "Patah"
+
+msgid "slot.frost"
+msgstr "Beku"
+
+msgid "slot.claw"
+msgstr "Cakar"
+
+msgid "slot.leaf"
+msgstr "Daun"
+
+msgid "slot.song"
+msgstr "Kidung"
+
+msgid "slot.glade"
+msgstr "Rimba"
+
+msgid "slot.bow"
+msgstr "Busur"
+
+msgid "slot.anvil"
+msgstr "Paron"
+
+msgid "slot.forge"
+msgstr "Tempa"
+
+msgid "slot.beard"
+msgstr "Janggut"
+
+msgid "slot.helm"
+msgstr "Ketopong"
+
+msgid "slot.skull"
+msgstr "Tengkorak"
+
+msgid "slot.tusk"
+msgstr "Gading"
+
+msgid "slot.axe"
+msgstr "Kapak"
+
+msgid "slot.fist"
+msgstr "Tinju"
+
+msgid "slot.banner"
+msgstr "Panji"
+
+msgid "ui.map_key"
+msgstr "Peta: kotak putih adalah tempat, kotak kuning pusat negeri, silang kelabu reruntuhan, silang merah sarang binatang raksasa."
+
+msgid "event.came_of_age"
+msgstr "{date}, {figure} dari {dynasty} beranjak dewasa."
+
+msgid "event.succeeded"
+msgstr "{date}, {figure} menggantikan {predecessor} sebagai {position} {civ}."
+
+msgid "event.seized_throne"
+msgstr "{date}, {figure} merebut kedudukan {position} {civ} dengan paksa."
+
+msgid "event.plot_formed"
+msgstr "{date}, {figure} mulai bersekongkol melawan {target}, {position} {civ}."
+
+msgid "event.plot_discovered"
+msgstr "{date}, {ruler} membongkar persekongkolan {figure} di {civ}."
+
+msgid "event.executed"
+msgstr "{date}, {civ} menghukum mati {figure} karena {cause}."
+
+msgid "event.exiled"
+msgstr "{date}, {figure} diusir dari {civ} dan hidup dalam pengasingan."
+
+msgid "event.claim_renounced"
+msgstr "{date}, {figure} melepaskan tuntutannya untuk memerintah {civ}."
+
+msgid "event.slain_in_duel"
+msgstr "{date}, {slayer} membunuh {figure} dalam duel di {site}."
+
+msgid "event.oath_of_vengeance"
+msgstr "{date}, {figure} bersumpah membalas kematian {slain} kepada {enemy}."
+
+msgid "event.alliance_sworn"
+msgstr "{date}, {party_a} dan {party_b} bersumpah setia dalam persekutuan."
+
+msgid "event.alliance_broken"
+msgstr "{date}, persekutuan antara {party_a} dan {party_b} pecah."
+
+msgid "event.raid"
+msgstr "{date}, perampok dari {attacker} menjarah {site} milik {defender}; {deaths} orang tewas."
+
+msgid "event.war_joined"
+msgstr "{date}, {ally} ikut dalam {war} di pihak {side}."
+
+msgid "event.took_command"
+msgstr "{date}, {figure} memimpin pasukan {civ}."
+
+msgid "event.site_ceded"
+msgstr "{date}, sesuai perjanjian damai, {loser} menyerahkan {site} kepada {civ}."
+
+msgid "event.capital_moved"
+msgstr "{date}, {civ} menjadikan {site} pusat pemerintahannya yang baru."
+
+msgid "event.refugees_arrived"
+msgstr "{date}, {refugees} orang mengungsi dari {from_site} ke {site}."
+
+msgid "event.rebellion"
+msgstr "{date}, {figure} memberontak melawan {ruler} di {civ}, memulai {war}."
+
+msgid "event.rebel_victory"
+msgstr "{date}, pasukan pemberontak {figure} mengalahkan tentara {civ} di {site}, dan {casualties} orang gugur."
+
+msgid "event.rebel_defeat"
+msgstr "{date}, tentara {civ} mengalahkan pasukan pemberontak {figure} di {site}, dan {casualties} orang gugur."
+
+msgid "event.rebellion_crushed"
+msgstr "{date}, pemberontakan {figure} melawan {civ} berakhir."
+
+msgid "event.deposed"
+msgstr "{date}, {usurper} menurunkan {figure} dan berkuasa di {civ}; {figure} melarikan diri ke pengasingan."
+
+msgid "event.quest_begun"
+msgstr "{date}, {figure} berangkat dari {site} untuk {quest}."
+
+msgid "event.quest_failed"
+msgstr "{date}, {figure} pulang tanpa hasil dari perjalanan untuk {quest}."
+
+msgid "event.artifact_found"
+msgstr "{date}, {figure} menemukan {artifact} di {site}."
+
+msgid "event.artifact_found.wilds"
+msgstr "{date}, {figure} menemukan {artifact} di alam liar."
+
+msgid "event.artifact_found.settlers"
+msgstr "{date}, para pemukim {civ} menggali {artifact} di {site}."
+
+msgid "event.artifact_recovered"
+msgstr "{date}, {figure} merebut kembali {artifact} untuk {civ}."
+
+msgid "event.artifact_inherited"
+msgstr "{date}, {artifact} berpindah dari {from} kepada {figure}."
+
+msgid "event.artifact_inherited.realm"
+msgstr "{date}, setelah {from} wafat, {artifact} disimpan di perbendaharaan {civ}."
+
+msgid "event.artifact_gifted"
+msgstr "{date}, {giver} menghadiahkan {artifact} kepada {receiver}."
+
+msgid "event.faith_prevailed"
+msgstr "{date}, {faith} memenangkan pengikut terakhir {old_faith} di {civ}."
+
+msgid "event.conversion"
+msgstr "{date}, {civ} beralih dari {old_faith} ke {faith}."
+
+msgid "event.famine"
+msgstr "{date}, kelaparan melanda {civ}; {deaths} orang meninggal."
+
+msgid "event.site_grew"
+msgstr "{date}, {site} berkembang dari {old_type} menjadi {new_type}."
+
+msgid "event.colony_founded"
+msgstr "{date}, pemukim dari {from_site} mendirikan {site} untuk {civ}."
+
+msgid "quest.slay_beast"
+msgstr "memburu {beast}"
+
+msgid "quest.find_relic"
+msgstr "mencari {artifact}"
+
+msgid "quest.reclaim_relic"
+msgstr "merebut kembali {artifact}"
+
+msgid "cause.lost_in_wilds"
+msgstr "kesulitan di alam liar"
+
+msgid "cause.decline"
+msgstr "penduduknya pergi satu per satu"
+
+msgid "cause.treason"
+msgstr "pengkhianatan"
+
+msgid "cause.theft"
+msgstr "pencurian"
+
+msgid "cause.conquest"
+msgstr "melawan para penakluk"
+
+msgid "cause.relic"
+msgstr "pusaka yang dicuri"
+
+msgid "outcome.rebels_won"
+msgstr "pemberontak menang"
+
+msgid "outcome.rebels_lost"
+msgstr "pemberontak kalah"
+
+msgid "outcome.ongoing"
+msgstr "masih berlangsung"
+
+msgid "outcome.claimant_died"
+msgstr "penuntut takhta meninggal"
+
+msgid "outcome.claimant_crowned"
+msgstr "penuntut takhta naik takhta"
+
+msgid "outcome.claim_renounced"
+msgstr "tuntutan dilepaskan"
+
+msgid "outcome.realm_fell"
+msgstr "negeri itu runtuh"
+
+msgid "outcome.site_returned"
+msgstr "tempat itu direbut kembali"
+
+msgid "outcome.site_lost"
+msgstr "tempat itu hancur"
+
+msgid "outcome.relic_found"
+msgstr "pusaka ditemukan"
+
+msgid "outcome.relic_returned"
+msgstr "pusaka kembali ke pemiliknya"
+
+msgid "outcome.relic_moved"
+msgstr "pusaka berpindah tangan"
+
+msgid "outcome.feud_avenged"
+msgstr "dendam terbalas"
+
+msgid "outcome.avenger_died"
+msgstr "sang penuntut balas meninggal"
+
+msgid "outcome.beast_slain"
+msgstr "binatang raksasa itu dibunuh"
+
+msgid "outcome.new_faith_prevailed"
+msgstr "kepercayaan baru menang"
+
+msgid "outcome.old_faith_restored"
+msgstr "kepercayaan lama kembali"
+
+msgid "seed_status.open"
+msgstr "belum selesai"
+
+msgid "seed_status.resolved"
+msgstr "selesai"
+
+msgid "seed.ongoing_war"
+msgstr "{attacker} dan {defender} masih bertempur dalam {war}."
+
+msgid "goal.rule"
+msgstr "memerintah negeri"
+
+msgid "goal.avenge"
+msgstr "membalas dendam"
+
+msgid "goal.slay_beast"
+msgstr "membunuh binatang raksasa"
+
+msgid "goal.find_relic"
+msgstr "mencari pusaka yang hilang"
+
+msgid "goal.reclaim_relic"
+msgstr "merebut kembali pusaka yang dicuri"
+
+msgid "collection.war"
+msgstr "perang"
+
+msgid "collection.civil_war"
+msgstr "perang saudara"
+
+msgid "ui.filter_chronicle"
+msgstr "Kisah 50 tahun (tahun 1 sampai 50)"
+
+msgid "ui.filter_backstory"
+msgstr "Sejarah latar (sebelum tahun 1)"
+
+msgid "ui.chronicle"
+msgstr "Kisah 50 tahun"
+
+msgid "ui.seeds_start"
+msgstr "Ketegangan di awal, dan akhirnya"
+
+msgid "ui.seeds_end"
+msgstr "Ketegangan yang belum selesai di tahun {year}"
+
+msgid "ui.seed_resolved"
+msgstr "{seed} Selesai pada tahun {year}: {event}"
+
+msgid "ui.seed_open"
+msgstr "{seed} Masih belum selesai di tahun {year}."
+
+msgid "ui.realms_end"
+msgstr "Negeri-negeri di tahun {year}"
+
+msgid "ui.chronicle_summary"
+msgstr "Dalam {years} tahun: {wars} perang dan {rebellions} pemberontakan, {battles} pertempuran, {successions} penguasa baru, {captured} tempat direbut, {founded} permukiman baru, {births} kelahiran di wangsa penguasa, {artifacts} mahakarya baru. {resolved} dari {planted} ketegangan selesai dan {new} ketegangan baru muncul."
+
+msgid "ui.status_chronicle"
+msgstr "Kisah: {years} tahun dalam {ms} ms."
+
+# Phase 4: the roguelike prototype (game-side text, rumours, monsters)
+
+msgid "ui.play"
+msgstr "Mainkan dunia ini (roguelike)"
+
+msgid "rogue.title"
+msgstr "Telusur: roguelike di dalam sejarah duniamu"
+
+msgid "rogue.world_label"
+msgstr "Seed dunia"
+
+msgid "rogue.load"
+msgstr "Muat dunia"
+
+msgid "rogue.loading"
+msgstr "Membuat dunia dan sejarahnya..."
+
+msgid "rogue.loaded"
+msgstr "Dunia {seed}: {count} dungeon (reruntuhan dan sarang)."
+
+msgid "rogue.error"
+msgstr "Dunia tidak bisa dimuat: {error}"
+
+msgid "rogue.dungeons"
+msgstr "Dungeon"
+
+msgid "rogue.no_dungeons"
+msgstr "Dunia ini tidak punya reruntuhan atau sarang."
+
+msgid "rogue.kind_ruin"
+msgstr "reruntuhan"
+
+msgid "rogue.kind_lair"
+msgstr "sarang"
+
+msgid "rogue.dungeon_line"
+msgstr "{name} ({kind}, {floors} lantai)"
+
+msgid "rogue.pick_dungeon"
+msgstr "Pilih dungeon untuk membaca sejarahnya."
+
+msgid "rogue.enter"
+msgstr "Masuki dungeon"
+
+msgid "rogue.history"
+msgstr "Yang pernah terjadi di sini"
+
+msgid "rogue.rumours"
+msgstr "Kabar burung"
+
+msgid "rogue.boss_label"
+msgstr "Menunggu di dasar: {boss}"
+
+msgid "rogue.boss_story"
+msgstr "Kisah {boss}"
+
+msgid "rogue.loot_label"
+msgstr "Harta legendaris: {loot}"
+
+msgid "rogue.no_loot"
+msgstr "tidak ada pusaka yang diketahui ada di sini"
+
+msgid "rogue.hud"
+msgstr "HP {hp}/{max_hp}  SER {atk}  TAH {def}  LV {level}  Emas {gold}  Ramuan {potions}"
+
+msgid "rogue.hud_floor"
+msgstr "{site}, lantai {floor} dari {floors}"
+
+msgid "rogue.btn_potion"
+msgstr "Ramuan"
+
+msgid "rogue.btn_wait"
+msgstr "Tunggu"
+
+msgid "rogue.btn_stairs"
+msgstr "Tangga"
+
+msgid "rogue.btn_back"
+msgstr "Kembali"
+
+msgid "rogue.btn_close"
+msgstr "Tutup"
+
+msgid "rogue.btn_again"
+msgstr "Pilih dungeon lain"
+
+msgid "rogue.help"
+msgstr "Gerak: panah, WASD, numpad, atau ketuk arah. Tabrak musuh untuk menyerang. Tangga: Enter atau >. Ramuan: Q. Tunggu: spasi."
+
+msgid "rogue.help_touch"
+msgstr "Jalan: ketuk tempat yang sudah terlihat, atau pakai tombol arah (tahan untuk terus berjalan). Ketuk musuh di sebelahmu, atau tekan ke arahnya, untuk menyerang. Ketuk pahlawanmu untuk memakai tangga atau menunggu."
+
+msgid "rogue.back_again"
+msgstr "Tekan kembali sekali lagi untuk keluar dari dungeon ini. Petualangan ini akan hilang."
+
+msgid "rogue.dead_title"
+msgstr "{hero} gugur"
+
+msgid "rogue.dead_text"
+msgstr "Tewas di lantai {floor} {site}. Sebuah makam kini menandai tempat itu; pahlawan berikutnya yang lewat akan menemukannya."
+
+msgid "rogue.won_title"
+msgstr "Kemenangan"
+
+msgid "rogue.won_text"
+msgstr "{hero} mengalahkan {boss}. Kisah ini tercatat dalam sejarah dunia."
+
+msgid "rogue.left_title"
+msgstr "Kembali ke cahaya"
+
+msgid "rogue.left_text"
+msgstr "{hero} keluar dari {site} hidup-hidup."
+
+msgid "rogue.relics_carried"
+msgstr "Pusaka yang dibawa keluar: {list}"
+
+msgid "rogue.hero"
+msgstr "Pahlawan #{n}"
+
+msgid "rogue.boss_bones"
+msgstr "tulang-belulang {name}"
+
+msgid "rogue.boss_shade"
+msgstr "arwah {name}"
+
+msgid "rogue.boss_warden"
+msgstr "penjaga {site}"
+
+msgid "rogue.artifact_named"
+msgstr "{type} {name}"
+
+msgid "rogue.stele_title"
+msgstr "Prasasti tua"
+
+msgid "rogue.grave_title"
+msgstr "Makam {hero}"
+
+msgid "rogue.grave_text"
+msgstr "Di sini terbaring {hero}, yang datang sebelum dirimu. Kamu mengambil {gold} emas yang mereka bawa."
+
+msgid "rogue.gain_atk"
+msgstr "serangan +{n}"
+
+msgid "rogue.gain_def"
+msgstr "pertahanan +{n}"
+
+msgid "rogue.gain_hp"
+msgstr "HP maks +{n}"
+
+msgid "rogue.artifact_gain"
+msgstr "Kamu merasakan kekuatannya: {gains}. Kisahnya:"
+
+msgid "rogue.log_enter"
+msgstr "{hero} memasuki {site}."
+
+msgid "rogue.log_floor"
+msgstr "Lantai {floor} dari {floors}."
+
+msgid "rogue.log_boss_near"
+msgstr "Kamu merasakan {boss} ada di suatu tempat di lantai ini."
+
+msgid "rogue.log_hit"
+msgstr "Kamu memukul {target}, {dmg} kerusakan."
+
+msgid "rogue.log_kill"
+msgstr "Kamu mengalahkan {target}."
+
+msgid "rogue.log_hurt"
+msgstr "{attacker} memukulmu, {dmg} kerusakan."
+
+msgid "rogue.log_died"
+msgstr "Kamu tewas oleh {attacker}."
+
+msgid "rogue.log_save_failed"
+msgstr "Game tidak bisa menyimpan petualangan ini (apakah memori perangkat penuh?), jadi kejadian di sini bisa terlupakan."
+
+msgid "rogue.log_potion"
+msgstr "Kamu minum ramuan dan pulih {hp}."
+
+msgid "rogue.log_got_potion"
+msgstr "Kamu mengambil sebotol ramuan."
+
+msgid "rogue.log_got_gold"
+msgstr "Kamu mengambil {gold} emas."
+
+msgid "rogue.log_opened_chest"
+msgstr "Kamu membuka peti: {gold} emas."
+
+msgid "rogue.log_stele"
+msgstr "Kamu membaca prasasti tua."
+
+msgid "rogue.log_level"
+msgstr "Kamu naik ke level {level}."
+
+msgid "rogue.log_relic_dropped"
+msgstr "Sebuah pusaka jatuh ke tanah."
+
+msgid "rogue.log_no_relic"
+msgstr "Tidak ada harta legendaris di sini, tetapi kisah ini akan dikenang."
+
+msgid "rogue.log_relic"
+msgstr "Kamu mengambil {artifact}."
+
+msgid "rogue.log_left"
+msgstr "Kamu naik kembali ke permukaan."
+
+msgid "rumour.beast"
+msgstr "Konon {name} masih bersarang di {site}, tidur di atas rampasannya."
+
+msgid "rumour.beast_bones"
+msgstr "Konon {name} sudah lama mati, tetapi tulang-belulangnya di {site} masih bergerak."
+
+msgid "rumour.shade"
+msgstr "Konon arwah {name} masih berkeliaran di lorong-lorong {site}."
+
+msgid "rumour.warden"
+msgstr "Tak ada yang ingat siapa yang kini menjaga {site}, hanya bahwa sesuatu menjaganya."
+
+msgid "rumour.artifact_lost"
+msgstr "Konon {artifact} hilang di suatu tempat dekat {site}."
+
+msgid "rumour.artifact_here"
+msgstr "Konon {artifact} tersimpan di {site}."
+
+msgid "rumour.seed"
+msgstr "Orang-orang masih membicarakannya: {text}"
+
+msgid "rumour.hero_grave"
+msgstr "{hero} turun ke sana dan tak pernah kembali; makamnya ada di lantai {floor}."
+
+msgid "rumour.recovered"
+msgstr "{hero} membawa {artifact} keluar dari sana."
+
+msgid "rumour.boss_slain"
+msgstr "{hero} membunuh {boss} di sana."
+
+msgid "monster.rat"
+msgstr "tikus raksasa"
+
+msgid "monster.bat"
+msgstr "kelelawar gua"
+
+msgid "monster.spider"
+msgstr "laba-laba makam"
+
+msgid "monster.slime"
+msgstr "lendir rawa"
+
+msgid "monster.skeleton"
+msgstr "kerangka gelisah"
+
+msgid "monster.bandit"
+msgstr "penjarah reruntuhan"
+
+msgid "monster.sentinel"
+msgstr "penjaga batu"
+
+msgid "monster.wisp"
+msgstr "api arwah"
+
+msgid "monster.boar"
+msgstr "babi hutan bertaring"
+
+msgid "monster.whelp"
+msgstr "anak naga"
+
+msgid "monster.adder"
+msgstr "ular rawa"
+
+msgid "monster.spawn"
+msgstr "makhluk dari kedalaman"
+
+msgid "monster.chick"
+msgstr "anak burung rok"
+
+msgid "rogue.grave_text_empty"
+msgstr "Di sini terbaring {hero}, yang datang sebelum dirimu. Barang bawaannya sudah diambil orang."
+
+msgid "position.marshal"
+msgstr "panglima"
+
+msgid "position.high_priest"
+msgstr "imam agung"
+
+msgid "position.champion"
+msgstr "jawara"
+
+msgid "goal.office"
+msgstr "meraih jabatan di istana"
+
+msgid "goal.glory"
+msgstr "meraih kemasyhuran"
+
+msgid "goal.wealth"
+msgstr "menjadi kaya"
+
+msgid "goal.faith"
+msgstr "menjalani dan menyebarkan imannya"
+
+msgid "goal.masterwork"
+msgstr "membuat sebuah mahakarya"
+
+msgid "cause.pilgrimage"
+msgstr "beratnya perjalanan ziarah"
+
+msgid "cause.murder"
+msgstr "pembunuhan"
+
+msgid "event.appointed"
+msgstr "{date}, {ruler} mengangkat {figure} menjadi {position} {civ}."
+
+msgid "event.dismissed"
+msgstr "{date}, {ruler} mencopot {figure} dari jabatan {position} {civ}."
+
+msgid "event.slandered"
+msgstr "{date}, {figure} menghasut {ruler} agar membenci {target}, {position} {civ}."
+
+msgid "event.slander_exposed"
+msgstr "{date}, {figure} memfitnah {target} di hadapan {ruler} dari {civ}, dan kebohongannya terbongkar."
+
+msgid "event.won_favour"
+msgstr "{date}, {figure} merebut hati {ruler} dari {civ}."
+
+msgid "event.challenged"
+msgstr "{date}, {figure} menantang {target} berduel."
+
+msgid "event.challenged.champion"
+msgstr "{date}, {figure} menantang {target}, sang jawara, untuk merebut gelarnya."
+
+msgid "event.duel_fought"
+msgstr "{date}, {figure} mengalahkan {loser} dalam duel, dan {loser} menyerah."
+
+msgid "event.duel_fought.champions"
+msgstr "{date}, sebelum kedua pasukan bertempur, {figure} mengalahkan jawara musuh, {loser}, yang lalu menyerah."
+
+msgid "event.slain_in_duel.champions"
+msgstr "{date}, sebelum kedua pasukan bertempur, {slayer} membunuh jawara musuh, {figure}, dalam duel."
+
+msgid "event.embezzled"
+msgstr "{date}, {figure}, {position} {civ}, mulai menggelapkan uang kas kerajaan."
+
+msgid "event.embezzlement_discovered"
+msgstr "{date}, {ruler} mendapati {figure}, {position} {civ}, telah menggelapkan {amount} keping emas dari kas kerajaan."
+
+msgid "event.theft_foiled"
+msgstr "{date}, {figure} tertangkap saat hendak mencuri {artifact} dari {victim}."
+
+msgid "event.fled_to"
+msgstr "{date}, {figure} kabur dari {from} dan berlindung di {civ}."
+
+msgid "event.defected"
+msgstr "{date}, di tengah {war}, {figure} mengkhianati {from} dan membelot ke {civ}."
+
+msgid "event.deed_in_battle"
+msgstr "{date}, {figure} bertempur dengan gagah berani untuk {civ} di {site}."
+
+msgid "event.pilgrimage"
+msgstr "{date}, {figure} berziarah ke {site}, tempat suci {faith}."
+
+msgid "event.preached"
+msgstr "{date}, {figure} menyebarkan ajaran {faith} di {civ}."
+
+msgid "event.martyred"
+msgstr "{date}, {ruler} dari {civ} menghukum mati {figure} karena menyebarkan agama asing."
+
+msgid "event.ambition"
+msgstr "{date}, {figure} dari {civ} bertekad untuk {goal}."
+
+msgid "event.quarrel"
+msgstr "{date}, {figure} dan {other} bertengkar di istana {civ} dan menjadi musuh."
+
+msgid "event.befriended"
+msgstr "{date}, {figure} dan {other} bersumpah menjadi sahabat."
+
+msgid "event.murdered"
+msgstr "{date}, {murderer} membunuh {figure} secara diam-diam di {site}."
+
+msgid "event.murder_discovered"
+msgstr "{date}, {civ} mengetahui bahwa {figure} telah membunuh {victim}."
+
+msgid "event.murder_failed"
+msgstr "{date}, {figure} mencoba membunuh {target}, tetapi gagal."
+
+msgid "seed.personal_feud"
+msgstr "{figure} dan {rival} adalah musuh bebuyutan, dan salah satu dari mereka tidak akan hidup untuk melihat akhirnya."
+
+msgid "ui.courts"
+msgstr "Istana di tahun {year}"
+
+msgid "ui.court_line"
+msgstr "{civ}: dipimpin {ruler}. Panglima: {marshal}. Imam agung: {priest}. Jawara: {champion}. Bendahara: {steward}."
+
+msgid "ui.vacant"
+msgstr "kosong"
+
+msgid "ui.lives"
+msgstr "Tokoh-tokoh penting"
+
+msgid "ui.lives_intro"
+msgstr "Orang-orang yang paling berperan dalam {years} tahun ini, lengkap dengan jabatan, sahabat, musuh, dan semua perbuatannya."
+
+msgid "ui.life_title"
+msgstr "{name}, dari {civ} ({race})"
+
+msgid "ui.life_title_house"
+msgstr "{name} dari {house}, {civ} ({race})"
+
+msgid "ui.life_title_free"
+msgstr "{name} ({race})"
+
+msgid "ui.life_alive"
+msgstr "Masih hidup di tahun {year}, berusia {age} tahun."
+
+msgid "ui.life_dead"
+msgstr "Wafat di tahun {year}, pada usia {age} tahun."
+
+msgid "ui.life_dead_before"
+msgstr "Wafat sebelum masa {years} tahun ini dimulai."
+
+msgid "ui.life_offices"
+msgstr "Jabatan: {list}."
+
+msgid "ui.office_term"
+msgstr "{position} {civ} (tahun {from} sampai {to})"
+
+msgid "ui.office_term_open"
+msgstr "{position} {civ} (sejak tahun {from})"
+
+msgid "ui.life_friends"
+msgstr "Sahabat: {list}."
+
+msgid "ui.life_rivals"
+msgstr "Musuh: {list}."
+
+msgid "ui.bond_item"
+msgstr "{name} (sejak tahun {year})"
+
+msgid "ui.bond_item_ended"
+msgstr "{name} (tahun {year} sampai {end})"
+
+msgid "ui.life_goal"
+msgstr "Di tahun {year} masih ingin {goal}."
+
+msgid "ui.life_deeds"
+msgstr "Perbuatannya:"
+
+msgid "ui.list_sep"
+msgstr ", "
+
+
+msgid "position.steward"
+msgstr "bendahara"
+
+msgid "good.food"
+msgstr "bahan pangan"
+
+msgid "cause.war"
+msgstr "perang di antara keduanya"
+
+msgid "cause.hostility"
+msgstr "permusuhan antara kedua negeri"
+
+msgid "cause.site_lost"
+msgstr "jatuhnya kota di salah satu ujungnya"
+
+msgid "cause.no_profit"
+msgstr "tidak lagi menguntungkan"
+
+msgid "cause.resource"
+msgstr "kekayaan tanahnya"
+
+msgid "work.walls"
+msgstr "tembok baru"
+
+msgid "work.temple"
+msgstr "sebuah kuil agung"
+
+msgid "work.road"
+msgstr "jalan berbatu"
+
+msgid "work.hall"
+msgstr "sebuah balairung megah"
+
+msgid "event.trade_route_opened"
+msgstr "{date}, para pedagang mulai membawa {good} dari {site} di {from} ke {market} di {civ}."
+
+msgid "event.trade_route_opened.steward"
+msgstr "{date}, {figure}, bendahara {from}, membuka jalur dagang yang membawa {good} dari {site} ke {market} di {civ}."
+
+msgid "event.trade_route_closed"
+msgstr "{date}, perdagangan {good} dari {site} di {from} ke {civ} berhenti karena {cause}."
+
+msgid "event.treasury_empty"
+msgstr "{date}, kas {civ} kosong, dan para prajuritnya tidak digaji."
+
+msgid "event.treasury_restored"
+msgstr "{date}, {civ} melunasi utangnya dan mengisi kembali kasnya."
+
+msgid "event.taxes_raised"
+msgstr "{date}, {ruler} dari {civ} memeras kota-kota dengan pajak baru yang berat."
+
+msgid "event.taxes_raised.no_ruler"
+msgstr "{date}, {civ} memeras kota-kotanya dengan pajak baru yang berat."
+
+msgid "event.works_built"
+msgstr "{date}, {ruler} dari {civ} menghabiskan harta besar dari kas kerajaan untuk membangun {work} di {site}."
+
+msgid "event.works_built.no_ruler"
+msgstr "{date}, {civ} menghabiskan harta besar dari kas kerajaan untuk membangun {work} di {site}."
+
+msgid "ui.economy"
+msgstr "Kas kerajaan di tahun {year}"
+
+msgid "ui.economy_line"
+msgstr "{civ}: kas berisi {treasury} keping emas, pemasukan {income} dan pengeluaran {expenses} setiap tahun. Berlimpah: {spare}. Kekurangan: {short}."
+
+msgid "ui.trade_routes"
+msgstr "Jalur dagang"
+
+msgid "ui.trade_open"
+msgstr "{good} dari {site} ({from}) ke {market} ({civ}), {volume} muatan per tahun, sejak tahun {start}."
+
+msgid "ui.trade_closed"
+msgstr "{good} dari {site} ({from}) ke {market} ({civ}), tahun {start} sampai tahun {end}."
+
+msgid "age.bronze"
+msgstr "Zaman Perunggu"
+
+msgid "age.iron"
+msgstr "Zaman Besi"
+
+msgid "age.steel"
+msgstr "Zaman Baja"
+
+msgid "tech.bronze_casting"
+msgstr "pengecoran perunggu"
+
+msgid "tech.plough"
+msgstr "bajak"
+
+msgid "tech.writing"
+msgstr "tulisan"
+
+msgid "tech.stonework"
+msgstr "pertukangan batu"
+
+msgid "tech.iron_working"
+msgstr "penempaan besi"
+
+msgid "tech.crop_rotation"
+msgstr "pergiliran tanaman"
+
+msgid "tech.watermill"
+msgstr "kincir air"
+
+msgid "tech.coinage"
+msgstr "uang logam"
+
+msgid "tech.longbow"
+msgstr "busur panjang"
+
+msgid "tech.castles"
+msgstr "pembangunan kastel"
+
+msgid "tech.deep_shafts"
+msgstr "terowongan tambang dalam"
+
+msgid "tech.astronomy"
+msgstr "ilmu perbintangan"
+
+msgid "tech.steel"
+msgstr "baja"
+
+msgid "tech.plate_armour"
+msgstr "baju zirah pelat"
+
+msgid "tech.crossbow"
+msgstr "busur silang"
+
+msgid "tech.trebuchet"
+msgstr "pelontar batu raksasa"
+
+msgid "tech.banking"
+msgstr "perbankan"
+
+msgid "tech.blast_furnace"
+msgstr "tanur tinggi"
+
+msgid "tech.herbal_lore"
+msgstr "ilmu obat-obatan"
+
+msgid "event.tech_discovered"
+msgstr "{date}, {figure} dari {civ} menguasai {tech}."
+
+msgid "event.tech_discovered.no_sage"
+msgstr "{date}, para cendekiawan {civ} menguasai {tech}."
+
+msgid "event.tech_spread"
+msgstr "{date}, {civ} mempelajari {tech} dari {from}."
+
+msgid "event.tech_spread.captured"
+msgstr "{date}, {civ} mempelajari {tech} dari para perajin {from} yang ditaklukkannya."
+
+msgid "event.new_age"
+msgstr "{date}, {civ} memasuki {age}."
+
+msgid "ui.tech"
+msgstr "Teknologi di tahun {year}"
+
+msgid "ui.tech_line"
+msgstr "{civ}, di {age}: {list}."
+
+msgid "domain.war"
+msgstr "perang"
+
+msgid "domain.harvest"
+msgstr "panen"
+
+msgid "domain.forge"
+msgstr "tempa"
+
+msgid "domain.healing"
+msgstr "penyembuhan"
+
+msgid "domain.storm"
+msgstr "badai dan laut"
+
+msgid "domain.death"
+msgstr "maut"
+
+msgid "domain.stars"
+msgstr "bintang-bintang"
+
+msgid "domain.wild"
+msgstr "alam liar"
+
+msgid "domain.hearth"
+msgstr "rumah dan perapian"
+
+msgid "holy.founding"
+msgstr "tempat suci pertamanya"
+
+msgid "holy.miracle"
+msgstr "mukjizat"
+
+msgid "holy.saint"
+msgstr "makam orang suci"
+
+msgid "cause.holy_site"
+msgstr "tempat suci yang mereka kuasai"
+
+msgid "event.miracle.plague_stayed"
+msgstr "{date}, {god} mendengar doa {civ} dan menghentikan wabah di {site}; separuh orang yang sekarat bangkit dari ranjangnya."
+
+msgid "event.miracle.famine_ended"
+msgstr "{date}, {god} menjawab doa rakyat {civ} yang kelaparan: lumbung-lumbung di {site} penuh dalam semalam."
+
+msgid "event.miracle.battle_turned"
+msgstr "{date}, di {site}, {god} turun membela {civ} dan memorak-porandakan barisan musuh."
+
+msgid "event.miracle.spring"
+msgstr "{date}, {god} memancarkan mata air penyembuh di {site}, {civ}; para peziarah datang dari jauh."
+
+msgid "event.miracle.ruler_healed"
+msgstr "{date}, {figure} dari {civ} terbaring sekarat, lalu {god} menyembuhkannya hingga pulih."
+
+msgid "event.divine_wrath.blight"
+msgstr "{date}, {god} menurunkan penyakit tanaman ke ladang-ladang {civ}."
+
+msgid "event.divine_wrath.sickness"
+msgstr "{date}, {god} menimpakan penyakit kepada {civ}, bermula di {site}."
+
+msgid "event.divine_wrath.storm"
+msgstr "{date}, {god} mengirim badai dahsyat ke atas {civ}; {site} porak-poranda."
+
+msgid "event.divine_wrath.struck_down"
+msgstr "{date}, dalam murkanya, {god} membinasakan {figure}, penguasa {civ}."
+
+msgid "event.desecrated"
+msgstr "{date}, {attacker} menodai {site}, tempat suci {faith}, dan para dewanya murka."
+
+msgid "event.saint_venerated"
+msgstr "{date}, {faith} memuliakan {figure} sebagai orang suci; makamnya di {site} menjadi tempat suci."
+
+msgid "event.fervour"
+msgstr "{date}, gelombang semangat besar terhadap {faith} melanda {civ}."
+
+msgid "event.faith_waned"
+msgstr "{date}, {civ} mulai lalai terhadap {faith}; kuil-kuilnya setengah kosong."
+
+msgid "event.new_god"
+msgstr "{date}, para nabi {faith} mewartakan dewa baru, {god}, dewa {domain}."
+
+msgid "event.vision"
+msgstr "{date}, {god}, dewa {domain}, menampakkan diri kepada {figure} dari {civ} dalam sebuah penglihatan."
+
+msgid "ui.faiths"
+msgstr "Dewa dan agama di tahun {year}"
+
+msgid "ui.faith_line"
+msgstr "{faith}: menyembah {gods}. Dianut oleh {realms}. Tempat suci: {holy}."
+
+msgid "ui.god_item"
+msgstr "{god} (dewa {domain})"
+
+msgid "ui.follower_item"
+msgstr "{civ} (ketakwaan {devotion}, restu dewa {favour})"
+
+msgid "ui.holy_item"
+msgstr "{site} ({reason}, tahun {year})"
+
+msgid "ui.holy_item_old"
+msgstr "{site} ({reason})"
+
+msgid "severity.small"
+msgstr "kecil"
+
+msgid "severity.great"
+msgstr "besar"
+
+msgid "severity.terrible"
+msgstr "dahsyat"
+
+msgid "disaster.earthquake"
+msgstr "gempa bumi"
+
+msgid "disaster.eruption"
+msgstr "letusan gunung"
+
+msgid "disaster.flood"
+msgstr "banjir"
+
+msgid "disaster.drought"
+msgstr "kemarau"
+
+msgid "disaster.storm"
+msgstr "badai"
+
+msgid "disaster.wildfire"
+msgstr "kebakaran hutan"
+
+msgid "cause.earthquake"
+msgstr "gempa bumi"
+
+msgid "cause.eruption"
+msgstr "letusan gunung"
+
+msgid "cause.wildfire"
+msgstr "kebakaran hutan"
+
+msgid "plague.grey"
+msgstr "Kelabu"
+
+msgid "plague.red"
+msgstr "Merah"
+
+msgid "plague.black"
+msgstr "Hitam"
+
+msgid "plague.weeping"
+msgstr "Tangis"
+
+msgid "plague.burning"
+msgstr "Bara"
+
+msgid "plague.sleeping"
+msgstr "Tidur"
+
+msgid "plague.cough"
+msgstr "Batuk"
+
+msgid "plague.fever"
+msgstr "Demam"
+
+msgid "plague.rot"
+msgstr "Busuk"
+
+msgid "plague.pox"
+msgstr "Cacar"
+
+msgid "plague.sweat"
+msgstr "Keringat"
+
+msgid "event.plague.named"
+msgstr "{date}, penyakit yang mereka namai {plague_noun} {plague_adj} merebak di {site} dan menyebar ke seluruh {civ}; {deaths} orang meninggal."
+
+msgid "event.plague.spread"
+msgstr "{date}, wabah {plague_noun} {plague_adj} menular dari {from} ke {civ}, mula-mula di {site}; {deaths} orang meninggal."
+
+msgid "event.disaster.earthquake"
+msgstr "{date}, gempa bumi {severity} mengguncang {site} di {civ}; {deaths} jiwa tewas."
+
+msgid "event.disaster.eruption"
+msgstr "{date}, letusan {severity} gunung api di atas {site}, {civ}; abu dan api menewaskan {deaths} jiwa."
+
+msgid "event.disaster.flood"
+msgstr "{date}, banjir {severity} menerjang {site} di {civ}; {deaths} orang tenggelam."
+
+msgid "event.disaster.drought"
+msgstr "{date}, kemarau {severity} melanda {civ}, bermula di sekitar {site}; ladang-ladang retak dan {deaths} orang mati kelaparan."
+
+msgid "event.disaster.storm"
+msgstr "{date}, badai {severity} datang dari laut menghantam {site} di {civ}; {deaths} jiwa tewas."
+
+msgid "event.disaster.wildfire"
+msgstr "{date}, kebakaran hutan {severity} melalap hutan di sekitar {site}, {civ}; {deaths} jiwa tewas."
+
+msgid "event.site_destroyed"
+msgstr "{date}, {site} di {civ} hancur menjadi reruntuhan akibat {cause}; penduduk terakhirnya mengungsi."
+
+msgid "event.miracle.disaster_spared"
+msgstr "{date}, {god} membelokkan {disaster} menjauh dari {site} di {civ}."
+
+msgid "ui.disasters"
+msgstr "Bencana dan wabah selama 50 tahun"
+
+msgid "bandform.wolves"
+msgstr "kawanan serigala {name}"
+
+msgid "bandform.goblins"
+msgstr "gerombolan goblin {name}"
+
+msgid "bandform.trolls"
+msgstr "para troll {name}"
+
+msgid "bandform.spiders"
+msgstr "sarang laba-laba raksasa {name}"
+
+msgid "bandform.undead"
+msgstr "pasukan mayat hidup {name}"
+
+msgid "event.band_gathered"
+msgstr "{date}, {band} berkumpul di alam liar."
+
+msgid "event.band_gathered.wild"
+msgstr "{date}, {band} berkumpul di alam liar."
+
+msgid "event.band_gathered.nest"
+msgstr "{date}, {band} bersarang di reruntuhan {site}."
+
+msgid "event.band_raid"
+msgstr "{date}, {band} menyerbu {site} milik {civ} dan menewaskan {dead} orang."
+
+msgid "event.band_destroyed"
+msgstr "{date}, {figure} memimpin {civ} memburu {band} dan menumpasnya."
+
+msgid "event.band_destroyed.no_leader"
+msgstr "{date}, {civ} memburu {band} dan menumpasnya."
+
+msgid "event.band_hunt_failed"
+msgstr "{date}, {figure} memimpin {civ} memburu {band}, tetapi terpukul mundur."
+
+msgid "event.band_hunt_failed.repulsed"
+msgstr "{date}, {figure} memimpin {civ} memburu {band}, tetapi terpukul mundur."
+
+msgid "event.band_hunt_failed.repulsed_no_leader"
+msgstr "{date}, {civ} mengirim prajurit memburu {band}, tetapi mereka terpukul mundur."
+
+msgid "event.figure_slain_by_band"
+msgstr "{date}, {figure} tewas dibunuh {band}."
+
+msgid "event.beast_awakened"
+msgstr "{date}, {beast} terbangun di alam liar yang dalam dan bersarang di {site}."
+
+msgid "ui.wild"
+msgstr "Alam liar di tahun {year}"
+
+msgid "ui.wild_beast"
+msgstr "{beast} masih bersarang di {site}."
+
+msgid "ui.wild_band"
+msgstr "{band} berkeliaran di alam liar (kekuatan {strength})."
+
+msgid "ui.wild_band_nest"
+msgstr "{band} bersarang di reruntuhan {site} (kekuatan {strength})."
+
+msgid "monster.wolf"
+msgstr "serigala kurus"
+
+msgid "monster.goblin"
+msgstr "goblin perampok"
+
+msgid "monster.troll"
+msgstr "troll gua"
+
+msgid "monster.brood"
+msgstr "laba-laba sarang"
+
+msgid "monster.risen"
+msgstr "mayat yang bangkit"
+
+msgid "monster.plague_dead"
+msgstr "mayat korban wabah"
+
+msgid "rogue.god"
+msgstr "{god}, dewa {domain}"
+
+msgid "rogue.plague_name"
+msgstr "{plague_noun} {plague_adj}"
+
+msgid "rogue.person"
+msgstr "{figure} dari {civ}"
+
+msgid "rogue.person_office"
+msgstr "{figure}, {position} {civ}"
+
+msgid "rogue.list_joiner"
+msgstr ", "
+
+msgid "rogue.band_leader"
+msgstr "pemimpin {band}"
+
+msgid "rogue.altar_label"
+msgstr "Altar di sini: {god} ({power})"
+
+msgid "rogue.power_1"
+msgstr "hampir dilupakan"
+
+msgid "rogue.power_2"
+msgstr "masih disembah"
+
+msgid "rogue.power_3"
+msgstr "disembah dengan khusyuk"
+
+msgid "rogue.altar_title"
+msgstr "Altar {god}"
+
+msgid "rogue.altar_power_1"
+msgstr "Debu tebal menutupi batunya. Hanya sedikit yang masih menyebut nama {god}, dan jawabannya akan lemah."
+
+msgid "rogue.altar_power_2"
+msgstr "Batunya aus oleh banyak tangan. {god} masih punya umat di luar sana, dan masih mendengarkan."
+
+msgid "rogue.altar_power_3"
+msgstr "Udara bergetar. Di luar sana umat {god} berdoa dengan khusyuk, dan sang dewa sedang kuat."
+
+msgid "rogue.altar_choice"
+msgstr "Altar ini hanya menjawab sekali. Berdoa tidak perlu biaya; persembahan {gold} emas memberi berkah lebih besar. Kamu membawa {have} emas."
+
+msgid "rogue.altar_used"
+msgstr "Altar itu hening. Ia sudah menjawabmu."
+
+msgid "rogue.altar_answer"
+msgstr "{god} mendengarmu."
+
+msgid "rogue.btn_pray"
+msgstr "Berdoa"
+
+msgid "rogue.btn_offer"
+msgstr "Persembahkan {gold} emas"
+
+msgid "rogue.gain_potions"
+msgstr "ramuan +{n}"
+
+msgid "rogue.gain_heal"
+msgstr "{n} HP pulih"
+
+msgid "rogue.gain_smite"
+msgstr "petir akan menyambar {n} musuh berikutnya yang melukaimu"
+
+msgid "rogue.gain_ward"
+msgstr "serangan makhluk mati melemah (pertahanan +{n} terhadap mereka)"
+
+msgid "rogue.gain_boss_atk"
+msgstr "serangan +{n} terhadap penunggu lantai terbawah"
+
+msgid "rogue.gain_calm"
+msgstr "binatang buas tidak akan mengganggumu sebelum kamu menyerangnya"
+
+msgid "rogue.gain_reveal"
+msgstr "bintang menunjukkan jalan (lantai yang terungkap: {n})"
+
+msgid "rogue.seeker_beast"
+msgstr "\"Aku datang ke {site} demi {target}. Kalau kau juga mau turun, bawalah apa yang kutahu tentangnya.\""
+
+msgid "rogue.seeker_band"
+msgstr "\"{target} harus diusir dari {site}. Bunuh pemimpinnya, sisanya akan tercerai-berai.\""
+
+msgid "rogue.seeker_relic"
+msgstr "\"Aku bersumpah menemukan {target}, dan jejaknya berakhir di {site}. Kalau kau lebih dulu sampai, semoga ia berguna bagimu.\""
+
+msgid "rogue.seeker_pilgrim"
+msgstr "\"Di bawah ada altar {target}, lebih tua dari ingatan siapa pun. Aku akan berdoa di sini untukmu.\""
+
+msgid "rogue.seeker_fortune"
+msgstr "\"Kata orang ada harta dan kemasyhuran di {site}. Aku hanya berani sampai sini. Sisanya milikmu.\""
+
+msgid "rogue.seeker_gift"
+msgstr "Ia berbagi apa yang ia punya. {gains}"
+
+msgid "rogue.known_for"
+msgstr "Yang diceritakan kronik tentangnya:"
+
+msgid "rogue.helper_text"
+msgstr "Dibunuh oleh {boss}, arwah ini hanya ingin melihatnya tumbang. {gains}"
+
+msgid "rogue.echo_rest"
+msgstr "Arwah itu menjadi tenang dan beristirahat. Siapa ia dulu:"
+
+msgid "rogue.log_band_nest"
+msgstr "Jejak baru dan tulang bekas gigitan: {band} bersarang di sini."
+
+msgid "rogue.log_band_near"
+msgstr "Ada jejak di pintu masuk: {band} pernah ke sini."
+
+msgid "rogue.log_plague"
+msgstr "Udaranya busuk. Korban {plague} pernah dibuang di sini."
+
+msgid "rogue.log_band_broken"
+msgstr "Sang pemimpin tumbang, dan {band} tercerai-berai."
+
+msgid "rogue.log_blessed"
+msgstr "{god} menjawab. {gains}"
+
+msgid "rogue.log_seeker"
+msgstr "Kamu bertemu {person}."
+
+msgid "rogue.log_helper"
+msgstr "Arwah {name} meminjamkan kekuatannya."
+
+msgid "rogue.log_sick"
+msgstr "Kamu tertular {plague}. Ramuan bisa menyembuhkannya."
+
+msgid "rogue.log_cured"
+msgstr "Penyakitmu sembuh."
+
+msgid "rogue.log_recovered"
+msgstr "Penyakit itu reda dengan sendirinya."
+
+msgid "rogue.log_smite"
+msgstr "Petir menyambar {target} sebesar {dmg}."
+
+msgid "rogue.hud_sick"
+msgstr "SAKIT"
+
+msgid "rumour.altar"
+msgstr "Kabarnya altar {god} masih berdiri di {site}."
+
+msgid "rumour.band_nest"
+msgstr "{band} bersarang di {site}, dan pemimpinnya harus dibereskan."
+
+msgid "rumour.band_near"
+msgstr "{band} terlihat di dekat {site}."
+
+msgid "rumour.plague"
+msgstr "Saat {plague} melanda {town}, kabarnya sebagian yang sakit dibawa ke {site}. Mereka tidak mati dengan tenang."
+
+msgid "rumour.echoes"
+msgstr "Mereka yang mati di {site} masih bergentayangan di sana: {names}."
+
+msgid "rumour.helpers"
+msgstr "Para korban binatang itu belum lupa. Di {site} mereka mungkin membantumu: {names}."
+
+msgid "rumour.seeker"
+msgstr "{person} terlihat di jalan menuju {site}."
+
+msgid "rumour.band_broken"
+msgstr "{hero} membunuh pemimpin {band} di sana."
+
+msgid "rumour.laid_to_rest"
+msgstr "{hero} menenangkan arwah {name} di sana."
+
+msgid "stage.breath"
+msgstr "Penghimpunan Napas"
+
+msgid "stage.foundation"
+msgstr "Peletakan Fondasi"
+
+msgid "stage.core"
+msgstr "Inti Emas"
+
+msgid "stage.soul"
+msgstr "Jiwa Baru"
+
+msgid "stage.threshold"
+msgstr "Ambang Langit"
+
+msgid "cultivation.walking"
+msgstr "masih menempuh jalan itu"
+
+msgid "cultivation.mad"
+msgstr "hilang akal"
+
+msgid "cultivation.dead"
+msgstr "telah tiada"
+
+msgid "cultivation.ascended"
+msgstr "telah naik ke langit"
+
+msgid "event.path_taken"
+msgstr "{date}, {figure} meninggalkan {site} menuju alam liar untuk menempuh jalan kenaikan."
+
+msgid "event.hermit_found"
+msgstr "{date}, para pengelana di dekat {site} bertemu {figure}, pertapa berusia {age} tahun yang sudah lama mencapai tingkat {stage}."
+
+msgid "event.breakthrough"
+msgstr "{date}, di pertapaan dekat {site}, {figure} berhasil menembus tingkat {stage}."
+
+msgid "event.breakthrough_failed"
+msgstr "{date}, {figure} mencoba menembus tingkat {stage} di dekat {site} dan gagal; latihan bertahun-tahun pun sia-sia."
+
+msgid "event.tribulation_death"
+msgstr "{date}, {figure} mencoba menembus tingkat {stage} di dekat {site}, dan petir langit hanya menyisakan abu."
+
+msgid "event.cultivator_mad"
+msgstr "{date}, {figure} mencoba menembus tingkat {stage} di dekat {site} dan kehilangan akal."
+
+msgid "event.disciple_taken"
+msgstr "{date}, {master} mengangkat {figure} dari {site} sebagai murid."
+
+msgid "event.band_destroyed.cultivator"
+msgstr "{date}, {figure} turun dari pertapaan seorang diri dan menumpas {band}."
+
+msgid "event.cultivator_rampage"
+msgstr "{date}, {figure} yang hilang akal mengamuk di {site} di {civ}; {dead} orang tewas."
+
+msgid "event.mad_cultivator_slain"
+msgstr "{date}, {slayer} dari {civ} menumbangkan {figure} yang hilang akal di {site}."
+
+msgid "event.slain_by_mad_cultivator"
+msgstr "{date}, {figure} dari {civ} mencoba menghentikan {slayer} yang hilang akal di {site} dan terbunuh."
+
+msgid "event.heaven_challenged"
+msgstr "{date}, di atas {site}, {figure} mendaki ke langit dan menantang {god}, dewa {domain}."
+
+msgid "event.struck_from_heaven"
+msgstr "{date}, {god} menghantam {figure} dari langit, dan bintang yang menyala jatuh di dekat {site}."
+
+msgid "event.cast_down"
+msgstr "{date}, {god} melemparkan {figure} kembali ke {site}, hancur tetapi masih hidup."
+
+msgid "event.ascended"
+msgstr "{date}, {figure}, yang lahir sebagai manusia fana di {site}, menggulingkan {old_god} dan merebut takhta dewa {domain}."
+
+msgid "event.god_fallen.beast"
+msgstr "{date}, {old_god} yang terusir dari langit jatuh ke bumi dan menjadi {beast}, bersarang di {site}."
+
+msgid "event.god_fallen.relic"
+msgstr "{date}, {old_god} binasa, dan satu-satunya peninggalan sang dewa, {artifact}, jatuh ke {site}."
+
+msgid "event.god_fallen.relic_wilds"
+msgstr "{date}, {old_god} binasa, dan satu-satunya peninggalan sang dewa, {artifact}, jatuh entah di mana di alam liar."
+
+msgid "event.god_fallen.faded"
+msgstr "{date}, {old_god}, yang bukan lagi dewa {domain}, memudar hingga hanya namanya yang tersisa."
+
+msgid "event.god_accepted"
+msgstr "{date}, {civ} bersujud kepada {god} sebagai dewa {domain} yang baru, dan kuil-kuil {faith} mengubah doanya."
+
+msgid "event.old_rite"
+msgstr "{date}, {civ} menolak bersujud kepada {god} sebagai pengganti {old_god}, lalu memisahkan diri dari {old_faith} dan mendirikan {faith}."
+
+msgid "cause.false_god"
+msgstr "dewa palsu di takhta langit"
+
+msgid "holy.ascension"
+msgstr "tempat manusia fana naik ke langit"
+
+msgid "goal.ascend"
+msgstr "naik ke langit dan menjadi dewa"
+
+msgid "seed.heaven_challenger"
+msgstr "{challenger} berdiri di ambang langit dan mengincar takhta {god}."
+
+msgid "seed.mad_cultivator"
+msgstr "{figure}, yang hilang akal di jalan kenaikan, masih berkeliaran di dekat {site}."
+
+msgid "ui.cultivators"
+msgstr "Jalan kenaikan"
+
+msgid "ui.cultivator_walking"
+msgstr "{figure}, menempuh jalan ini sejak tahun {year}, telah mencapai tingkat {stage}."
+
+msgid "ui.cultivator_mad"
+msgstr "{figure}, menempuh jalan ini sejak tahun {year}, hilang akal di tingkat {stage} dan masih berkeliaran."
+
+msgid "ui.cultivator_dead"
+msgstr "{figure}, menempuh jalan ini sejak tahun {year}, meninggal di tahun {death} pada tingkat {stage}."
+
+msgid "ui.cultivator_ascended"
+msgstr "{figure}, menempuh jalan ini sejak tahun {year}, naik ke langit di tahun {death} sebagai dewa {domain}."
+
+msgid "ui.god_item_ascended"
+msgstr "{god} (dewa {domain}, dulunya manusia fana, bertakhta sejak tahun {year})"
+
+msgid "ui.life_ascended"
+msgstr "Meninggalkan dunia fana di tahun {year}, pada usia {age} tahun."
+
+msgid "ui.life_master"
+msgstr "Guru: {list}."
+
+msgid "ui.life_disciples"
+msgstr "Murid: {list}."
+
+msgid "event.god_welcomed"
+msgstr "{date}, {civ} mendirikan kuil bagi {god}, warganya sendiri yang kini menjadi dewa {domain}, di samping dewa-dewa {faith}."

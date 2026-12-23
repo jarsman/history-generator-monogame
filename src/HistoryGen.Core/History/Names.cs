@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using HistoryGen.Core.Definitions;
 using HistoryGen.Core.Random;
 using HistoryGen.Core.Schema;
@@ -19,6 +20,16 @@ public sealed record Name(string Language, string First, string Second)
         output.Append(",\"slots\":");
         CanonicalJson.AppendRow(output, [First, Second]);
         return output.Append('}').ToString();
+    }
+
+    /// <summary>Reads any name_slots column. The language is empty for a region, which has only a translated name.</summary>
+    public static Name Parse(string json)
+    {
+        using JsonDocument document = JsonDocument.Parse(json);
+        JsonElement root = document.RootElement;
+        bool hasLanguage = root.ValueKind == JsonValueKind.Object;
+        JsonElement slots = hasLanguage ? root.GetProperty("slots") : root;
+        return new Name(hasLanguage ? root.GetProperty("lang").GetString()! : "", slots[0].GetString()!, slots[1].GetString()!);
     }
 }
 

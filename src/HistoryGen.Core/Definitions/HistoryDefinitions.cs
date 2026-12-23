@@ -93,6 +93,7 @@ public sealed class HistoryDefinitions
 /// <param name="Likes">What makes land better for this race: river, coast, fertility, ore, height.</param>
 /// <param name="SiteTypes">The kinds of sites it builds, with weights.</param>
 /// <param name="Values">0 to 100 each: craft, honor, trade, tradition, nature, war.</param>
+/// <param name="CivForm">The text key for what its realms are called, such as civform.kingdom.</param>
 /// <param name="Cohesion">0 to 100. How hard it is to plot against the ruler.</param>
 /// <param name="NamePools">Its own pools, used in place of the shared ones with the same name.</param>
 public sealed record Race(
@@ -110,6 +111,7 @@ public sealed record Race(
     int Aggression,
     int Expansion,
     int Cohesion,
+    string CivForm,
     string Position,
     string Succession,
     string[] ArtifactTypes,
@@ -118,17 +120,21 @@ public sealed record Race(
     bool Civilized = false);
 
 /// <param name="LairBiomes">Empty: it lairs anywhere.</param>
-public sealed record Creature(string Key, int Weight, string[] LairBiomes, int MinStrangeness = 0);
+/// <param name="Form">The text key for its name with its kind, such as creatureform.wyrm.</param>
+public sealed record Creature(string Key, int Weight, string[] LairBiomes, string Form, int MinStrangeness = 0);
 
 /// <summary>The rules from which a world makes its own words for a language.</summary>
-public sealed record Language(string Key, string[] Onsets, string[] Nuclei, string[] Codas, IntRange Syllables);
+/// <param name="Joiner">What stands between the two words of a name. Nothing: they grow together.</param>
+public sealed record Language(
+    string Key, string[] Onsets, string[] Nuclei, string[] Codas, IntRange Syllables, string Joiner = "");
 
 /// <summary>A name is one meaning from each list.</summary>
 public sealed record NamePool(string[] First, string[] Second);
 
 /// <param name="Rank">0 to 6. Bigger places have a higher rank and get the better land.</param>
+/// <param name="Form">The text key for its name with its kind, such as siteform.village.</param>
 /// <param name="Needs">ore, forest, border, remote or nothing.</param>
-public sealed record SiteType(string Key, IntRange Population, int Rank, string Needs = "");
+public sealed record SiteType(string Key, IntRange Population, string Form, int Rank, string Needs = "");
 
 internal sealed record RaceFile(
     Race[] Races, Language CreatureLanguage, Creature[] Creatures, Dictionary<string, string[]> ArtifactMaterials);

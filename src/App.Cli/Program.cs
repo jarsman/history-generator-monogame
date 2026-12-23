@@ -1,14 +1,20 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.Text;
 using HistoryGen.Core.Chronicles;
 using HistoryGen.Core.Definitions;
 using HistoryGen.Core.History;
+using HistoryGen.Core.Legends;
 using HistoryGen.Core.Random;
 using HistoryGen.Core.Schema;
 using HistoryGen.Core.World;
 using HistoryGen.Package;
 
 const string Usage = """
+    historygen generate <seed> <world folder> [size]
+        Makes a whole world with 50 years of history, and writes it to a folder.
+    historygen legends <world folder> [language]
+        Prints the history of a world as Markdown, in en, zh_Hans or id (en unless given).
     historygen verify <world folder>
         Reads a world package and checks its data against its content hash.
     historygen terrain <seed> [size]
@@ -17,11 +23,19 @@ const string Usage = """
         Makes the land and its past, and prints a summary and the hash of every table.
     historygen chronicle <seed> [size]
         Makes the land and its past, plays 50 years of history, and prints the same.
-        The seed is a number or any text. The size is 129 unless given.
+
+    The seed is a number or any text. The size is 129 (Small), 257 (Medium) or 513 (Large)
+    or anything from 65 to 1025, and 129 unless given.
     """;
 
 switch (args)
 {
+    case ["generate", string seed, string folder, .. string[] rest] when ReadSize(rest) is { } size:
+        return Generate(seed, folder, size);
+    case ["legends", string folder]:
+        return PrintLegends(folder, Phrasebook.Languages[0]);
+    case ["legends", string folder, string language] when Phrasebook.Languages.Contains(language):
+        return PrintLegends(folder, language);
     case ["verify", string folder]:
         return Verify(folder);
     case ["terrain", string seed, .. string[] rest] when ReadSize(rest) is { } size:
@@ -31,6 +45,35 @@ switch (args)
     default:
         Console.Error.WriteLine(Usage);
         return 2;
+}
+
+static int Generate(string seed, string folder, int size)
+{
+    var clock = Stopwatch.StartNew();
+    WorldPackage world = WorldBuilder.Build(new WorldSettings(SeedStreams.SeedFromText(seed), size), ReadDefinitions());
+    WorldPackageFolder.Write(folder, world);
+    Console.WriteLine($"Seed {world.Manifest.Seed} written to {folder} in {clock.ElapsedMilliseconds} ms");
+    Console.WriteLine($"Content hash {world.Manifest.ContentHash}");
+    return 0;
+}
+
+static int PrintLegends(string folder, string language)
+{
+    try
+    {
+        // The world brings its own definitions, so an old world is told by the rules it was made with.
+        WorldPackage world = WorldPackageFolder.Read(folder);
+        Phrasebook phrases = Phrasebook.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "locale", language + ".po")));
+        var book = new LegendBook(new Facts(world.Tables), HistoryDefinitions.Parse(world.Definitions), phrases);
+        Console.OutputEncoding = Encoding.UTF8;
+        Console.Write(LegendDocument.Write(book, long.Parse(world.Manifest.Seed, CultureInfo.InvariantCulture)));
+        return 0;
+    }
+    catch (WorldPackageException e)
+    {
+        Console.Error.WriteLine(e.Message);
+        return 1;
+    }
 }
 
 static int Verify(string folder)
