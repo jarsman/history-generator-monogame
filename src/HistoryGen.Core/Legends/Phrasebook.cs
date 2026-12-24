@@ -71,6 +71,9 @@ public sealed class Phrasebook
     public string Fill(string key, params (string Name, Word Value)[] values) =>
         Fill(key, values.ToDictionary(v => v.Name, v => v.Value.Text));
 
+    /// <summary>A large number with its thousands apart: "392,969", or "392.969" in Indonesian.</summary>
+    public string Number(int number) => number.ToString("#,0", new System.Globalization.NumberFormatInfo { NumberGroupSeparator = this["number.separator"] });
+
     /// <summary>A list in one line.</summary>
     public string Join(IEnumerable<string> items) => string.Join(this["ui.list_sep"], items);
 

@@ -2807,20 +2807,11 @@ msgstr "Semua"
 msgid "legends.filter_major"
 msgstr "Peristiwa besar"
 
-msgid "legends.filter_chronicle"
-msgstr "Mulai tahun 1"
-
-msgid "legends.filter_backstory"
-msgstr "Sebelum tahun 1"
-
 msgid "legends.filter_living"
 msgstr "Yang masih hidup"
 
 msgid "legends.filter_rulers"
 msgstr "Penguasa"
-
-msgid "legends.before"
-msgstr "Sebelum tahun 1"
 
 msgid "legends.year"
 msgstr "tahun {year}"
@@ -3256,3 +3247,48 @@ msgstr "Ras"
 
 msgid "legends.sex"
 msgstr "Jenis kelamin"
+
+msgid "number.separator"
+msgstr "."
+
+msgid "ages.title"
+msgstr "Zaman-zaman dunia"
+
+msgid "ages.total"
+msgstr "{years} tahun telah berlalu sejak pasangan pertama."
+
+msgid "ages.length"
+msgstr "{years} tahun"
+
+msgid "ages.age"
+msgstr "Zaman"
+
+msgid "ages.since_first_pair"
+msgstr "Tahun sejak pasangan pertama"
+
+msgid "ages.at_end"
+msgstr "Tahun sejak pasangan pertama, di akhir zaman ini"
+
+msgid "age.firstpair"
+msgstr "Zaman Pasangan Pertama"
+
+msgid "age.peoples"
+msgstr "Zaman Lahirnya Ras"
+
+msgid "age.realms"
+msgstr "Zaman Negeri"
+
+msgid "age.chronicles"
+msgstr "Zaman Kronik"
+
+msgid "age.firstpair_about"
+msgstr "Dari pasangan makhluk pertama sampai ras pertama yang ada sekarang lahir. Para dewa berkali-kali membentuk keturunan mereka."
+
+msgid "age.peoples_about"
+msgstr "Ras yang ada sekarang lahir satu per satu dan menyebar ke seluruh dunia. Hampir tidak ada yang diingat dari masa ini."
+
+msgid "age.realms_about"
+msgstr "Dari peristiwa tertua yang masih diingat sampai menjelang tahun 1. Agama dan negeri bermunculan, dan sebagian runtuh."
+
+msgid "age.chronicles_about"
+msgstr "Dari tahun 1 sampai sekarang. Setiap bulan dicatat, dan zaman ini masih berjalan."

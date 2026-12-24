@@ -4,7 +4,7 @@ using System.Text;
 namespace HistoryGen.Core.Legends;
 
 /// <summary>Something that has a page of its own in the legends.</summary>
-/// <param name="Kind">entity, site, figure, artifact, dynasty, collection, species, forebear or event, as in the tables, or chapter.</param>
+/// <param name="Kind">entity, site, figure, artifact, dynasty, collection, species, forebear or event, as in the tables, or age or chapter.</param>
 public readonly record struct LegendRef(string Kind, int Id)
 {
     private const string ChapterKind = "chapter";

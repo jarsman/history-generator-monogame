@@ -2807,20 +2807,11 @@ msgstr "全部"
 msgid "legends.filter_major"
 msgstr "重大事件"
 
-msgid "legends.filter_chronicle"
-msgstr "元年以后"
-
-msgid "legends.filter_backstory"
-msgstr "元年以前"
-
 msgid "legends.filter_living"
 msgstr "在世的人"
 
 msgid "legends.filter_rulers"
 msgstr "统治者"
-
-msgid "legends.before"
-msgstr "元年以前"
 
 msgid "legends.year"
 msgstr "{year}年"
@@ -3256,3 +3247,48 @@ msgstr "种族"
 
 msgid "legends.sex"
 msgstr "性别"
+
+msgid "number.separator"
+msgstr ","
+
+msgid "ages.title"
+msgstr "世界的时代"
+
+msgid "ages.total"
+msgstr "自最初的一对诞生以来，已过去{years}年。"
+
+msgid "ages.length"
+msgstr "{years}年"
+
+msgid "ages.age"
+msgstr "时代"
+
+msgid "ages.since_first_pair"
+msgstr "距最初一对的年数"
+
+msgid "ages.at_end"
+msgstr "结束时距最初一对的年数"
+
+msgid "age.firstpair"
+msgstr "最初一对的时代"
+
+msgid "age.peoples"
+msgstr "种族的时代"
+
+msgid "age.realms"
+msgstr "列国的时代"
+
+msgid "age.chronicles"
+msgstr "纪事的时代"
+
+msgid "age.firstpair_about"
+msgstr "从最初的一对生灵，到今日第一个种族出现。众神一次又一次重塑它们的后代。"
+
+msgid "age.peoples_about"
+msgstr "今日的各种族相继出现，散布到世界各地。这段时间几乎没有留下记忆。"
+
+msgid "age.realms_about"
+msgstr "从最早被记住的事迹，到第1年之前。信仰与国度兴起，其中一些又覆灭。"
+
+msgid "age.chronicles_about"
+msgstr "从第1年到今天。每个月都有记载，这个时代仍在继续。"

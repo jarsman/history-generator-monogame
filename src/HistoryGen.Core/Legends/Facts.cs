@@ -66,6 +66,7 @@ public sealed class Facts
         _effects = new(() => this["event_cause"].ToLookup(c => c.Number("cause_event_id"), c => c.Number("event_id")));
         // Every year has a snapshot of every site, so the last one is now.
         EndYear = this["site_snapshot"].Select(s => s.Number("year")).DefaultIfEmpty().Max();
+        Ages = [.. FindAges()];
     }
 
     /// <summary>The rows of a table.</summary>
@@ -73,6 +74,12 @@ public sealed class Facts
 
     /// <summary>The last year that was played out: 50 after a chronicle, and 0 without one.</summary>
     public int EndYear { get; }
+
+    /// <summary>The ages of the world, oldest first, without a gap between them.</summary>
+    public IReadOnlyList<Age> Ages { get; }
+
+    /// <summary>How long ago, seen from a year, the first pair was given life.</summary>
+    public int YearsSinceFirstPair(int year) => year - (Ages.Count > 0 ? Ages[0].Start : 0);
 
     /// <summary>What happened after year 0, in the order of reading.</summary>
     public IEnumerable<Fact> ChronicleEvents => this["event"].Where(e => e.Number("era") == 1);
@@ -126,6 +133,23 @@ public sealed class Facts
     }
 
     public static bool IsBeast(Fact figure) => figure.Text("race_id").StartsWith("creature.", StringComparison.Ordinal);
+
+    /// <summary>The age that an event belongs to.</summary>
+    public Age AgeOf(Fact e) => Ages.LastOrDefault(a => e.Number("year") >= a.Start + (a.Key == AgeKey.Chronicles ? 1 : 0)) ?? Ages[0];
+
+    private IEnumerable<Age> FindAges()
+    {
+        int? FirstYear(IEnumerable<int> years) => years.Select(y => (int?)y).Min();
+        (AgeKey Key, int? Start)[] starts =
+        [
+            (AgeKey.FirstPair, FirstYear(OriginEvents.Select(e => e.Number("year")))),
+            (AgeKey.Peoples, FirstYear(this["species"].Where(s => s.Has("race_id")).Select(s => s.Number("emerged_year")))),
+            (AgeKey.Realms, FirstYear(this["event"].Where(e => e.Number("era") == (int)Era.Backstory).Select(e => e.Number("year")))),
+            (AgeKey.Chronicles, EndYear > 0 ? 0 : null),
+        ];
+        (AgeKey Key, int Start)[] known = [.. starts.Where(s => s.Start is not null).Select(s => (s.Key, s.Start!.Value))];
+        return known.Select((s, i) => new Age(s.Key, s.Start, i + 1 < known.Length ? known[i + 1].Start : EndYear));
+    }
 
     /// <summary>All that an event is about: who took part, where it was and in which war.</summary>
     private HashSet<(string Kind, int Id)> SubjectsOf(Fact e)
