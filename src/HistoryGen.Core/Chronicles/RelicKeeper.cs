@@ -112,7 +112,7 @@ internal sealed class RelicKeeper(Chronicle story) : Chapter(story)
     /// <summary>A realm that loves craft makes a masterwork now and then.</summary>
     public void CraftMasterwork(Realm realm)
     {
-        if (realm.Dice.ChancePermille(realm.Race.Values["craft"] / 4))
+        if (realm.Dice.ChancePermille(realm.ValueOf("craft") / 4))
         {
             MakeMasterwork(realm, null, realm.Dice);
         }

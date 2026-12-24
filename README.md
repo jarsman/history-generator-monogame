@@ -40,6 +40,13 @@ gods. Each is told with the people around the hero and what they were to each ot
 the turning point, what followed, and what is still open for a new story. Everything in a tale did
 happen in that world. `Legends/TaleFinder.cs` holds what makes one life a better tale than another.
 
+Everything begins with food. The land around a site decides how its people live: they farm, herd, fish, hunt,
+gather in the woods or grow mushrooms in the deep. That shapes the temper of a realm, the character of those
+who grow up there, and customs such as how it buries its dead, which stay even when a people comes to live in
+another way. Herds trample fields and farmers burn groves, and wars begin over it. In a lean year the ruler has to
+choose: open the granaries, shut them, ask a neighbour, or take food by force. None of it is forgotten
+(`Chronicles/Livelihoods.cs` and `Chronicles/Hunger.cs`, with the numbers in `data/defs/livelihoods.json`).
+
 Mortals can become gods. Whoever walks the path of ascension has a reason, such as a murdered spouse,
 a disgrace or the fear of death, and the later stages take something from them: faith, mercy, joy, or
 the memory of someone dear. On the throne of heaven they still remember who they were. A new god may

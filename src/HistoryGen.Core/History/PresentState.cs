@@ -79,6 +79,33 @@ public sealed partial class Realm
     /// </summary>
     internal int DroughtUntil { get; set; }
 
+    /// <summary>The newest drought.</summary>
+    internal HistoryEvent? DroughtEvent { get; set; }
+
+    /// <summary>The last year of famine.</summary>
+    internal int HungryYear { get; set; } = Never;
+
+    // The way of life.
+
+    /// <summary>How most of its people find their food.</summary>
+    public Livelihood? Livelihood { get; internal set; }
+
+    public Customs? Customs { get; internal set; }
+
+    /// <summary>What its way of life and its law add to what its race is like.</summary>
+    internal Dictionary<string, int> Shifts { get; } = [];
+
+    internal int Aggression => Shifted("aggression", Race.Aggression);
+
+    internal int Expansion => Shifted("expansion", Race.Expansion);
+
+    internal int Cohesion => Shifted("cohesion", Race.Cohesion);
+
+    /// <summary>How dear something is to its people, such as craft or war, 0 to 100.</summary>
+    internal int ValueOf(string key) => Shifted(key, Race.Values.GetValueOrDefault(key));
+
+    private int Shifted(string key, int value) => Math.Clamp(value + Shifts.GetValueOrDefault(key), 0, 100);
+
     // Technology.
 
     internal HashSet<string> Technologies { get; } = [];
@@ -122,6 +149,9 @@ public sealed partial class Realm
     internal bool HasOpenSplit => Split is { IsOpen: true };
 }
 
+/// <summary>What a people keeps from its first way of life, even if it finds its food in another way today.</summary>
+public sealed record Customs(string Feast, string Burial, Law Law);
+
 /// <summary>Supply, demand and price of one good in one realm.</summary>
 internal sealed class GoodMarket
 {
@@ -156,6 +186,9 @@ public sealed partial class Site
     /// <summary>The realm its people feel they belong to, if another took it in the chronicle.</summary>
     internal Realm? Kin { get; set; }
 
+    /// <summary>How its people find their food.</summary>
+    public Livelihood? Livelihood { get; internal set; }
+
     /// <summary>A band of monsters lives in it.</summary>
     internal bool IsNest { get; set; }
 }
@@ -164,6 +197,9 @@ public sealed partial class Figure
 {
     /// <summary>The realm they belong to today, or belonged to when they died.</summary>
     public Realm? Realm { get; internal set; }
+
+    /// <summary>How the people they grew up with find their food. It stays when they move away.</summary>
+    public Livelihood? Upbringing { get; internal set; }
 
     /// <summary>What they want.</summary>
     public Goal? Goal { get; internal set; }

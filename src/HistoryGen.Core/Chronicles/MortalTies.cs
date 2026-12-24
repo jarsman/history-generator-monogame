@@ -39,7 +39,7 @@ internal sealed class MortalTies(Chronicle story) : Chapter(story)
     private static readonly HashSet<string> Misfortunes =
     [
         "event.band_raid", "event.beast_attack", "event.cultivator_rampage", "event.disaster",
-        "event.divine_wrath", "event.plague", "event.raid", "event.site_captured",
+        "event.divine_wrath", "event.famine", "event.hunger_oath", "event.plague", "event.raid", "event.site_captured",
     ];
 
     private static readonly (string Type, string Role)[] Shames =

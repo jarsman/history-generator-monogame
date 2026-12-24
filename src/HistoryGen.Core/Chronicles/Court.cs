@@ -498,7 +498,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
                 [("position_key", realm.Race.Position)], [goal.Cause], realm.Capital);
         }
         goal.Plot += dice.Range(5, 15) + (traits["ambition"] + traits["skill_rule"]) / 20;
-        int cohesion = realm.Race.Cohesion;
+        int cohesion = realm.Cohesion;
         int risk = Math.Clamp(30 + cohesion / 3 + ruler.Traits["skill_rule"] / 4 - traits["skill_lore"] / 4, 15, 150);
         if (Bonds.BestFriendOf(ruler) is { } watcher && watcher.Realm == realm)
         {

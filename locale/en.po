@@ -1037,9 +1037,6 @@ msgstr "{date}, {faith} won the last faithful of {old_faith} in {civ}."
 msgid "event.conversion"
 msgstr "{date}, {civ} turned from {old_faith} to {faith}."
 
-msgid "event.famine"
-msgstr "{date}, famine struck {civ}; {deaths} died."
-
 msgid "event.site_grew"
 msgstr "{date}, {site} grew from a {old_type} into a {new_type}."
 
@@ -3754,3 +3751,249 @@ msgstr "lost"
 
 msgid "legends.lost_near"
 msgstr "Lost near"
+
+msgid "livelihood.farming"
+msgstr "farming the fields"
+
+msgid "livelihood.herding"
+msgstr "herding"
+
+msgid "livelihood.fishing"
+msgstr "fishing"
+
+msgid "livelihood.hunting"
+msgstr "hunting"
+
+msgid "livelihood.gathering"
+msgstr "gathering in the woods"
+
+msgid "livelihood.deep_farming"
+msgstr "farming mushrooms in the deep"
+
+msgid "upbringing.farming"
+msgstr "farmers"
+
+msgid "upbringing.herding"
+msgstr "herders"
+
+msgid "upbringing.fishing"
+msgstr "fishers"
+
+msgid "upbringing.hunting"
+msgstr "hunters"
+
+msgid "upbringing.gathering"
+msgstr "gatherers of the woods"
+
+msgid "upbringing.deep_farming"
+msgstr "mushroom growers of the deep"
+
+msgid "legends.livelihood"
+msgstr "Lives by"
+
+msgid "legends.raised_among"
+msgstr "Grew up among"
+
+msgid "legends.customs"
+msgstr "Customs"
+
+msgid "facet.feast"
+msgstr "Feast"
+
+msgid "facet.burial"
+msgstr "Burial"
+
+msgid "facet.law"
+msgstr "Law"
+
+msgid "custom.feast_last_sheaf"
+msgstr "whoever cuts the last sheaf is king or queen of the feast for one night"
+
+msgid "custom.feast_first_furrow"
+msgstr "before the first furrow is ploughed, the oldest farmer pours beer on the field"
+
+msgid "custom.feast_shearing"
+msgstr "after the shearing, old quarrels are settled by wrestling"
+
+msgid "custom.feast_races"
+msgstr "at midsummer they race for three days, and the winner may ask any family for a marriage"
+
+msgid "custom.feast_first_catch"
+msgstr "the first catch of the year goes back into the water"
+
+msgid "custom.feast_boats"
+msgstr "on the night of boats a lamp floats for everyone the water took"
+
+msgid "custom.feast_great_hunt"
+msgstr "the whole people joins the great hunt in autumn, and the youngest hunter eats first"
+
+msgid "custom.feast_long_night"
+msgstr "on the longest night they wear the skins of beasts and nobody says a name aloud"
+
+msgid "custom.feast_blossom"
+msgstr "while the trees blossom nobody may raise their voice"
+
+msgid "custom.feast_honey"
+msgstr "when the honey is taken, the bees are told who was born and who died that year"
+
+msgid "custom.feast_lamps"
+msgstr "once a year all lamps are put out, and lit again from one flame"
+
+msgid "custom.feast_deep_ale"
+msgstr "the first barrel of mushroom ale is drunk with one's worst enemy"
+
+msgid "custom.burial_field"
+msgstr "the dead lie at the edge of their own field, to guard its border"
+
+msgid "custom.burial_seed"
+msgstr "the dead are buried with a handful of seed in each hand"
+
+msgid "custom.burial_sky"
+msgstr "the dead are left on a hill for the birds"
+
+msgid "custom.burial_horse"
+msgstr "the best animal of the dead is set free and never caught again"
+
+msgid "custom.burial_boat"
+msgstr "the dead go out in a burning boat"
+
+msgid "custom.burial_tide"
+msgstr "the dead are given to the water, and their name goes to the next child"
+
+msgid "custom.burial_forest"
+msgstr "the dead are carried into the wild, and nobody hunts there for a year"
+
+msgid "custom.burial_mound"
+msgstr "hunters lie under a mound with their weapon, broken in two"
+
+msgid "custom.burial_tree"
+msgstr "a tree is planted on every grave, and nobody eats its fruit"
+
+msgid "custom.burial_leaves"
+msgstr "the dead lie under leaves, without a sign, so that the forest may forget them"
+
+msgid "custom.burial_stone"
+msgstr "the dead are walled into the rock, facing the deep"
+
+msgid "custom.burial_spores"
+msgstr "the dead feed the mushroom beds, and that is an honour"
+
+msgid "custom.law_granary"
+msgstr "the granary belongs to all, and whoever steals from it is cast out"
+
+msgid "custom.law_boundary"
+msgstr "whoever moves a boundary stone loses a hand"
+
+msgid "custom.law_stolen_herd"
+msgstr "a stolen herd is paid for in blood"
+
+msgid "custom.law_guest"
+msgstr "a guest is safe for three days, even an enemy"
+
+msgid "custom.law_castaway"
+msgstr "whoever is pulled from the water becomes family"
+
+msgid "custom.law_wreck"
+msgstr "what the water washes ashore belongs to the finder, and so does whoever is with it"
+
+msgid "custom.law_share"
+msgstr "the kill is shared before the hunter eats"
+
+msgid "custom.law_trespass"
+msgstr "whoever hunts on foreign ground without asking is hunted"
+
+msgid "custom.law_axe"
+msgstr "whoever fells a tree that bears fruit pays with a year of labour"
+
+msgid "custom.law_third_fruit"
+msgstr "every third fruit is left for the forest"
+
+msgid "custom.law_sealed_store"
+msgstr "the stores are sealed, and only three keys together open them"
+
+msgid "custom.law_debt"
+msgstr "a debt outlives the debtor"
+
+msgid "event.famine.farming"
+msgstr "{date}, the harvest of {civ} failed, and famine followed; {deaths} died."
+
+msgid "event.famine.herding"
+msgstr "{date}, the herds of {civ} died, and famine followed; {deaths} died."
+
+msgid "event.famine.fishing"
+msgstr "{date}, the nets of {civ} came up empty, and famine followed; {deaths} died."
+
+msgid "event.famine.hunting"
+msgstr "{date}, the game was gone from the lands of {civ}, and famine followed; {deaths} died."
+
+msgid "event.famine.gathering"
+msgstr "{date}, the woods of {civ} bore no fruit, and famine followed; {deaths} died."
+
+msgid "event.famine.deep_farming"
+msgstr "{date}, a blight ate the mushroom halls of {civ}, and famine followed; {deaths} died."
+
+msgid "event.granary_opened"
+msgstr "{date}, {figure} opened the granaries of {civ} to the hungry, and paid for grain until the treasury was nearly bare."
+
+msgid "event.granary_shut"
+msgstr "{date}, {figure} shut the granaries of {civ} and kept the food for the court; {deaths} more starved."
+
+msgid "event.hunger_oath"
+msgstr "{date}, {figure} of {site} buried a child who had starved, and swore to bring down {ruler}."
+
+msgid "event.grain_given"
+msgstr "{date}, {asker} of {to} asked {civ} for food, and {figure} sent it."
+
+msgid "event.grain_refused"
+msgstr "{date}, {asker} of {to} asked {civ} for food, and {figure} sent the messengers home with nothing."
+
+msgid "event.food_raid"
+msgstr "{date}, {figure} led the hungry of {civ} against {site} of {victim} and carried off the food; {deaths} died."
+
+msgid "event.livelihood_changed"
+msgstr "{date}, the people of {site} gave up {old} and turned to {new}."
+
+msgid "event.way_of_life_changed"
+msgstr "{date}, most of {civ} no longer lived by {old} but by {new}."
+
+msgid "event.livelihood_quarrel.fields"
+msgstr "{date}, the herds of {civ} trampled the fields of {victim} near {site}."
+
+msgid "event.livelihood_quarrel.woods"
+msgstr "{date}, farmers of {civ} cleared the hunting woods of {victim} near {site}."
+
+msgid "event.livelihood_quarrel.groves"
+msgstr "{date}, farmers of {civ} burned groves of {victim} near {site} to make fields."
+
+msgid "event.livelihood_quarrel.pasture"
+msgstr "{date}, farmers of {civ} ploughed up the pasture of {victim} near {site}."
+
+msgid "event.livelihood_quarrel.waters"
+msgstr "{date}, boats of {civ} cut the nets of {victim} near {site}."
+
+msgid "cause.fields"
+msgstr "trampled fields"
+
+msgid "cause.woods"
+msgstr "the hunting woods they lost"
+
+msgid "cause.groves"
+msgstr "burned groves"
+
+msgid "cause.pasture"
+msgstr "ploughed pasture"
+
+msgid "cause.waters"
+msgstr "cut nets"
+
+msgid "cause.refused_grain"
+msgstr "food refused in a year of famine"
+
+msgid "cause.food_raid"
+msgstr "food stolen in a year of famine"
+
+msgid "tale.kind_hunger"
+msgstr "{name} and the Year of Hunger"
+
+msgid "tale.kind_accuser"
+msgstr "The Oath of {name}"

@@ -4,7 +4,7 @@ using HistoryGen.Core.Random;
 
 namespace HistoryGen.Core.Chronicles;
 
-/// <summary>The people: towns grow, shrink, are left empty and founded, and suffer famine and plague.</summary>
+/// <summary>The people: towns grow, shrink, are left empty and founded, and suffer plague.</summary>
 internal sealed class Towns(Chronicle story) : Chapter(story)
 {
     /// <summary>How far from its own sites a realm resettles a ruin, in cells.</summary>
@@ -61,7 +61,7 @@ internal sealed class Towns(Chronicle story) : Chapter(story)
     public void SendSettlers(Realm realm)
     {
         Pcg32 dice = realm.Dice;
-        if (!dice.ChancePermille(realm.Race.Expansion / 2))
+        if (!dice.ChancePermille(realm.Expansion / 2))
         {
             return;
         }
@@ -100,26 +100,7 @@ internal sealed class Towns(Chronicle story) : Chapter(story)
         Tell("event.refugees_arrived", 25, [("from_site", from), ("site", refuge)], [("refugees", people)], [cause], refuge);
     }
 
-    // Hunger and sickness.
-
-    /// <summary>Poor soil around the capital brings famine more often.</summary>
-    public void Starve(Realm realm)
-    {
-        int fertility = State.Map.Fertility[Story.CellOf(realm.Capital)];
-        if (!realm.Dice.ChancePermille(Math.Clamp((70 - fertility) / 5, 2, 12)))
-        {
-            return;
-        }
-        int deaths = 0;
-        foreach (Site site in Story.SitesOf(realm))
-        {
-            int dead = site.TotalPopulation * realm.Dice.Range(3, 10) / 100;
-            Chronicle.AddPeople(site, -dead);
-            deaths += dead;
-        }
-        HistoryEvent famine = Tell("event.famine", 55, [("civ", realm)], [("deaths", Math.Max(deaths, 10))], site: realm.Capital);
-        Story.Faith.OnFamine(realm, deaths, famine);
-    }
+    // Sickness.
 
     /// <summary>Rarely a new sickness appears, most likely where the most people live.</summary>
     public void BreedPlague()

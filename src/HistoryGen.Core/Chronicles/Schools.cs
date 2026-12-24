@@ -129,6 +129,11 @@ internal sealed class Schools : Chapter
         };
         State.Entities.Add(school);
         _schools.Add(school);
+        // The story of the book tells who teaches from it.
+        if (school.Canon is { } canon && !Array.Exists(who, w => w.Role == "canon"))
+        {
+            who = [.. who, ("canon", canon)];
+        }
         school.FoundedEvent = Tell(type, importance, [.. who, ("school", school)], variant is null ? [("way_key", head.Way.Key)] : [("way_key", head.Way.Key), ("variant", variant)], causes, head.Figure.Home);
         return school;
     }

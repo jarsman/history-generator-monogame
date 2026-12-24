@@ -39,10 +39,10 @@ public sealed class HandOfFate
     private const int PeaceStanding = 40;
 
     /// <summary>Added to the odds of a breakthrough, in permille.</summary>
-    private const int SeekerLuck = 350;
+    private const int SeekerLuck = 525;
 
     /// <summary>Added to what a mortal at the threshold can do.</summary>
-    private const int SeekerStrength = 25;
+    private const int SeekerStrength = 37;
 
     private const int CalledStage = 1;
     private const int AltarLoss = -40;

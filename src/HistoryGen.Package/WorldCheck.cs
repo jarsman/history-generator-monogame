@@ -37,7 +37,7 @@ public static class WorldCheck
         "species.emerged_event_id event.event_id", "species.ended_event_id event.event_id",
         "forebear.species_id species.species_id", "forebear.created_event_id event.event_id",
         "holy_site.faith_id entity.entity_id", "holy_site.site_id site.site_id", "holy_site.event_id event.event_id",
-        "market.entity_id entity.entity_id",
+        "market.entity_id entity.entity_id", "realm_custom.entity_id entity.entity_id",
         "position_held.figure_id figure.figure_id", "position_held.entity_id entity.entity_id",
         "realm_economy.entity_id entity.entity_id", "realm_faith.entity_id entity.entity_id", "realm_faith.faith_id entity.entity_id",
         "realm_tech.entity_id entity.entity_id", "realm_tech.event_id event.event_id", "realm_tech.source_entity_id entity.entity_id",

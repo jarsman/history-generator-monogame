@@ -119,7 +119,7 @@ internal sealed class Scholars(Chronicle story) : Chapter(story)
 
     private int PointsOf(Realm realm, Figure? sage)
     {
-        int points = RealmPlacement.SquareRoot(Story.PeopleOf(realm)) / 6 + realm.Race.Values["craft"] / 10;
+        int points = RealmPlacement.SquareRoot(Story.PeopleOf(realm)) / 6 + realm.ValueOf("craft") / 10;
         points += (sage?.Traits["skill_lore"] ?? 0) / 10;
         points += realm.Treasury > realm.Income * 3 ? 3 : 0; // patrons for the scholars
         points -= Story.War.InWar(realm) ? points / 3 : 0;
@@ -155,7 +155,7 @@ internal sealed class Scholars(Chronicle story) : Chapter(story)
     private int WeightOf(Realm realm, Technology technology)
     {
         string value = Rules.Tech.FieldValue.GetValueOrDefault(technology.Field, "");
-        return (10 + realm.Race.Values.GetValueOrDefault(value)) * 4 / (2 + technology.Era);
+        return (10 + realm.ValueOf(value)) * 4 / (2 + technology.Era);
     }
 
     // Knowledge travels.

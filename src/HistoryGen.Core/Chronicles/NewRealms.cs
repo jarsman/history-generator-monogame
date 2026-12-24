@@ -80,6 +80,7 @@ internal sealed class NewRealms(Chronicle story) : Chapter(story)
     public void Establish(Realm realm, Realm origin, Figure founder, bool isHeir)
     {
         HistoryEvent founding = realm.FoundedEvent!;
+        Story.Livelihoods.Enrol(realm);
         Story.MeetOthers(realm);
         Story.Tech.Inherit(realm, origin, founding);
         Religion.Enrol(realm);

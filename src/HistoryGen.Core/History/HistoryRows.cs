@@ -25,7 +25,7 @@ public sealed class HistoryRows
         }
     }
 
-    /// <summary>All 29 tables. Those that only the chronicle fills are empty if there was none.</summary>
+    /// <summary>All 30 tables. Those that only the chronicle fills are empty if there was none.</summary>
     public static IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>> Build(HistoryState state)
     {
         var rows = new HistoryRows(state);
@@ -67,6 +67,7 @@ public sealed class HistoryRows
             ["story_seed_party"] = Rows(
                 state.StorySeeds.SelectMany(s => s.Parties, (s, p) => (s.Id, p.Role, p.Subject)),
                 p => [p.Id, p.Role, p.Subject.Kind, p.Subject.Id]),
+            ["realm_custom"] = Rows(state.AllRealms.OrderBy(r => r.Id).SelectMany(CustomsOf), c => [c.Realm.Id, c.Facet, c.Key]),
             ["realm_economy"] = Rows(records.Books.OrderBy(b => b.Realm.Id).ThenBy(b => b.Year), b =>
                 [b.Realm.Id, b.Year, b.Treasury, b.Income, b.Expenses, b.Population]),
             ["trade_route"] = Rows(records.TradeRoutes, r =>
@@ -176,7 +177,23 @@ public sealed class HistoryRows
         SeedStreams.Hash64(_state.Map.Settings.Seed, "layout", s.Id),
         s.ThemeKey,
         s.Name.ToJson(),
+        s.Livelihood?.Key,
     ];
+
+    /// <summary>In the order of the facets.</summary>
+    private static IEnumerable<(Realm Realm, string Facet, string Key)> CustomsOf(Realm realm)
+    {
+        if (realm.Customs is { } customs)
+        {
+            yield return (realm, "facet.burial", customs.Burial);
+            yield return (realm, "facet.feast", customs.Feast);
+            yield return (realm, "facet.law", customs.Law.Key);
+        }
+        if (realm.Livelihood is { } way)
+        {
+            yield return (realm, "facet.livelihood", way.Key);
+        }
+    }
 
     private DbValue[] Figure(Figure f)
     {
@@ -197,6 +214,7 @@ public sealed class HistoryRows
             goal?.Key,
             goal?.Target?.Kind,
             Id(goal?.Target),
+            f.Upbringing?.Key,
         ];
     }
 

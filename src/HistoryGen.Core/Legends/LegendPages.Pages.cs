@@ -106,6 +106,7 @@ public sealed partial class LegendPages
         }
         if (!isBeast)
         {
+            page.AddField("legends.raised_among", _plain.UpbringingOf(figure));
             page.AddField("legends.character", _plain.CharacterOf(figure));
             page.AddField("legends.skills", SkillsOf(figure));
         }
@@ -164,6 +165,11 @@ public sealed partial class LegendPages
         }
         page.AddField("legends.people_of", Facts["species"].FirstOrDefault(s => s.TextOrNull("race_id") == realm.Text("race_id")) is { } people
             ? _book.Display("species", people.Number("species_id")) : "");
+        Dictionary<string, string> customs = Facts["realm_custom"].Where(c => c.Number("entity_id") == self.Id)
+            .ToDictionary(c => c.Text("facet"), c => c.Text("custom_key"));
+        page.AddField("legends.livelihood", customs.TryGetValue("facet.livelihood", out string? way) ? Phrases[way] : "");
+        page.AddItems("legends.customs", ((string[])["facet.feast", "facet.burial", "facet.law"]).Where(customs.ContainsKey)
+            .Select(f => Phrases.Fill("legends.field", ("label", Phrases[f]), ("value", Phrases[customs[f]]))));
         bool isLiving = !realm.Has("ended_event_id");
         if (isLiving && _plain.LastYearOf("realm_faith").GetValueOrDefault(self.Id) is { } faith)
         {
@@ -240,6 +246,7 @@ public sealed partial class LegendPages
         var page = new Page(Phrases, self);
         page.Begin(Chapter.Places, NameOf(Chapter.Places), _plain.Display("site", self.Id));
         page.Add(LineKind.Body, _book.TellSite(site));
+        page.AddField("legends.livelihood", site.TextOrNull("livelihood_key") is { } way ? Phrases[way] : "");
         page.AddItems("legends.holy", Facts["holy_site"].Where(h => h.Number("site_id") == self.Id).Select(h => Phrases.Fill("legends.with_note",
             ("name", _book.Display("entity", h.Number("faith_id"))), ("note", Phrases[h.Text("reason_key")]))));
         page.AddItems("legends.relics", Facts["artifact"]
@@ -414,7 +421,10 @@ public sealed partial class LegendPages
         page.AddField("legends.lost_near", ValueOf(canon, "site") is { } site ? _book.Display("site", site) : "");
         page.AddItems("legends.taught_at", Facts["entity"].Where(e => e.Text("type") == "entity.school" && ValueOf(e, "canon") == self.Id)
             .Select(e => _book.Display("entity", e.Number("entity_id"))).Select(LegendBook.Capitalize));
-        page.AddItems("legends.readers", Facts["cultivator"].Where(c => c.NumberOrNull("canon_entity_id") == self.Id)
+        // Who wrote a book from what they learned in this one has read it too.
+        HashSet<int?> followers = [.. Facts["entity"].Where(e => e.Text("type") == "entity.canon" && e.NumberOrNull("parent_entity_id") == self.Id)
+            .Select(e => ValueOf(e, "author"))];
+        page.AddItems("legends.readers", Facts["cultivator"].Where(c => c.NumberOrNull("canon_entity_id") == self.Id || followers.Contains(c.Number("figure_id")))
             .Select(c => _book.Display("figure", c.Number("figure_id"))));
         AddStory(page, Facts.EventsOf("entity", self.Id), self);
         return page.Finish();

@@ -46,6 +46,7 @@ public sealed partial class LegendBook
                 about.Add(Phrases.Fill("legends.field", ("label", Phrases[label]), ("value", value)));
             }
         }
+        AddField("legends.raised_among", UpbringingOf(hero));
         AddField("legends.character", CharacterOf(hero));
         AddField("legends.goal", WantsOf(tale));
 
@@ -63,6 +64,10 @@ public sealed partial class LegendBook
         ];
         return new TaleText(TitleOf(tale), about, [.. parts.Where(p => p.Lines.Count > 0)]);
     }
+
+    /// <summary>How the people someone grew up with find their food, or "" if nobody knows.</summary>
+    internal string UpbringingOf(Fact figure) => figure.TextOrNull("upbringing_key") is { } way
+        ? Phrases[way.Replace("livelihood.", "upbringing.", StringComparison.Ordinal)] : "";
 
     /// <summary>What the hero set out for, in the order it came.</summary>
     private string WantsOf(Tale tale)

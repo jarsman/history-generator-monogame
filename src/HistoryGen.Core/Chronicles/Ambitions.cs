@@ -115,7 +115,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
         {
             case null:
             case "goal.office" when figure.Office is not null || figure.DisgracedYear > Year - 15:
-            case "goal.masterwork" when realm.Race.Values["craft"] < 40 || figure.Traits["skill_craft"] < 75:
+            case "goal.masterwork" when realm.ValueOf("craft") < 40 || figure.Traits["skill_craft"] < 75:
             case "goal.wealth" when isRoyal:
             case "goal.glory" when isRoyal && dice.ChancePermille(500):
                 return;

@@ -47,6 +47,8 @@ public sealed class Chronicle
         Quests = new Quests(this);
         Relics = new RelicKeeper(this);
         Towns = new Towns(this);
+        Livelihoods = new Livelihoods(this);
+        Hunger = new Hunger(this);
         Offices = new Offices(this);
         Ambitions = new Ambitions(this);
         Bonds = new Bonds(this);
@@ -97,6 +99,10 @@ public sealed class Chronicle
     internal RelicKeeper Relics { get; }
 
     internal Towns Towns { get; }
+
+    internal Livelihoods Livelihoods { get; }
+
+    internal Hunger Hunger { get; }
 
     internal Offices Offices { get; }
 
@@ -285,10 +291,10 @@ public sealed class Chronicle
     internal int PeopleOf(Realm realm) => SitesOf(realm).Sum(s => s.TotalPopulation);
 
     /// <summary>The strength of an army grows with the square root of the people behind it.</summary>
-    internal int ArmyOf(Realm realm) => ArmyOf(realm.Race, PeopleOf(realm));
+    internal int ArmyOf(Realm realm) => ArmyOf(realm.ValueOf("war"), PeopleOf(realm));
 
-    internal static int ArmyOf(Race race, int people) =>
-        RealmPlacement.SquareRoot(people) * (60 + race.Values["war"]) / 100;
+    internal static int ArmyOf(int war, int people) =>
+        RealmPlacement.SquareRoot(people) * (60 + war) / 100;
 
     /// <summary>The nearest of some sites. If two are as near, the first.</summary>
     internal static Site? Nearest(IEnumerable<Site> sites, Site to) => sites.MinBy(s => s.SquaredDistanceTo(to));
@@ -430,6 +436,7 @@ public sealed class Chronicle
     {
         Figure figure = State.AddPerson(race ?? realm.Race, Year - age, home, house, sex);
         figure.Realm = realm;
+        Livelihoods.Raise(figure);
         Living.Add(figure);
         return figure;
     }
@@ -502,6 +509,7 @@ public sealed class Chronicle
                 }
             }
         }
+        Livelihoods.SetUp();
         Court.SetUp();
         Relics.SetUp();
         TakeUpStorySeeds();
@@ -548,10 +556,11 @@ public sealed class Chronicle
             Towns.SendSettlers(realm);
             Relics.CraftMasterwork(realm);
             Faith.Convert(realm);
-            Towns.Starve(realm);
+            Hunger.EndYear(realm);
         }
         Quests.SendSeekers();
         Quests.SendHunters();
+        Livelihoods.EndYear();
         Faith.BreakAway();
         Court.EndYear();
         Bonds.Fade();
