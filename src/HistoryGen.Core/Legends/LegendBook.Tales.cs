@@ -59,7 +59,8 @@ public sealed partial class LegendBook
             Part("tale.beginning", 0, tale.Turn),
             Part("tale.turn", tale.Turn, tale.Turn + 1),
             Part("tale.consequences", tale.Turn + 1, tale.End + 1),
-            Part(tale.Kind == TaleKind.Ascended ? "tale.on_throne" : "tale.aftermath", tale.End + 1, tale.Scenes.Count),
+            Part(tale.Kind == TaleKind.Ascended ? "tale.on_throne" : "tale.aftermath", tale.End + 1, tale.Epilogue),
+            Part("tale.epilogue", tale.Epilogue, tale.Scenes.Count),
             new(Phrases["tale.open"], [.. OpenEndsOf(tale).Distinct().Take(MostOpenEnds).Select(t => (t, (int?)null))]),
         ];
         return new TaleText(TitleOf(tale), about, [.. parts.Where(p => p.Lines.Count > 0)]);
@@ -115,7 +116,7 @@ public sealed partial class LegendBook
         for (int i = 0; i < texts.Length; i++)
         {
             Fact scene = tale.Scenes[i];
-            bool isFirst = i == 0 || i == tale.Turn || i == tale.End + 1;
+            bool isFirst = i == 0 || i == tale.Turn || i == tale.End + 1 || i == tale.Epilogue;
             told.Add(scene.Number("event_id"));
             List<string> sentences = [Tell(scene, isFirst ? DateOf(scene) : TimeSince(tale.Scenes[i - 1], scene))];
             if (Finder.HarmIn(scene) is var (by, to))
@@ -131,6 +132,16 @@ public sealed partial class LegendBook
                 int[] pair = [.. Facts.ParticipantsOf(scene).Where(p => p.Text("kind") == "figure").Select(p => p.Number("ref_id"))];
                 known.Add((pair.Min(), pair.Max(), false));
             }
+            else if (scene.Text("type") == "event.feast")
+            {
+                sentences.AddRange(TellPeace(scene));
+            }
+            if (Finder.EchoIn(tale.Scenes, i) is var (first, year))
+            {
+                int years = scene.Number("year") - year;
+                sentences.Add(years < 2 ? Sentence("tale.echo_soon", ("name", Display("figure", first)))
+                    : Sentence("tale.echo", ("name", Display("figure", first)), ("years", years)));
+            }
             if (Array.FindIndex([.. tale.Cast], c => IsIn(scene, c)) is >= 0 and var index && !IsIn(scene, tale.Hero)
                 && scene.Text("type") != "event.god_remembers") // which says so itself
             {
@@ -139,6 +150,17 @@ public sealed partial class LegendBook
             texts[i] = sentences.Aggregate((a, b) => Phrases.Fill("tale.two_sentences", ("a", a), ("b", b)));
         }
         return texts;
+    }
+
+    /// <summary>For how long two people were enemies when a feast ended it.</summary>
+    private IEnumerable<string> TellPeace(Fact feast)
+    {
+        int year = feast.Number("year");
+        int[] pair = [.. Facts.ParticipantsOf(feast).Where(p => p.Text("kind") == "figure").Select(p => p.Number("ref_id"))];
+        if (pair is [var a, var b] && Ties.RivalryOf(a, b, year) is { } enmity && enmity.NumberOrNull("end_year") == year && year - enmity.Number("start_year") is >= 2 and var years)
+        {
+            yield return Sentence("tale.enmity_lasted", ("years", years));
+        }
     }
 
     /// <summary>What two people were to each other, unless they were nothing or the reader knows.</summary>
@@ -177,7 +199,7 @@ public sealed partial class LegendBook
                 yield break;
             }
         }
-        yield return Sentence("tale.old_enmity", ("a", Display("figure", by)), ("b", Display("figure", to)));
+        yield return Sentence(scene.Number("year") - cause.Number("year") < 3 ? "tale.new_enmity" : "tale.old_enmity", ("a", Display("figure", by)), ("b", Display("figure", to)));
         yield return Tell(cause);
     }
 

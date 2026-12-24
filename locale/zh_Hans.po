@@ -3999,40 +3999,40 @@ msgid "tale.kind_accuser"
 msgstr "{name}的誓言"
 
 msgid "event.law_broken.granary"
-msgstr "{date}，{figure}偷了{site}的公共粮仓，被{victim}看见。{civ}的规矩：{custom}。"
+msgstr "{date}，{figure}偷了{site}的公共粮仓，被{victim}看见。{civ}的规矩：{custom}。{why}"
 
 msgid "event.law_broken.boundary"
-msgstr "{date}，{figure}在{site}附近移动界石，占了{victim}的一条地。{civ}的规矩：{custom}。"
+msgstr "{date}，{figure}在{site}附近移动界石，占了{victim}的一条地。{civ}的规矩：{custom}。{why}"
 
 msgid "event.law_broken.stolen_herd"
-msgstr "{date}，{figure}夜里在{site}附近赶走了{victim}的牲畜。{civ}的规矩：{custom}。"
+msgstr "{date}，{figure}夜里在{site}附近赶走了{victim}的牲畜。{civ}的规矩：{custom}。{why}"
 
 msgid "event.law_broken.castaway"
-msgstr "{date}，{figure}在{site}附近看见{victim}落水，却划船离开，后来是别人救起。{civ}的规矩：{custom}。"
+msgstr "{date}，{figure}在{site}附近看见{victim}落水，却划船离开，后来是别人救起。{civ}的规矩：{custom}。{why}"
 
 msgid "event.law_broken.wreck"
-msgstr "{date}，{figure}在{site}附近抢走了{victim}从岸边捡到的东西。{civ}的规矩：{custom}。"
+msgstr "{date}，{figure}在{site}附近抢走了{victim}从岸边捡到的东西。{civ}的规矩：{custom}。{why}"
 
 msgid "event.law_broken.share"
-msgstr "{date}，{figure}在{site}附近独自吃掉猎物，让{victim}挨饿。{civ}的规矩：{custom}。"
+msgstr "{date}，{figure}在{site}附近独自吃掉猎物，让{victim}挨饿。{civ}的规矩：{custom}。{why}"
 
 msgid "event.law_broken.trespass"
-msgstr "{date}，{figure}在{site}附近{victim}的地盘上擅自打猎。{civ}的规矩：{custom}。"
+msgstr "{date}，{figure}在{site}附近{victim}的地盘上擅自打猎。{civ}的规矩：{custom}。{why}"
 
 msgid "event.law_broken.axe"
-msgstr "{date}，{figure}在{site}附近砍倒了{victim}的果树。{civ}的规矩：{custom}。"
+msgstr "{date}，{figure}在{site}附近砍倒了{victim}的果树。{civ}的规矩：{custom}。{why}"
 
 msgid "event.law_broken.third_fruit"
-msgstr "{date}，{figure}不听{victim}的警告，把{site}附近的果树摘得一个不剩。{civ}的规矩：{custom}。"
+msgstr "{date}，{figure}不听{victim}的警告，把{site}附近的果树摘得一个不剩。{civ}的规矩：{custom}。{why}"
 
 msgid "event.law_broken.sealed_store"
-msgstr "{date}，{figure}用假钥匙打开{site}封存的粮库，{victim}发现封条已破。{civ}的规矩：{custom}。"
+msgstr "{date}，{figure}用假钥匙打开{site}封存的粮库，{victim}发现封条已破。{civ}的规矩：{custom}。{why}"
 
 msgid "event.law_broken.debt"
-msgstr "{date}，{figure}在{site}拒绝向{victim}偿还已故父母的债。{civ}的规矩：{custom}。"
+msgstr "{date}，{figure}在{site}拒绝向{victim}偿还已故父母的债。{civ}的规矩：{custom}。{why}"
 
 msgid "event.guest_slain"
-msgstr "{date}，{slayer}杀死了在{site}做客的{from}的{figure}。{civ}的规矩：{custom}。"
+msgstr "{date}，{slayer}杀死了在{site}做客的{from}的{figure}。{civ}的规矩：{custom}。{why}"
 
 msgid "event.law_pardoned.wronged"
 msgstr "{date}，{ruler}没有惩罚{figure}，{victim}一言不发地离开了宫廷。"
@@ -4114,3 +4114,57 @@ msgstr "{date}，受害的正是{ruler}自己，却没有惩罚{figure}。"
 
 msgid "event.starved"
 msgstr "{date}，孩子{figure}在{site}饿死。"
+
+msgid "why.starved_child"
+msgstr "埋葬过饿死孩子的人，再也不会觉得远离了饥饿。"
+
+msgid "why.hunger"
+msgstr "饥荒之年还没有被忘记，恐惧胜过了规矩。"
+
+msgid "why.enemy"
+msgstr "这样做是为了伤害旧敌。"
+
+msgid "why.grudge"
+msgstr "这是为了客人的族人从未弥补的旧怨。"
+
+msgid "why.empty_treasury"
+msgstr "国库空了，债却等不得。"
+
+msgid "why.disgrace"
+msgstr "受辱之后，已经没有什么可失去的了。"
+
+msgid "why.greed"
+msgstr "只因贪婪，别无他故。"
+
+msgid "why.cruelty"
+msgstr "并无必要，只是以此为乐。"
+
+msgid "why.scorn"
+msgstr "这样做是为了表明旧规矩约束不了任何人。"
+
+msgid "why.unknown"
+msgstr "没有人知道原因。"
+
+msgid "tale.epilogue"
+msgstr "多年以后"
+
+msgid "tale.echo"
+msgstr "{years}年前，{name}也做过同样的事。"
+
+msgid "tale.echo_soon"
+msgstr "不久之前，{name}也做过同样的事。"
+
+msgid "tale.enmity_lasted"
+msgstr "他们为敌已有{years}年。"
+
+msgid "tale.new_enmity"
+msgstr "{a}与{b}早已不和，事情是这样开始的。"
+
+msgid "event.plot_discovered.lured"
+msgstr "{date}，{ruler}得知{figure}在流亡中的图谋，假意许诺和平，在{civ}边境抓住了{figure}。"
+
+msgid "event.plot_discovered.betrayed"
+msgstr "{date}，流亡中的同伴把{figure}的图谋卖给了{ruler}，骑手用锁链把{figure}带回{civ}。"
+
+msgid "event.plot_discovered.returned"
+msgstr "{date}，{figure}暗中回到{civ}准备起事，在{site}被{ruler}的人认了出来。"

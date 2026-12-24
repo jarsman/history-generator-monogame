@@ -17,6 +17,35 @@ internal sealed class TaleFinder
     /// <summary>What someone close did counts for the tale if it weighs as much as this.</summary>
     private const int Grave = 4;
 
+    /// <summary>What happens long after the tale belongs to it from this weight on, and no more than so many events.</summary>
+    private const int Closing = 5;
+    private const int Passing = 4;
+    private const int MostClosing = 3;
+    private const int YearsLater = 2;
+
+    /// <summary>What people in a tale may still do in the years after it. What binds two of them, or comes from the tale, weighs more.</summary>
+    private static readonly Dictionary<string, int> LateWeights = new()
+    {
+        ["event.ascended"] = 9,
+        ["event.canon_written"] = 5,
+        ["event.deposed"] = 4,
+        ["event.feast"] = 3,
+        ["event.granary_opened"] = 5,
+        ["event.granary_shut"] = 5,
+        ["event.law_broken"] = 4,
+        ["event.married"] = 3,
+        ["event.murdered"] = 5,
+        ["event.school_founded"] = 5,
+        ["event.seized_throne"] = 5,
+        ["event.slain_in_duel"] = 4,
+        ["event.succeeded"] = 5,
+        ["event.tech_discovered"] = Passing,
+        ["event.usurpation"] = 5,
+    };
+
+    /// <summary>Deeds that say something when a second person does what a first one did.</summary>
+    private static readonly HashSet<string> Echoes = ["event.granary_shut", "event.guest_slain", "event.law_broken"];
+
     /// <summary>Years after the end of the hero in which others may still finish the tale.</summary>
     private const int Aftermath = 30;
 
@@ -285,6 +314,12 @@ internal sealed class TaleFinder
         {
             weights.TryAdd(ban, Grave + 1);
         }
+        // What made the hero break a law.
+        foreach (Fact reason in own.Where(e => e.Text("type") is "event.law_broken" or "event.guest_slain" && HarmIn(e)?.By == hero).SelectMany(_facts.CausesOf)
+            .Where(e => e.Number("era") == 1))
+        {
+            weights.TryAdd(reason, Grave + 1);
+        }
         // The hunger that forced the hero to choose.
         foreach (Fact famine in own.Where(e => HungerChoices.Contains(e.Text("type"))).SelectMany(e => _facts.CausesOf(e).SelectMany(c => _facts.CausesOf(c).Prepend(c)))
             .Where(e => e.Text("type") is "event.famine" or "event.granary_shut"))
@@ -359,8 +394,50 @@ internal sealed class TaleFinder
             return null; // a life without a turning point
         }
         int[] seen = [.. cast.Where(c => scenes.Any(s => PartOf(s, c)))];
-        return new Tale(hero, KindOf(hero, own), scenes, turn, end, seen, ScoreOf(hero, scenes, death, seen) + (divine.Count > 0 ? NewGod : 0));
+        int score = ScoreOf(hero, scenes, death, seen) + (divine.Count > 0 ? NewGod : 0);
+        return new Tale(hero, KindOf(hero, own), [.. scenes, .. EpilogueOf(scenes)], turn, end, scenes.Length, seen, score);
     }
+
+    /// <summary>What became of the people in the scenes after the last of them, so that a tale does not stop with a death.</summary>
+    private Fact[] EpilogueOf(Fact[] scenes)
+    {
+        HashSet<int> people = [.. scenes.SelectMany(PeopleIn)];
+        HashSet<int> told = [.. scenes.Select(IdOf)];
+        Fact last = scenes[^1];
+        int LateWeightOf(Fact e)
+        {
+            int weight = LateWeights.GetValueOrDefault(e.Text("type"));
+            weight += PeopleIn(e).Count(people.Contains) > 1 ? 4 : 0;
+            return weight + (_facts.CausesOf(e).Any(c => told.Contains(IdOf(c))) ? 4 : 0);
+        }
+        // Someone the reader has met has to do it, not a stranger who comes after them.
+        bool IsTheirs(Fact e) => ((string[])["usurper", "slayer", "murderer", "figure"]).Select(r => PersonIn(e, r)).FirstOrDefault(p => p is not null) is { } doer && people.Contains(doer);
+        (Fact Event, int Weight)[] late =
+        [
+            .. people.SelectMany(_facts.ChronicleOf).Distinct().Where(e => e.Number("year") >= last.Number("year") + YearsLater && LateWeights.ContainsKey(e.Text("type")) && IsTheirs(e))
+                .Select(e => (Event: e, Weight: LateWeightOf(e))).Where(e => e.Weight >= Passing)
+                .OrderByDescending(e => e.Weight).ThenByDescending(e => IdOf(e.Event))
+                .DistinctBy(e => e.Event.Text("type")).Take(MostClosing),
+        ];
+        // A small deed alone closes nothing.
+        return late.Length > 0 && late[0].Weight >= Closing ? [.. late.Select(e => e.Event).OrderBy(IdOf)] : [];
+    }
+
+    /// <summary>The one who did the same before in the tale, against the same law or people, if it was someone else.</summary>
+    public (int By, int Year)? EchoIn(IReadOnlyList<Fact> scenes, int index)
+    {
+        Fact scene = scenes[index];
+        if (!Echoes.Contains(scene.Text("type")) || DoerOf(scene) is not { } doer)
+        {
+            return null;
+        }
+        Fact? before = scenes.Take(index).LastOrDefault(s => s.Text("type") == scene.Text("type") && RealmIn(s) == RealmIn(scene) && DoerOf(s) is { } other && other != doer);
+        return before is null ? null : (DoerOf(before)!.Value, before.Number("year"));
+    }
+
+    private int? DoerOf(Fact e) => PersonIn(e, e.Text("type") == "event.guest_slain" ? "slayer" : "figure");
+
+    private int? RealmIn(Fact e) => _facts.ParticipantsOf(e).FirstOrDefault(p => p.Text("role") == "civ")?.Number("ref_id");
 
     /// <summary>The same thing between the same people, twice in a row, is told once.</summary>
     private IEnumerable<Fact> WithoutRepeats(IEnumerable<Fact> scenes)
@@ -398,7 +475,8 @@ internal sealed class TaleFinder
     {
         const int Betrayal = 8;
         const int Fall = 6;
-        int score = cast.Length * 2;
+        const int Echo = 6;
+        int score = (cast.Length * 2) + (Echo * Enumerable.Range(0, scenes.Length).Count(i => EchoIn(scenes, i) is not null));
         foreach (IGrouping<string, Fact> same in scenes.GroupBy(e => e.Text("type")))
         {
             int share = 1;

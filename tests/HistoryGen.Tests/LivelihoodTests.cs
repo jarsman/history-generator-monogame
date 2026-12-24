@@ -90,6 +90,11 @@ public class LivelihoodTests
             Assert.True(after[crime].Count(e => e.Type is "event.law_pardoned" or "event.law_enforced"
                 || (e.Type is "event.executed" or "event.exiled" && e.Participants.Any(p => p.Subject == culprit))) <= 1);
         }
+        // Each has a reason, and a reason that lies in the past names what happened.
+        string[] reasons = [.. crimes.Select(e => e.Details.Single(d => d.Key == "why_key").Value.Text!)];
+        Assert.True(reasons.Distinct().Count() >= 7);
+        Assert.All(crimes.Where(e => e.Details.Any(d => d.Value.Text == "why.hunger")), e => Assert.Contains(e.Causes, c => c.Type == "event.famine"));
+        Assert.All(crimes.Where(e => e.Details.Any(d => d.Value.Text == "why.starved_child")), e => Assert.Contains(e.Causes, c => c.Type == "event.starved"));
         Assert.Contains(all, e => e.Type == "event.war_declared" && e.Causes.Any(c => c.Type == "event.guest_slain"));
         Assert.Contains(all, e => e.Type == "event.plot_formed" && e.Causes.Any(c => c.Type is "event.law_pardoned" or "event.law_broken"));
     }

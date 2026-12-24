@@ -48,6 +48,7 @@ internal sealed class Hunger(Chronicle story) : Chapter(story)
         HistoryEvent famine = Tell("event.famine", 55, [("civ", realm)],
             [("deaths", Math.Max(deaths, 10)), ("variant", Site.WithoutPrefix(way.Key))], [isDry ? realm.DroughtEvent : null], realm.Capital);
         realm.HungryYear = Year;
+        realm.Famine = famine;
         if (!Story.Faith.EndsFamine(realm, deaths, famine) && realm.Ruler.IsAlive && Story.IsAdult(realm.Ruler))
         {
             Decide(realm, realm.Ruler, deaths, famine);

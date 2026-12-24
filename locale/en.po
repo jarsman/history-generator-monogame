@@ -3999,40 +3999,40 @@ msgid "tale.kind_accuser"
 msgstr "The Oath of {name}"
 
 msgid "event.law_broken.granary"
-msgstr "{date}, {figure} stole from the common granary at {site}, and {victim} saw it. The law of {civ}: {custom}."
+msgstr "{date}, {figure} stole from the common granary at {site}, and {victim} saw it. The law of {civ}: {custom}. {why}"
 
 msgid "event.law_broken.boundary"
-msgstr "{date}, {figure} moved a boundary stone near {site} and took a strip of the land of {victim}. The law of {civ}: {custom}."
+msgstr "{date}, {figure} moved a boundary stone near {site} and took a strip of the land of {victim}. The law of {civ}: {custom}. {why}"
 
 msgid "event.law_broken.stolen_herd"
-msgstr "{date}, {figure} drove off the herd of {victim} by night near {site}. The law of {civ}: {custom}."
+msgstr "{date}, {figure} drove off the herd of {victim} by night near {site}. The law of {civ}: {custom}. {why}"
 
 msgid "event.law_broken.castaway"
-msgstr "{date}, {figure} saw {victim} in the water near {site} and rowed on; others pulled them out. The law of {civ}: {custom}."
+msgstr "{date}, {figure} saw {victim} in the water near {site} and rowed on; others pulled them out. The law of {civ}: {custom}. {why}"
 
 msgid "event.law_broken.wreck"
-msgstr "{date}, {figure} took from {victim} what the water had washed ashore near {site}. The law of {civ}: {custom}."
+msgstr "{date}, {figure} took from {victim} what the water had washed ashore near {site}. The law of {civ}: {custom}. {why}"
 
 msgid "event.law_broken.share"
-msgstr "{date}, {figure} ate the kill alone near {site} while {victim} went hungry. The law of {civ}: {custom}."
+msgstr "{date}, {figure} ate the kill alone near {site} while {victim} went hungry. The law of {civ}: {custom}. {why}"
 
 msgid "event.law_broken.trespass"
-msgstr "{date}, {figure} hunted on the ground of {victim} near {site} without asking. The law of {civ}: {custom}."
+msgstr "{date}, {figure} hunted on the ground of {victim} near {site} without asking. The law of {civ}: {custom}. {why}"
 
 msgid "event.law_broken.axe"
-msgstr "{date}, {figure} felled a fruit tree that belonged to {victim} near {site}. The law of {civ}: {custom}."
+msgstr "{date}, {figure} felled a fruit tree that belonged to {victim} near {site}. The law of {civ}: {custom}. {why}"
 
 msgid "event.law_broken.third_fruit"
-msgstr "{date}, {figure} stripped the trees near {site} bare, though {victim} had warned against it. The law of {civ}: {custom}."
+msgstr "{date}, {figure} stripped the trees near {site} bare, though {victim} had warned against it. The law of {civ}: {custom}. {why}"
 
 msgid "event.law_broken.sealed_store"
-msgstr "{date}, {figure} opened the sealed stores at {site} with a false key, and {victim} found the seal broken. The law of {civ}: {custom}."
+msgstr "{date}, {figure} opened the sealed stores at {site} with a false key, and {victim} found the seal broken. The law of {civ}: {custom}. {why}"
 
 msgid "event.law_broken.debt"
-msgstr "{date}, {figure} refused at {site} to pay {victim} the debt of a dead parent. The law of {civ}: {custom}."
+msgstr "{date}, {figure} refused at {site} to pay {victim} the debt of a dead parent. The law of {civ}: {custom}. {why}"
 
 msgid "event.guest_slain"
-msgstr "{date}, {slayer} killed {figure} of {from}, who was a guest at {site}. The law of {civ}: {custom}."
+msgstr "{date}, {slayer} killed {figure} of {from}, who was a guest at {site}. The law of {civ}: {custom}. {why}"
 
 msgid "event.law_pardoned.wronged"
 msgstr "{date}, {ruler} let {figure} go unpunished, and {victim} left the court without a word."
@@ -4114,3 +4114,57 @@ msgstr "{date}, {ruler} was the one who had been wronged, and let {figure} go un
 
 msgid "event.starved"
 msgstr "{date}, {figure}, a child, starved at {site}."
+
+msgid "why.starved_child"
+msgstr "Whoever has buried a child that starved never feels safe from hunger again."
+
+msgid "why.hunger"
+msgstr "The year of hunger was not forgotten, and fear was stronger than the law."
+
+msgid "why.enemy"
+msgstr "It was done to hurt an old enemy."
+
+msgid "why.grudge"
+msgstr "It was done for a wrong that the people of the guest had never made good."
+
+msgid "why.empty_treasury"
+msgstr "The treasury was empty, and the debts would not wait."
+
+msgid "why.disgrace"
+msgstr "After the disgrace there was little left to lose."
+
+msgid "why.greed"
+msgstr "It was greed, and nothing else."
+
+msgid "why.cruelty"
+msgstr "There was no need for it, only pleasure in it."
+
+msgid "why.scorn"
+msgstr "It was done to show that the old laws bind nobody."
+
+msgid "why.unknown"
+msgstr "Nobody ever learned why."
+
+msgid "tale.epilogue"
+msgstr "Years later"
+
+msgid "tale.echo"
+msgstr "{name} had done the same {years} years before."
+
+msgid "tale.echo_soon"
+msgstr "{name} had done the same not long before."
+
+msgid "tale.enmity_lasted"
+msgstr "They had been enemies for {years} years."
+
+msgid "tale.new_enmity"
+msgstr "{a} and {b} were already enemies, and it began like this."
+
+msgid "event.plot_discovered.lured"
+msgstr "{date}, {ruler} learned what {figure} was planning in exile, sent a false promise of peace, and had {figure} seized at the border of {civ}."
+
+msgid "event.plot_discovered.betrayed"
+msgstr "{date}, a companion in exile sold the plot of {figure} to {ruler}, and riders brought {figure} back to {civ} in chains."
+
+msgid "event.plot_discovered.returned"
+msgstr "{date}, {figure} came back to {civ} in secret to raise a revolt, and was recognised at {site} by the people of {ruler}."

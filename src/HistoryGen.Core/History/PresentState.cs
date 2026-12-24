@@ -65,6 +65,9 @@ public sealed partial class Realm
     /// <summary>Years in a row with an empty treasury.</summary>
     internal int YearsBroke { get; set; }
 
+    /// <summary>The last famine.</summary>
+    internal HistoryEvent? Famine { get; set; }
+
     internal HistoryEvent? BrokeEvent { get; set; }
 
     internal int LastEmptyYear { get; set; } = Never;
