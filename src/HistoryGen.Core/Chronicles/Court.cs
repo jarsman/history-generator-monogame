@@ -537,7 +537,9 @@ internal sealed class Court(Chronicle story) : Chapter(story)
     {
         Figure ruler = realm.Ruler;
         HistoryEvent discovery = Tell("event.plot_discovered", 55, [("figure", figure), ("ruler", ruler), ("civ", realm)],
-            causes: [goal.PlotEvent], site: realm.Capital);
+            // How they came to lay hands on someone who was out of their reach.
+            figure.IsExiled ? [("variant", realm.Dice.Pick(["lured", "betrayed", "returned"]))] : null,
+            [goal.PlotEvent], realm.Capital);
         Story.Bonds.Strengthen(ruler, figure, Bonds.Rival, 60, discovery);
         goal.Plot = 0;
         goal.PlotEvent = null;

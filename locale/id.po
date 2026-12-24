@@ -3999,40 +3999,40 @@ msgid "tale.kind_accuser"
 msgstr "Sumpah {name}"
 
 msgid "event.law_broken.granary"
-msgstr "{date}, {figure} mencuri dari lumbung bersama di {site}, dan {victim} melihatnya. Hukum {civ}: {custom}."
+msgstr "{date}, {figure} mencuri dari lumbung bersama di {site}, dan {victim} melihatnya. Hukum {civ}: {custom}. {why}"
 
 msgid "event.law_broken.boundary"
-msgstr "{date}, {figure} memindahkan batu batas di dekat {site} dan mengambil sebidang tanah {victim}. Hukum {civ}: {custom}."
+msgstr "{date}, {figure} memindahkan batu batas di dekat {site} dan mengambil sebidang tanah {victim}. Hukum {civ}: {custom}. {why}"
 
 msgid "event.law_broken.stolen_herd"
-msgstr "{date}, {figure} menggiring pergi ternak {victim} pada malam hari di dekat {site}. Hukum {civ}: {custom}."
+msgstr "{date}, {figure} menggiring pergi ternak {victim} pada malam hari di dekat {site}. Hukum {civ}: {custom}. {why}"
 
 msgid "event.law_broken.castaway"
-msgstr "{date}, {figure} melihat {victim} terapung di air dekat {site} dan terus mendayung; orang lain yang menyelamatkannya. Hukum {civ}: {custom}."
+msgstr "{date}, {figure} melihat {victim} terapung di air dekat {site} dan terus mendayung; orang lain yang menyelamatkannya. Hukum {civ}: {custom}. {why}"
 
 msgid "event.law_broken.wreck"
-msgstr "{date}, {figure} merampas dari {victim} apa yang dihanyutkan air ke tepian dekat {site}. Hukum {civ}: {custom}."
+msgstr "{date}, {figure} merampas dari {victim} apa yang dihanyutkan air ke tepian dekat {site}. Hukum {civ}: {custom}. {why}"
 
 msgid "event.law_broken.share"
-msgstr "{date}, {figure} memakan hasil buruan sendirian di dekat {site} sementara {victim} kelaparan. Hukum {civ}: {custom}."
+msgstr "{date}, {figure} memakan hasil buruan sendirian di dekat {site} sementara {victim} kelaparan. Hukum {civ}: {custom}. {why}"
 
 msgid "event.law_broken.trespass"
-msgstr "{date}, {figure} berburu di tanah {victim} dekat {site} tanpa izin. Hukum {civ}: {custom}."
+msgstr "{date}, {figure} berburu di tanah {victim} dekat {site} tanpa izin. Hukum {civ}: {custom}. {why}"
 
 msgid "event.law_broken.axe"
-msgstr "{date}, {figure} menebang pohon buah milik {victim} di dekat {site}. Hukum {civ}: {custom}."
+msgstr "{date}, {figure} menebang pohon buah milik {victim} di dekat {site}. Hukum {civ}: {custom}. {why}"
 
 msgid "event.law_broken.third_fruit"
-msgstr "{date}, {figure} memetik habis pohon-pohon di dekat {site}, padahal {victim} sudah memperingatkan. Hukum {civ}: {custom}."
+msgstr "{date}, {figure} memetik habis pohon-pohon di dekat {site}, padahal {victim} sudah memperingatkan. Hukum {civ}: {custom}. {why}"
 
 msgid "event.law_broken.sealed_store"
-msgstr "{date}, {figure} membuka gudang tersegel di {site} dengan kunci palsu, dan {victim} menemukan segelnya rusak. Hukum {civ}: {custom}."
+msgstr "{date}, {figure} membuka gudang tersegel di {site} dengan kunci palsu, dan {victim} menemukan segelnya rusak. Hukum {civ}: {custom}. {why}"
 
 msgid "event.law_broken.debt"
-msgstr "{date}, di {site}, {figure} menolak membayar utang mendiang orang tuanya kepada {victim}. Hukum {civ}: {custom}."
+msgstr "{date}, di {site}, {figure} menolak membayar utang mendiang orang tuanya kepada {victim}. Hukum {civ}: {custom}. {why}"
 
 msgid "event.guest_slain"
-msgstr "{date}, {slayer} membunuh {figure} dari {from}, yang sedang bertamu di {site}. Hukum {civ}: {custom}."
+msgstr "{date}, {slayer} membunuh {figure} dari {from}, yang sedang bertamu di {site}. Hukum {civ}: {custom}. {why}"
 
 msgid "event.law_pardoned.wronged"
 msgstr "{date}, {ruler} membiarkan {figure} tanpa hukuman, dan {victim} meninggalkan istana tanpa sepatah kata."
@@ -4114,3 +4114,57 @@ msgstr "{date}, {ruler} sendiri yang dirugikan, tetapi membiarkan {figure} tanpa
 
 msgid "event.starved"
 msgstr "{date}, {figure}, seorang anak, mati kelaparan di {site}."
+
+msgid "why.starved_child"
+msgstr "Orang yang pernah menguburkan anak yang mati kelaparan tidak pernah lagi merasa aman dari kelaparan."
+
+msgid "why.hunger"
+msgstr "Tahun kelaparan itu belum terlupakan, dan rasa takut lebih kuat daripada hukum."
+
+msgid "why.enemy"
+msgstr "Itu dilakukan untuk menyakiti musuh lama."
+
+msgid "why.grudge"
+msgstr "Itu dilakukan karena kesalahan kaum sang tamu yang tidak pernah ditebus."
+
+msgid "why.empty_treasury"
+msgstr "Kas negeri kosong, dan utang tidak mau menunggu."
+
+msgid "why.disgrace"
+msgstr "Setelah aib itu, tidak banyak lagi yang bisa hilang."
+
+msgid "why.greed"
+msgstr "Itu karena serakah, tidak ada alasan lain."
+
+msgid "why.cruelty"
+msgstr "Itu tidak perlu dilakukan, hanya menyenangkan bagi pelakunya."
+
+msgid "why.scorn"
+msgstr "Itu dilakukan untuk menunjukkan bahwa hukum lama tidak mengikat siapa pun."
+
+msgid "why.unknown"
+msgstr "Tidak ada yang pernah tahu alasannya."
+
+msgid "tale.epilogue"
+msgstr "Bertahun-tahun kemudian"
+
+msgid "tale.echo"
+msgstr "{name} pernah melakukan hal yang sama {years} tahun sebelumnya."
+
+msgid "tale.echo_soon"
+msgstr "{name} melakukan hal yang sama belum lama sebelumnya."
+
+msgid "tale.enmity_lasted"
+msgstr "Mereka sudah bermusuhan selama {years} tahun."
+
+msgid "tale.new_enmity"
+msgstr "{a} dan {b} sudah bermusuhan, dan begini awalnya."
+
+msgid "event.plot_discovered.lured"
+msgstr "{date}, {ruler} mengetahui rencana {figure} di pengasingan, mengirim janji damai palsu, lalu menangkap {figure} di perbatasan {civ}."
+
+msgid "event.plot_discovered.betrayed"
+msgstr "{date}, seorang teman di pengasingan menjual rencana {figure} kepada {ruler}, dan para penunggang kuda membawa {figure} kembali ke {civ} dalam keadaan dirantai."
+
+msgid "event.plot_discovered.returned"
+msgstr "{date}, {figure} kembali diam-diam ke {civ} untuk mengobarkan pemberontakan, dan dikenali di {site} oleh orang-orang {ruler}."

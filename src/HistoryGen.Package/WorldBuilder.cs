@@ -14,7 +14,7 @@ public static class WorldBuilder
     /// The version of the rules. It changes whenever a seed gives another world than
     /// before. 0.10.0 gave the worlds of the Godot version; those since have the same land.
     /// </summary>
-    public const string GeneratorVersion = "0.21.0";
+    public const string GeneratorVersion = "0.22.0";
 
     private const string CalendarNote =
         "Years before the chronicle are 0 or negative (-250 = 250 years before it starts). The backstory (event.era 0) ends at "

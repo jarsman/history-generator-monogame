@@ -14,8 +14,20 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
     /// <summary>A friend this close, or anyone of the ruling house, may be let off.</summary>
     private const int CloseFriend = 25;
 
+    /// <summary>A rivalry as strong as this is a reason to do harm.</summary>
+    private const int OldGrudge = 20;
+
     /// <summary>The cruelty from which a ruler kills who defies them.</summary>
     private const int Merciless = 50;
+
+    /// <summary>Years for which people remember a famine or a disgrace when they come to a law.</summary>
+    private const int LongMemory = 12;
+
+    /// <summary>Years after a famine in which laws are broken twice as often.</summary>
+    private const int LeanYears = 8;
+
+    /// <summary>What breaking a law can be about, other than food: these are not.</summary>
+    private static readonly HashSet<string> NotAboutFood = ["custom.law_castaway", "custom.law_debt", "custom.law_guest", "custom.law_axe"];
 
     /// <summary>These leave a body, and someone who wants to bury it.</summary>
     private static readonly HashSet<string> LeavesABody =
@@ -38,7 +50,7 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
             {
                 Celebrate(realm, customs.Feast);
             }
-            if (realm.Dice.ChancePermille(Odds.CrimePermille))
+            if (realm.Dice.ChancePermille(Odds.CrimePermille * (realm.HungryYear > Year - LeanYears ? 2 : 1)))
             {
                 BreakLaw(realm, customs.Law);
             }
@@ -56,7 +68,7 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
         {
             return;
         }
-        Figure culprit = people.MaxBy(f => f.Traits["greed"] + f.Traits["cruelty"] - f.Traits["piety"] / 2 + dice.Range(0, 80))!;
+        Figure culprit = people.MaxBy(f => f.Traits["greed"] + f.Traits["cruelty"] - f.Traits["piety"] / 2 + (!NotAboutFood.Contains(law.Key) && StarvedChildOf(f) is not null ? 60 : 0) + dice.Range(0, 80))!;
         HistoryEvent crime;
         Figure victim;
         if (law.IsAboutGuests)
@@ -69,16 +81,19 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
             }
             victim = dice.Pick(guests);
             Realm home = victim.Realm!;
+            (string why, HistoryEvent? past) = ReasonOf(realm, law, culprit, victim);
             crime = Story.Kill(victim, "event.guest_slain", 60, [("slayer", culprit), ("civ", realm), ("from", home)],
-                [("custom_key", law.Key)], site: realm.Capital);
+                [("custom_key", law.Key), ("why_key", why)], [past], realm.Capital);
             Story.ShiftStanding(realm, home, -30, crime);
             home.Grudges[realm] = new Grudge("cause.slain_guest", crime);
         }
         else
         {
-            victim = dice.Pick([.. people.Where(f => f != culprit)]);
+            Figure[] others = [.. people.Where(f => f != culprit)];
+            victim = others.FirstOrDefault(f => Bonds.RivalryOf(f, culprit) >= OldGrudge) ?? dice.Pick(others);
+            (string why, HistoryEvent? past) = ReasonOf(realm, law, culprit, victim);
             crime = Tell("event.law_broken", 45, [("figure", culprit), ("victim", victim), ("civ", realm)],
-                [("variant", law.Key["custom.law_".Length..]), ("custom_key", law.Key)], site: realm.Capital);
+                [("variant", law.Key["custom.law_".Length..]), ("custom_key", law.Key), ("why_key", why)], [past], realm.Capital);
             Story.Bonds.Strengthen(victim, culprit, Bonds.Rival, 50, crime);
         }
         if (culprit != realm.Ruler)
@@ -90,6 +105,42 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
             TurnAgainst(realm, victim, crime); // there is no judge above the ruler
         }
     }
+
+    /// <summary>Why someone breaks a law: what life did to them comes before what they are like.</summary>
+    private (string Key, HistoryEvent? Past) ReasonOf(Realm realm, Law law, Figure culprit, Figure victim)
+    {
+        bool isAboutFood = !NotAboutFood.Contains(law.Key);
+        if (isAboutFood && StarvedChildOf(culprit) is { } child)
+        {
+            return ("why.starved_child", child.DeathEvent);
+        }
+        if (law.IsAboutGuests && realm.Grudges.GetValueOrDefault(victim.Realm!) is { } grudge)
+        {
+            return ("why.grudge", grudge.Why);
+        }
+        if (Bonds.RivalryOf(culprit, victim) >= OldGrudge)
+        {
+            return ("why.enemy", Story.Bonds.CauseOfRivalry(culprit, victim));
+        }
+        if (isAboutFood && realm.HungryYear > Year - LongMemory && realm.Famine is { } famine)
+        {
+            return ("why.hunger", famine);
+        }
+        if (culprit == realm.Ruler && realm.YearsBroke > 0 && !law.IsAboutGuests)
+        {
+            return ("why.empty_treasury", null);
+        }
+        if (culprit.DisgracedYear > Year - LongMemory)
+        {
+            return ("why.disgrace", null);
+        }
+        Dictionary<string, int> traits = culprit.Traits;
+        return (traits["greed"] >= 65 && !law.IsAboutGuests ? "why.greed" : traits["cruelty"] >= 65 ? "why.cruelty"
+            : traits["piety"] <= 35 ? "why.scorn" : "why.unknown", null);
+    }
+
+    private Figure? StarvedChildOf(Figure figure) => figure.Children == 0 ? null
+        : State.Links.Where(l => l.Figure == figure && l.Type == "link.child" && l.Other.DeathEvent is { Type: "event.starved" }).Select(l => l.Other).FirstOrDefault();
 
     private void Judge(Realm realm, Law law, Figure culprit, Figure victim, HistoryEvent crime)
     {

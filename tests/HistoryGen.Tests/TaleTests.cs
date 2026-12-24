@@ -47,6 +47,28 @@ public class TaleTests
         Assert.All(told.Zip(told.Skip(1)), pair => Assert.NotEqual(pair.First, pair.Second));
     }));
 
+    [Fact]
+    public void Some_tales_go_on_with_those_who_remained()
+    {
+        (LegendBook Book, Tale Tale)[] late = [.. Books.SelectMany(b => b.FindTales(12).Where(t => t.Epilogue < t.Scenes.Count).Select(t => (b, t)))];
+        Assert.NotEmpty(late);
+        Assert.All(late, l =>
+        {
+            Assert.InRange(l.Tale.Epilogue, l.Tale.End + 1, l.Tale.Scenes.Count - 1);
+            Assert.True(l.Tale.Scenes[l.Tale.Epilogue].Number("year") >= l.Tale.Scenes[l.Tale.Epilogue - 1].Number("year") + 2);
+            Assert.All(l.Tale.Scenes.Skip(l.Tale.Epilogue), e => Assert.Contains(l.Book.Facts.ParticipantsOf(e), p => p.Text("kind") == "figure"
+                && l.Tale.Scenes.Take(l.Tale.Epilogue).Any(s => IsIn(l.Book.Facts, s, p.Number("ref_id")))));
+        });
+    }
+
+    /// <summary>When someone breaks the law that another broke before, the tale says so.</summary>
+    [Fact]
+    public void Deeds_that_come_again_are_marked()
+    {
+        string mark = Books[0].Phrases.Fill("tale.echo", ("name", ""), ("years", "")).Trim().Split("  ")[0];
+        Assert.Contains(Books.SelectMany(b => b.FindTales(12).SelectMany(t => b.Tell(t).Parts)).SelectMany(p => p.Lines), l => l.Text.Contains(mark, StringComparison.Ordinal));
+    }
+
     /// <summary>A murder is a secret only if nobody found out.</summary>
     [Fact]
     public void Secrets_are_secret()
