@@ -67,6 +67,9 @@ internal sealed class Ties
     public Fact? RivalryOf(int a, int b, int year) =>
         _links[(a, b)].FirstOrDefault(l => l.Text("link_type") == "link.rival" && l.Number("start_year") <= year && (l.NumberOrNull("end_year") ?? year) >= year);
 
+    /// <summary>The times on the throne of a realm.</summary>
+    public IEnumerable<Fact> ReignsOf(int realm) => _reigns[realm];
+
     /// <summary>Who ruled a realm in a year, unless the throne changed hands in it.</summary>
     public int? RulerOf(int realm, int year)
     {

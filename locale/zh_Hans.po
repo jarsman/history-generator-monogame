@@ -4288,3 +4288,102 @@ msgstr "猎杀邪修者{name}"
 
 msgid "event.oath_renewed.ruins"
 msgstr "{date}，{figure}不带武器去见{to}的{other}，重新立起{hero}被砸碎的石碑，两人在碑旁重立旧誓。{dynasty}的诅咒就此解除。"
+
+msgid "legends.saga"
+msgstr "家族故事"
+
+msgid "saga.kind_curse"
+msgstr "{dynasty}的诅咒"
+
+msgid "saga.kind_blood"
+msgstr "{dynasty}：骨肉相残"
+
+msgid "saga.kind_feud"
+msgstr "{dynasty}与{enemy}的世仇"
+
+msgid "saga.about"
+msgstr "{civ}的{count}位君主，{term}"
+
+msgid "saga.today"
+msgstr "家族今日"
+
+msgid "saga.as_child"
+msgstr "{name}，{other}的孩子"
+
+msgid "saga.as_parent"
+msgstr "{name}，{other}的父辈"
+
+msgid "saga.as_sibling"
+msgstr "{name}，{other}的手足"
+
+msgid "saga.as_spouse"
+msgstr "{name}，{other}的伴侣"
+
+msgid "saga.as_kin"
+msgstr "{name}，与{other}同族"
+
+msgid "saga.curse_carried"
+msgstr "{name}在位时，诅咒沉寂无声。"
+
+msgid "saga.curse_suffered"
+msgstr "{name}承受了诅咒，又把它留给了后来者。"
+
+msgid "saga.curse_tried"
+msgstr "{name}试图终结诅咒，却没能做到。"
+
+msgid "saga.curse_worsened"
+msgstr "{name}嘲弄了诅咒，而诅咒没有忘记。"
+
+msgid "saga.curse_ended"
+msgstr "终结诅咒的人正是{name}。"
+
+msgid "saga.blood_carried"
+msgstr "{name}在位时，{dynasty}无人对族人动手。"
+
+msgid "saga.blood_suffered"
+msgstr "{name}没能阻止{dynasty}自相残杀。"
+
+msgid "saga.blood_began"
+msgstr "最先对家人动手的正是{name}。"
+
+msgid "saga.blood_worsened"
+msgstr "{name}对家人做了前人做过的事。"
+
+msgid "saga.feud_carried"
+msgstr "{name}在位时，两国之间平静无事。"
+
+msgid "saga.feud_suffered"
+msgstr "{name}并未挑起与{enemy}的争端，争端却找上门来。"
+
+msgid "saga.feud_began"
+msgstr "与{enemy}的世仇始于{name}之时。"
+
+msgid "saga.feud_worsened"
+msgstr "{name}让与{enemy}的世仇延续了下去。"
+
+msgid "saga.feud_ended"
+msgstr "与{enemy}的世仇在{name}之时终结。"
+
+msgid "saga.rules"
+msgstr "{dynasty}仍在{name}的带领下统治着{civ}。"
+
+msgid "saga.lost"
+msgstr "{dynasty}已不再统治{civ}，{year}失去了王位。"
+
+msgid "saga.open_curse"
+msgstr "{dynasty}的诅咒至今无人解除。"
+
+msgid "saga.open_blood"
+msgstr "{dynasty}内部的纷争尚未结束。"
+
+msgid "saga.open_feud"
+msgstr "{enemy}依然存在，世仇也依然存在。"
+
+msgid "saga.curse_free"
+msgstr "{name}在位时，诅咒已不复存在。"
+
+msgid "saga.feud_free"
+msgstr "{name}在位时，与{enemy}和平相处。"
+
+msgid "legends.curse_lifted"
+msgstr "{curse}（{year}解除）"

@@ -41,6 +41,11 @@ the turning point, what followed, and what is still open for a new story. Everyt
 happen in that world. A tale says when someone does what another did before them, and may end years
 later with those who remained. `Legends/TaleFinder.cs` holds what makes one life a better tale than another.
 
+Some stories are longer than a life. A saga follows a ruling house through its reigns and the burden that goes
+from one ruler to the next: a curse, a family that turns on itself, or a feud with another realm. For each ruler
+it says who they were to the one before, what happened, and whether they suffered the burden, made it
+worse or ended it (`Legends/SagaFinder.cs`). Not every world has one.
+
 Everything begins with food. The land around a site decides how its people live: they farm, herd, fish, hunt,
 gather in the woods or grow mushrooms in the deep. That shapes the temper of a realm, the character of those
 who grow up there, and customs such as how it buries its dead, which stay even when a people comes to live in

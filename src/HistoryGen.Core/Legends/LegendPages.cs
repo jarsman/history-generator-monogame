@@ -77,6 +77,7 @@ public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)?
 public sealed partial class LegendPages
 {
     private const int MostTales = 12;
+    private const int MostSagas = 3;
 
     /// <summary>Events at least this important are major.</summary>
     private const int Major = 45;
@@ -85,6 +86,7 @@ public sealed partial class LegendPages
     private readonly LegendBook _book;
     private readonly Dictionary<Chapter, Entry[]> _entries = [];
     private readonly Lazy<IReadOnlyList<Tale>> _tales;
+    private readonly Lazy<IReadOnlyList<Saga>> _sagas;
     private Dictionary<int, Fact>? _faithNow;
 
     /// <param name="book">Tells the world. Whether it marks names makes no difference.</param>
@@ -93,6 +95,7 @@ public sealed partial class LegendPages
         _plain = book.WithMarks(false);
         _book = book.WithMarks(true);
         _tales = new(() => _plain.FindTales(MostTales));
+        _sagas = new(() => _plain.FindSagas(MostSagas));
     }
 
     private Facts Facts => _book.Facts;
@@ -182,6 +185,7 @@ public sealed partial class LegendPages
         "event" => TellEvent(target),
         "age" => TellAge(target),
         "tale" => TellTale(target),
+        "saga" => TellSaga(target),
         "species" => TellSpecies(target),
         "forebear" => TellForebear(target),
         "entity" => Facts.Get("entity", target.Id).Text("type") switch
@@ -196,8 +200,7 @@ public sealed partial class LegendPages
         _ => throw new ArgumentException($"There is no page of a {target.Kind}.", nameof(target)),
     };
 
-    private string TermOf(int from, int? to) =>
-        Phrases.Fill("legends.term", ("from", _plain.YearOf(from)), ("to", to is { } end ? _plain.YearOf(end) : Phrases["legends.now"]));
+    private string TermOf(int from, int? to) => _plain.TermOf(from, to);
 
     /// <summary>A page while it is written.</summary>
     private sealed class Page(Phrasebook phrases, LegendRef? self)
