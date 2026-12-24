@@ -29,6 +29,12 @@ public static class WorldDatabase
     {
         File.Delete(path);
         using SqliteConnection db = Open(path, SqliteOpenMode.ReadWriteCreate);
+        Fill(db, tables);
+    }
+
+    /// <summary>Makes every table and index in an empty database, and puts the rows in.</summary>
+    internal static void Fill(SqliteConnection db, IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>> tables)
+    {
         using SqliteTransaction transaction = db.BeginTransaction();
         foreach (Table table in WorldSchema.Tables)
         {

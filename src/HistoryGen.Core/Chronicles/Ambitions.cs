@@ -329,6 +329,10 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
     private void Punish(Realm realm, Figure figure, HistoryEvent crime, string causeKey, Pcg32 dice)
     {
         Figure ruler = realm.Ruler;
+        if (figure == ruler)
+        {
+            return; // nobody in the realm can punish its ruler
+        }
         if (ruler.IsAlive)
         {
             Story.Bonds.Strengthen(ruler, figure, Bonds.Rival, 40, crime);

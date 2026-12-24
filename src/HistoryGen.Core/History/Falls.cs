@@ -108,9 +108,10 @@ internal static class Falls
         {
             return;
         }
-        int resettled = Math.Max(realm.Fell, holder.Founded) + rng.Range(10, 60);
+        int resettled = Math.Max(end.Year, holder.Founded) + rng.Range(10, 60);
         if (resettled <= -3)
         {
+            site.EmptySince = site.RuinedYear;
             site.RuinedYear = null;
             site.RuinedEvent = null;
             HandOver(state, rng, site, holder, resettled, state.AddEvent("event.site_resettled", resettled, 45,

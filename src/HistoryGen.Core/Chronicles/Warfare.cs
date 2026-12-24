@@ -545,7 +545,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
             Story.Faith.OnSacked(site, victor, sack);
             Economy.Plunder(victor, site.TotalPopulation * (site.Wealth + 20) / 200);
             Story.Towns.Flee(site, refuge, sack, site.TotalPopulation / 2);
-            Chronicle.Ruin(site, Year, sack);
+            Story.Downfall.Ruin(site, sack, "cause.war");
             return;
         }
         HistoryEvent capture = Tell("event.site_captured", 65, [("civ", victor), ("loser", loser), ("site", site)],
@@ -558,73 +558,14 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
         site.CapturedFrom = loser;
         war.Captured.Add(site);
         Story.Relics.Loot(site, victor, capture);
-        if (site != loser.Capital)
-        {
-            return;
-        }
-        if (Chronicle.Largest(others) is not { } seat)
-        {
-            Conquer(loser, victor, capture, war.Collection);
-            return;
-        }
-        loser.Capital = seat;
-        site.IsCapital = false;
-        seat.IsCapital = true;
-        Tell("event.capital_moved", 55, [("civ", loser), ("site", seat)], causes: [capture], site: seat);
+        Story.Downfall.OnTownLost(site, loser, victor, capture, war.Collection);
     }
 
-    /// <summary>A realm that lost its last seat is no more. Everything it had goes to the victor.</summary>
-    private void Conquer(Realm loser, Realm victor, HistoryEvent cause, EventCollection collection)
+    public void EndConflictsOf(Realm realm, string outcome)
     {
-        HistoryEvent conquest = Tell("event.civ_conquered", 85, [("civ", loser), ("conqueror", victor)],
-            causes: [cause], site: loser.Capital, collection: collection);
-        Dissolve(loser, conquest);
-        foreach (Site site in Story.SitesOf(loser))
-        {
-            HistoryEvent capture = Tell("event.site_captured", 35, [("civ", victor), ("loser", loser), ("site", site)],
-                causes: [conquest], site: site, collection: collection);
-            site.Owner = victor;
-            site.ChangedYear = Year;
-            site.ChangeEvent = capture;
-            site.IsCapital = false;
-        }
-        loser.Capital.IsCapital = false;
-        Story.GiveAllLand(loser, victor);
-        Figure ruler = loser.Ruler;
-        if (ruler.IsAlive)
-        {
-            Story.Court.LeaveThrone(loser, ruler);
-            if (victor.Race.Aggression >= 50 && victor.Dice.ChancePermille(500))
-            {
-                Story.Kill(ruler, "event.executed", 70, [("civ", victor)], [("cause_key", "cause.conquest")], [conquest], loser.Capital);
-            }
-            else
-            {
-                Story.Court.Exile(loser, ruler, conquest);
-            }
-        }
-        foreach (Figure figure in Story.Living.Where(f => f.IsAlive && f.Realm == loser))
-        {
-            figure.Realm = figure.House is null ? victor : null;
-        }
-    }
-
-    private void Dissolve(Realm realm, HistoryEvent end)
-    {
-        realm.IsFallen = true;
-        realm.Fell = Year;
-        realm.EndedEvent = end;
-        realm.House.EndedYear = Year;
-        State.LivingRealms.Remove(realm);
-        State.FallenRealms.Add(realm);
         foreach (Conflict conflict in _conflicts.Where(c => c.Involves(realm)).ToArray())
         {
-            End(conflict, "outcome.conquest");
-        }
-        foreach (Realm other in State.LivingRealms)
-        {
-            other.SwornAllies.Remove(realm);
-            other.Grudges.Remove(realm);
+            End(conflict, outcome);
         }
     }
 
@@ -640,14 +581,16 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
         };
         HistoryEvent treaty = Tell("event.peace_treaty", 60, [("party_a", attacker), ("party_b", defender)],
             [("outcome_key", outcome)], [war.LastEvent], cell: attacker.Capital.Cell, collection: war.Collection);
+        End(war, outcome);
         if (winner == attacker && war.Prize is { } prize && prize.Owner == defender)
         {
             HistoryEvent cession = Tell("event.site_ceded", 60, [("civ", attacker), ("loser", defender), ("site", prize)],
                 causes: [treaty], site: prize);
             Story.Transfer(prize, attacker, cession);
             prize.CapturedFrom = defender;
+            Story.Relics.FollowOwnerOf(prize);
+            Story.Downfall.OnTownLost(prize, defender, attacker, cession, war.Collection);
         }
-        End(war, outcome);
         Story.SetStanding(attacker, defender, winner is null ? -30 : -45);
         attacker.Weariness = defender.Weariness = MonthsToRecover;
         attacker.Grudges.Remove(defender);
@@ -676,6 +619,11 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
         Realm realm = rebellion.Realm;
         Figure rebel = rebellion.Rebel;
         Pcg32 dice = realm.Dice;
+        if (realm.Ruler == rebel)
+        {
+            End(rebellion, "outcome.rebels_won"); // the old ruler died, and the rebel was the heir
+            return;
+        }
         if (!rebel.IsAlive)
         {
             Crush(rebellion, 60, rebel.DeathEvent);

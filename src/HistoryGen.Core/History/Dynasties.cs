@@ -33,6 +33,13 @@ internal sealed class Dynasties
         {
             new Dynasties(state, realm).TellFallenHouse();
         }
+        // A marriage lasts until one of the two dies.
+        foreach (FigureLink link in state.Links.Where(l => l.Type == "link.spouse"))
+        {
+            link.EndYear = link.Figure.DeathYear is { } own && link.Other.DeathYear is { } others
+                ? Math.Min(own, others)
+                : link.Figure.DeathYear ?? link.Other.DeathYear;
+        }
     }
 
     private void TellLivingHouse()
@@ -235,7 +242,8 @@ internal sealed class Dynasties
             {
                 offset = -offset;
             }
-            Figure sibling = _state.AddPerson(_race, ruler.BirthYear + offset, _realm.Capital, ruler.House);
+            int birth = Math.Max(ruler.BirthYear + offset, parent.BirthYear + _race.MaturityAge);
+            Figure sibling = _state.AddPerson(_race, birth, _realm.Capital, ruler.House);
             if (sibling.BirthYear >= -1)
             {
                 continue;
@@ -269,7 +277,7 @@ internal sealed class Dynasties
             return;
         }
         int count = _rng.Range(_race.Children);
-        int first = ruler.BirthYear + _race.MaturityAge + 1;
+        int first = Math.Max(ruler.BirthYear, spouse.BirthYear) + _race.MaturityAge + 1;
         for (int k = 0; k < count; k++)
         {
             int birth = _rng.Range(first, Math.Max(first, -1));
@@ -315,7 +323,7 @@ internal sealed class Dynasties
         }
         else if (_realm.CollapseCause == "cause.collapse_civil_war")
         {
-            _state.Kill(last, _realm.Fell, "event.assassinated", 60, _rng, [("civ", _realm)], site: capital);
+            _state.Kill(last, _realm.Fell, "event.assassinated", 60, _rng, [("civ", _realm)], causes: [_realm.EndedEvent], site: capital);
         }
         else if (_realm.DestroyedBy is { } lair)
         {
@@ -362,7 +370,9 @@ internal sealed class Dynasties
             Link(parent, figure, "link.child", figure.BirthYear);
             Link(figure, parent, "link.parent", figure.BirthYear);
         }
-        _state.AddEvent("event.figure_born", figure.BirthYear, importance, [.. who], site: figure.Home,
+        // The founders of a realm were born before its seat was built.
+        Site? birthplace = figure.Home is { } home && home.FoundedYear <= figure.BirthYear ? home : null;
+        _state.AddEvent("event.figure_born", figure.BirthYear, importance, [.. who], site: birthplace,
             month: HistoryState.Month(_rng));
     }
 

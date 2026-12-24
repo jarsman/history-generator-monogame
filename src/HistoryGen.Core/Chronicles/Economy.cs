@@ -398,7 +398,8 @@ internal sealed class Economy : Chapter
     {
         route.ClosedEvent = Tell("event.trade_route_closed", reason == "cause.no_profit" ? 35 : 45,
             [("from", route.From), ("civ", route.To), ("site", route.Source)],
-            [("good_key", route.GoodKey), ("cause_key", reason)], [route.OpenedEvent], route.Source);
+            [("good_key", route.GoodKey), ("cause_key", reason)],
+            [route.OpenedEvent, route.From.EndedEvent, route.To.EndedEvent], route.Source);
         route.EndYear = Year;
     }
 

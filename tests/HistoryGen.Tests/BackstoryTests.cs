@@ -1,9 +1,6 @@
-using System.Text.Json;
 using HistoryGen.Core.Definitions;
 using HistoryGen.Core.History;
-using HistoryGen.Core.Schema;
 using HistoryGen.Core.World;
-using HistoryGen.Package;
 
 namespace HistoryGen.Tests;
 
@@ -12,31 +9,13 @@ public class BackstoryTests
     private static readonly WorldDefinitions World = WorldDefinitions.Parse(Reference.ReadDefinitions());
     private static readonly HistoryDefinitions History = HistoryDefinitions.Parse(Reference.ReadDefinitions());
 
-    /// <summary>The gate of porting step 3: every table is the same as in the Godot version.</summary>
-    [Theory]
-    [InlineData("12345_129_40_0")]
-    [InlineData("2026_129_40_0")]
-    [InlineData("777_257_40_0")]
-    public void Every_table_matches_the_golden_worlds(string name)
-    {
-        using JsonDocument reference = ReadReference();
-        JsonElement expected = reference.RootElement.GetProperty("worlds").GetProperty(name).GetProperty("tables");
-        IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>> tables = HistoryRows.Build(Write(name));
-        Assert.Equal(
-            expected.EnumerateObject().Select(t => $"{t.Name} {t.Value.GetString()}").Order(StringComparer.Ordinal),
-            tables.Select(t => $"{t.Key} {ContentHash.OfTable(t.Value)}").Order(StringComparer.Ordinal));
-    }
-
-    /// <summary>Other seeds, sizes, land shares and climates.</summary>
+    /// <summary>Many seeds, sizes, land shares and climates.</summary>
     [Fact]
-    public void Backstory_matches_the_Godot_version_for_many_other_worlds()
+    public void Backstories_are_the_same_as_before() => Reference.AssertUnchanged(Reference.BackstoriesFile, 162, (name, known) =>
     {
-        using JsonDocument reference = ReadReference();
-        JsonProperty[] worlds = [.. reference.RootElement.GetProperty("worlds").EnumerateObject()];
-        Assert.True(worlds.Length > 150);
-        string[] different = [.. worlds.AsParallel().AsOrdered().Where(w => !Matches(w)).Select(w => w.Name)];
-        Assert.Empty(different);
-    }
+        HistoryState state = Write(name);
+        return Reference.HashesOf(state, HistoryRows.Build(state), known.ContainsKey("tables"));
+    });
 
     [Fact]
     public void Causes_come_before_their_effects()
@@ -55,15 +34,6 @@ public class BackstoryTests
         Assert.Contains("slot.anvl", Assert.Throws<DefinitionException>(() => HistoryDefinitions.Parse(files)).Message);
     }
 
-    private static JsonDocument ReadReference() => JsonDocument.Parse(File.ReadAllText(Reference.BackstoriesFile));
-
     private static HistoryState Write(string name) =>
         Backstory.Write(WorldGenerator.Generate(Reference.SettingsOf(name), World), History);
-
-    private static bool Matches(JsonProperty world)
-    {
-        HistoryState state = Write(world.Name);
-        string actual = ContentHash.Compute(state.Map.ToCells(), HistoryRows.Build(state));
-        return actual == ContentHash.Prefix + world.Value.GetProperty("content_hash").GetString();
-    }
 }

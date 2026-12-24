@@ -33,6 +33,15 @@ internal sealed class RelicKeeper(Chronicle story) : Chapter(story)
 
     public Artifact[] HeldBy(Subject holder) => [.. State.Artifacts.Where(a => a.Holder == holder)];
 
+    /// <summary>What is kept in a site belongs to whoever holds the site now.</summary>
+    public void FollowOwnerOf(Site site)
+    {
+        foreach (Artifact relic in HeldBy(site))
+        {
+            relic.HolderRealm = site.Owner;
+        }
+    }
+
     /// <summary>What the dead carried goes to an heir or to the realm, or is lost on the battlefield.</summary>
     public void OnDeath(Figure figure, HistoryEvent death)
     {
@@ -60,6 +69,14 @@ internal sealed class RelicKeeper(Chronicle story) : Chapter(story)
                 HistoryEvent legacy = Tell("event.artifact_inherited", 25,
                     [("artifact", relic), ("from", figure), ("civ", realm)], [("variant", "realm")], [death], realm.Capital);
                 Give(relic, realm, realm.Capital, legacy);
+            }
+            else
+            {
+                // Nobody is left to take it.
+                HistoryEvent? burial = figure.Home is { } grave
+                    ? Tell("event.artifact_buried", 45, [("artifact", relic), ("figure", figure), ("site", grave)], causes: [death], site: grave)
+                    : null;
+                Lose(relic, figure.Home?.Cell ?? relic.LastSeen, burial ?? death);
             }
         }
     }

@@ -5,9 +5,9 @@ its worlds. The same seed always gives the same world, bit for bit, on every
 operating system.
 
 **Status: the generator is complete, and a window shows its worlds** (steps 1 to 5 of the
-porting plan, and part of 6). The idle game can be played and saved. This is a
-C# port of an existing Godot prototype, which stays the reference: a step counts as done
-when its output matches the prototype exactly.
+porting plan, and part of 6). The idle game can be played and saved. This began as a C# port
+that matched an existing Godot prototype exactly. Since generator 0.11.0 it goes its own way:
+a seed still gives the same land as in the prototype, but its history no longer contradicts itself.
 
 ## Try it
 
@@ -18,6 +18,7 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
     dotnet run --project src/App.Cli -- generate 12345 worlds/12345
     dotnet run --project src/App.Cli -- legends worlds/12345
     dotnet run --project src/App.Cli -- verify worlds/12345
+    dotnet run --project src/App.Cli -- check 100
 
 The first is the window. It opens with the idle game: pick the ending you hope for, watch the
 world live by itself, and push it at a crossroads every five years. The pace starts at 6 seconds
@@ -34,7 +35,8 @@ It also runs in a web browser, on a phone too:
 
 `generate` makes a whole world and writes it to a folder. `legends` tells its history as
 Markdown; add `zh_Hans` or `id` for Chinese or Indonesian. `verify` checks a world against
-its content hash. `terrain`, `backstory` and `chronicle` print the hashes of each layer and
+its content hash. `check` makes many worlds and looks for contradictions in their history, such
+as the dead who act or a realm without a town. `terrain`, `backstory` and `chronicle` print the hashes of each layer and
 table of a seed, to find where two versions differ.
 
 ## What it will do
@@ -71,7 +73,7 @@ rest builds without the WebAssembly tools.
 | `data/defs/` | Races, biomes, goods, techs and other definitions, as JSON |
 | `assets/fonts/` | Noto Sans SC, cut down by `tools/make_font.py` to the characters we need |
 | `locale/` | Every text in English, Simplified Chinese and Indonesian, as gettext files |
-| `tests/reference/` | Made by the Godot prototype (generator 0.10.0): the golden hashes, the hashes of 102 other lands, 162 backstories, 158 chronicles and the texts of 59 worlds, and one whole world |
+| `tests/reference/` | What known worlds are like: the hashes of 162 backstories and 158 chronicles, the texts of 59 worlds, and one whole world. The land of 102 worlds is still that of the Godot prototype |
 
 ## Rules of the core
 
@@ -81,6 +83,16 @@ A world must come out the same on every computer, so in `HistoryGen.Core`:
 - Random numbers come only from `SeedStreams`. The build refuses `System.Random`,
   clocks, `GetHashCode()` and file access.
 - Integer overflow is an error, except in the random number code, where it is intended.
+
+## When the history changes
+
+Any change to the history of a known seed fails the tests. If the change is meant:
+
+1. Raise `WorldBuilder.GeneratorVersion`. Saves of the idle game made with older rules can then
+   no longer be continued.
+2. Run the tests with `UPDATE_REFERENCE=1` to write `tests/reference/` anew.
+3. Run them again without it. `WorldCheckTests` must pass: it looks for contradictions in about
+   100 worlds, with up to 500 years. Its rules are in `src/HistoryGen.Package/WorldCheck.cs`.
 
 ## Porting plan
 

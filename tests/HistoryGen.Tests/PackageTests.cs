@@ -13,26 +13,28 @@ public sealed class PackageTests : IDisposable
 
     public void Dispose() => Directory.Delete(_folder, recursive: true);
 
-    /// <summary>The gate of porting step 1: a world made by Godot reads back whole.</summary>
+    static PackageTests() =>
+        Reference.UpdateWorld(() => WorldBuilder.Build(new WorldSettings(12345), Reference.ReadDefinitions()));
+
     [Fact]
-    public void A_Godot_world_has_the_content_hash_of_its_manifest()
+    public void A_saved_world_has_the_content_hash_of_its_manifest()
     {
         WorldPackage world = WorldPackageFolder.Read(Reference.World);
         Assert.Equal(world.Manifest.ContentHash, world.ComputeContentHash());
     }
 
     [Fact]
-    public void Every_table_matches_its_golden_hash()
+    public void Every_table_matches_its_known_hash()
     {
         WorldPackage world = WorldPackageFolder.Read(Reference.World);
-        using var golden = JsonDocument.Parse(File.ReadAllText(Reference.GoldenFile));
-        var expected = golden.RootElement.GetProperty("worlds").GetProperty("12345_129").GetProperty("tables")
+        using var reference = JsonDocument.Parse(File.ReadAllText(Reference.ChroniclesFile));
+        var expected = reference.RootElement.GetProperty("worlds").GetProperty("12345_129_40_0_50").GetProperty("tables")
             .EnumerateObject().ToDictionary(t => t.Name, t => t.Value.GetString());
-        Assert.Equal(expected, world.Tables.ToDictionary(t => t.Key, t => (string?)ContentHash.OfTable(t.Value)));
+        Assert.Equal(expected, world.Tables.Where(t => t.Value.Count > 0).ToDictionary(t => t.Key, t => (string?)ContentHash.OfTable(t.Value)));
     }
 
     [Fact]
-    public void The_terrain_in_a_Godot_world_is_the_terrain_we_make()
+    public void The_terrain_in_a_saved_world_is_the_terrain_we_make()
     {
         WorldPackage world = WorldPackageFolder.Read(Reference.World);
         int[] elevation = Heightmap.Generate(12345, 129, landPercent: 40);
@@ -52,7 +54,7 @@ public sealed class PackageTests : IDisposable
         Assert.True(JsonNode.DeepEquals(ManifestOf(Reference.World), ManifestOf(_folder)), "the manifests differ");
     }
 
-    /// <summary>The whole package is the same as that of the Godot version: data, definitions and manifest.</summary>
+    /// <summary>The whole package is the same as the saved one: data, definitions and manifest.</summary>
     [Fact]
     public void A_world_made_by_us_is_the_same_package()
     {

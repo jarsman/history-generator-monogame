@@ -41,6 +41,7 @@ public sealed class Chronicle
         WorldDice = state.Stream("chronicle_world");
         Court = new Court(this);
         War = new Warfare(this);
+        Downfall = new Downfall(this);
         Quests = new Quests(this);
         Relics = new RelicKeeper(this);
         Towns = new Towns(this);
@@ -82,6 +83,8 @@ public sealed class Chronicle
     internal Court Court { get; }
 
     internal Warfare War { get; }
+
+    internal Downfall Downfall { get; }
 
     internal Quests Quests { get; }
 
@@ -297,12 +300,6 @@ public sealed class Chronicle
 
     internal static void AddWealth(Site site, int change) => site.Wealth = Math.Clamp(site.Wealth + change, 0, 100);
 
-    internal static void Ruin(Site site, int year, HistoryEvent why)
-    {
-        site.Ruin(year, why);
-        site.ChangeEvent = why;
-    }
-
     // Land.
 
     /// <summary>
@@ -357,6 +354,13 @@ public sealed class Chronicle
     internal void GiveAllLand(Realm from, Realm to)
     {
         State.Territory.AsSpan().Replace(from.Id, to.Id);
+        _borders = null;
+    }
+
+    /// <summary>The land of a realm belongs to nobody any more.</summary>
+    internal void AbandonAllLand(Realm realm)
+    {
+        State.Territory.AsSpan().Replace(realm.Id, 0);
         _borders = null;
     }
 
