@@ -4386,4 +4386,7 @@ msgid "saga.feud_free"
 msgstr "{name} ruled in peace with {enemy}."
 
 msgid "legends.curse_lifted"
-msgstr "{curse} (lifted in {year})"
+msgstr "{curse} Lifted in {year}."
+
+msgid "saga.before"
+msgstr "{dynasty} already held the throne before {name}. The last to sit there was {other}."

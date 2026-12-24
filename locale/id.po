@@ -4386,4 +4386,7 @@ msgid "saga.feud_free"
 msgstr "{name} berkuasa dalam damai dengan {enemy}."
 
 msgid "legends.curse_lifted"
-msgstr "{curse} (terangkat pada {year})"
+msgstr "{curse} Terangkat pada {year}."
+
+msgid "saga.before"
+msgstr "{dynasty} sudah bertakhta sebelum {name}. Yang terakhir duduk di sana adalah {other}."
