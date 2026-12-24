@@ -53,9 +53,21 @@ public sealed partial class LegendPages
     private LegendPage TellTale(LegendRef self)
     {
         Tale tale = _tales.Value.First(t => t.Hero == self.Id);
-        TaleText text = _book.Tell(tale);
+        return TellStory(self, _plain.TitleOf(tale), _book.Tell(tale), Facts.Get("figure", tale.Hero).NumberOrNull("home_site_id"));
+    }
+
+    /// <param name="self">The id is that of the house.</param>
+    private LegendPage TellSaga(LegendRef self)
+    {
+        Saga saga = _sagas.Value.First(s => s.House == self.Id);
+        int realm = Facts.Get("dynasty", saga.House).Number("entity_id");
+        return TellStory(self, _plain.TitleOf(saga), _book.Tell(saga), Facts.Get("entity", realm).NumberOrNull("capital_site_id"));
+    }
+
+    private LegendPage TellStory(LegendRef self, string title, TaleText text, int? site)
+    {
         var page = new Page(Phrases, self);
-        page.Begin(Chapter.Tales, NameOf(Chapter.Tales), _plain.TitleOf(tale));
+        page.Begin(Chapter.Tales, NameOf(Chapter.Tales), title);
         foreach (string line in text.About)
         {
             page.Add(LineKind.Body, line);
@@ -68,7 +80,7 @@ public sealed partial class LegendPages
                 page.Add(LineKind.Item, line, id is { } scene ? new LegendRef("event", scene) : null);
             }
         }
-        page.Cell = Facts.Get("figure", tale.Hero).NumberOrNull("home_site_id") is { } home ? CellOf(Facts.Get("site", home)) : null;
+        page.Cell = site is { } home ? CellOf(Facts.Get("site", home)) : null;
         return page.Finish();
     }
 
@@ -200,6 +212,19 @@ public sealed partial class LegendPages
         return page.Finish();
     }
 
+    /// <summary>The curse a house bears or bore, and since when it is gone.</summary>
+    private string CurseOf(int house)
+    {
+        Fact? Find(string type) => Facts.EventsOf("dynasty", house).FirstOrDefault(e => e.Text("type") == type);
+        if (Find("event.curse_borne") is not { } borne)
+        {
+            return "";
+        }
+        string curse = Phrases[borne.Json("params_json").GetProperty("curse_key").GetString()!];
+        return Find("event.oath_renewed") is { } lifted
+            ? Phrases.Fill("legends.curse_lifted", ("curse", curse), ("year", _plain.YearOf(lifted.Number("year")))) : curse;
+    }
+
     private LegendPage TellHouse(LegendRef self)
     {
         Fact house = Facts.Get("dynasty", self.Id);
@@ -208,8 +233,9 @@ public sealed partial class LegendPages
         page.AddField("legends.realm", _book.Display("entity", house.Number("entity_id")));
         page.AddField("legends.founder", _book.Display("figure", house.Number("founder_figure_id")));
         page.AddField("legends.time", TermOf(house.Number("founded_year"), house.NumberOrNull("ended_year")));
-        page.AddField("legends.curse", Facts.EventsOf("dynasty", self.Id).FirstOrDefault(e => e.Text("type") == "event.curse_borne") is { } curse
-            ? Phrases[curse.Json("params_json").GetProperty("curse_key").GetString()!] : "");
+        page.AddField("legends.curse", CurseOf(self.Id));
+        page.AddField("legends.saga", _sagas.Value.FirstOrDefault(s => s.House == self.Id) is { } saga
+            ? LinkedText.Mark(_plain.TitleOf(saga), new LegendRef("saga", self.Id)) : "");
 
         // The tree goes from each parent to the children of the same house. Who has no parent in it is a root.
         Dictionary<int, Fact> members = Facts["figure"].Where(f => f.NumberOrNull("dynasty_id") == self.Id).ToDictionary(f => f.Number("figure_id"));

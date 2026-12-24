@@ -4233,10 +4233,10 @@ msgid "event.oath_betrayed.craft"
 msgstr "{date}, when {traitor} had learned everything {hero} knew, {traitor} cut the rope on the mountain and went home alone."
 
 msgid "event.cursed"
-msgstr "{date}, with a last breath {hero} called on {god} and cursed {traitor}: “{curse}”"
+msgstr "{date}, with a last breath {hero} called on {god} and cursed {traitor}: \"{curse}\""
 
 msgid "event.curse_borne"
-msgstr "{date}, {dynasty} came to rule {civ}. It counted {traitor} among its ancestors, and with the blood came the old curse: “{curse}”"
+msgstr "{date}, {dynasty} came to rule {civ}. It counted {traitor} among its ancestors, and with the blood came the old curse: \"{curse}\""
 
 msgid "event.curse_death.horse"
 msgstr "{date}, {figure} rode out on a quiet morning and was thrown by a horse that had never thrown anyone. No ruler of {dynasty} dies in bed."
@@ -4288,3 +4288,102 @@ msgstr "{name}, Who Hunted the Corrupted"
 
 msgid "event.oath_renewed.ruins"
 msgstr "{date}, {figure} went unarmed to {other} of {to}, set up the broken stone of {hero} again, and the two of them swore the old oath beside it. The curse on {dynasty} was lifted."
+
+msgid "legends.saga"
+msgstr "Story of the house"
+
+msgid "saga.kind_curse"
+msgstr "the curse of {dynasty}"
+
+msgid "saga.kind_blood"
+msgstr "{dynasty}, blood against blood"
+
+msgid "saga.kind_feud"
+msgstr "{dynasty} and the feud with {enemy}"
+
+msgid "saga.about"
+msgstr "{count} rulers of {civ}, {term}"
+
+msgid "saga.today"
+msgstr "The house today"
+
+msgid "saga.as_child"
+msgstr "{name}, child of {other}"
+
+msgid "saga.as_parent"
+msgstr "{name}, parent of {other}"
+
+msgid "saga.as_sibling"
+msgstr "{name}, sibling of {other}"
+
+msgid "saga.as_spouse"
+msgstr "{name}, spouse of {other}"
+
+msgid "saga.as_kin"
+msgstr "{name}, of the same house as {other}"
+
+msgid "saga.curse_carried"
+msgstr "In the reign of {name}, the curse was silent."
+
+msgid "saga.curse_suffered"
+msgstr "{name} bore the curse and left it to whoever came next."
+
+msgid "saga.curse_tried"
+msgstr "{name} tried to end the curse, and could not."
+
+msgid "saga.curse_worsened"
+msgstr "{name} mocked the curse, and it did not forget."
+
+msgid "saga.curse_ended"
+msgstr "It was {name} who ended the curse."
+
+msgid "saga.blood_carried"
+msgstr "In the reign of {name}, nobody of {dynasty} rose against another."
+
+msgid "saga.blood_suffered"
+msgstr "{name} could not keep {dynasty} from turning on itself."
+
+msgid "saga.blood_began"
+msgstr "It was {name} who first raised a hand against the family."
+
+msgid "saga.blood_worsened"
+msgstr "{name} did to the family what others had done before."
+
+msgid "saga.feud_carried"
+msgstr "In the reign of {name}, there was quiet between the two realms."
+
+msgid "saga.feud_suffered"
+msgstr "{name} did not seek the feud with {enemy}, but it came."
+
+msgid "saga.feud_began"
+msgstr "The feud with {enemy} began in the time of {name}."
+
+msgid "saga.feud_worsened"
+msgstr "{name} kept the feud with {enemy} alive."
+
+msgid "saga.feud_ended"
+msgstr "The feud with {enemy} ended in the time of {name}."
+
+msgid "saga.rules"
+msgstr "{dynasty} still rules {civ}, under {name}."
+
+msgid "saga.lost"
+msgstr "{dynasty} no longer rules {civ}. It lost the throne in {year}."
+
+msgid "saga.open_curse"
+msgstr "Nobody has lifted the curse on {dynasty}."
+
+msgid "saga.open_blood"
+msgstr "The quarrel within {dynasty} is not over."
+
+msgid "saga.open_feud"
+msgstr "{enemy} is still there, and so is the feud."
+
+msgid "saga.curse_free"
+msgstr "{name} ruled free of the curse."
+
+msgid "saga.feud_free"
+msgstr "{name} ruled in peace with {enemy}."
+
+msgid "legends.curse_lifted"
+msgstr "{curse} (lifted in {year})"

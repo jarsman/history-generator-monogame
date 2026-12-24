@@ -23,8 +23,11 @@ public sealed partial class LegendPages
         {
             IEnumerable<Entry> all = chapter switch
             {
-                Chapter.Tales => _tales.Value.Select(t => new Entry(new LegendLine(LineKind.Row,
-                    LinkedText.Parse($"{_plain.TitleOf(t)}\n{_plain.Summarize(t)}"), new LegendRef("tale", t.Hero)), NoRealms, [])),
+                Chapter.Tales =>
+                [
+                    .. _sagas.Value.Select(s => TaleRow(new LegendRef("saga", s.House), _plain.TitleOf(s), _plain.Summarize(s))),
+                    .. _tales.Value.Select(t => TaleRow(new LegendRef("tale", t.Hero), _plain.TitleOf(t), _plain.Summarize(t))),
+                ],
                 Chapter.Origins => ListOrigins(),
                 Chapter.Timeline => ListEvents(),
                 Chapter.People => ListPeople(),
@@ -47,6 +50,9 @@ public sealed partial class LegendPages
         }
         return entries;
     }
+
+    private static Entry TaleRow(LegendRef target, string title, string about) =>
+        new(new LegendLine(LineKind.Row, LinkedText.Parse($"{title}\n{about}"), target), NoRealms, []);
 
     /// <summary>A name to open, with a line about it below.</summary>
     private Entry Row(string kind, int id, string about, IReadOnlySet<int>? realms = null, params FilterKind[] kinds) =>

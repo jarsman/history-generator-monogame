@@ -4233,10 +4233,10 @@ msgid "event.oath_betrayed.craft"
 msgstr "{date}, setelah {traitor} mempelajari semua yang diketahui {hero}, {traitor} memotong tali di gunung dan pulang sendirian."
 
 msgid "event.cursed"
-msgstr "{date}, dengan napas terakhir {hero} memanggil {god} dan mengutuk {traitor}: “{curse}”"
+msgstr "{date}, dengan napas terakhir {hero} memanggil {god} dan mengutuk {traitor}: \"{curse}\""
 
 msgid "event.curse_borne"
-msgstr "{date}, {dynasty} mulai memerintah {civ}. {traitor} termasuk leluhur mereka, dan bersama darah itu datang kutukan lama: “{curse}”"
+msgstr "{date}, {dynasty} mulai memerintah {civ}. {traitor} termasuk leluhur mereka, dan bersama darah itu datang kutukan lama: \"{curse}\""
 
 msgid "event.curse_death.horse"
 msgstr "{date}, {figure} berkuda pada pagi yang tenang dan terlempar dari kuda yang belum pernah melempar siapa pun. Tidak ada penguasa {dynasty} yang mati di ranjang."
@@ -4288,3 +4288,102 @@ msgstr "{name} Sang Pemburu Kultivator Sesat"
 
 msgid "event.oath_renewed.ruins"
 msgstr "{date}, {figure} datang tanpa senjata kepada {other} dari {to} dan menegakkan kembali batu peringatan {hero} yang pernah dihancurkan. Di sampingnya keduanya mengucapkan kembali sumpah lama itu, dan kutukan atas {dynasty} pun terangkat."
+
+msgid "legends.saga"
+msgstr "Kisah wangsa"
+
+msgid "saga.kind_curse"
+msgstr "kutukan {dynasty}"
+
+msgid "saga.kind_blood"
+msgstr "{dynasty}, darah melawan darah"
+
+msgid "saga.kind_feud"
+msgstr "{dynasty} dan permusuhan dengan {enemy}"
+
+msgid "saga.about"
+msgstr "{count} penguasa {civ}, {term}"
+
+msgid "saga.today"
+msgstr "Wangsa itu sekarang"
+
+msgid "saga.as_child"
+msgstr "{name}, anak {other}"
+
+msgid "saga.as_parent"
+msgstr "{name}, orang tua {other}"
+
+msgid "saga.as_sibling"
+msgstr "{name}, saudara {other}"
+
+msgid "saga.as_spouse"
+msgstr "{name}, pasangan {other}"
+
+msgid "saga.as_kin"
+msgstr "{name}, dari wangsa yang sama dengan {other}"
+
+msgid "saga.curse_carried"
+msgstr "Selama {name} berkuasa, kutukan itu diam."
+
+msgid "saga.curse_suffered"
+msgstr "{name} menanggung kutukan itu dan mewariskannya kepada penerusnya."
+
+msgid "saga.curse_tried"
+msgstr "{name} berusaha mengakhiri kutukan itu, tetapi gagal."
+
+msgid "saga.curse_worsened"
+msgstr "{name} mengejek kutukan itu, dan kutukan itu tidak lupa."
+
+msgid "saga.curse_ended"
+msgstr "{name}-lah yang mengakhiri kutukan itu."
+
+msgid "saga.blood_carried"
+msgstr "Selama {name} berkuasa, tidak ada anggota {dynasty} yang bangkit melawan kerabatnya."
+
+msgid "saga.blood_suffered"
+msgstr "{name} tidak mampu mencegah {dynasty} saling memusuhi."
+
+msgid "saga.blood_began"
+msgstr "{name}-lah yang pertama kali mengangkat tangan terhadap keluarganya."
+
+msgid "saga.blood_worsened"
+msgstr "{name} melakukan terhadap keluarganya apa yang sudah dilakukan orang lain sebelumnya."
+
+msgid "saga.feud_carried"
+msgstr "Selama {name} berkuasa, kedua negeri itu tenang."
+
+msgid "saga.feud_suffered"
+msgstr "{name} tidak mencari permusuhan dengan {enemy}, tetapi permusuhan itu datang."
+
+msgid "saga.feud_began"
+msgstr "Permusuhan dengan {enemy} bermula pada masa {name}."
+
+msgid "saga.feud_worsened"
+msgstr "{name} membuat permusuhan dengan {enemy} terus menyala."
+
+msgid "saga.feud_ended"
+msgstr "Permusuhan dengan {enemy} berakhir pada masa {name}."
+
+msgid "saga.rules"
+msgstr "{dynasty} masih memerintah {civ}, di bawah {name}."
+
+msgid "saga.lost"
+msgstr "{dynasty} tidak lagi memerintah {civ}. Wangsa itu kehilangan takhta pada {year}."
+
+msgid "saga.open_curse"
+msgstr "Belum ada yang mengangkat kutukan atas {dynasty}."
+
+msgid "saga.open_blood"
+msgstr "Perselisihan di dalam {dynasty} belum berakhir."
+
+msgid "saga.open_feud"
+msgstr "{enemy} masih berdiri, begitu pula permusuhan itu."
+
+msgid "saga.curse_free"
+msgstr "{name} berkuasa tanpa kutukan itu."
+
+msgid "saga.feud_free"
+msgstr "{name} berkuasa dalam damai dengan {enemy}."
+
+msgid "legends.curse_lifted"
+msgstr "{curse} (terangkat pada {year})"

@@ -524,7 +524,8 @@ internal sealed class TaleFinder
         return TaleKind.Other;
     }
 
-    private int WeightOf(Fact e, int figure)
+    /// <summary>How much an event means to someone in it. 0 if it is no scene.</summary>
+    public int WeightOf(Fact e, int figure)
     {
         if (!Weights.TryGetValue(e.Text("type"), out (string Role, int Weight)[]? parts))
         {
