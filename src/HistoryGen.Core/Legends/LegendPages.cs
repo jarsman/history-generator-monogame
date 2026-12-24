@@ -22,7 +22,7 @@ public enum Chapter
     Relics,
     Faiths,
 
-    /// <summary>The schools of those who want to ascend.</summary>
+    /// <summary>The schools of those who want to ascend, and their books.</summary>
     Schools,
     Monsters,
 }
@@ -190,6 +190,7 @@ public sealed partial class LegendPages
             "entity.religion" => TellFaith(target),
             "entity.deity" => TellGod(target),
             "entity.school" => TellSchool(target),
+            "entity.canon" => TellCanon(target),
             _ => TellBand(target),
         },
         _ => throw new ArgumentException($"There is no page of a {target.Kind}.", nameof(target)),

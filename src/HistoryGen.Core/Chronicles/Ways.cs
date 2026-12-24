@@ -28,11 +28,21 @@ internal sealed class Ways(Chronicle story, Schools schools) : Chapter(story)
     /// <summary>What a cultivator does in a year besides sitting still. It can end their life.</summary>
     public void Practice(Cultivator cultivator)
     {
-        if (!cultivator.Dice.ChancePermille(cultivator.Way.DeedPermille))
+        Follow(cultivator, cultivator.Way, 1000);
+        if (cultivator.Canon?.Second is { } second && cultivator.Figure.IsAlive)
+        {
+            Follow(cultivator, second, 500);
+        }
+    }
+
+    /// <param name="share">How much of the way they follow, in permille.</param>
+    private void Follow(Cultivator cultivator, Way way, int share)
+    {
+        if (!cultivator.Dice.ChancePermille(way.DeedPermille * share / 1000))
         {
             return;
         }
-        switch (cultivator.Way.Key)
+        switch (way.Key)
         {
             case Sword:
                 Duel(cultivator);

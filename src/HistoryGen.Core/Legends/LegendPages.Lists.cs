@@ -1,3 +1,4 @@
+using System.Text.Json;
 namespace HistoryGen.Core.Legends;
 
 /// <summary>The lists of the chapters, each in the order that is most likely of use.</summary>
@@ -38,9 +39,7 @@ public sealed partial class LegendPages
                 Chapter.Relics => Facts["artifact"].OrderByDescending(a => a.Number("quality"))
                     .Select(a => Row("artifact", a.Number("artifact_id"), AboutRelic(a))),
                 Chapter.Faiths => ListFaiths(),
-                Chapter.Schools => Facts["entity"].Where(e => e.Text("type") == "entity.school").OrderBy(s => s.Has("ended_event_id"))
-                    .ThenByDescending(s => MembersOf(s.Number("entity_id")).Count()).ThenBy(s => s.Number("entity_id"))
-                    .Select(s => Row("entity", s.Number("entity_id"), AboutSchool(s))),
+                Chapter.Schools => ListSchools(),
                 Chapter.Monsters => ListMonsters(),
                 _ => [],
             };
@@ -216,6 +215,26 @@ public sealed partial class LegendPages
     private string AboutRelic(Fact relic) => Phrases.Join([MakeOf(relic), HolderOf(relic, _plain)]);
 
     private string AboutGod(Fact god) => Phrases.Fill("legends.god_of", ("domain", _plain.DomainOf(god)));
+
+    private IEnumerable<Entry> ListSchools() =>
+    [
+        .. Facts["entity"].Where(e => e.Text("type") == "entity.school").OrderBy(s => s.Has("ended_event_id"))
+            .ThenByDescending(s => MembersOf(s.Number("entity_id")).Count()).ThenBy(s => s.Number("entity_id"))
+            .Select(s => Row("entity", s.Number("entity_id"), AboutSchool(s))),
+        .. Facts["entity"].Where(e => e.Text("type") == "entity.canon").Select(c => Row("entity", c.Number("entity_id"), AboutCanon(c))),
+    ];
+
+    /// <summary>The way or ways it teaches, what it is good for, and whether it is lost.</summary>
+    private string AboutCanon(Fact canon)
+    {
+        JsonElement values = canon.Json("values_json");
+        string? second = values.GetProperty("second").GetString();
+        return Phrases.Join(((string[])
+        [
+            Phrases[canon.Text("race_id")], second is null ? "" : Phrases[second],
+            Phrases[values.GetProperty("gift").GetString()!], ValueOf(canon, "site") is null ? "" : Phrases["legends.lost_book"],
+        ]).Where(p => p != ""));
+    }
 
     private string AboutSchool(Fact school) => Phrases.Join(
         [Phrases[school.Text("race_id")], TermOf(YearOf(school, "founded_event_id")!.Value, YearOf(school, "ended_event_id"))]);

@@ -3603,7 +3603,7 @@ msgid "event.flock_scattered"
 msgstr "{date}, the priests of {faith} drove away the people who prayed to {figure} near {site}."
 
 msgid "event.school_founded"
-msgstr "{date}, {figure} founded {school} near {site}, to teach {way}."
+msgstr "{date}, {figure} founded {school} near {site} to teach {way}, with {disciple} as the first disciple."
 
 msgid "event.school_passed.died"
 msgstr "{date}, {old_head} was gone, and {figure} became the head of {school}."
@@ -3660,10 +3660,10 @@ msgid "tale.kind_master"
 msgstr "The School of {name}"
 
 msgid "legends.schools"
-msgstr "Schools of ascension"
+msgstr "Schools and books of ascension"
 
 msgid "legends.schools_hint"
-msgstr "Masters, disciples and their feuds"
+msgstr "Masters, disciples, feuds and lost books"
 
 msgid "legends.head"
 msgstr "Head"
@@ -3685,3 +3685,72 @@ msgstr "Path of ascension"
 
 msgid "legends.school"
 msgstr "School"
+
+msgid "canonform"
+msgstr "the {name} Canon"
+
+msgid "gift.swift"
+msgstr "swift but perilous for the mind"
+
+msgid "gift.steady"
+msgstr "safe for body and mind"
+
+msgid "gift.fierce"
+msgstr "strong in battle but deadly to learn"
+
+msgid "event.canon_remembered.single"
+msgstr "{date}, old songs told of {canon}, a book that led to heaven by {way}: {gift}. It had been lost at {site}."
+
+msgid "event.canon_remembered.joined"
+msgstr "{date}, old songs told of {canon}, a book that joined {way} with {second}: {gift}. It had been lost at {site}."
+
+msgid "event.canon_written.single"
+msgstr "{date}, near {site}, {figure} found a new road on {way} and wrote it down as {canon}: {gift}."
+
+msgid "event.canon_written.joined"
+msgstr "{date}, near {site}, {figure} joined {way} with {second}, and wrote {canon}: {gift}."
+
+msgid "event.canon_taught"
+msgstr "{date}, {school} began to teach from {canon}, which {figure} had brought."
+
+msgid "event.canon_lost"
+msgstr "{date}, nobody was left who could read {canon}; it stayed behind near {site}, where {figure} had last opened it."
+
+msgid "event.canon_found.lost"
+msgstr "{date}, {figure} found {canon} near {site}, {years} years after its last reader."
+
+msgid "event.canon_found.ancient"
+msgstr "{date}, {figure} found {canon} at {site}, a book that lived on in old songs."
+
+msgid "event.school_split.heresy"
+msgstr "{date}, {rival} called {canon} a heresy, and {figure} left {old_school} and founded {school} to teach it."
+
+msgid "motive.book"
+msgstr "What stood in the book would not let {figure} go."
+
+msgid "tale.kind_author"
+msgstr "The Book of {name}"
+
+msgid "legends.canon"
+msgstr "Book"
+
+msgid "legends.author"
+msgstr "Author"
+
+msgid "legends.author_unknown"
+msgstr "nobody knows"
+
+msgid "legends.learned_from"
+msgstr "Grew out of"
+
+msgid "legends.taught_at"
+msgstr "Schools that teach it"
+
+msgid "legends.readers"
+msgstr "Readers"
+
+msgid "legends.lost_book"
+msgstr "lost"
+
+msgid "legends.lost_near"
+msgstr "Lost near"

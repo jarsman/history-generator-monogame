@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "comment": "The path of ascension: how ordinary mortals become gods. All numbers are integers; every key has text in locale/. A stage: need = progress to gather before the next breakthrough can be tried; life = lifespan in percent of the race's own; power = strength in a fight; odds = permille chance that the breakthrough out of this stage succeeds (talent adds up to 200); death and madness = shares in permille of the failures that end so (the rest are setbacks). The last stage has no breakthrough: from there a mortal challenges a god. A way: pace = extra progress a year; power = extra strength; death and madness = percent of the usual; traits = whom it draws; price = what it takes first; deed_permille = odds in a year of what only this way does (duels, blood harvests, preaching). Schools: odds in permille.",
+  "comment": "The path of ascension: how ordinary mortals become gods. All numbers are integers; every key has text in locale/. A stage: need = progress to gather before the next breakthrough can be tried; life = lifespan in percent of the race's own; power = strength in a fight; odds = permille chance that the breakthrough out of this stage succeeds (talent adds up to 200); death and madness = shares in permille of the failures that end so (the rest are setbacks). The last stage has no breakthrough: from there a mortal challenges a god. A way: pace = extra progress a year; power = extra strength; death and madness = percent of the usual; traits = whom it draws; price = what it takes first; deed_permille = odds in a year of what only this way does (duels, blood harvests, preaching). Schools: odds in permille. Canons are books of ascension: least_gift = talent plus learning an author needs; a gift changes the numbers of the way.",
   "stages": [
     {"key": "stage.breath", "need": 40, "life": 120, "power": 5, "odds": 550, "death": 50, "madness": 0},
     {"key": "stage.foundation", "need": 60, "life": 170, "power": 15, "odds": 400, "death": 150, "madness": 100},
@@ -29,5 +29,13 @@
     {"key": "way.blood", "pace": 5, "power": 10, "death": 90, "madness": 200, "traits": {"cruelty": 85, "piety": -10}, "price": "price.mercy", "deed_permille": 200},
     {"key": "way.incense", "pace": 0, "power": 0, "death": 70, "madness": 60, "traits": {"piety": 35, "ambition": 25}, "price": "price.faith", "deed_permille": 350}
   ],
-  "schools": {"join_permille": 500, "split_permille": 200, "feud_permille": 80, "clash_permille": 220, "purge_permille": 150}
+  "schools": {"join_permille": 500, "split_permille": 200, "feud_permille": 80, "clash_permille": 220, "purge_permille": 150},
+  "canons": {
+    "least_gift": 120, "write_permille": 40, "join_permille": 350, "heresy_permille": 550, "find_permille": 45, "most_ancient": 2, "ancient_permille": 500,
+    "gifts": [
+      {"key": "gift.swift", "pace": 4, "power": 0, "death": 100, "madness": 160},
+      {"key": "gift.steady", "pace": 0, "power": 0, "death": 60, "madness": 50},
+      {"key": "gift.fierce", "pace": 0, "power": 15, "death": 130, "madness": 100}
+    ]
+  }
 }

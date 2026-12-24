@@ -3603,7 +3603,7 @@ msgid "event.flock_scattered"
 msgstr "{date}, para imam {faith} mengusir orang-orang yang berdoa kepada {figure} di dekat {site}."
 
 msgid "event.school_founded"
-msgstr "{date}, {figure} mendirikan {school} di dekat {site} untuk mengajarkan {way}."
+msgstr "{date}, {figure} mendirikan {school} di dekat {site} untuk mengajarkan {way}, dengan {disciple} sebagai murid pertama."
 
 msgid "event.school_passed.died"
 msgstr "{date}, {old_head} telah tiada, dan {figure} menjadi ketua {school}."
@@ -3660,10 +3660,10 @@ msgid "tale.kind_master"
 msgstr "Perguruan {name}"
 
 msgid "legends.schools"
-msgstr "Perguruan kenaikan"
+msgstr "Perguruan dan kitab kenaikan"
 
 msgid "legends.schools_hint"
-msgstr "Guru, murid, dan permusuhan mereka"
+msgstr "Guru, murid, permusuhan, dan kitab yang hilang"
 
 msgid "legends.head"
 msgstr "Ketua"
@@ -3685,3 +3685,72 @@ msgstr "Jalan kenaikan"
 
 msgid "legends.school"
 msgstr "Perguruan"
+
+msgid "canonform"
+msgstr "Kitab {name}"
+
+msgid "gift.swift"
+msgstr "cepat tetapi berbahaya bagi pikiran"
+
+msgid "gift.steady"
+msgstr "aman bagi tubuh dan pikiran"
+
+msgid "gift.fierce"
+msgstr "kuat dalam pertarungan tetapi mematikan bagi yang mempelajarinya"
+
+msgid "event.canon_remembered.single"
+msgstr "{date}, lagu-lagu lama mengisahkan {canon}, kitab yang menuntun ke langit lewat {way}: {gift}. Kitab itu telah hilang di {site}."
+
+msgid "event.canon_remembered.joined"
+msgstr "{date}, lagu-lagu lama mengisahkan {canon}, kitab yang menyatukan {way} dengan {second}: {gift}. Kitab itu telah hilang di {site}."
+
+msgid "event.canon_written.single"
+msgstr "{date}, di dekat {site}, {figure} menemukan cara baru di {way} dan menuliskannya sebagai {canon}: {gift}."
+
+msgid "event.canon_written.joined"
+msgstr "{date}, di dekat {site}, {figure} menyatukan {way} dengan {second}, dan menulis {canon}: {gift}."
+
+msgid "event.canon_taught"
+msgstr "{date}, {school} mulai mengajarkan {canon} yang dibawa {figure}."
+
+msgid "event.canon_lost"
+msgstr "{date}, tidak ada lagi yang bisa membaca {canon}; kitab itu tertinggal di dekat {site}, tempat {figure} terakhir kali membukanya."
+
+msgid "event.canon_found.lost"
+msgstr "{date}, {figure} menemukan {canon} di dekat {site}, {years} tahun setelah pembaca terakhirnya."
+
+msgid "event.canon_found.ancient"
+msgstr "{date}, {figure} menemukan {canon} di {site}, kitab yang dikenang dalam lagu-lagu lama."
+
+msgid "event.school_split.heresy"
+msgstr "{date}, {rival} menyebut {canon} ajaran sesat, maka {figure} meninggalkan {old_school} dan mendirikan {school} untuk mengajarkannya."
+
+msgid "motive.book"
+msgstr "Isi kitab itu tidak mau lepas dari pikiran {figure}."
+
+msgid "tale.kind_author"
+msgstr "Kitab Karya {name}"
+
+msgid "legends.canon"
+msgstr "Kitab"
+
+msgid "legends.author"
+msgstr "Penulis"
+
+msgid "legends.author_unknown"
+msgstr "tidak ada yang tahu"
+
+msgid "legends.learned_from"
+msgstr "Berkembang dari"
+
+msgid "legends.taught_at"
+msgstr "Perguruan yang mengajarkannya"
+
+msgid "legends.readers"
+msgstr "Pembaca"
+
+msgid "legends.lost_book"
+msgstr "hilang"
+
+msgid "legends.lost_near"
+msgstr "Hilang di dekat"

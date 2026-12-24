@@ -105,6 +105,9 @@ public sealed class Cultivator(
     /// <summary>The school they belong to, or belonged to when they left the path.</summary>
     public School? School { get; internal set; }
 
+    /// <summary>The book they learn from, if any.</summary>
+    public Canon? Canon { get; internal set; }
+
     /// <summary>How many pray to them, 0 to 100, on the way of incense.</summary>
     internal int Flock { get; set; }
 
