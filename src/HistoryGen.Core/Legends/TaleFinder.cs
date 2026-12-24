@@ -559,7 +559,7 @@ internal sealed class TaleFinder
 
     private bool PartOf(Fact e, int figure) => _facts.ParticipantsOf(e).Any(p => IsPerson(p, figure));
 
-    private IEnumerable<int> PeopleIn(Fact e) => _facts.ParticipantsOf(e)
+    public IEnumerable<int> PeopleIn(Fact e) => _facts.ParticipantsOf(e)
         .Where(p => p.Text("kind") == "figure" && !Facts.IsBeast(_facts.Get("figure", p.Number("ref_id")))).Select(p => p.Number("ref_id")).Distinct();
 
     private int? PersonIn(Fact e, string role) => _facts.ParticipantsOf(e)

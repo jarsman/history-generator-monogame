@@ -44,7 +44,8 @@ later with those who remained. `Legends/TaleFinder.cs` holds what makes one life
 Some stories are longer than a life. A saga follows a ruling house through its reigns and the burden that goes
 from one ruler to the next: a curse, a family that turns on itself, or a feud with another realm. For each ruler
 it says who they were to the one before, what happened, and whether they suffered the burden, made it
-worse, ended it or brought it back (`Legends/SagaFinder.cs`). Not every world has one.
+worse, ended it or brought it back (`Legends/SagaFinder.cs`). It also
+follows one person who never ruled in it, but whose life ran through more than one reign. Not every world has one.
 
 Everything begins with food. The land around a site decides how its people live: they farm, herd, fish, hunt,
 gather in the woods or grow mushrooms in the deep. That shapes the temper of a realm, the character of those

@@ -38,9 +38,16 @@ public sealed partial class LegendBook
             // A reign is told as a tale of its ruler.
             var tale = new Tale(reign.Ruler, TaleKind.Other, reign.Scenes, 0, reign.Scenes.Count - 1, reign.Scenes.Count, [], 0);
             lines.AddRange(TellScenes(tale).Select((t, s) => (t, (int?)reign.Scenes[s].Number("event_id"))));
-            lines.Add((Sentence($"saga.{NameOf(saga.Burden)}_{reign.Part.ToString().ToLowerInvariant()}",
+            // There is no peace with a realm that is gone.
+            bool isGone = reign.Part == BurdenPart.Free && saga.Enemy is { } enemy && Facts.Get("entity", enemy).NumberOrNull("ended_event_id") is { } fall
+                && Facts.Get("event", fall).Number("year") <= reign.Start;
+            lines.Add((Sentence(isGone ? "saga.feud_gone" : $"saga.{NameOf(saga.Burden)}_{reign.Part.ToString().ToLowerInvariant()}",
                 ("name", name), ("dynasty", Display("dynasty", saga.House)), ("enemy", EnemyOf(saga))), null));
             parts.Add(new(Capitalize(heading), lines));
+        }
+        if (saga.Shadow is { } shadow)
+        {
+            parts.Add(TellShadow(shadow));
         }
         parts.Add(new(Phrases["saga.today"], [.. TellToday(saga)]));
         return new TaleText(TitleOf(saga), [Summarize(saga)], parts);
@@ -51,6 +58,34 @@ public sealed partial class LegendBook
         .Where(r => r.NumberOrNull("end_year") <= saga.Reigns[0].Start && r.Number("figure_id") != saga.Reigns[0].Ruler
             && Facts.Get("figure", r.Number("figure_id")).NumberOrNull("dynasty_id") == saga.House)
         .MaxBy(r => r.Number("end_year"))?.Number("figure_id");
+
+    /// <summary>The life of the one beside the throne.</summary>
+    private TalePart TellShadow(Shadow shadow)
+    {
+        Fact figure = Facts.Get("figure", shadow.Figure);
+        string note = string.Join(Phrases["tale.note_sep"], ((string[])[OfficeOf(shadow.Figure), CharacterOf(figure), LifeOf(figure)]).Where(n => n != ""));
+        var tale = new Tale(shadow.Figure, TaleKind.Other, shadow.Scenes, 0, shadow.Scenes.Count - 1, shadow.Scenes.Count, [], 0);
+        string[] scenes = TellScenes(tale);
+        List<(string, int?)> lines =
+        [
+            (Capitalize(Phrases.Fill("legends.with_note", ("name", Display("figure", shadow.Figure)), ("note", note))), null),
+            (Sentence("saga.shadow_knew", ("name", Display("figure", shadow.Figure)), ("rulers", Phrases.Join(shadow.Rulers.Select(r => Display("figure", r))))), null),
+            // A scene may say so itself.
+            .. shadow.Rulers.SelectMany(r => TellTie(shadow.Figure, r).Where(t => !Array.Exists(scenes, s => s.Contains(t, StringComparison.Ordinal)))).Select(t => (t, (int?)null)),
+            .. scenes.Select((t, i) => (t, (int?)shadow.Scenes[i].Number("event_id"))),
+        ];
+        return new(Phrases.Fill("saga.shadow", ("name", WithMarks(false).Display("figure", shadow.Figure))), lines);
+    }
+
+    /// <summary>The blood or marriage between two people, if there is any.</summary>
+    private IEnumerable<string> TellTie(int a, int b)
+    {
+        Tie tie = Ties.Between(a, b, Facts.EndYear);
+        if (tie is Tie.Child or Tie.Parent or Tie.Sibling)
+        {
+            yield return Sentence("tale.were_" + tie.ToString().ToLowerInvariant(), ("a", Display("figure", a)), ("b", Display("figure", b)));
+        }
+    }
 
     /// <summary>How the curse on a house was lifted or died out, or null if it is on the house today.</summary>
     internal Fact? EndOfCurse(int house) => Facts.EventsOf("dynasty", house)
