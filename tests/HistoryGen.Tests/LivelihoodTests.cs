@@ -75,6 +75,56 @@ public class LivelihoodTests
         Assert.Contains(all, e => e.Type == "event.plot_formed" && e.Causes.Any(c => c.Type == "event.hunger_oath"));
     }
 
+    [Fact]
+    public void A_broken_law_is_the_law_of_that_realm_and_gets_a_judgement()
+    {
+        HistoryEvent[] all = [.. Worlds.SelectMany(w => w.Events)];
+        HistoryEvent[] crimes = [.. all.Where(e => e.Type is "event.law_broken" or "event.guest_slain")];
+        Assert.Contains(crimes, e => e.Type == "event.guest_slain");
+        ILookup<HistoryEvent, HistoryEvent> after = all.SelectMany(e => e.Causes.Select(c => (Cause: c, Event: e))).ToLookup(p => p.Cause, p => p.Event);
+        foreach (HistoryEvent crime in crimes)
+        {
+            var realm = (Realm)crime.Participants.Single(p => p.Role == "civ").Subject;
+            Assert.Equal(realm.Customs!.Law.Key, crime.Details.Single(d => d.Key == "custom_key").Value.Text);
+            Subject culprit = crime.Participants.Single(p => p.Role is "figure" or "slayer" && p.Subject != (crime.Type == "event.guest_slain" ? crime.Participants.Single(q => q.Role == "figure").Subject : null)).Subject;
+            Assert.True(after[crime].Count(e => e.Type is "event.law_pardoned" or "event.law_enforced"
+                || (e.Type is "event.executed" or "event.exiled" && e.Participants.Any(p => p.Subject == culprit))) <= 1);
+        }
+        Assert.Contains(all, e => e.Type == "event.war_declared" && e.Causes.Any(c => c.Type == "event.guest_slain"));
+        Assert.Contains(all, e => e.Type == "event.plot_formed" && e.Causes.Any(c => c.Type is "event.law_pardoned" or "event.law_broken"));
+    }
+
+    [Fact]
+    public void Peoples_who_bury_their_dead_in_other_ways_clash()
+    {
+        HistoryEvent[] all = [.. Worlds.SelectMany(w => w.Events)];
+        Assert.Contains(all, e => e.Type == "event.burial_quarrel");
+        HistoryEvent[] bans = [.. all.Where(e => e.Type == "event.rite_banned")];
+        Assert.NotEmpty(bans);
+        Assert.All(bans, e => Assert.NotEqual(
+            ((Realm)e.Participants.Single(p => p.Role == "civ").Subject).Customs!.Burial,
+            ((Realm)e.Participants.Single(p => p.Role == "old_civ").Subject).Customs!.Burial));
+        Assert.All(all.Where(e => e.Type == "event.rite_defied"), e => Assert.Contains(e.Causes, bans.Contains));
+    }
+
+    [Fact]
+    public void Every_kind_of_feast_and_law_has_its_own_event()
+    {
+        string[] told = [.. Worlds.SelectMany(w => w.Events).Where(e => e.Type == "event.feast")
+            .Select(e => e.Details.Single(d => d.Key == "variant").Value.Text!).Distinct()];
+        Assert.True(told.Length >= 10);
+        foreach (string file in Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "locale"), "*.po"))
+        {
+            string text = File.ReadAllText(file);
+            foreach (Livelihood livelihood in History.Chronicle.Livelihoods.Livelihoods)
+            {
+                Assert.All(livelihood.Feasts, f => Assert.Contains($"msgid \"{f.Key.Replace("custom.feast_", "event.feast.")}\"", text));
+                Assert.All(livelihood.Laws, l => Assert.Contains(
+                    l.IsAboutGuests ? "msgid \"event.guest_slain\"" : $"msgid \"{l.Key.Replace("custom.law_", "event.law_broken.")}\"", text));
+            }
+        }
+    }
+
     /// <summary>The threads get the definitions as arguments: a static field would make them wait for this class for ever.</summary>
     private static HistoryState[] WriteAll(WorldDefinitions world, HistoryDefinitions history) =>
     [

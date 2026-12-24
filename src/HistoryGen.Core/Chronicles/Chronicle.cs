@@ -49,6 +49,7 @@ public sealed class Chronicle
         Towns = new Towns(this);
         Livelihoods = new Livelihoods(this);
         Hunger = new Hunger(this);
+        Traditions = new Traditions(this);
         Offices = new Offices(this);
         Ambitions = new Ambitions(this);
         Bonds = new Bonds(this);
@@ -103,6 +104,8 @@ public sealed class Chronicle
     internal Livelihoods Livelihoods { get; }
 
     internal Hunger Hunger { get; }
+
+    internal Traditions Traditions { get; }
 
     internal Offices Offices { get; }
 
@@ -360,6 +363,8 @@ public sealed class Chronicle
         }
         State.Territory[CellOf(site)] = to.Id;
         site.Owner = to;
+        site.RiteBan = null;
+        site.HasDefied = false;
         site.ChangedYear = Year;
         site.ChangeEvent = why;
         _borders = null;
@@ -466,6 +471,7 @@ public sealed class Chronicle
         figure.DeathYear = Year;
         HistoryEvent death = Tell(type, importance, [("figure", figure), .. others ?? []], details, causes, site ?? figure.Home);
         figure.DeathEvent = death;
+        Traditions.OnDeath(figure, death);
         Offices.OnDeath(figure);
         Bonds.OnDeath(figure, death);
         Court.OnDeath(figure, death);
@@ -561,6 +567,7 @@ public sealed class Chronicle
         Quests.SendSeekers();
         Quests.SendHunters();
         Livelihoods.EndYear();
+        Traditions.EndYear();
         Faith.BreakAway();
         Court.EndYear();
         Bonds.Fade();

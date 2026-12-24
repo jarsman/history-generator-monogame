@@ -186,7 +186,7 @@ public sealed class HistoryRows
         if (realm.Customs is { } customs)
         {
             yield return (realm, "facet.burial", customs.Burial);
-            yield return (realm, "facet.feast", customs.Feast);
+            yield return (realm, "facet.feast", customs.Feast.Key);
             yield return (realm, "facet.law", customs.Law.Key);
         }
         if (realm.Livelihood is { } way)

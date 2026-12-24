@@ -26,6 +26,8 @@ public enum TaleKind
     Traitor,
     Avenger,
     Thief,
+    Lawbreaker,
+    Rites,
     Schemer,
     Slayer,
     Martyr,

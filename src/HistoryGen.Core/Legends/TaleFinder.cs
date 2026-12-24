@@ -42,6 +42,7 @@ internal sealed class TaleFinder
         ["event.canon_lost"] = [("figure", 4)],
         ["event.canon_taught"] = [("figure", 3)],
         ["event.canon_written"] = [("figure", 7)],
+        ["event.burial_quarrel"] = [("figure", 6), ("other", 5)],
         ["event.cast_down"] = [("figure", 7)],
         ["event.civ_seceded"] = [("figure", 7)],
         ["event.civ_settled"] = [("figure", 4)],
@@ -61,6 +62,7 @@ internal sealed class TaleFinder
         ["event.embezzlement_discovered"] = [("figure", 5), ("ruler", 2)],
         ["event.executed"] = [("figure", 6)],
         ["event.exiled"] = [("figure", 5)],
+        ["event.feast"] = [("figure", 3), ("other", 3)],
         ["event.figure_slain"] = [("figure", 5)],
         ["event.figure_slain_by_band"] = [("figure", 5)],
         ["event.fled_to"] = [("figure", 4)],
@@ -72,8 +74,12 @@ internal sealed class TaleFinder
         ["event.grain_refused"] = [("figure", 6), ("asker", 5)],
         ["event.granary_opened"] = [("figure", 5)],
         ["event.granary_shut"] = [("figure", 6)],
+        ["event.guest_slain"] = [("slayer", 8), ("figure", 6)],
         ["event.heaven_challenged"] = [("figure", 8)],
         ["event.hunger_oath"] = [("figure", 7), ("ruler", 5)],
+        ["event.law_broken"] = [("figure", 6), ("victim", 4)],
+        ["event.law_enforced"] = [("figure", 5)],
+        ["event.law_pardoned"] = [("ruler", 3), ("figure", 4), ("victim", 5)],
         ["event.mad_cultivator_slain"] = [("figure", 6), ("slayer", 6)],
         ["event.married"] = [("figure", 2), ("spouse", 2)],
         ["event.martyred"] = [("figure", 6), ("ruler", 2)],
@@ -90,6 +96,8 @@ internal sealed class TaleFinder
         ["event.quest_failed"] = [("figure", 3)],
         ["event.rebellion"] = [("figure", 7), ("ruler", 4)],
         ["event.rebellion_crushed"] = [("figure", 4)],
+        ["event.rite_banned"] = [("figure", 4)],
+        ["event.rite_defied"] = [("figure", 7), ("ruler", 3)],
         ["event.saint_venerated"] = [("figure", 4)],
         ["event.schism"] = [("figure", 4)],
         ["event.school_clash"] = [("figure", 2), ("loser", 3)],
@@ -148,6 +156,9 @@ internal sealed class TaleFinder
         (TaleKind.Avenger, "figure", ["event.oath_of_vengeance"]),
         (TaleKind.Thief, "thief", ["event.artifact_stolen"]),
         (TaleKind.Thief, "figure", ["event.theft_foiled", "event.embezzlement_discovered"]),
+        (TaleKind.Lawbreaker, "slayer", ["event.guest_slain"]),
+        (TaleKind.Lawbreaker, "figure", ["event.law_broken"]),
+        (TaleKind.Rites, "figure", ["event.rite_defied", "event.burial_quarrel"]),
         (TaleKind.Schemer, "figure", ["event.slandered", "event.slander_exposed", "event.murder_failed", "event.plot_formed"]),
         (TaleKind.Slayer, "hero", ["event.beast_slain"]),
         (TaleKind.Slayer, "slayer", ["event.mad_cultivator_slain", "event.blood_cultivator_slain"]),
@@ -166,12 +177,16 @@ internal sealed class TaleFinder
     {
         ["event.artifact_stolen"] = ("thief", "victim"),
         ["event.blood_cultivator_slain"] = ("slayer", "figure"),
+        ["event.burial_quarrel"] = ("figure", "other"),
         ["event.challenged"] = ("figure", "target"),
         ["event.deposed"] = ("usurper", "figure"),
         ["event.dismissed"] = ("ruler", "figure"),
         ["event.duel_fought"] = ("figure", "loser"),
         ["event.embezzlement_discovered"] = ("figure", "ruler"),
         ["event.grain_refused"] = ("figure", "asker"),
+        ["event.guest_slain"] = ("slayer", "figure"),
+        ["event.law_broken"] = ("figure", "victim"),
+        ["event.law_pardoned"] = ("ruler", "victim"),
         ["event.mad_cultivator_slain"] = ("slayer", "figure"),
         ["event.martyred"] = ("ruler", "figure"),
         ["event.murder_failed"] = ("figure", "target"),
@@ -264,6 +279,11 @@ internal sealed class TaleFinder
         if (death is { } last && last.Number("era") == 1)
         {
             weights.TryAdd(last, Grave);
+        }
+        // The ban that the hero defied.
+        foreach (Fact ban in own.Where(e => e.Text("type") == "event.rite_defied").SelectMany(_facts.CausesOf))
+        {
+            weights.TryAdd(ban, Grave + 1);
         }
         // The hunger that forced the hero to choose.
         foreach (Fact famine in own.Where(e => HungerChoices.Contains(e.Text("type"))).SelectMany(e => _facts.CausesOf(e).SelectMany(c => _facts.CausesOf(c).Prepend(c)))

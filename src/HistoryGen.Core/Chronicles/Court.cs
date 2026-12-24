@@ -301,6 +301,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
         int third = race.Generation.Low / 3;
         int age = Math.Clamp(Story.AgeOf(figure) + dice.Range(-third, third), race.MaturityAge, race.Lifespan.Low);
         Figure spouse = Story.AddPerson(realm, age, realm.Capital, sex: figure.Sex == "sex.female" ? "sex.male" : "sex.female", race: race);
+        spouse.Customs = foreign?.Customs ?? spouse.Customs;
         figure.Spouse = spouse;
         spouse.Spouse = figure;
         State.Links.Add(new FigureLink(figure, spouse, "link.spouse", Year));

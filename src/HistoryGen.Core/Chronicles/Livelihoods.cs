@@ -67,6 +67,7 @@ internal sealed class Livelihoods(Chronicle story) : Chapter(story)
     /// <summary>What someone eats as a child, and how it is won, stays with them.</summary>
     public void Raise(Figure figure)
     {
+        figure.Customs = figure.Realm?.Customs;
         if (figure.Home?.Livelihood is not { } way || Story.RaceOf(figure) is null)
         {
             return;
