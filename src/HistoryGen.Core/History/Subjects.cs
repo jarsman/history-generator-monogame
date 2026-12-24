@@ -25,7 +25,7 @@ public class Entity(int id, string type, string raceKey, Name name) : Subject(id
 
     /// <summary>
     /// For a sect the faith it broke away from, for a god the faith that prays to it, and
-    /// for a realm founded in an uprising the fallen realm of its people.
+    /// for a realm founded in the chronicle the one its people come from.
     /// </summary>
     public Entity? Parent { get; init; }
 

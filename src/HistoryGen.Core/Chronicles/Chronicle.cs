@@ -42,6 +42,7 @@ public sealed class Chronicle
         Court = new Court(this);
         War = new Warfare(this);
         Downfall = new Downfall(this);
+        NewRealms = new NewRealms(this);
         Uprisings = new Uprisings(this);
         Quests = new Quests(this);
         Relics = new RelicKeeper(this);
@@ -86,6 +87,8 @@ public sealed class Chronicle
     internal Warfare War { get; }
 
     internal Downfall Downfall { get; }
+
+    internal NewRealms NewRealms { get; }
 
     internal Uprisings Uprisings { get; }
 
@@ -507,6 +510,7 @@ public sealed class Chronicle
         Disasters.SetUp();
         Tech.SetUp();
         Economy.SetUp();
+        NewRealms.SetUp();
         TakeSnapshots();
     }
 
@@ -551,7 +555,9 @@ public sealed class Chronicle
         Court.EndYear();
         Bonds.Fade();
         Ambitions.EndYear();
-        Uprisings.EndYear(); // before the books are written, so that a new realm has its own
+        // Before the books are written, so that a new realm has its own.
+        Uprisings.EndYear();
+        NewRealms.EndYear();
         Economy.EndYear();
         Tech.EndYear();
         Disasters.EndYear();

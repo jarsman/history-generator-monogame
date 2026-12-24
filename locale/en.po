@@ -2716,3 +2716,9 @@ msgstr "{date}, {figure} threw off the yoke of {from} and founded {civ}, with it
 
 msgid "event.dynasty_founded.restored"
 msgstr "{date}, {figure} took the throne of {civ}, and {dynasty} ruled again."
+
+msgid "event.civ_settled.wild"
+msgstr "{date}, {figure} led settlers out of {from} into the wild and founded {civ} at {site}."
+
+msgid "event.civ_settled.ruin"
+msgstr "{date}, {figure} led settlers out of {from} to the ruins of {site} and founded {civ} there."

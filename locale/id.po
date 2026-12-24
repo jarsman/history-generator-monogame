@@ -2716,3 +2716,9 @@ msgstr "{date}, {figure} melepaskan diri dari kekuasaan {from} dan mendirikan {c
 
 msgid "event.dynasty_founded.restored"
 msgstr "{date}, {figure} naik takhta di {civ}, dan {dynasty} kembali berkuasa."
+
+msgid "event.civ_settled.wild"
+msgstr "{date}, {figure} memimpin pemukim keluar dari {from} ke alam liar dan mendirikan {civ} di {site}."
+
+msgid "event.civ_settled.ruin"
+msgstr "{date}, {figure} memimpin pemukim keluar dari {from} ke reruntuhan {site} dan mendirikan {civ} di sana."

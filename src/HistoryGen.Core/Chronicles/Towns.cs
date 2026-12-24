@@ -18,6 +18,9 @@ internal sealed class Towns(Chronicle story) : Chapter(story)
     /// <summary>The kinds of sites that settlers found, the best first.</summary>
     private static readonly string[] ColonyTypes = ["site.village", "site.camp", "site.hamlet"];
 
+    /// <summary>What settlers of a race build first.</summary>
+    public static string ColonyTypeOf(Race race) => Array.Find(ColonyTypes, race.SiteTypes.ContainsKey) ?? race.CapitalType;
+
     // Growth.
 
     /// <summary>A year of births and deaths. Small places become larger kinds, or are left empty.</summary>
@@ -73,9 +76,9 @@ internal sealed class Towns(Chronicle story) : Chapter(story)
             Resettle(realm, own, dice.Pick(ruins));
         }
         else if (FindLand(realm, own) is { } cell
-            && Array.Find(ColonyTypes, realm.Race.SiteTypes.ContainsKey) is { } type)
+            && Array.Exists(ColonyTypes, realm.Race.SiteTypes.ContainsKey))
         {
-            Site colony = Story.Placement.AddSite(dice, realm, cell, type);
+            Site colony = Story.Placement.AddSite(dice, realm, cell, ColonyTypeOf(realm.Race));
             colony.FoundedYear = Year;
             Site origin = Chronicle.Nearest(own, colony)!;
             colony.FoundedEvent = colony.ChangeEvent = Tell("event.colony_founded", 45,
@@ -234,11 +237,7 @@ internal sealed class Towns(Chronicle story) : Chapter(story)
         Site origin = Chronicle.Nearest(own, site)!;
         HistoryEvent resettling = Tell("event.site_resettled", 45, [("civ", realm), ("site", site)],
             causes: [site.RuinedEvent], site: site);
-        site.RuinedYear = null;
-        site.RuinedEvent = null;
-        Falls.HandOver(State, dice, site, realm, Year, resettling);
-        site.ChangeEvent = resettling;
-        Story.Relics.FollowOwnerOf(site);
+        Reoccupy(site, realm, dice, resettling);
         MovePeople(origin, site, dice);
         Story.ClaimLandAround(site, realm);
         foreach (Artifact relic in State.Artifacts)
@@ -250,6 +249,16 @@ internal sealed class Towns(Chronicle story) : Chapter(story)
                 RelicKeeper.Give(relic, site, site, find);
             }
         }
+    }
+
+    /// <summary>A ruin has an owner again. The caller brings the people.</summary>
+    public void Reoccupy(Site site, Realm realm, Pcg32 dice, HistoryEvent why)
+    {
+        site.RuinedYear = null;
+        site.RuinedEvent = null;
+        Falls.HandOver(State, dice, site, realm, Year, why);
+        site.ChangeEvent = why;
+        Story.Relics.FollowOwnerOf(site);
     }
 
     /// <summary>The best of some random spots of free land around the sites of a realm.</summary>
@@ -281,7 +290,7 @@ internal sealed class Towns(Chronicle story) : Chapter(story)
     }
 
     /// <summary>Settlers leave one site for another, which has nobody else yet.</summary>
-    private void MovePeople(Site from, Site to, Pcg32 dice)
+    public void MovePeople(Site from, Site to, Pcg32 dice)
     {
         int least = State.Definitions.SiteType(to.Type).Population.Low / 2;
         int settlers = Math.Max(least, from.TotalPopulation / 10) + dice.Range(0, 40);

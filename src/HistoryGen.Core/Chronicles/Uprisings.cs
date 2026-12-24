@@ -16,7 +16,7 @@ internal sealed class Uprisings(Chronicle story) : Chapter(story)
     /// <summary>The years a people needs to recover from its defeat.</summary>
     private const int YearsToRecover = 5;
 
-    /// <summary>The months of peace after an uprising that succeeds, for both sides.</summary>
+    /// <summary>The months of peace after an uprising that succeeds, for the old master.</summary>
     private const int MonthsOfPeace = 180;
 
     private const int StandingWithOldMaster = -60;
@@ -102,19 +102,8 @@ internal sealed class Uprisings(Chronicle story) : Chapter(story)
     private void Secede(Realm master, Realm kin, Site[] towns, Site seat, Figure leader, bool isHeir, HistoryEvent uprising)
     {
         Name name = isHeir ? kin.Name : State.Names.Pick("entity", master.Dice, "place", kin.Race.Language);
-        var realm = new Realm(State.Entities.Count + 1, kin.Race, name, Story.CellOf(seat))
-        {
-            IsFallen = false,
-            Parent = kin,
-            Values = new(kin.Values),
-            Founded = Year,
-            Faith = kin.Faith,
-            Capital = seat,
-            Weariness = MonthsOfPeace,
-        };
-        realm.Dice = State.Stream("chronicle_realm", realm.Id);
-        State.Entities.Add(realm);
-        State.LivingRealms.Add(realm);
+        Realm realm = Story.NewRealms.Raise(kin, name, Story.CellOf(seat), new(kin.Values));
+        realm.Capital = seat;
         HistoryEvent secession = Tell("event.civ_seceded", 80,
             [("civ", realm), ("from", master), ("site", seat), ("figure", leader)],
             [("variant", isHeir ? "restored" : "new")], [uprising], seat);
@@ -138,15 +127,10 @@ internal sealed class Uprisings(Chronicle story) : Chapter(story)
             figure.Realm = realm;
         }
 
-        Story.MeetOthers(realm);
+        Story.NewRealms.Establish(realm, master, leader, isHeir);
         Story.SetStanding(master, realm, StandingWithOldMaster);
         Story.RelationOf(master, realm)!.SouredBy = secession;
         master.Claims.Add(seat);
         master.Weariness = Math.Max(master.Weariness, MonthsOfPeace);
-
-        Story.Tech.Inherit(realm, master, secession);
-        Religion.Enrol(realm);
-        Story.Economy.Enrol(realm);
-        Story.Court.EnthroneFounder(realm, leader, isHeir, secession);
     }
 }
