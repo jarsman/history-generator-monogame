@@ -16,6 +16,8 @@ const string Usage = """
         Makes a whole world with 50 years of history, and writes it to a folder.
     historygen legends <world folder> [language]
         Prints the history of a world as Markdown, in en, zh_Hans or id (en unless given).
+    historygen tales <world folder> [language]
+        Prints only the best stories that lie in that history, as Markdown.
     historygen verify <world folder>
         Reads a world package and checks its data against its content hash.
     historygen check [worlds] [years]
@@ -40,9 +42,13 @@ switch (args)
     case ["generate", string seed, string folder, .. string[] rest] when ReadSize(rest) is { } size:
         return Generate(seed, folder, size);
     case ["legends", string folder]:
-        return PrintLegends(folder, Phrasebook.Languages[0]);
+        return Print(folder, Phrasebook.Languages[0], LegendDocument.Write);
     case ["legends", string folder, string language] when Phrasebook.Languages.Contains(language):
-        return PrintLegends(folder, language);
+        return Print(folder, language, LegendDocument.Write);
+    case ["tales", string folder]:
+        return Print(folder, Phrasebook.Languages[0], LegendDocument.WriteTales);
+    case ["tales", string folder, string language] when Phrasebook.Languages.Contains(language):
+        return Print(folder, language, LegendDocument.WriteTales);
     case ["verify", string folder]:
         return Verify(folder);
     case ["check", .. string[] rest] when ReadCounts(rest, 50, 1000) is var (worlds, years):
@@ -68,7 +74,7 @@ static int Generate(string seed, string folder, int size)
     return 0;
 }
 
-static int PrintLegends(string folder, string language)
+static int Print(string folder, string language, Func<LegendBook, long, string> write)
 {
     try
     {
@@ -77,7 +83,7 @@ static int PrintLegends(string folder, string language)
         Phrasebook phrases = Phrasebook.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "locale", language + ".po")));
         var book = new LegendBook(new Facts(world.Tables), HistoryDefinitions.Parse(world.Definitions), phrases);
         Console.OutputEncoding = Encoding.UTF8;
-        Console.Write(LegendDocument.Write(book, long.Parse(world.Manifest.Seed, CultureInfo.InvariantCulture)));
+        Console.Write(write(book, long.Parse(world.Manifest.Seed, CultureInfo.InvariantCulture)));
         return 0;
     }
     catch (WorldPackageException e)

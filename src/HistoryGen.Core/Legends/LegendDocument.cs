@@ -8,6 +8,10 @@ public static class LegendDocument
 
     private const int Lives = 8;
 
+    private const int Tales = 3;
+
+    private const int AllTales = 12;
+
     /// <param name="seed">For the title.</param>
     public static string Write(LegendBook book, long seed)
     {
@@ -23,6 +27,12 @@ public static class LegendDocument
         }
 
         AddSection("ages.title", book.TellAges());
+        IReadOnlyList<Tale> tales = book.FindTales(Tales);
+        if (tales.Count > 0)
+        {
+            AddSection("legends.tales", []);
+            lines.Add(string.Join("\n\n", tales.Select(t => Write(book.Tell(t)))));
+        }
         AddSection("ui.realms_end", book.TellRealms());
         AddSection("ui.courts", book.TellCourts());
         AddSection("ui.economy", book.TellTreasuries());
@@ -55,5 +65,21 @@ public static class LegendDocument
             lines.AddRange(life.Deeds.Select(d => "- " + d));
         }
         return string.Join('\n', lines) + "\n";
+    }
+
+    /// <summary>Only the tales of a world, but more of them.</summary>
+    /// <param name="seed">For the title.</param>
+    public static string WriteTales(LegendBook book, long seed) =>
+        $"# {book.Phrases["legends.tales"]} {seed}\n\n{string.Join("\n\n", book.FindTales(AllTales).Select(t => Write(book.Tell(t))))}\n";
+
+    private static string Write(TaleText tale)
+    {
+        List<string> lines = [$"### {tale.Title}\n", string.Join("  \n", tale.About)];
+        foreach (TalePart part in tale.Parts)
+        {
+            lines.Add($"\n#### {part.Heading}\n");
+            lines.AddRange(part.Lines.Select(l => "- " + l.Text));
+        }
+        return string.Join('\n', lines);
     }
 }

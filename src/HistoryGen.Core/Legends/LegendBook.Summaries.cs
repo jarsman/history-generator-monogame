@@ -12,6 +12,8 @@ public sealed record Life(string Title, IReadOnlyList<string> Lines, IReadOnlyLi
 /// <summary>How the world stands at the end, a line for each thing.</summary>
 public sealed partial class LegendBook
 {
+    private static readonly string[] Traits = ["ambition", "bravery", "cruelty", "greed", "piety"];
+
     /// <summary>How many years the world has seen since the first pair, and how many of them are in each age.</summary>
     public IEnumerable<string> TellAges() =>
     [
@@ -386,6 +388,40 @@ public sealed partial class LegendBook
         return house is null
             ? Sentence("ui.life_title", name, race, civ)
             : Sentence("ui.life_title_house", name, race, civ, ("house", Display("dynasty", house.Value)));
+    }
+
+    /// <summary>"Year 12", or "97 years ago" before the chronicle.</summary>
+    internal string YearOf(int year) => year > 0
+        ? Phrases.Fill("legends.year", ("year", year))
+        : (Facts.EndYear - year) switch
+        {
+            0 => Phrases["date.this_year"],
+            1 => Phrases["date.one_year_ago"],
+            var ago => Phrases.Fill("date.years_ago", ("years", ago)),
+        };
+
+    /// <summary>"Aged 34", or when and how old someone died.</summary>
+    internal string LifeOf(Fact figure)
+    {
+        int born = figure.Number("birth_year");
+        return figure.NumberOrNull("death_year") is { } died
+            ? Phrases.Fill(HasAscended(figure) ? "legends.ascended_at" : "legends.died_at", ("age", died - born), ("when", YearOf(died)))
+            : Phrases.Fill("legends.aged", ("age", Facts.EndYear - born));
+    }
+
+    /// <summary>Who became a god is gone from the world, but not dead.</summary>
+    internal bool HasAscended(Fact figure) =>
+        figure.NumberOrNull("death_event_id") is { } death && Facts.Get("event", death).Text("type") == "event.ascended";
+
+    /// <summary>Only what sets someone apart. Most people are neither brave nor timid.</summary>
+    internal string CharacterOf(Fact figure)
+    {
+        const int High = 75;
+        const int Low = 20;
+        JsonElement traits = figure.Json("traits_json");
+        return Phrases.Join(Traits.Select(t => (Name: t, Value: traits.GetProperty(t).GetInt32()))
+            .Where(t => t.Value is >= High or <= Low)
+            .Select(t => Phrases[$"legends.{t.Name}_{(t.Value >= High ? "high" : "low")}"]));
     }
 
     private void AddList(List<string> lines, string heading, IEnumerable<string> items)

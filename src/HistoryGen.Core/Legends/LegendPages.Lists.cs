@@ -22,6 +22,8 @@ public sealed partial class LegendPages
         {
             IEnumerable<Entry> all = chapter switch
             {
+                Chapter.Tales => _tales.Value.Select(t => new Entry(new LegendLine(LineKind.Row,
+                    LinkedText.Parse($"{_plain.TitleOf(t)}\n{_plain.Summarize(t)}"), new LegendRef("tale", t.Hero)), NoRealms, [])),
                 Chapter.Origins => ListOrigins(),
                 Chapter.Timeline => ListEvents(),
                 Chapter.People => ListPeople(),
@@ -135,7 +137,7 @@ public sealed partial class LegendPages
     private IEnumerable<Entry> ListMonsters() =>
     [
         .. Facts["figure"].Where(Facts.IsBeast).OrderBy(f => f.Has("death_year"))
-            .Select(f => Row("figure", f.Number("figure_id"), Phrases.Join([Phrases[f.Text("race_id")], LifeOf(f)]))),
+            .Select(f => Row("figure", f.Number("figure_id"), Phrases.Join([Phrases[f.Text("race_id")], _plain.LifeOf(f)]))),
         .. Facts["entity"].Where(e => e.Text("type") == "entity.band").OrderBy(b => b.Has("ended_event_id"))
             .Select(b => Row("entity", b.Number("entity_id"), AboutBand(b))),
     ];
@@ -173,7 +175,7 @@ public sealed partial class LegendPages
             : figure.NumberOrNull("dynasty_id") is { } house ? _plain.Display("dynasty", house)
             : RealmOf(figure) is { } realm ? _plain.Display("entity", realm)
             : "";
-        return Phrases.Join(((string[])[part, RaceOf(figure), LifeOf(figure)]).Where(p => p != ""));
+        return Phrases.Join(((string[])[part, RaceOf(figure), _plain.LifeOf(figure)]).Where(p => p != ""));
     }
 
     private string AboutRealm(Fact realm)
@@ -183,7 +185,7 @@ public sealed partial class LegendPages
         [
             Phrases[realm.Text("race_id")],
             realm.NumberOrNull("ended_event_id") is { } end
-                ? Phrases.Fill("legends.fell", ("when", YearOf(Facts.Get("event", end).Number("year"))))
+                ? Phrases.Fill("legends.fell", ("when", _plain.YearOf(Facts.Get("event", end).Number("year"))))
                 : Phrases.Fill("legends.towns_people", ("sites", TownsOf(id).Count()), ("population", PeopleOf(id))),
         ]);
     }
@@ -213,7 +215,7 @@ public sealed partial class LegendPages
     private string AboutGod(Fact god) => Phrases.Fill("legends.god_of", ("domain", _plain.DomainOf(god)));
 
     private string AboutBand(Fact band) => band.NumberOrNull("ended_event_id") is { } end
-        ? Phrases.Fill("legends.broken", ("when", YearOf(Facts.Get("event", end).Number("year"))))
+        ? Phrases.Fill("legends.broken", ("when", _plain.YearOf(Facts.Get("event", end).Number("year"))))
         : Phrases.Fill("legends.strength", ("strength", band.Json("values_json").GetProperty("strength").GetInt32()));
 
     // What the lists and the pages both need.
@@ -224,19 +226,6 @@ public sealed partial class LegendPages
         ?? (figure.NumberOrNull("dynasty_id") is { } house ? Facts.Get("dynasty", house).Number("entity_id") : null);
 
     private string RaceOf(Fact figure) => Phrases["legends." + figure.Text("race_id")];
-
-    /// <summary>"Aged 34", or when and how old someone died.</summary>
-    private string LifeOf(Fact figure)
-    {
-        int born = figure.Number("birth_year");
-        return figure.NumberOrNull("death_year") is { } died
-            ? Phrases.Fill(HasAscended(figure) ? "legends.ascended_at" : "legends.died_at", ("age", died - born), ("when", YearOf(died)))
-            : Phrases.Fill("legends.aged", ("age", Facts.EndYear - born));
-    }
-
-    /// <summary>Who became a god is gone from the world, but not dead.</summary>
-    private bool HasAscended(Fact figure) =>
-        figure.NumberOrNull("death_event_id") is { } death && Facts.Get("event", death).Text("type") == "event.ascended";
 
     private IEnumerable<Fact> TownsOf(int realm) => Facts["site"].Where(s => s.NumberOrNull("owner_entity_id") == realm);
 

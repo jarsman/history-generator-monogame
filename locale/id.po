@@ -3292,3 +3292,147 @@ msgstr "Dari peristiwa tertua yang masih diingat sampai menjelang tahun 1. Agama
 
 msgid "age.chronicles_about"
 msgstr "Dari tahun 1 sampai sekarang. Setiap bulan dicatat, dan zaman ini masih berjalan."
+
+msgid "legends.tales"
+msgstr "Kisah"
+
+msgid "legends.tales_hint"
+msgstr "Tokoh, pengkhianatan, dan akibatnya, siap diceritakan"
+
+msgid "tale.cast"
+msgstr "Orang-orang di sekitarnya"
+
+msgid "tale.beginning"
+msgstr "Awal mula"
+
+msgid "tale.turn"
+msgstr "Titik balik"
+
+msgid "tale.consequences"
+msgstr "Yang terjadi kemudian"
+
+msgid "tale.aftermath"
+msgstr "Yang tertinggal"
+
+msgid "tale.open"
+msgstr "Yang belum selesai"
+
+msgid "tale.note_sep"
+msgstr "; "
+
+msgid "tale.two_sentences"
+msgstr "{a} {b}"
+
+msgid "tale.then"
+msgstr "lalu"
+
+msgid "tale.month_later"
+msgstr "sebulan kemudian"
+
+msgid "tale.months_later"
+msgstr "{months} bulan kemudian"
+
+msgid "tale.year_later"
+msgstr "setahun kemudian"
+
+msgid "tale.years_later"
+msgstr "{years} tahun kemudian"
+
+msgid "tale.by_order"
+msgstr "{name} yang memberi perintah."
+
+msgid "tale.were_spouse"
+msgstr "{a} dan {b} adalah suami istri."
+
+msgid "tale.were_parent"
+msgstr "{b} adalah anak {a}."
+
+msgid "tale.were_child"
+msgstr "{a} adalah anak {b}."
+
+msgid "tale.were_sibling"
+msgstr "{a} dan {b} bersaudara kandung."
+
+msgid "tale.were_master"
+msgstr "{a} adalah guru {b}."
+
+msgid "tale.were_disciple"
+msgstr "{a} adalah murid {b}."
+
+msgid "tale.were_friend"
+msgstr "{a} dan {b} adalah sahabat karib."
+
+msgid "tale.were_formerfriend"
+msgstr "{a} dan {b} pernah bersahabat karib."
+
+msgid "tale.old_enmity"
+msgstr "{a} dan {b} sudah lama bermusuhan, dan begini awalnya."
+
+msgid "tale.secret_murder"
+msgstr "Tidak ada yang pernah tahu siapa pembunuh {name}."
+
+msgid "tale.still_enemies"
+msgstr "{a} dan {b} masih hidup, dan masih bermusuhan."
+
+msgid "tale.relic_lies"
+msgstr "{artifact} kini tersimpan di {holder}."
+
+msgid "tale.relic_held"
+msgstr "{artifact} kini di tangan {holder}."
+
+msgid "tale.relic_lost"
+msgstr "Tidak ada yang tahu di mana {artifact} sekarang."
+
+msgid "tale.kind_ascended"
+msgstr "{name}, yang Menjadi Dewa"
+
+msgid "tale.kind_challenger"
+msgstr "{name}, Penantang Langit"
+
+msgid "tale.kind_mad"
+msgstr "Kegilaan {name}"
+
+msgid "tale.kind_usurper"
+msgstr "{name} Sang Perebut Takhta"
+
+msgid "tale.kind_rebel"
+msgstr "{name} Sang Pemberontak"
+
+msgid "tale.kind_murderer"
+msgstr "Darah di Tangan {name}"
+
+msgid "tale.kind_traitor"
+msgstr "{name} Sang Pembelot"
+
+msgid "tale.kind_avenger"
+msgstr "Dendam {name}"
+
+msgid "tale.kind_thief"
+msgstr "{name} Sang Pencuri"
+
+msgid "tale.kind_schemer"
+msgstr "Tipu Daya {name}"
+
+msgid "tale.kind_slayer"
+msgstr "{name} Sang Pembantai Monster"
+
+msgid "tale.kind_martyr"
+msgstr "{name} Sang Martir"
+
+msgid "tale.kind_exile"
+msgstr "Pengasingan {name}"
+
+msgid "tale.kind_hunter"
+msgstr "Perburuan Terakhir {name}"
+
+msgid "tale.kind_seeker"
+msgstr "Pencarian {name}"
+
+msgid "tale.kind_duellist"
+msgstr "{name} Sang Petarung"
+
+msgid "tale.kind_other"
+msgstr "Kisah {name}"
+
+msgid "tale.envy"
+msgstr "{a} berharap menjadi {position}, tetapi {b} yang dipilih."

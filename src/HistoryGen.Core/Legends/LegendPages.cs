@@ -8,6 +8,9 @@ public enum Chapter
     /// <summary>The state of the world in short, and the way to the other chapters.</summary>
     World,
 
+    /// <summary>The stories that lie in the history.</summary>
+    Tales,
+
     /// <summary>The first pair, and the tree of all that came from it.</summary>
     Origins,
     Timeline,
@@ -70,12 +73,15 @@ public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)?
 /// </summary>
 public sealed partial class LegendPages
 {
+    private const int MostTales = 12;
+
     /// <summary>Events at least this important are major.</summary>
     private const int Major = 45;
 
     private readonly LegendBook _plain;
     private readonly LegendBook _book;
     private readonly Dictionary<Chapter, Entry[]> _entries = [];
+    private readonly Lazy<IReadOnlyList<Tale>> _tales;
     private Dictionary<int, Fact>? _faithNow;
 
     /// <param name="book">Tells the world. Whether it marks names makes no difference.</param>
@@ -83,6 +89,7 @@ public sealed partial class LegendPages
     {
         _plain = book.WithMarks(false);
         _book = book.WithMarks(true);
+        _tales = new(() => _plain.FindTales(MostTales));
     }
 
     private Facts Facts => _book.Facts;
@@ -148,7 +155,7 @@ public sealed partial class LegendPages
                 }
                 foreach (IGrouping<int, Entry> year in age.GroupBy(e => Facts.Get("event", e.Line.Target!.Value.Id).Number("year")))
                 {
-                    page.Add(LineKind.Heading, LegendBook.Capitalize(YearOf(year.Key)));
+                    page.Add(LineKind.Heading, LegendBook.Capitalize(_plain.YearOf(year.Key)));
                     page.Lines.AddRange(year.Select(e => e.Line));
                 }
             }
@@ -171,6 +178,7 @@ public sealed partial class LegendPages
         "collection" => TellWar(target),
         "event" => TellEvent(target),
         "age" => TellAge(target),
+        "tale" => TellTale(target),
         "species" => TellSpecies(target),
         "forebear" => TellForebear(target),
         "entity" => Facts.Get("entity", target.Id).Text("type") switch
@@ -183,18 +191,8 @@ public sealed partial class LegendPages
         _ => throw new ArgumentException($"There is no page of a {target.Kind}.", nameof(target)),
     };
 
-    /// <summary>"Year 12", or "97 years ago" before the chronicle.</summary>
-    private string YearOf(int year) => year > 0
-        ? Phrases.Fill("legends.year", ("year", year))
-        : (Facts.EndYear - year) switch
-        {
-            0 => Phrases["date.this_year"],
-            1 => Phrases["date.one_year_ago"],
-            var ago => Phrases.Fill("date.years_ago", ("years", ago)),
-        };
-
     private string TermOf(int from, int? to) =>
-        Phrases.Fill("legends.term", ("from", YearOf(from)), ("to", to is { } end ? YearOf(end) : Phrases["legends.now"]));
+        Phrases.Fill("legends.term", ("from", _plain.YearOf(from)), ("to", to is { } end ? _plain.YearOf(end) : Phrases["legends.now"]));
 
     /// <summary>A page while it is written.</summary>
     private sealed class Page(Phrasebook phrases, LegendRef? self)
