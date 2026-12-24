@@ -155,7 +155,7 @@ internal static class Tensions
         }
     }
 
-    /// <summary>Relics in the wrong hands, and relics waiting to be found.</summary>
+    /// <summary>Relics in the wrong hands, in the hoard of a beast, or waiting to be found.</summary>
     private static void AddRelics(HistoryState state, List<Candidate> candidates)
     {
         foreach (Artifact artifact in state.Artifacts)
@@ -165,7 +165,12 @@ internal static class Tensions
                 candidates.Add(new Candidate("seed.stolen_relic", 65 + artifact.Quality / 10, artifact.CreatedEvent,
                     [("artifact", artifact), ("claimant", owner), ("holder", artifact.Holder!)]));
             }
-            else if (artifact.IsLost)
+            else if (artifact.Holder is Figure keeper && state.Lairs.Find(l => l.Beast == keeper) is { } lair)
+            {
+                candidates.Add(new Candidate("seed.beast_hoard", 50 + artifact.Quality / 10, artifact.CreatedEvent,
+                    [("artifact", artifact), ("site", lair.Site)]));
+            }
+            else if (artifact.IsUnclaimed)
             {
                 candidates.Add(new Candidate("seed.lost_relic", 50 + artifact.Quality / 10, artifact.CreatedEvent,
                     [("artifact", artifact), ("site", state.SiteAt(artifact.LastSeen)!)],

@@ -42,6 +42,9 @@ internal static class StorySeeds
                 case "seed.beast_threat" when seed.Party<Figure>("beast") is { IsAlive: false } beast:
                     seed.Resolve(beast.DeathEvent, "outcome.beast_slain");
                     break;
+                case "seed.beast_threat" or "seed.religious_split" when seed.Party<Realm>("civ") is { IsFallen: true } realm:
+                    seed.Resolve(realm.EndedEvent, "outcome.realm_fell");
+                    break;
             }
         }
     }
@@ -93,6 +96,10 @@ internal static class StorySeeds
         {
             seed.Resolve(realm.EndedEvent, "outcome.realm_fell");
         }
+        else
+        {
+            seed.SetParty("ruler", realm.Ruler);
+        }
     }
 
     private static void ReviewBorder(StorySeed seed)
@@ -111,6 +118,10 @@ internal static class StorySeeds
         {
             seed.Resolve(claimant.EndedEvent, "outcome.realm_fell");
         }
+        else if (site.Owner is { } holder)
+        {
+            seed.SetParty("holder", holder); // a third realm may have taken it
+        }
     }
 
     private static void ReviewRelic(StorySeed seed)
@@ -118,6 +129,10 @@ internal static class StorySeeds
         var relic = seed.Party<Artifact>("artifact");
         if (relic.CustodyEvent is not { Era: Era.Chronicle } move)
         {
+            if (seed.Type == "seed.stolen_relic" && seed.Party<Realm>("claimant") is { IsFallen: true } claimant)
+            {
+                seed.Resolve(claimant.EndedEvent, "outcome.realm_fell");
+            }
             return;
         }
         string outcome = "outcome.relic_found";

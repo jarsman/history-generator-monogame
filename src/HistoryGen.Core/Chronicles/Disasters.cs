@@ -198,7 +198,7 @@ internal sealed class Disasters(Chronicle story) : Chapter(story)
                 HistoryEvent end = Tell("event.site_destroyed", 60, [("site", site), ("civ", realm)],
                     [("cause_key", "cause." + name)], [disaster], site);
                 Story.Towns.Flee(site, refuge, end, site.TotalPopulation);
-                Chronicle.Ruin(site, Year, end);
+                Story.Downfall.Ruin(site, end, "cause." + name);
             }
             else if (severity >= 1 && dead[site] > 0)
             {

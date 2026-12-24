@@ -18,6 +18,9 @@ const string Usage = """
         Prints the history of a world as Markdown, in en, zh_Hans or id (en unless given).
     historygen verify <world folder>
         Reads a world package and checks its data against its content hash.
+    historygen check [worlds] [years]
+        Makes worlds with the seeds 1, 2, 3, ... and looks for contradictions in their history,
+        such as the dead who act. 100 worlds with 50 years, unless given.
     historygen terrain <seed> [size]
         Makes the land of a world and prints a summary and the hash of every layer.
     historygen backstory <seed> [size]
@@ -42,11 +45,13 @@ switch (args)
         return PrintLegends(folder, language);
     case ["verify", string folder]:
         return Verify(folder);
+    case ["check", .. string[] rest] when ReadCounts(rest, 50, 1000) is var (worlds, years):
+        return Check(worlds, years);
     case ["terrain", string seed, .. string[] rest] when ReadSize(rest) is { } size:
         return Terrain(seed, size);
     case ["backstory" or "chronicle", string seed, .. string[] rest] when ReadSize(rest) is { } size:
         return Past(seed, size, withChronicle: args[0] == "chronicle");
-    case ["fate", .. string[] rest] when ReadCounts(rest) is var (worlds, visitEvery):
+    case ["fate", .. string[] rest] when ReadCounts(rest, 1, FateGame.MostWaiting) is var (worlds, visitEvery):
         return PlayFate(worlds, visitEvery);
     default:
         Console.Error.WriteLine(Usage);
@@ -163,14 +168,33 @@ static int Past(string seed, int size, bool withChronicle)
     return 0;
 }
 
-static (int Worlds, int VisitEvery)? ReadCounts(string[] rest)
+/// <summary>The number of worlds, 100 unless given, and one more number.</summary>
+static (int Worlds, int Second)? ReadCounts(string[] rest, int usual, int most)
 {
     int worlds = 100;
-    int visitEvery = 1;
+    int second = usual;
     bool isRead = rest.Length <= 2
         && (rest.Length < 1 || int.TryParse(rest[0], CultureInfo.InvariantCulture, out worlds))
-        && (rest.Length < 2 || int.TryParse(rest[1], CultureInfo.InvariantCulture, out visitEvery));
-    return isRead && worlds is >= 1 and <= 10_000 && visitEvery is >= 1 and <= FateGame.MostWaiting ? (worlds, visitEvery) : null;
+        && (rest.Length < 2 || int.TryParse(rest[1], CultureInfo.InvariantCulture, out second));
+    return isRead && worlds is >= 1 and <= 10_000 && second >= 1 && second <= most ? (worlds, second) : null;
+}
+
+static int Check(int worlds, int years)
+{
+    Dictionary<string, string> definitions = ReadDefinitions();
+    var clock = Stopwatch.StartNew();
+    (int Seed, IReadOnlyList<Contradiction> Found)[] broken =
+    [
+        .. Enumerable.Range(1, worlds).AsParallel().AsOrdered()
+            .Select(seed => (seed, WorldCheck.Find(WorldBuilder.Build(new WorldSettings(seed), definitions, years).Tables)))
+            .Where(w => w.Item2.Count > 0),
+    ];
+    foreach ((int seed, IReadOnlyList<Contradiction> found) in broken)
+    {
+        Console.WriteLine($"Seed {seed}\n  {string.Join("\n  ", found)}");
+    }
+    Console.WriteLine($"{broken.Length} of {worlds} worlds with {years} years have contradictions ({clock.ElapsedMilliseconds} ms)");
+    return broken.Length == 0 ? 0 : 1;
 }
 
 static int PlayFate(int worlds, int visitEvery)

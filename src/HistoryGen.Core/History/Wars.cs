@@ -155,7 +155,7 @@ internal static class Wars
             return;
         }
         int founded = Math.Max(site.FoundedYear, loser.Founded + 5);
-        if (founded >= war.Start - 2)
+        if (founded >= war.Start - 2 || state.Wars.Exists(w => w.Battles.Exists(b => b.Site == site && b.Year < founded)))
         {
             return;
         }

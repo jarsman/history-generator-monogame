@@ -121,12 +121,12 @@ internal sealed class Quests(Chronicle story) : Chapter(story)
         bool isSmall = State.Definitions.SiteType(target.Type).Rank <= 2 && !target.IsCapital;
         if (isSmall && dice.ChancePermille(120))
         {
-            Chronicle.Ruin(target, Year, Tell("event.site_destroyed_by_beast", 60, [("site", target), ("beast", lair.Beast)],
-                causes: [attack], site: target));
+            Story.Downfall.Ruin(target, Tell("event.site_destroyed_by_beast", 60, [("site", target), ("beast", lair.Beast)],
+                causes: [attack], site: target), "cause.collapse_beast");
         }
         if (IsLive(owner) && !_hunted.Contains(lair.Beast) && Story.Stirs(owner, owner.Dice, 350))
         {
-            SendHunter(owner, lair, target, attack);
+            SendHunter(owner, lair, target.IsRuined ? owner.Capital : target, attack);
         }
     }
 

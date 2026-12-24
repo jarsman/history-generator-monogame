@@ -182,6 +182,9 @@ public sealed partial class Site(int id, int x, int y, string type, Name name) :
 
     public HistoryEvent? RuinedEvent { get; set; }
 
+    /// <summary>In the backstory it lay in ruins from this year until <see cref="ChangedYear"/>.</summary>
+    internal int? EmptySince { get; set; }
+
     /// <summary>The year <see cref="Owner"/> took it from its founder.</summary>
     public int? ChangedYear { get; set; }
 
@@ -201,7 +204,8 @@ public sealed partial class Site(int id, int x, int y, string type, Name name) :
     /// <summary>"race.elf" to "elf".</summary>
     public static string WithoutPrefix(string key) => key[(key.IndexOf('.') + 1)..];
 
-    public bool ExistsIn(int year) => FoundedYear <= year && (RuinedYear is not { } ruined || ruined > year);
+    public bool ExistsIn(int year) => FoundedYear <= year && (RuinedYear is not { } ruined || ruined > year)
+        && !(year >= EmptySince && year < ChangedYear);
 
     public Realm? OwnerIn(int year) => ChangedYear is { } changed && year >= changed ? Owner : Founder;
 
@@ -432,6 +436,10 @@ public sealed class StorySeed(
     /// <summary>The one who plays a part, such as "claimant".</summary>
     public T Party<T>(string role)
         where T : Subject => (T)Parties.First(p => p.Role == role).Subject;
+
+    /// <summary>Someone else plays the part now, such as a new ruler whose throne is still disputed.</summary>
+    internal void SetParty(string role, Subject subject) =>
+        Parties[Array.FindIndex(Parties, p => p.Role == role)].Subject = subject;
 }
 
 /// <summary>What one figure is to another: a parent, a spouse, a rival.</summary>

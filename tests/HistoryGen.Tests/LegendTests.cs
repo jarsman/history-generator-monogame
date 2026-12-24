@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.Json;
+using System.Text.Json.Nodes;
 using HistoryGen.Core.Chronicles;
 using HistoryGen.Core.Definitions;
 using HistoryGen.Core.History;
@@ -17,25 +17,16 @@ public class LegendTests
     private static readonly Dictionary<string, Phrasebook> Phrases =
         Phrasebook.Languages.ToDictionary(l => l, l => Phrasebook.Parse(Reference.ReadLocale(l)));
 
-    /// <summary>The gate of porting step 5: every sentence is the same as in the Godot version, in every language.</summary>
+    /// <summary>Every sentence about many worlds, in every language.</summary>
     [Fact]
-    public void Texts_match_the_Godot_version()
-    {
-        using JsonDocument reference = JsonDocument.Parse(File.ReadAllText(Reference.LegendsFile));
-        JsonProperty[] worlds = [.. reference.RootElement.GetProperty("worlds").EnumerateObject()];
-        Assert.True(worlds.Length > 50);
-        Assert.Empty(worlds.AsParallel().AsOrdered().SelectMany(DifferencesIn));
-    }
+    public void Texts_are_the_same_as_before() => Reference.AssertUnchanged(Reference.LegendsFile, 59, (name, _) => TextsOf(name));
 
     [Fact]
     public void A_world_package_is_told_without_the_generator()
     {
         WorldPackage world = WorldPackageFolder.Read(Reference.World);
         var book = new LegendBook(new Facts(world.Tables), HistoryDefinitions.Parse(world.Definitions), Phrases["en"]);
-        using JsonDocument reference = JsonDocument.Parse(File.ReadAllText(Reference.LegendsFile));
-        Assert.Equal(
-            reference.RootElement.GetProperty("worlds").GetProperty("12345_129_40_0_50").GetProperty("en").GetString(),
-            HashOf(LegendDocument.Write(book, 12345)));
+        Assert.Equal((string?)TextsOf("12345_129_40_0_50")["en"], HashOf(LegendDocument.Write(book, 12345)));
     }
 
     [Fact]
@@ -74,24 +65,19 @@ public class LegendTests
         Assert.Null(facts.SiteNear(-50, -50));
     }
 
-    private static IEnumerable<string> DifferencesIn(JsonProperty world)
+    private static JsonObject TextsOf(string name)
     {
-        WorldSettings settings = Reference.SettingsOf(world.Name);
+        WorldSettings settings = Reference.SettingsOf(name);
         HistoryState state = Backstory.Write(WorldGenerator.Generate(settings, World), History);
-        Chronicle.Run(state, int.Parse(world.Name.Split('_')[4]));
+        Chronicle.Run(state, int.Parse(name.Split('_')[4]));
         var facts = new Facts(HistoryRows.Build(state));
-        foreach ((string language, Phrasebook phrases) in Phrases)
+        var hashes = new JsonObject();
+        foreach ((string language, Phrasebook phrases) in Phrases.OrderBy(p => p.Key, StringComparer.Ordinal))
         {
-            string document = LegendDocument.Write(new LegendBook(facts, History, phrases), settings.Seed);
-            if (HashOf(document) != world.Value.GetProperty(language).GetString())
-            {
-                yield return $"{world.Name} {language}";
-            }
-            if (HashOf(TellEverything(facts, phrases)) != world.Value.GetProperty(language + "_all").GetString())
-            {
-                yield return $"{world.Name} {language}_all";
-            }
+            hashes[language] = HashOf(LegendDocument.Write(new LegendBook(facts, History, phrases), settings.Seed));
+            hashes[language + "_all"] = HashOf(TellEverything(facts, phrases));
         }
+        return hashes;
     }
 
     private static string TellEverything(Facts facts, Phrasebook phrases)

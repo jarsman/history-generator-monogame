@@ -78,7 +78,12 @@ internal static class Beasts
         {
             return;
         }
-        int slain = Math.Min(year + rng.Range(1, 20), -2);
+        int slain = Math.Min(year + rng.Range(1, 20), -1);
+        // The beast that ended a realm was still alive then.
+        foreach (Realm victim in state.FallenRealms.Where(r => r.DestroyedBy == lair))
+        {
+            slain = Math.Max(slain, victim.Fell + 1);
+        }
         if (realm.IsFallen && slain > realm.Fell)
         {
             return;

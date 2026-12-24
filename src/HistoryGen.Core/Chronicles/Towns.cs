@@ -46,8 +46,8 @@ internal sealed class Towns(Chronicle story) : Chapter(story)
             }
             if (people < 10 || (site.State == "state.declining" && people < usual.Low / 5))
             {
-                Chronicle.Ruin(site, Year, Tell("event.site_abandoned", 45, [("site", site)],
-                    [("cause_key", "cause.decline")], site: site));
+                Story.Downfall.Ruin(site, Tell("event.site_abandoned", 45, [("site", site)],
+                    [("cause_key", "cause.decline")], site: site), "cause.decline");
                 continue;
             }
             Upgrade(site, people);
@@ -238,6 +238,7 @@ internal sealed class Towns(Chronicle story) : Chapter(story)
         site.RuinedEvent = null;
         Falls.HandOver(State, dice, site, realm, Year, resettling);
         site.ChangeEvent = resettling;
+        Story.Relics.FollowOwnerOf(site);
         MovePeople(origin, site, dice);
         Story.ClaimLandAround(site, realm);
         foreach (Artifact relic in State.Artifacts)
