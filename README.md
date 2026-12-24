@@ -24,7 +24,14 @@ The first is the window. It opens with the idle game: pick the ending you hope f
 world live by itself, and push it at a crossroads every five years. The pace starts at 6 seconds
 a year, which is for testing; the settings have the real one of 30 minutes. The world is saved
 as you play, and goes on while the game is closed. "World viewer" makes
-a world from a seed to look at, with the history of its realms and towns. Drag to move the map, use the wheel to zoom, and click a town to read about it.
+a world from a seed to look at, with its map and its legends. Add `-- --viewer` to begin there. Drag to move the map, use the wheel to zoom, and click a town to read about it.
+
+The legends are the whole history as pages that lead to one another. There is a page for each
+person, realm, ruling house, place, war, relic, faith, god, monster and event. The page of a
+person has their family, offices, friends and rivals, and all they did; that of a house its family
+tree; that of an event what led to it and what came of it. Pick a name to open its page, or the
+rest of a sentence to open the event. The lists can be searched, and narrowed to one realm.
+
 The others are the command line tool.
 
 It also runs in a web browser, on a phone too:
@@ -32,6 +39,8 @@ It also runs in a web browser, on a phone too:
     dotnet workload install wasm-tools
     python3 tools/make_web_page.py web
     python3 -m http.server --directory web
+
+`--viewer` after `web` makes a page that begins with the world viewer.
 
 `generate` makes a whole world and writes it to a folder. `legends` tells its history as
 Markdown; add `zh_Hans` or `id` for Chinese or Indonesian. `verify` checks a world against

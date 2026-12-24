@@ -19,6 +19,9 @@ public static class Theme
     public static readonly Color Faded = new(160, 150, 140);
     public static readonly Color Gold = new(242, 209, 97);
 
+    /// <summary>A name that opens the page of what it names.</summary>
+    public static readonly Color Link = new(150, 196, 236);
+
     /// <summary>What fills a bar. Paper is easy to read on both.</summary>
     public static readonly Color Fill = new(74, 70, 98);
     public static readonly Color AimFill = new(122, 84, 28);

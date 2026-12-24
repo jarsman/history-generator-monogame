@@ -2722,3 +2722,372 @@ msgstr "{date}, {figure} led settlers out of {from} into the wild and founded {c
 
 msgid "event.civ_settled.ruin"
 msgstr "{date}, {figure} led settlers out of {from} to the ruins of {site} and founded {civ} there."
+
+msgid "legends.world"
+msgstr "World"
+
+msgid "legends.timeline"
+msgstr "Timeline"
+
+msgid "legends.people"
+msgstr "People"
+
+msgid "legends.realms"
+msgstr "Realms"
+
+msgid "legends.places"
+msgstr "Places"
+
+msgid "legends.houses"
+msgstr "Ruling houses"
+
+msgid "legends.wars"
+msgstr "Wars"
+
+msgid "legends.relics"
+msgstr "Relics"
+
+msgid "legends.faiths"
+msgstr "Faiths and gods"
+
+msgid "legends.monsters"
+msgstr "Monsters"
+
+msgid "legends.timeline_hint"
+msgstr "Every event, year by year"
+
+msgid "legends.people_hint"
+msgstr "Rulers, heroes, priests and their families"
+
+msgid "legends.realms_hint"
+msgstr "Living and fallen"
+
+msgid "legends.places_hint"
+msgstr "Towns, ruins, holy places and lairs"
+
+msgid "legends.houses_hint"
+msgstr "Family trees of those who ruled"
+
+msgid "legends.wars_hint"
+msgstr "Who fought, why, and how it ended"
+
+msgid "legends.relics_hint"
+msgstr "Who made them, and whose hands they passed through"
+
+msgid "legends.faiths_hint"
+msgstr "What people believe, and their miracles"
+
+msgid "legends.monsters_hint"
+msgstr "Great beasts and the bands of the wild"
+
+msgid "legends.world_title"
+msgstr "The world in year {year}"
+
+msgid "legends.counted"
+msgstr "{chapter} ({count})"
+
+msgid "legends.nothing_found"
+msgstr "Nothing here fits the search."
+
+msgid "legends.search"
+msgstr "Search"
+
+msgid "legends.contents"
+msgstr "Contents"
+
+msgid "legends.map"
+msgstr "Map"
+
+msgid "legends.filter"
+msgstr "Show"
+
+msgid "legends.filter_all"
+msgstr "Everything"
+
+msgid "legends.filter_major"
+msgstr "Major events"
+
+msgid "legends.filter_chronicle"
+msgstr "Years 1 and after"
+
+msgid "legends.filter_backstory"
+msgstr "Before year 1"
+
+msgid "legends.filter_living"
+msgstr "Alive today"
+
+msgid "legends.filter_rulers"
+msgstr "Rulers"
+
+msgid "legends.before"
+msgstr "Before year 1"
+
+msgid "legends.year"
+msgstr "year {year}"
+
+msgid "legends.term"
+msgstr "{from} to {to}"
+
+msgid "legends.now"
+msgstr "today"
+
+msgid "legends.field"
+msgstr "{label}: {value}"
+
+msgid "legends.with_note"
+msgstr "{name} ({note})"
+
+msgid "legends.office"
+msgstr "{position} of {civ}"
+
+msgid "legends.aged"
+msgstr "aged {age}"
+
+msgid "legends.died_at"
+msgstr "died aged {age}, {when}"
+
+msgid "legends.ascended_at"
+msgstr "rose to heaven aged {age}, {when}"
+
+msgid "legends.age_when"
+msgstr "aged {age}, {when}"
+
+msgid "legends.race.human"
+msgstr "human"
+
+msgid "legends.race.dwarf"
+msgstr "dwarf"
+
+msgid "legends.race.elf"
+msgstr "elf"
+
+msgid "legends.race.orc"
+msgstr "orc"
+
+msgid "legends.fell"
+msgstr "fell {when}"
+
+msgid "legends.towns_people"
+msgstr "{sites} places, {population} people"
+
+msgid "legends.people_count"
+msgstr "{population} people"
+
+msgid "legends.no_followers"
+msgstr "No living realm follows it"
+
+msgid "legends.god_of"
+msgstr "god of {domain}"
+
+msgid "legends.broken"
+msgstr "broken {when}"
+
+msgid "legends.strength"
+msgstr "still at large, strength {strength}"
+
+msgid "legends.relic_make"
+msgstr "{type} of {material}"
+
+msgid "legends.held_by"
+msgstr "held by {holder}"
+
+msgid "legends.lies_at"
+msgstr "lies at {holder}"
+
+msgid "legends.lost"
+msgstr "lost"
+
+msgid "legends.born"
+msgstr "Born"
+
+msgid "legends.died"
+msgstr "Died"
+
+msgid "legends.left"
+msgstr "Rose to heaven"
+
+msgid "legends.now_label"
+msgstr "Now"
+
+msgid "legends.home"
+msgstr "Home"
+
+msgid "legends.lair"
+msgstr "Lair"
+
+msgid "legends.throne"
+msgstr "Now on the throne of heaven"
+
+msgid "legends.character"
+msgstr "Character"
+
+msgid "legends.skills"
+msgstr "Skills"
+
+msgid "legends.goal"
+msgstr "Wants to"
+
+msgid "legends.family"
+msgstr "Family"
+
+msgid "legends.parent"
+msgstr "Parent"
+
+msgid "legends.sibling"
+msgstr "Sibling"
+
+msgid "legends.spouse"
+msgstr "Spouse"
+
+msgid "legends.child"
+msgstr "Child"
+
+msgid "legends.offices"
+msgstr "Offices"
+
+msgid "legends.bonds"
+msgstr "Friends and rivals"
+
+msgid "legends.friend"
+msgstr "Friend"
+
+msgid "legends.rival"
+msgstr "Rival"
+
+msgid "legends.master"
+msgstr "Master"
+
+msgid "legends.disciple"
+msgstr "Disciple"
+
+msgid "legends.made"
+msgstr "Made"
+
+msgid "legends.keeps"
+msgstr "Keeps"
+
+msgid "legends.story"
+msgstr "Story"
+
+msgid "legends.ambition_high"
+msgstr "ambitious"
+
+msgid "legends.ambition_low"
+msgstr "content with little"
+
+msgid "legends.bravery_high"
+msgstr "brave"
+
+msgid "legends.bravery_low"
+msgstr "timid"
+
+msgid "legends.cruelty_high"
+msgstr "cruel"
+
+msgid "legends.cruelty_low"
+msgstr "gentle"
+
+msgid "legends.greed_high"
+msgstr "greedy"
+
+msgid "legends.greed_low"
+msgstr "generous"
+
+msgid "legends.piety_high"
+msgstr "devout"
+
+msgid "legends.piety_low"
+msgstr "doubts the gods"
+
+msgid "legends.skill_war"
+msgstr "war"
+
+msgid "legends.skill_rule"
+msgstr "rule"
+
+msgid "legends.skill_lore"
+msgstr "lore"
+
+msgid "legends.skill_craft"
+msgstr "craft"
+
+msgid "legends.faith"
+msgstr "Faith"
+
+msgid "legends.rulers"
+msgstr "Rulers"
+
+msgid "legends.neighbours"
+msgstr "Relations today"
+
+msgid "legends.close"
+msgstr "close friends"
+
+msgid "legends.friendly"
+msgstr "friendly"
+
+msgid "legends.cool"
+msgstr "neither friend nor foe"
+
+msgid "legends.unfriendly"
+msgstr "unfriendly"
+
+msgid "legends.hostile"
+msgstr "hostile"
+
+msgid "legends.realm"
+msgstr "Realm"
+
+msgid "legends.founder"
+msgstr "Founder"
+
+msgid "legends.time"
+msgstr "Time"
+
+msgid "legends.family_tree"
+msgstr "Family tree"
+
+msgid "legends.holy"
+msgstr "Holy to"
+
+msgid "legends.quality"
+msgstr "Quality"
+
+msgid "legends.of_hundred"
+msgstr "{value} of 100"
+
+msgid "legends.maker"
+msgstr "Maker"
+
+msgid "legends.sides"
+msgstr "Sides"
+
+msgid "legends.battles_won"
+msgstr "Battles won"
+
+msgid "legends.why"
+msgstr "Why it happened"
+
+msgid "legends.effects"
+msgstr "What came of it"
+
+msgid "legends.part_of"
+msgstr "Part of"
+
+msgid "legends.grew_from"
+msgstr "Broke away from"
+
+msgid "legends.gods"
+msgstr "Gods"
+
+msgid "legends.followers"
+msgstr "Followers"
+
+msgid "legends.holy_places"
+msgstr "Holy places"
+
+msgid "legends.once_mortal"
+msgstr "Once the mortal"
+
+msgid "legends.throne_from"
+msgstr "Took the throne of"

@@ -1,67 +1,13 @@
 using System.Globalization;
-using Client.Ui;
 using HistoryGen.Core.Legends;
 using HistoryGen.Core.World;
 using Microsoft.Xna.Framework;
 
 namespace Client.Screens;
 
-/// <summary>What the legends beside the map tell.</summary>
-public enum LegendFilter
-{
-    Major,
-    All,
-    Chronicle,
-    Backstory,
-
-    /// <summary>Everything about one realm.</summary>
-    Realm,
-}
-
 /// <summary>The texts beside the map, in the language of a book.</summary>
 public static class WorldTexts
 {
-    /// <summary>Events at least this important are major.</summary>
-    private const int Major = 45;
-
-    /// <summary>The world, or a part of it.</summary>
-    /// <param name="realm">Which one, if the filter is Realm.</param>
-    /// <param name="site">A site to tell about first.</param>
-    public static IReadOnlyList<TextBlock> Legends(LegendBook book, LegendFilter filter, int? realm, int? site)
-    {
-        Phrasebook phrases = book.Phrases;
-        (string, Word) year = ("year", book.Facts.EndYear);
-        var blocks = new List<TextBlock>();
-        void AddHeading(string text) => blocks.Add(new TextBlock(TextStyle.Heading, text));
-        void AddItems(IEnumerable<string> items) => blocks.AddRange(items.Select(i => new TextBlock(TextStyle.Item, i)));
-
-        if (site is { } id)
-        {
-            AddHeading(phrases.Fill("ui.site_history", ("site", book.Display("site", id))));
-            blocks.Add(new TextBlock(TextStyle.Body, book.TellSite(book.Facts.Get("site", id))));
-            AddItems(book.Facts.Events(site: id).Select(book.Tell));
-        }
-        if (filter is LegendFilter.Major or LegendFilter.All or LegendFilter.Chronicle)
-        {
-            AddHeading(phrases.Fill("ui.realms_end", year));
-            AddItems(book.TellRealms());
-            AddHeading(phrases["ui.chronicle"]);
-            blocks.Add(new TextBlock(TextStyle.Body, book.TellChronicle()));
-            AddHeading(phrases.Fill("ui.seeds_end", year));
-            AddItems(book.TellOpenSeeds());
-        }
-        AddHeading(phrases[filter == LegendFilter.Chronicle ? "ui.chronicle" : "ui.history"]);
-        AddItems(book.Facts.Events(filter == LegendFilter.Major ? Major : 0, realm)
-            .Where(e => filter switch
-            {
-                LegendFilter.Chronicle => e.Number("era") == 1,
-                LegendFilter.Backstory => e.Number("era") == 0,
-                _ => true,
-            })
-            .Select(book.Tell));
-        return blocks;
-    }
-
     /// <summary>How large the world is, in land and in history.</summary>
     public static string Summary(WorldView world, Phrasebook phrases)
     {

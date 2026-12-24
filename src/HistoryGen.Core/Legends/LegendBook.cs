@@ -48,6 +48,12 @@ public sealed partial class LegendBook
 
     public NameStyle NameStyle { get; init; } = NameStyle.Translated;
 
+    /// <summary>Whether each name in a text is marked with what it names, for <see cref="LinkedText"/> to read.</summary>
+    public bool MarksNames { get; init; }
+
+    /// <summary>The same book, with or without marks on the names.</summary>
+    internal LegendBook WithMarks(bool marksNames) => new(Facts, _definitions, Phrases) { NameStyle = NameStyle, MarksNames = marksNames };
+
     // Names.
 
     /// <summary>The name in a name_slots column.</summary>
@@ -85,7 +91,8 @@ public sealed partial class LegendBook
             _ => null,
         };
         string name = NameOf(fact.Text("name_slots"));
-        return form is null ? name : Phrases.Fill(form, ("name", name));
+        string shown = form is null ? name : Phrases.Fill(form, ("name", name));
+        return MarksNames ? LinkedText.Mark(shown, new LegendRef(kind, id)) : shown;
     }
 
     // Events.
@@ -177,7 +184,11 @@ public sealed partial class LegendBook
         return type;
     }
 
-    private static string Capitalize(string text) => text == "" ? text : char.ToUpperInvariant(text[0]) + text[1..];
+    internal static string Capitalize(string text)
+    {
+        int first = LinkedText.StartOf(text);
+        return first >= text.Length ? text : text[..first] + char.ToUpperInvariant(text[first]) + text[(first + 1)..];
+    }
 
     private string Display(Fact party) => Display(party.Text("kind"), party.Number("ref_id"));
 

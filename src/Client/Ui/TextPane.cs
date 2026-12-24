@@ -1,4 +1,5 @@
 using FontStashSharp;
+using HistoryGen.Core.Legends;
 using Microsoft.Xna.Framework;
 using Myra.Graphics2D;
 using Myra.Graphics2D.UI;
@@ -7,6 +8,7 @@ namespace Client.Ui;
 
 public enum TextStyle
 {
+    Title,
     Heading,
     Body,
 
@@ -15,88 +17,114 @@ public enum TextStyle
 
     /// <summary>One of a list that stands out, with a bar beside it.</summary>
     MarkedItem,
+
+    /// <summary>One of a list of things to open, easy to hit with a finger. The first line is its name.</summary>
+    Row,
 }
 
-public readonly record struct TextBlock(TextStyle Style, string Text);
+public sealed record TextBlock(TextStyle Style, string Text)
+{
+    /// <summary>The names in the text that can be picked.</summary>
+    public IReadOnlyList<NameLink> Links { get; init; } = [];
+
+    /// <summary>What is picked anywhere else in the block.</summary>
+    public LegendRef? Target { get; init; }
+
+    /// <summary>How deep it stands in a tree.</summary>
+    public int Level { get; init; }
+}
 
 /// <summary>
-/// Shows a long text that can be scrolled with the wheel or by dragging. Only the lines in
-/// sight are drawn, so thousands of events are no problem.
+/// Shows a long text that can be scrolled with the wheel or by dragging, and whose names can be
+/// picked. Only the lines in sight are drawn, so thousands of events are no problem.
 /// </summary>
 public sealed class TextPane : Widget
 {
     private const int Indent = 16;
+    private const int LevelIndent = 14;
+    private const int DeepestLevel = 7; // deeper ones are not moved further, or a phone has no room for them
     private const int BarWidth = 4;
+    private const int RowPadding = 8;
+
+    /// <summary>How far the pointer may slip for a press to count as a click.</summary>
+    private const int Slip = 8;
+
+    /// <summary>How far beside a name a finger still hits it.</summary>
+    private const int Reach = 8;
+
+    /// <summary>What is left of the speed of a flick after a second.</summary>
+    private const double Glide = 0.05;
 
     private readonly SpriteFontBase _body = Theme.Font(16);
     private readonly SpriteFontBase _heading = Theme.Font(18);
-    private readonly List<(string Text, TextStyle Style, bool IsFirst)> _lines = [];
-    private readonly int _lineHeight;
+    private readonly SpriteFontBase _title = Theme.Font(23);
+    private readonly List<Line> _lines = [];
     private IReadOnlyList<TextBlock> _blocks = [];
     private int _wrappedWidth = -1;
+    private float _height;
     private float _scroll;
-    private int? _dragY;
     private bool _keepsPlace;
+    private Point? _pressedAt;
+    private int _lastY;
+    private long _lastTime;
+    private bool _isDragging;
+    private float _speed;
+    private (int Block, LegendRef Target)? _pressed;
 
     public TextPane()
     {
-        _lineHeight = _body.LineHeight + 2;
         ClipToBounds = true;
         HorizontalAlignment = HorizontalAlignment.Stretch;
         VerticalAlignment = VerticalAlignment.Stretch;
     }
 
+    /// <summary>A name or a block was picked.</summary>
+    public event Action<LegendRef>? Picked;
+
+    /// <summary>How far down the reader is.</summary>
+    public float Scroll => _scroll;
+
     protected override bool AcceptsMouseWheel => true;
 
-    private float MaxScroll => Math.Max(0, _lines.Count * _lineHeight - ActualBounds.Height);
+    private float MaxScroll => Math.Max(0, _height - ActualBounds.Height);
 
-    /// <summary>Shows another text, from its beginning.</summary>
+    /// <summary>Shows another text.</summary>
     /// <param name="keepsPlace">
     /// The text is the last one with something new at its top. If the reader has scrolled down, the same lines stay in sight.
     /// </param>
-    public void Show(IReadOnlyList<TextBlock> blocks, bool keepsPlace = false)
+    /// <param name="scroll">Where to begin, if the place is not kept.</param>
+    public void Show(IReadOnlyList<TextBlock> blocks, bool keepsPlace = false, float scroll = 0f)
     {
         _blocks = blocks;
         _wrappedWidth = -1;
         _keepsPlace = keepsPlace && _scroll > 0;
+        _pressed = null;
         if (!_keepsPlace)
         {
-            _scroll = 0;
+            _scroll = scroll;
+            _speed = 0f;
         }
     }
 
     public override void InternalRender(RenderContext context)
     {
         Rectangle area = ActualBounds;
-        int linesBefore = _lines.Count;
+        float heightBefore = _height;
         WrapTo(area.Width - BarWidth - 6);
         if (_keepsPlace)
         {
-            _scroll += (_lines.Count - linesBefore) * _lineHeight;
+            _scroll += _height - heightBefore;
             _keepsPlace = false;
         }
+        GlideOn();
         _scroll = Math.Clamp(_scroll, 0, MaxScroll);
-        int first = (int)_scroll / _lineHeight;
-        for (int i = first; i < _lines.Count && i * _lineHeight < _scroll + area.Height; i++)
+        for (int i = LineAt(_scroll); i < _lines.Count && _lines[i].Top < _scroll + area.Height; i++)
         {
-            (string text, TextStyle style, bool isFirst) = _lines[i];
-            float y = area.Y + i * _lineHeight - _scroll;
-            bool isHeading = style == TextStyle.Heading;
-            if (style == TextStyle.Item && isFirst)
-            {
-                context.DrawString(_body, "•", new Vector2(area.X + 2, y), Theme.Gold, 0f);
-            }
-            if (style == TextStyle.MarkedItem)
-            {
-                context.FillRectangle(area.X + 2, y, 4, _lineHeight, Theme.Gold);
-            }
-            context.DrawString(isHeading ? _heading : _body, text,
-                new Vector2(area.X + IndentOf(style), y), isHeading ? Theme.Gold : Theme.Paper, 0f);
+            DrawLine(context, _lines[i], area.X, area.Y + _lines[i].Top - _scroll, area.Width - BarWidth - 6);
         }
         if (MaxScroll > 0)
         {
-            float part = area.Height / (float)(_lines.Count * _lineHeight);
-            int height = Math.Max(24, (int)(area.Height * part));
+            int height = Math.Max(24, (int)(area.Height * area.Height / _height));
             int top = area.Y + (int)((area.Height - height) * _scroll / MaxScroll);
             context.FillRectangle(new Rectangle(area.Right - BarWidth, top, BarWidth, height), Theme.Line);
         }
@@ -105,32 +133,164 @@ public sealed class TextPane : Widget
     public override void OnMouseWheel(float delta)
     {
         base.OnMouseWheel(delta);
-        _scroll -= Math.Sign(delta) * _lineHeight * 3;
+        _speed = 0f;
+        _scroll -= Math.Sign(delta) * _body.LineHeight * 3;
     }
 
     public override void OnTouchDown()
     {
         base.OnTouchDown();
-        _dragY = LocalTouchPosition?.Y;
+        if (LocalTouchPosition is not { } touch)
+        {
+            return;
+        }
+        // A touch that stops a gliding text is not meant for what lies below it.
+        _pressed = Math.Abs(_speed) > 50f ? null : TargetAt(touch - ActualBounds.Location);
+        _pressedAt = touch;
+        _lastY = touch.Y;
+        _lastTime = Environment.TickCount64;
+        _isDragging = false;
+        _speed = 0f;
     }
 
     public override void OnTouchMoved()
     {
         base.OnTouchMoved();
-        if (_dragY is { } from && LocalTouchPosition is { } now)
+        if (_pressedAt is not { } start || LocalTouchPosition is not { } now)
         {
-            _scroll -= now.Y - from;
-            _dragY = now.Y;
+            return;
         }
+        if (!_isDragging && Math.Abs(now.Y - start.Y) <= Slip)
+        {
+            return;
+        }
+        _isDragging = true;
+        _pressed = null;
+        long time = Environment.TickCount64;
+        float moved = _lastY - now.Y;
+        _scroll += moved;
+        if (time > _lastTime)
+        {
+            _speed = 0.5f * _speed + 0.5f * (moved * 1000f / (time - _lastTime));
+            _lastTime = time;
+        }
+        _lastY = now.Y;
     }
 
     public override void OnTouchUp()
     {
         base.OnTouchUp();
-        _dragY = null;
+        const int Rest = 100; // milliseconds without a move, after which the finger had stopped
+        if (!_isDragging || Environment.TickCount64 - _lastTime > Rest)
+        {
+            _speed = 0f;
+        }
+        LegendRef? picked = _pressedAt is null ? null : _pressed?.Target;
+        _pressedAt = null;
+        _pressed = null;
+        _lastTime = Environment.TickCount64;
+        if (picked is { } target)
+        {
+            Picked?.Invoke(target);
+        }
     }
 
-    private static int IndentOf(TextStyle style) => style is TextStyle.Item or TextStyle.MarkedItem ? Indent : 0;
+    private static int IndentOf(TextBlock block) =>
+        (block.Style is TextStyle.Item or TextStyle.MarkedItem ? Indent : 0) + Math.Min(block.Level, DeepestLevel) * LevelIndent;
+
+    private SpriteFontBase FontOf(TextStyle style) => style switch
+    {
+        TextStyle.Title => _title,
+        TextStyle.Heading => _heading,
+        _ => _body,
+    };
+
+    /// <summary>After a flick the text goes on by itself, slower and slower.</summary>
+    private void GlideOn()
+    {
+        if (_pressedAt is not null || _speed == 0f)
+        {
+            return;
+        }
+        long time = Environment.TickCount64;
+        float seconds = Math.Min(0.1f, (time - _lastTime) / 1000f);
+        _lastTime = time;
+        _scroll += _speed * seconds;
+        _speed *= (float)Math.Pow(Glide, seconds);
+        if (Math.Abs(_speed) < 10f || _scroll < 0f || _scroll > MaxScroll)
+        {
+            _speed = 0f;
+        }
+    }
+
+    private void DrawLine(RenderContext context, Line line, float left, float y, int width)
+    {
+        TextBlock block = _blocks[line.Block];
+        bool isPressed = _pressed?.Block == line.Block;
+        if (isPressed && _pressed?.Target == block.Target)
+        {
+            context.FillRectangle(left, y, width, line.Height, Theme.FieldLit);
+        }
+        if (block.Style == TextStyle.Row && line.IsLast)
+        {
+            context.FillRectangle(left, y + line.Height - 1, width, 1, Theme.Field);
+        }
+        if (block.Style == TextStyle.Item && line.IsFirst)
+        {
+            context.DrawString(_body, "•", new Vector2(left + IndentOf(block) - Indent + 2, y), Theme.Gold, 0f);
+        }
+        if (block.Style == TextStyle.MarkedItem)
+        {
+            context.FillRectangle(left + 2, y, 4, line.Height, Theme.Gold);
+        }
+        Color color = block.Style switch
+        {
+            TextStyle.Title or TextStyle.Heading => Theme.Gold,
+            TextStyle.Row => line.IsFirst ? Theme.Link : Theme.Faded,
+            _ => Theme.Paper,
+        };
+        foreach (Run run in line.Runs)
+        {
+            var place = new Vector2(left + run.Left, y + line.Inset);
+            bool isPicked = isPressed && run.Target is not null && _pressed?.Target == run.Target;
+            context.DrawString(line.Font, run.Text, place, isPicked ? Theme.Gold : run.Target is null ? color : Theme.Link, 0f);
+        }
+    }
+
+    /// <summary>The name at a place in the widget, or else what its block opens.</summary>
+    private (int Block, LegendRef Target)? TargetAt(Point place)
+    {
+        float y = place.Y + _scroll;
+        int index = LineAt(y);
+        if (index >= _lines.Count || y > _lines[index].Top + _lines[index].Height)
+        {
+            return null;
+        }
+        Line line = _lines[index];
+        float DistanceTo(Run run) => Math.Max(0f, Math.Max(run.Left - place.X, place.X - run.Right));
+        Run? near = line.Runs.Where(r => r.Target is not null && DistanceTo(r) <= Reach).MinBy(DistanceTo);
+        return (near?.Target ?? _blocks[line.Block].Target) is { } target ? (line.Block, target) : null;
+    }
+
+    /// <summary>The last line that begins above a place in the text.</summary>
+    private int LineAt(float y)
+    {
+        int low = 0;
+        int high = _lines.Count;
+        while (low < high)
+        {
+            int middle = (low + high) / 2;
+            if (_lines[middle].Top <= y)
+            {
+                low = middle + 1;
+            }
+            else
+            {
+                high = middle;
+            }
+        }
+        return Math.Max(0, low - 1);
+    }
 
     private void WrapTo(int width)
     {
@@ -140,19 +300,62 @@ public sealed class TextPane : Widget
         }
         _wrappedWidth = width;
         _lines.Clear();
-        foreach (TextBlock block in _blocks)
+        _height = 0;
+        for (int i = 0; i < _blocks.Count; i++)
         {
-            SpriteFontBase font = block.Style == TextStyle.Heading ? _heading : _body;
+            TextBlock block = _blocks[i];
+            SpriteFontBase font = FontOf(block.Style);
+            int lineHeight = font.LineHeight + 2;
+            int indent = IndentOf(block);
             if (block.Style == TextStyle.Heading && _lines.Count > 0)
             {
-                _lines.Add(("", TextStyle.Body, true));
+                _height += lineHeight;
             }
-            bool isFirst = true;
-            foreach (string line in TextWrapper.Wrap(block.Text, width - IndentOf(block.Style), t => font.MeasureString(t).X))
+            string[] texts = [.. TextWrapper.Wrap(block.Text, width - indent, t => font.MeasureString(t).X)];
+            int from = 0;
+            for (int n = 0; n < texts.Length; n++)
             {
-                _lines.Add((line, block.Style, isFirst));
-                isFirst = false;
+                // Only spaces and line breaks are lost between two lines.
+                from = block.Text.IndexOf(texts[n], from, StringComparison.Ordinal);
+                bool isFirst = n == 0;
+                bool isLast = n == texts.Length - 1;
+                int above = block.Style == TextStyle.Row && isFirst ? RowPadding : 0;
+                int below = block.Style == TextStyle.Row && isLast ? RowPadding : 0;
+                _lines.Add(new Line(i, font, isFirst, isLast, _height, above + lineHeight + below, above, RunsOf(block, texts[n], from, font, indent)));
+                _height += above + lineHeight + below;
+                from += texts[n].Length;
             }
         }
     }
+
+    /// <summary>Cuts a line into names and what is between them.</summary>
+    /// <param name="start">Where the line begins in the text of its block.</param>
+    private static Run[] RunsOf(TextBlock block, string line, int start, SpriteFontBase font, float left)
+    {
+        var runs = new List<Run>();
+        int done = 0;
+        void AddUpTo(int end, LegendRef? target)
+        {
+            if (end > done)
+            {
+                string text = line[done..end];
+                float width = font.MeasureString(text).X;
+                runs.Add(new Run(text, left, left + width, target));
+                left += width;
+                done = end;
+            }
+        }
+        foreach (NameLink link in block.Links.Where(l => l.Start < start + line.Length && l.End > start))
+        {
+            AddUpTo(Math.Max(0, link.Start - start), null);
+            AddUpTo(Math.Min(line.Length, link.End - start), link.Target);
+        }
+        AddUpTo(line.Length, null);
+        return [.. runs];
+    }
+
+    private sealed record Run(string Text, float Left, float Right, LegendRef? Target);
+
+    /// <param name="Inset">From the top of the line to that of its letters.</param>
+    private sealed record Line(int Block, SpriteFontBase Font, bool IsFirst, bool IsLast, float Top, int Height, int Inset, Run[] Runs);
 }

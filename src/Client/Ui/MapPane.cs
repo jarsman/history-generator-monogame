@@ -79,6 +79,7 @@ public sealed class MapPane : Widget
         _painter = new MapPainter(map);
         _names.Clear();
         PointedCell = null;
+        Highlights = [];
         _texture?.Dispose();
         _texture = new Texture2D(_device, map.Size, map.Size);
         SetView(view);
@@ -87,6 +88,16 @@ public sealed class MapPane : Widget
     }
 
     public void SetView(MapView view) => _texture?.SetData(_painter!.Paint(view));
+
+    /// <summary>Draws the eye to one cell, and brings it into sight. Null for none.</summary>
+    public void PointOut(Point? cell)
+    {
+        Highlights = cell is { } place ? [place] : [];
+        if (cell is { } spot && !Camera.IsInView(Camera.ToView(spot.ToVector2())))
+        {
+            Camera.LookAt(spot.ToVector2());
+        }
+    }
 
     /// <summary>Moves and zooms by the keys that are down.</summary>
     public void UpdateKeys(KeyboardState keys, float seconds)

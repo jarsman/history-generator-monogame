@@ -1,0 +1,384 @@
+using System.Text.Json;
+
+namespace HistoryGen.Core.Legends;
+
+/// <summary>The page of each kind of thing.</summary>
+public sealed partial class LegendPages
+{
+    /// <summary>How far the page of an event follows what led to it, and what came of it.</summary>
+    private const int LongestChain = 5;
+
+    private static readonly string[] Traits = ["ambition", "bravery", "cruelty", "greed", "piety"];
+    private static readonly string[] Skills = ["skill_war", "skill_rule", "skill_lore", "skill_craft"];
+
+    private LegendPage TellWorld()
+    {
+        var page = new Page(Phrases, null);
+        (string, Word) year = ("year", Facts.EndYear);
+        page.Add(LineKind.Title, Phrases.Fill("legends.world_title", year));
+        foreach (Chapter chapter in Enum.GetValues<Chapter>().Where(c => c != Chapter.World))
+        {
+            string name = Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", EntriesOf(chapter).Length));
+            page.Add(LineKind.Row, $"{name}\n{Phrases[$"legends.{chapter.ToString().ToLowerInvariant()}_hint"]}", new LegendRef(chapter));
+        }
+        page.Add(LineKind.Heading, Phrases["ui.chronicle"]);
+        page.Add(LineKind.Body, _book.TellChronicle());
+        page.AddItems("ui.realms", _book.TellRealms());
+        page.AddItems("ui.story_seeds", _book.TellOpenSeeds());
+        return page.Finish();
+    }
+
+    private LegendPage TellFigure(LegendRef self)
+    {
+        Fact figure = Facts.Get("figure", self.Id);
+        bool isBeast = Facts.IsBeast(figure);
+        var page = new Page(Phrases, self);
+        page.Begin(isBeast ? Chapter.Monsters : Chapter.People, NameOf(isBeast ? Chapter.Monsters : Chapter.People), _plain.Display("figure", self.Id));
+        page.Add(LineKind.Body, isBeast ? LegendBook.Capitalize(Phrases[figure.Text("race_id")]) : _book.TitleOf(figure));
+
+        int born = figure.Number("birth_year");
+        int? home = figure.NumberOrNull("home_site_id");
+        page.AddField("legends.born", YearOf(born));
+        page.AddField(isBeast ? "legends.lair" : "legends.home", home is { } site ? _book.Display("site", site) : "");
+        if (figure.NumberOrNull("death_event_id") is { } death)
+        {
+            page.AddField(HasAscended(figure) ? "legends.left" : "legends.died", Phrases.Fill("legends.age_when",
+                ("age", figure.Number("death_year") - born), ("when", YearOf(figure.Number("death_year")))));
+            page.Lines.Add(LineOf(Facts.Get("event", death), self));
+        }
+        else
+        {
+            page.AddField("legends.now_label", LegendBook.Capitalize(LifeOf(figure)));
+        }
+        if (Facts["entity"].FirstOrDefault(e => e.Text("type") == "entity.deity" && ValueOf(e, "mortal") == self.Id) is { } god)
+        {
+            page.AddField("legends.throne", _book.TellGod(god.Number("entity_id")));
+        }
+        if (!isBeast)
+        {
+            page.AddField("legends.character", CharacterOf(figure));
+            page.AddField("legends.skills", SkillsOf(figure));
+        }
+        if (figure.TextOrNull("goal_key") is { } goal)
+        {
+            page.AddField("legends.goal", figure.TextOrNull("goal_ref_kind") is { } kind && figure.NumberOrNull("goal_ref_id") is { } id
+                ? Phrases.Fill("legends.with_note", ("name", Phrases[goal]), ("note", _book.Display(kind, id)))
+                : Phrases[goal]);
+        }
+
+        Fact[] links = [.. Facts["figure_link"].Where(l => l.Number("figure_id") == self.Id)];
+        int[] ParentsOf(int id) => [.. Facts["figure_link"].Where(l => l.Number("figure_id") == id && l.Text("link_type") == "link.parent").Select(l => l.Number("other_id"))];
+        int[] parents = ParentsOf(self.Id);
+        IEnumerable<int> siblings = Facts["figure_link"]
+            .Where(l => l.Text("link_type") == "link.child" && parents.Contains(l.Number("figure_id")))
+            .Select(l => l.Number("other_id")).Distinct().Where(id => id != self.Id);
+        string Relative(string relation, int id) => Phrases.Fill("legends.field",
+            ("label", Phrases["legends." + relation]),
+            ("value", Phrases.Fill("legends.with_note", ("name", _book.Display("figure", id)), ("note", LifeOf(Facts.Get("figure", id))))));
+        page.AddItems("legends.family",
+        [
+            .. parents.Select(id => Relative("parent", id)),
+            .. siblings.OrderBy(BirthOf).Select(id => Relative("sibling", id)),
+            .. links.Where(l => l.Text("link_type") == "link.spouse").OrderBy(l => l.Number("start_year")).Select(l => Relative("spouse", l.Number("other_id"))),
+            .. links.Where(l => l.Text("link_type") == "link.child").Select(l => l.Number("other_id")).OrderBy(BirthOf).Select(id => Relative("child", id)),
+        ]);
+        page.AddItems("legends.offices", Facts["position_held"].Where(p => p.Number("figure_id") == self.Id).OrderBy(p => p.Number("start_year"))
+            .Select(p => Phrases.Fill("legends.with_note",
+                ("name", Phrases.Fill("legends.office", ("position", Phrases[p.Text("position_key")]), ("civ", _book.Display("entity", p.Number("entity_id"))))),
+                ("note", TermOf(p.Number("start_year"), p.NumberOrNull("end_year"))))).Select(LegendBook.Capitalize));
+        page.AddItems("legends.bonds", ((string[])["friend", "rival", "master", "disciple"])
+            .SelectMany(type => links.Where(l => l.Text("link_type") == "link." + type).OrderBy(l => l.Number("start_year"))
+                .Select(l => Phrases.Fill("legends.field",
+                    ("label", Phrases["legends." + type]),
+                    ("value", Phrases.Fill("legends.with_note",
+                        ("name", _book.Display("figure", l.Number("other_id"))),
+                        ("note", TermOf(l.Number("start_year"), l.NumberOrNull("end_year")))))))));
+        page.AddItems("legends.relics",
+        [
+            .. Facts["artifact"].Where(a => a.NumberOrNull("creator_figure_id") == self.Id).Select(a => TellRelicItem("legends.made", a)),
+            .. Facts["artifact"].Where(a => a.TextOrNull("holder_kind") == "figure" && a.NumberOrNull("holder_id") == self.Id).Select(a => TellRelicItem("legends.keeps", a)),
+        ]);
+        AddStory(page, Facts.EventsOf("figure", self.Id), self);
+        page.Cell = home is { } place ? CellOf(Facts.Get("site", place)) : null;
+        return page.Finish();
+    }
+
+    private LegendPage TellRealm(LegendRef self)
+    {
+        Fact realm = Facts.Get("entity", self.Id);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Realms, NameOf(Chapter.Realms), _plain.Display("entity", self.Id));
+        foreach (string line in ((IEnumerable<string>)[.. _book.TellRealms(self.Id), .. _book.TellCourts(self.Id), .. _book.TellTreasuries(self.Id), .. _book.TellKnowledge(self.Id)]))
+        {
+            page.Add(LineKind.Body, line);
+        }
+        bool isLiving = !realm.Has("ended_event_id");
+        if (isLiving && _plain.LastYearOf("realm_faith").GetValueOrDefault(self.Id) is { } faith)
+        {
+            page.AddField("legends.faith", _book.Display("entity", faith.Number("faith_id")));
+        }
+        page.AddItems("legends.rulers", Facts["position_held"].Where(p => p.Number("entity_id") == self.Id && IsReign(p)).OrderBy(p => p.Number("start_year"))
+            .Select(p => Phrases.Fill("legends.with_note",
+                ("name", _book.Display("figure", p.Number("figure_id"))), ("note", TermOf(p.Number("start_year"), p.NumberOrNull("end_year"))))));
+        page.AddItems("legends.houses", Facts["dynasty"].Where(d => d.Number("entity_id") == self.Id).OrderBy(d => d.Number("founded_year"))
+            .Select(d => Phrases.Fill("legends.with_note",
+                ("name", _book.Display("dynasty", d.Number("dynasty_id"))), ("note", TermOf(d.Number("founded_year"), d.NumberOrNull("ended_year"))))));
+        if (isLiving)
+        {
+            page.AddItems("legends.neighbours", Facts["entity_relation"]
+                .Where(r => r.Number("entity_a") == self.Id || r.Number("entity_b") == self.Id)
+                .Select(r => (Other: r.Number(r.Number("entity_a") == self.Id ? "entity_b" : "entity_a"), Standing: r.Number("standing")))
+                .Where(r => !Facts.Get("entity", r.Other).Has("ended_event_id")).OrderByDescending(r => r.Standing)
+                .Select(r => Phrases.Fill("legends.with_note", ("name", _book.Display("entity", r.Other)), ("note", FeelingOf(r.Standing)))));
+        }
+        page.AddItems("legends.wars", Facts["event_collection"].Where(w => SidesOf(w.Number("collection_id")).Contains(self.Id)).Select(TellWarItem));
+        page.AddItems("legends.places", TownsOf(self.Id).OrderByDescending(LegendBook.PeopleOf)
+            .Select(s => Phrases.Fill("legends.with_note",
+                ("name", _book.Display("site", s.Number("site_id"))),
+                ("note", Phrases.Fill("legends.people_count", ("population", LegendBook.PeopleOf(s)))))).Select(LegendBook.Capitalize));
+        AddStory(page, Facts.Events(realm: self.Id), self);
+        page.Cell = realm.NumberOrNull("capital_site_id") is { } seat ? CellOf(Facts.Get("site", seat)) : null;
+        return page.Finish();
+    }
+
+    private LegendPage TellHouse(LegendRef self)
+    {
+        Fact house = Facts.Get("dynasty", self.Id);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Houses, NameOf(Chapter.Houses), _plain.Display("dynasty", self.Id));
+        page.AddField("legends.realm", _book.Display("entity", house.Number("entity_id")));
+        page.AddField("legends.founder", _book.Display("figure", house.Number("founder_figure_id")));
+        page.AddField("legends.time", TermOf(house.Number("founded_year"), house.NumberOrNull("ended_year")));
+
+        // The tree goes from each parent to the children of the same house. Who has no parent in it is a root.
+        Dictionary<int, Fact> members = Facts["figure"].Where(f => f.NumberOrNull("dynasty_id") == self.Id).ToDictionary(f => f.Number("figure_id"));
+        ILookup<int, int> children = Facts["figure_link"]
+            .Where(l => l.Text("link_type") == "link.child" && members.ContainsKey(l.Number("figure_id")) && members.ContainsKey(l.Number("other_id")))
+            .ToLookup(l => l.Number("figure_id"), l => l.Number("other_id"));
+        HashSet<int> born = [.. children.SelectMany(c => c)];
+        var told = new HashSet<int>();
+        void AddBranch(int id, int level)
+        {
+            if (!told.Add(id))
+            {
+                return;
+            }
+            string reigns = Phrases.Join(Facts["position_held"].Where(p => p.Number("figure_id") == id && IsReign(p))
+                .Select(p => Phrases[p.Text("position_key")]).Distinct());
+            page.Add(LineKind.Item, Phrases.Fill("legends.with_note",
+                ("name", _book.Display("figure", id)),
+                ("note", Phrases.Join(((string[])[reigns, LifeOf(members[id])]).Where(p => p != "")))), level: level);
+            foreach (int child in children[id].OrderBy(BirthOf))
+            {
+                AddBranch(child, level + 1);
+            }
+        }
+        page.Add(LineKind.Heading, Phrases["legends.family_tree"]);
+        foreach (int root in members.Keys.Where(id => !born.Contains(id)).OrderBy(BirthOf))
+        {
+            AddBranch(root, 0);
+        }
+        AddStory(page, Facts.EventsOf("dynasty", self.Id), self);
+        return page.Finish();
+    }
+
+    private LegendPage TellSite(LegendRef self)
+    {
+        Fact site = Facts.Get("site", self.Id);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Places, NameOf(Chapter.Places), _plain.Display("site", self.Id));
+        page.Add(LineKind.Body, _book.TellSite(site));
+        page.AddItems("legends.holy", Facts["holy_site"].Where(h => h.Number("site_id") == self.Id).Select(h => Phrases.Fill("legends.with_note",
+            ("name", _book.Display("entity", h.Number("faith_id"))), ("note", Phrases[h.Text("reason_key")]))));
+        page.AddItems("legends.relics", Facts["artifact"]
+            .Where(a => a.TextOrNull("holder_kind") == "site" && a.NumberOrNull("holder_id") == self.Id).Select(a => TellRelicItem("legends.keeps", a)));
+        page.AddItems("legends.monsters", Facts["figure"].Where(f => Facts.IsBeast(f) && f.NumberOrNull("home_site_id") == self.Id)
+            .Select(f => Phrases.Fill("legends.with_note", ("name", _book.Display("figure", f.Number("figure_id"))), ("note", LifeOf(f))))
+            .Concat(Facts["entity"].Where(e => e.Text("type") == "entity.band" && !e.Has("ended_event_id") && ValueOf(e, "site") == self.Id)
+                .Select(b => _book.Display("entity", b.Number("entity_id")))).Select(LegendBook.Capitalize));
+        page.AddItems("legends.people", Facts["figure"].Where(f => !Facts.IsBeast(f) && f.NumberOrNull("home_site_id") == self.Id)
+            .OrderByDescending(f => !f.Has("death_year")).ThenByDescending(f => f.Number("birth_year"))
+            .Select(f => Phrases.Fill("legends.with_note", ("name", _book.Display("figure", f.Number("figure_id"))), ("note", AboutPerson(f)))));
+        AddStory(page, Facts.EventsOf("site", self.Id), self);
+        page.Cell = CellOf(site);
+        return page.Finish();
+    }
+
+    private LegendPage TellRelic(LegendRef self)
+    {
+        Fact relic = Facts.Get("artifact", self.Id);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Relics, NameOf(Chapter.Relics), _plain.Display("artifact", self.Id));
+        page.Add(LineKind.Body, LegendBook.Capitalize(MakeOf(relic)));
+        page.AddField("legends.quality", Phrases.Fill("legends.of_hundred", ("value", relic.Number("quality"))));
+        page.AddField("legends.maker", relic.NumberOrNull("creator_figure_id") is { } maker ? _book.Display("figure", maker) : "");
+        page.AddField("legends.now_label", HolderOf(relic, _book));
+        AddStory(page, Facts.EventsOf("artifact", self.Id), self);
+        page.Cell = (relic.Number("last_cell_x"), relic.Number("last_cell_y"));
+        return page.Finish();
+    }
+
+    private LegendPage TellWar(LegendRef self)
+    {
+        Fact war = Facts.Get("collection", self.Id);
+        Fact[] events = [.. Facts.EventsOf("collection", self.Id)];
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Wars, NameOf(Chapter.Wars), _plain.Display("collection", self.Id));
+        page.Add(LineKind.Body, LegendBook.Capitalize(Phrases[war.Text("type")]));
+        page.AddField("legends.sides", Phrases.Join(SidesOf(self.Id).Select(id => _book.Display("entity", id))));
+        page.AddField("legends.time", TermOf(war.Number("start_year"), war.NumberOrNull("end_year")));
+        page.AddField("legends.battles_won", Phrases.Join(events.Where(e => e.Text("type") == "event.battle")
+            .Select(e => Facts.ParticipantsOf(e).First(p => p.Text("role") == "victor").Number("ref_id")).CountBy(id => id).OrderByDescending(v => v.Value)
+            .Select(v => Phrases.Fill("legends.with_note", ("name", _book.Display("entity", v.Key)), ("note", v.Value)))));
+        if (events.Length > 0)
+        {
+            AddChain(page, "legends.why", events[0], Facts.CausesOf, self);
+        }
+        AddStory(page, events, self);
+        page.Cell = events.Select(e => e.NumberOrNull("site_id")).OfType<int>().Select(id => ((int, int)?)CellOf(Facts.Get("site", id))).FirstOrDefault();
+        return page.Finish();
+    }
+
+    private LegendPage TellEvent(LegendRef self)
+    {
+        Fact e = Facts.Get("event", self.Id);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Timeline, NameOf(Chapter.Timeline), LegendBook.Capitalize(_plain.DateOf(e)));
+        page.Add(LineKind.Body, _book.Tell(e));
+        page.AddField("legends.part_of", e.NumberOrNull("collection_id") is { } war ? _book.Display("collection", war) : "");
+        AddChain(page, "legends.why", e, Facts.CausesOf, self);
+        AddChain(page, "legends.effects", e, Facts.EffectsOf, self);
+        if (e.NumberOrNull("cell_x") is { } x && e.NumberOrNull("cell_y") is { } y)
+        {
+            page.Cell = (x, y);
+        }
+        else if (e.NumberOrNull("site_id") is { } site)
+        {
+            page.Cell = CellOf(Facts.Get("site", site));
+        }
+        return page.Finish();
+    }
+
+    private LegendPage TellFaith(LegendRef self)
+    {
+        Fact faith = Facts.Get("entity", self.Id);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Faiths, NameOf(Chapter.Faiths), _plain.Display("entity", self.Id));
+        page.AddField("legends.grew_from", faith.NumberOrNull("parent_entity_id") is { } old ? _book.Display("entity", old) : "");
+        page.AddItems("legends.gods", faith.Json("values_json").TryGetProperty("gods", out JsonElement gods)
+            ? gods.EnumerateArray().Select(g => _book.TellGod(g.GetInt32())) : []);
+        page.AddItems("legends.followers", FollowersOf(self.Id).Select(f => Phrases.Fill("ui.follower_item",
+            ("civ", _book.Display("entity", f.Number("entity_id"))), ("devotion", f.Number("devotion")), ("favour", f.Number("favour")))).Select(LegendBook.Capitalize));
+        page.AddItems("legends.holy_places", Facts["holy_site"].Where(h => h.Number("faith_id") == self.Id).Select(_book.TellHolySite).Select(LegendBook.Capitalize));
+        AddStory(page, Facts.EventsOf("entity", self.Id), self);
+        return page.Finish();
+    }
+
+    private LegendPage TellGod(LegendRef self)
+    {
+        Fact god = Facts.Get("entity", self.Id);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Faiths, NameOf(Chapter.Faiths), _plain.Display("entity", self.Id));
+        page.Add(LineKind.Body, LegendBook.Capitalize(AboutGod(god)));
+        page.AddField("legends.faith", god.NumberOrNull("parent_entity_id") is { } faith ? _book.Display("entity", faith) : "");
+        page.AddField("legends.once_mortal", ValueOf(god, "mortal") is { } mortal ? _book.Display("figure", mortal) : "");
+        page.AddField("legends.throne_from", ValueOf(god, "replaced") is { } replaced ? _book.Display("entity", replaced) : "");
+        AddStory(page, Facts.EventsOf("entity", self.Id), self);
+        return page.Finish();
+    }
+
+    private LegendPage TellBand(LegendRef self)
+    {
+        Fact band = Facts.Get("entity", self.Id);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Monsters, NameOf(Chapter.Monsters), _plain.Display("entity", self.Id));
+        page.Add(LineKind.Body, LegendBook.Capitalize(AboutBand(band)));
+        JsonElement values = band.Json("values_json");
+        if (!band.Has("ended_event_id"))
+        {
+            page.AddField("legends.lair", ValueOf(band, "site") is { } nest ? _book.Display("site", nest) : "");
+            page.Cell = (values.GetProperty("cell")[0].GetInt32(), values.GetProperty("cell")[1].GetInt32());
+        }
+        AddStory(page, Facts.EventsOf("entity", self.Id), self);
+        return page.Finish();
+    }
+
+    // Parts of pages.
+
+    private void AddStory(Page page, IEnumerable<Fact> events, LegendRef self)
+    {
+        LegendLine[] lines = [.. events.Select(e => LineOf(e, self))];
+        if (lines.Length > 0)
+        {
+            page.Add(LineKind.Heading, Phrases["legends.story"]);
+            page.Lines.AddRange(lines);
+        }
+    }
+
+    /// <summary>What led to an event or came of it, and what led to that, each a step deeper.</summary>
+    private void AddChain(Page page, string heading, Fact e, Func<Fact, IEnumerable<Fact>> next, LegendRef self)
+    {
+        var told = new HashSet<Fact> { e };
+        void AddNext(Fact from, int level)
+        {
+            foreach (Fact link in next(from).Where(told.Add))
+            {
+                page.Lines.Add(LineOf(link, self, level));
+                if (level + 1 < LongestChain)
+                {
+                    AddNext(link, level + 1);
+                }
+            }
+        }
+        int place = page.Lines.Count;
+        AddNext(e, 0);
+        if (page.Lines.Count > place)
+        {
+            page.Lines.Insert(place, new LegendLine(LineKind.Heading, LinkedText.Parse(Phrases[heading])));
+        }
+    }
+
+    private string TellRelicItem(string label, Fact relic) => Phrases.Fill("legends.field",
+        ("label", Phrases[label]),
+        ("value", Phrases.Fill("legends.with_note", ("name", _book.Display("artifact", relic.Number("artifact_id"))), ("note", MakeOf(relic)))));
+
+    private string TellWarItem(Fact war) => LegendBook.Capitalize(Phrases.Fill("legends.with_note",
+        ("name", _book.Display("collection", war.Number("collection_id"))),
+        ("note", TermOf(war.Number("start_year"), war.NumberOrNull("end_year")))));
+
+    /// <summary>Only what sets someone apart. Most people are neither brave nor timid.</summary>
+    private string CharacterOf(Fact figure)
+    {
+        const int High = 75;
+        const int Low = 20;
+        JsonElement traits = figure.Json("traits_json");
+        return Phrases.Join(Traits.Select(t => (Name: t, Value: traits.GetProperty(t).GetInt32()))
+            .Where(t => t.Value is >= High or <= Low)
+            .Select(t => Phrases[$"legends.{t.Name}_{(t.Value >= High ? "high" : "low")}"]));
+    }
+
+    private string SkillsOf(Fact figure)
+    {
+        const int Least = 40;
+        JsonElement traits = figure.Json("traits_json");
+        return Phrases.Join(Skills.Select(s => (Name: s, Value: traits.GetProperty(s).GetInt32())).Where(s => s.Value >= Least)
+            .OrderByDescending(s => s.Value).Select(s => $"{Phrases["legends." + s.Name]} {s.Value}"));
+    }
+
+    private string FeelingOf(int standing) => Phrases[standing switch
+    {
+        >= 50 => "legends.close",
+        >= 15 => "legends.friendly",
+        > -15 => "legends.cool",
+        > -50 => "legends.unfriendly",
+        _ => "legends.hostile",
+    }];
+
+    private int BirthOf(int figure) => Facts.Get("figure", figure).Number("birth_year");
+
+    private static (int X, int Y) CellOf(Fact site) => (site.Number("cell_x"), site.Number("cell_y"));
+
+    /// <summary>A whole number among the values of an entity, if it has one by that name.</summary>
+    private static int? ValueOf(Fact entity, string name) =>
+        entity.Json("values_json").TryGetProperty(name, out JsonElement value) && value.ValueKind == JsonValueKind.Number ? value.GetInt32() : null;
+}

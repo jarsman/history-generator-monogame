@@ -47,6 +47,13 @@ public sealed class MapCamera
         KeepInside();
     }
 
+    /// <summary>Moves the map so that this cell comes to the middle, or as near to it as the edge allows.</summary>
+    public void LookAt(Vector2 cell)
+    {
+        Center = cell;
+        KeepInside();
+    }
+
     /// <summary>Makes the map larger or smaller. The cell at this place in the view stays there.</summary>
     public void ZoomAt(Vector2 place, float factor)
     {

@@ -14,12 +14,13 @@ public sealed partial class LegendBook
     private string Nobody => Phrases["ui.vacant"];
 
     /// <summary>Of a living realm its seat, ruler, house and size. Of a fallen one, when it fell.</summary>
-    public IEnumerable<string> TellRealms()
+    /// <param name="only">Only this realm.</param>
+    public IEnumerable<string> TellRealms(int? only = null)
     {
         Dictionary<int, int> rulers = OpenPositions(p => !Offices.All.Contains(p));
         Dictionary<int, int> houses = LastBy(Facts["dynasty"].Where(d => !d.Has("ended_year")), "entity_id", "dynasty_id");
         ILookup<int?, Fact> sites = Facts["site"].ToLookup(s => s.NumberOrNull("owner_entity_id"));
-        foreach (Fact realm in Facts.Realms)
+        foreach (Fact realm in Facts.Realms.Where(r => only is null || r.Number("entity_id") == only))
         {
             int id = realm.Number("entity_id");
             (string, Word) name = ("civ", Display("entity", id));
@@ -36,7 +37,7 @@ public sealed partial class LegendBook
     }
 
     /// <summary>Who holds the offices of each living realm.</summary>
-    public IEnumerable<string> TellCourts()
+    public IEnumerable<string> TellCourts(int? only = null)
     {
         Dictionary<int, int> rulers = OpenPositions(p => !Offices.All.Contains(p));
         (string Role, Dictionary<int, int> Holders)[] offices =
@@ -44,7 +45,7 @@ public sealed partial class LegendBook
             ("marshal", OpenPositions(p => p == Offices.Marshal)), ("priest", OpenPositions(p => p == Offices.HighPriest)),
             ("champion", OpenPositions(p => p == Offices.Champion)), ("steward", OpenPositions(p => p == Offices.Steward)),
         ];
-        foreach (int id in Facts.LivingRealms.Select(r => r.Number("entity_id")))
+        foreach (int id in LivingRealmIds(only))
         {
             yield return Sentence("ui.court_line",
             [
@@ -57,11 +58,11 @@ public sealed partial class LegendBook
     }
 
     /// <summary>The treasury of each living realm, what it has to spare and what it lacks.</summary>
-    public IEnumerable<string> TellTreasuries()
+    public IEnumerable<string> TellTreasuries(int? only = null)
     {
         Dictionary<int, Fact> books = LastYearOf("realm_economy");
         ILookup<int, Fact> markets = Facts["market"].ToLookup(m => m.Number("entity_id"));
-        foreach (int id in Facts.LivingRealms.Select(r => r.Number("entity_id")).Where(books.ContainsKey))
+        foreach (int id in LivingRealmIds(only).Where(books.ContainsKey))
         {
             (string Good, int Supply, int Demand)[] goods =
                 [.. markets[id].Select(m => (m.Text("good_key"), m.Number("supply"), m.Number("demand"))).Where(m => m.Item3 > 0)];
@@ -161,11 +162,11 @@ public sealed partial class LegendBook
     }
 
     /// <summary>What each living realm knows, and the age it has reached.</summary>
-    public IEnumerable<string> TellKnowledge()
+    public IEnumerable<string> TellKnowledge(int? only = null)
     {
         TechRules rules = _definitions.Chronicle.Tech;
         ILookup<int, Fact> known = Facts["realm_tech"].ToLookup(t => t.Number("entity_id"));
-        foreach (int id in Facts.LivingRealms.Select(r => r.Number("entity_id")).Where(known.Contains))
+        foreach (int id in LivingRealmIds(only).Where(known.Contains))
         {
             Technology[] technologies =
             [
@@ -301,9 +302,12 @@ public sealed partial class LegendBook
         ("population", PeopleOf(site)),
         ("owner", site.NumberOrNull("owner_entity_id") is { } owner ? Display("entity", owner) : Phrases["ui.no_owner"]));
 
-    private static int PeopleOf(Fact site) => site.Json("population_json").EnumerateObject().Sum(p => p.Value.GetInt32());
+    private IEnumerable<int> LivingRealmIds(int? only) =>
+        Facts.LivingRealms.Select(r => r.Number("entity_id")).Where(id => only is null || id == only);
 
-    private static bool IsResolved(Fact seed) => seed.Text("status") == "seed_status.resolved";
+    internal static int PeopleOf(Fact site) => site.Json("population_json").EnumerateObject().Sum(p => p.Value.GetInt32());
+
+    internal static bool IsResolved(Fact seed) => seed.Text("status") == "seed_status.resolved";
 
     /// <summary>The office was still held when the chronicle began.</summary>
     private static bool IsInChronicle(Fact position) => position.NumberOrNull("end_year") is null or >= 1;
@@ -323,7 +327,7 @@ public sealed partial class LegendBook
         Facts["position_held"].Where(p => !p.Has("end_year") && isWanted(p.Text("position_key"))), "entity_id", "figure_id");
 
     /// <summary>For each realm its last row in a table of years.</summary>
-    private Dictionary<int, Fact> LastYearOf(string table) =>
+    internal Dictionary<int, Fact> LastYearOf(string table) =>
         Facts[table].GroupBy(r => r.Number("entity_id")).ToDictionary(g => g.Key, g => g.MaxBy(r => r.Number("year"))!);
 
     /// <summary>The three goods with the largest amounts.</summary>
@@ -331,9 +335,9 @@ public sealed partial class LegendBook
         .OrderByDescending(g => g.Amount).ThenBy(g => g.Good, StringComparer.Ordinal).Take(3)
         .Select(g => Phrases[g.Good]).DefaultIfEmpty(Nobody));
 
-    private string DomainOf(Fact god) => Phrases[god.Json("values_json").GetProperty("domain").GetString()!];
+    internal string DomainOf(Fact god) => Phrases[god.Json("values_json").GetProperty("domain").GetString()!];
 
-    private string TellGod(int id)
+    internal string TellGod(int id)
     {
         Fact god = Facts.Get("entity", id);
         bool wasMortal = god.Json("values_json").TryGetProperty("since", out JsonElement since);
@@ -341,14 +345,14 @@ public sealed partial class LegendBook
             ("god", Display("entity", id)), ("domain", DomainOf(god)), ("year", wasMortal ? since.GetInt32() : 0));
     }
 
-    private string TellHolySite(Fact holy)
+    internal string TellHolySite(Fact holy)
     {
         int year = holy.Number("since_year");
         return Phrases.Fill(year > 0 ? "ui.holy_item" : "ui.holy_item_old",
             ("site", Display("site", holy.Number("site_id"))), ("reason", Phrases[holy.Text("reason_key")]), ("year", year));
     }
 
-    private string TitleOf(Fact figure)
+    internal string TitleOf(Fact figure)
     {
         (string, Word) name = ("name", Display("figure", figure.Number("figure_id")));
         (string, Word) race = ("race", Phrases[figure.Text("race_id")]);
