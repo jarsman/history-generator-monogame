@@ -3541,3 +3541,6 @@ msgstr "{date}, {god} membinasakan {figure}, yang satu-satunya dosanya adalah me
 
 msgid "event.god_remembers.too_late"
 msgstr "{date}, {god} turun untuk membalaskan kematian {lost}, tetapi hanya menemukan makam {killer}."
+
+msgid "event.embezzlement_discovered.in_time"
+msgstr "{date}, {ruler} memergoki {figure}, {position} {civ}, tepat sebelum menggelapkan uang kas kerajaan."

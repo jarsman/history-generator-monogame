@@ -39,6 +39,14 @@ public class TaleTests
         });
     });
 
+    [Fact]
+    public void Nothing_is_told_twice_in_a_row() => Assert.All(Books, book => Assert.All(book.FindTales(12), tale =>
+    {
+        string[] told = [.. tale.Scenes.Select(s => string.Join(' ', book.Facts.ParticipantsOf(s)
+            .Select(p => $"{p.Text("role")} {p.Text("kind")} {p.Number("ref_id")}").Prepend(s.Text("type") + s.Text("params_json"))))];
+        Assert.All(told.Zip(told.Skip(1)), pair => Assert.NotEqual(pair.First, pair.Second));
+    }));
+
     /// <summary>A murder is a secret only if nobody found out.</summary>
     [Fact]
     public void Secrets_are_secret()

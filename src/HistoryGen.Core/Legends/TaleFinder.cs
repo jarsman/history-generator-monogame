@@ -283,7 +283,7 @@ internal sealed class TaleFinder
         HashSet<Fact> kept = [.. weights.OrderByDescending(w => w.Key == death).ThenByDescending(w => w.Value).ThenBy(w => IdOf(w.Key)).Take(MostScenes + (divine.Count > 0 ? 4 : 0)).Select(w => w.Key)];
         // The start of it stays, however small it was.
         kept.Add(own[0]);
-        Fact[] scenes = [.. kept.OrderBy(IdOf)];
+        Fact[] scenes = [.. WithoutRepeats(kept.OrderBy(IdOf))];
         int end = death is not null && Array.IndexOf(scenes, death) is >= 0 and var place ? place : Array.FindLastIndex(scenes, e => PartOf(e, hero));
         int turn = Enumerable.Range(0, end + 1).Where(i => WeightOf(scenes[i], hero) > 0 && scenes[i] != death)
             .OrderByDescending(i => WeightOf(scenes[i], hero)).ThenBy(i => i).FirstOrDefault();
@@ -293,6 +293,22 @@ internal sealed class TaleFinder
         }
         int[] seen = [.. cast.Where(c => scenes.Any(s => PartOf(s, c)))];
         return new Tale(hero, KindOf(hero, own), scenes, turn, end, seen, ScoreOf(hero, scenes, death, seen) + (divine.Count > 0 ? NewGod : 0));
+    }
+
+    /// <summary>The same thing between the same people, twice in a row, is told once.</summary>
+    private IEnumerable<Fact> WithoutRepeats(IEnumerable<Fact> scenes)
+    {
+        string before = "";
+        foreach (Fact scene in scenes)
+        {
+            string what = string.Join(' ', _facts.ParticipantsOf(scene)
+                .Select(p => $"{p.Text("role")} {p.Text("kind")} {p.Number("ref_id")}").Prepend(scene.Text("params_json")).Prepend(scene.Text("type")));
+            if (what != before)
+            {
+                yield return scene;
+            }
+            before = what;
+        }
     }
 
     /// <summary>The people the hero shares the weightiest scenes with.</summary>
