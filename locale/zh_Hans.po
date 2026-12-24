@@ -3091,3 +3091,168 @@ msgstr "曾是凡人"
 
 msgid "legends.throne_from"
 msgstr "夺得其神位"
+
+msgid "date.thousands_ago"
+msgstr "约{thousands}000年前"
+
+msgid "speciesform"
+msgstr "{name}族"
+
+msgid "event.first_pair"
+msgstr "{date}，{god}在{region}的{biome}赋予{first}与{second}生命。他们是{species}的始祖，所有种族都源自他们。"
+
+msgid "event.species_shaped.home"
+msgstr "{date}，{domain}之神{god}想要{wish}，便改变了留在{region}的{biome}的那部分{parent}。{change}他们成为了{species}。"
+
+msgid "event.species_shaped.land"
+msgstr "{date}，{domain}之神{god}想要{wish}，便带领{parent}的一部分前往{region}的{biome}。{change}他们成为了{species}。"
+
+msgid "event.species_shaped.sea"
+msgstr "{date}，{domain}之神{god}想要{wish}，便带领{parent}的一部分渡海前往{region}的{biome}。{change}他们成为了{species}。"
+
+msgid "event.species_faded"
+msgstr "{date}，{species}的最后一批成员消失了。{cause}"
+
+msgid "fade.descendants"
+msgstr "只有他们的后代延续了下来。"
+
+msgid "fade.cold"
+msgstr "漫长的寒冬夺走了他们。"
+
+msgid "fade.hunger"
+msgstr "大地再也养活不了他们。"
+
+msgid "fade.kin"
+msgstr "同源的亲族把他们赶出了沃土。"
+
+msgid "fade.forsaken"
+msgstr "他们的神转而眷顾别的种族。"
+
+msgid "wish.domain.war"
+msgstr "一个从不退缩的种族"
+
+msgid "wish.domain.harvest"
+msgstr "能播种与收割的双手"
+
+msgid "wish.domain.forge"
+msgstr "能驾驭石与铁的双手"
+
+msgid "wish.domain.healing"
+msgstr "一个照料弱者的种族"
+
+msgid "wish.domain.storm"
+msgstr "一个在风暴中歌唱的种族"
+
+msgid "wish.domain.death"
+msgstr "一个铭记逝者的种族"
+
+msgid "wish.domain.stars"
+msgstr "在夜里仰望天空的眼睛"
+
+msgid "wish.domain.wild"
+msgstr "荒野的守护者"
+
+msgid "wish.domain.hearth"
+msgstr "一个围火而聚的种族"
+
+msgid "change.race.human"
+msgstr "他们生命短促，却什么都能学会，哪里都能安家。"
+
+msgid "change.race.dwarf"
+msgstr "他们变得矮小、强壮而固执，寿命也长了。"
+
+msgid "change.race.elf"
+msgstr "他们变得修长而安静，岁月几乎不留痕迹。"
+
+msgid "change.race.orc"
+msgstr "他们长出獠牙与厚皮，孩子也很快长大。"
+
+msgid "change.biome.glacier"
+msgstr "他们的皮毛变白，学会了在冰上生活。"
+
+msgid "change.biome.tundra"
+msgstr "他们的皮毛变厚，跟着兽群四处行走。"
+
+msgid "change.biome.taiga"
+msgstr "他们体格变宽，学会了让火燃过整个冬天。"
+
+msgid "change.biome.temperate_forest"
+msgstr "他们的双手在枝叶间变得灵巧。"
+
+msgid "change.biome.temperate_rainforest"
+msgstr "在滴水的林木下，他们的听觉变得敏锐。"
+
+msgid "change.biome.grassland"
+msgstr "他们直立起来，越过草丛远望。"
+
+msgid "change.biome.shrubland"
+msgstr "他们变得精瘦，能连走数日。"
+
+msgid "change.biome.desert"
+msgstr "他们褪去皮毛，学会了寻找隐藏的水。"
+
+msgid "change.biome.savanna"
+msgstr "他们的腿变长，并学会了一同打猎。"
+
+msgid "change.biome.jungle"
+msgstr "他们变得矮小敏捷，睡在树上。"
+
+msgid "change.biome.swamp"
+msgstr "他们学会了游泳，也习惯了沉闷的空气。"
+
+msgid "change.biome.mountain"
+msgstr "他们的肺变得深阔，双手握力坚如岩石。"
+
+msgid "sex.female"
+msgstr "女性"
+
+msgid "sex.male"
+msgstr "男性"
+
+msgid "legends.origins"
+msgstr "起源"
+
+msgid "legends.origins_hint"
+msgstr "最初的一对，以及各种族的由来"
+
+msgid "legends.people_today"
+msgstr "现存的种族"
+
+msgid "legends.ancestor"
+msgstr "祖先"
+
+msgid "legends.lost_branch"
+msgstr "已灭绝的分支"
+
+msgid "legends.forebear_of"
+msgstr "{species}最初的两位之一"
+
+msgid "legends.region"
+msgstr "{region}的{biome}"
+
+msgid "legends.descends_from"
+msgstr "源自"
+
+msgid "legends.shaped_by"
+msgstr "塑造者"
+
+msgid "legends.made_by"
+msgstr "赋予生命者"
+
+msgid "legends.change"
+msgstr "变化"
+
+msgid "legends.gone"
+msgstr "消失于"
+
+msgid "legends.descendants"
+msgstr "后代"
+
+msgid "legends.peoples_today"
+msgstr "今日的后裔"
+
+msgid "legends.people_of"
+msgstr "种族"
+
+msgid "legends.sex"
+msgstr "性别"

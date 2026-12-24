@@ -34,6 +34,10 @@ public static class LegendDocument
         }
         AddSection("ui.tech", book.TellKnowledge());
         AddSection("ui.trade_routes", book.TellTrade());
+        if (book.Facts.OriginEvents.Any())
+        {
+            AddSection("legends.origins", book.Facts.OriginEvents.Select(book.Tell));
+        }
         AddSection("ui.chronicle", []);
         lines.Add(book.TellChronicle());
         AddSection("ui.seeds_start", book.TellSeedOutcomes());

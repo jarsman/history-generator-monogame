@@ -1,4 +1,5 @@
 using System.Text.Json;
+using HistoryGen.Core.History;
 using HistoryGen.Core.Schema;
 
 namespace HistoryGen.Core.Legends;
@@ -49,6 +50,7 @@ public sealed class Facts
                 ("entity", "entity", "entity_id"), ("site", "site", "site_id"), ("figure", "figure", "figure_id"),
                 ("artifact", "artifact", "artifact_id"), ("dynasty", "dynasty", "dynasty_id"),
                 ("collection", "event_collection", "collection_id"), ("event", "event", "event_id"),
+                ("species", "species", "species_id"), ("forebear", "forebear", "forebear_id"), ("region", "region", "region_id"),
             ])
         {
             _byId[kind] = this[table].ToDictionary(row => row.Number(id));
@@ -75,12 +77,15 @@ public sealed class Facts
     /// <summary>What happened after year 0, in the order of reading.</summary>
     public IEnumerable<Fact> ChronicleEvents => this["event"].Where(e => e.Number("era") == 1);
 
+    /// <summary>How the peoples came to be, in the order of reading.</summary>
+    public IEnumerable<Fact> OriginEvents => this["event"].Where(e => e.Number("era") == (int)Era.Origins);
+
     /// <summary>Realms, in the order of their ids. The fallen ones have an event that ended them.</summary>
     public IEnumerable<Fact> Realms => this["entity"].Where(e => e.Text("type") == "entity.civilization");
 
     public IEnumerable<Fact> LivingRealms => Realms.Where(r => !r.Has("ended_event_id"));
 
-    /// <param name="kind">entity, site, figure, artifact, dynasty, collection or event.</param>
+    /// <param name="kind">entity, site, figure, artifact, dynasty, collection, event, species, forebear or region.</param>
     public Fact? Find(string kind, int id) => _byId[kind].GetValueOrDefault(id);
 
     public Fact Get(string kind, int id) =>
@@ -94,7 +99,7 @@ public sealed class Facts
     public IEnumerable<Fact> ChronicleOf(int figure) => _chronicleOf[figure];
 
     /// <summary>Everything that someone or something took part in, before year 1 and after, in the order of reading.</summary>
-    /// <param name="kind">entity, site, figure, artifact, dynasty or collection.</param>
+    /// <param name="kind">entity, site, figure, artifact, dynasty, collection, species or forebear.</param>
     public IEnumerable<Fact> EventsOf(string kind, int id) => _eventsOf.Value[(kind, id)];
 
     /// <summary>The events that led to this one.</summary>

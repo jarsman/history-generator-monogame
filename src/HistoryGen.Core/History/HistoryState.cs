@@ -42,6 +42,12 @@ public sealed class HistoryState
 
     public List<Artifact> Artifacts { get; } = [];
 
+    /// <summary>The peoples and all they come from, each after its parent. Empty until the chronicle begins.</summary>
+    public List<Species> Species { get; } = [];
+
+    /// <summary>The first two creatures.</summary>
+    public List<Forebear> Forebears { get; } = [];
+
     /// <summary>In the order they were made, not by date.</summary>
     public List<HistoryEvent> Events { get; } = [];
 

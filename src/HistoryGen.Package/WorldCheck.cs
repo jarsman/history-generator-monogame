@@ -32,6 +32,9 @@ public static class WorldCheck
         "figure.death_event_id event.event_id", "figure.home_site_id site.site_id",
         "figure.dynasty_id dynasty.dynasty_id", "figure.entity_id entity.entity_id",
         "figure_link.figure_id figure.figure_id", "figure_link.other_id figure.figure_id", "figure_link.cause_event_id event.event_id",
+        "species.parent_species_id species.species_id", "species.shaper_entity_id entity.entity_id", "species.region_id region.region_id",
+        "species.emerged_event_id event.event_id", "species.ended_event_id event.event_id",
+        "forebear.species_id species.species_id", "forebear.created_event_id event.event_id",
         "holy_site.faith_id entity.entity_id", "holy_site.site_id site.site_id", "holy_site.event_id event.event_id",
         "market.entity_id entity.entity_id",
         "position_held.figure_id figure.figure_id", "position_held.entity_id entity.entity_id",
@@ -57,6 +60,7 @@ public static class WorldCheck
     /// <summary>
     /// Views that make the rules short. A thing that is over may still be named by what
     /// follows from its end, such as the burial of a ruler: those events are not "late".
+    /// The gods are older than the first faith that prays to them, and shaped the peoples before it.
     /// </summary>
     private const string Views = """
         CREATE TEMP VIEW realm AS
@@ -65,10 +69,14 @@ public static class WorldCheck
             SELECT p.kind, p.ref_id, p.role, e.* FROM event_participant p JOIN event e USING (event_id);
         CREATE TEMP VIEW ending AS
             SELECT 'figure' AS kind, figure_id AS ref_id, death_event_id AS event_id FROM figure WHERE death_event_id IS NOT NULL
-            UNION ALL SELECT 'entity', entity_id, ended_event_id FROM entity WHERE ended_event_id IS NOT NULL;
+            UNION ALL SELECT 'entity', entity_id, ended_event_id FROM entity WHERE ended_event_id IS NOT NULL
+            UNION ALL SELECT 'species', species_id, ended_event_id FROM species WHERE ended_event_id IS NOT NULL;
         CREATE TEMP VIEW beginning AS
             SELECT 'entity' AS kind, entity_id AS ref_id, founded_event_id AS event_id FROM entity WHERE founded_event_id IS NOT NULL
-            UNION ALL SELECT 'artifact', artifact_id, created_event_id FROM artifact;
+                AND NOT (type = 'entity.deity' AND founded_event_id IN (SELECT event_id FROM event WHERE type = 'event.religion_founded'))
+            UNION ALL SELECT 'artifact', artifact_id, created_event_id FROM artifact
+            UNION ALL SELECT 'species', species_id, emerged_event_id FROM species
+            UNION ALL SELECT 'forebear', forebear_id, created_event_id FROM forebear;
         CREATE TEMP VIEW throne AS
             SELECT * FROM position_held
             WHERE position_key NOT IN ('position.marshal', 'position.high_priest', 'position.champion', 'position.steward');
@@ -121,6 +129,24 @@ public static class WorldCheck
         ("A war of the backstory has no cause", """
             SELECT 'event ' || event_id || ' in ' || year FROM event e WHERE type = 'event.war_declared' AND era = 0
                 AND NOT EXISTS (SELECT 1 FROM event_cause k WHERE k.event_id = e.event_id)
+            """),
+
+        // Origins.
+        ("The peoples do not come from one pair", """
+            SELECT 'first species: ' || roots || ', forebears: ' || pair FROM (
+                SELECT (SELECT COUNT(*) FROM species WHERE parent_species_id IS NULL) AS roots, (SELECT COUNT(*) FROM forebear) AS pair)
+            WHERE roots <> 1 OR pair <> 2
+            """),
+        ("A realm is of a people without an origin", """
+            SELECT 'entity ' || entity_id FROM entity e WHERE type = 'entity.civilization'
+                AND (SELECT COUNT(*) FROM species s WHERE s.race_id = e.race_id AND s.ended_year IS NULL) <> 1
+            """),
+        ("A species does not live at the time its child splits off", """
+            SELECT 'species ' || c.species_id FROM species c JOIN species p ON p.species_id = c.parent_species_id
+            WHERE c.emerged_year <= p.emerged_year OR c.emerged_year > p.ended_year
+            """),
+        ("Only the peoples of today are still there", """
+            SELECT 'species ' || species_id FROM species WHERE (race_id IS NULL) <> (ended_year IS NOT NULL)
             """),
 
         // Lives.
@@ -250,7 +276,8 @@ public static class WorldCheck
                 SELECT {kind} || ' ' || {id} FROM {table} WHERE {kind} IS NOT NULL AND ({kind}, {id}) NOT IN (
                     SELECT 'entity', entity_id FROM entity UNION ALL SELECT 'site', site_id FROM site
                     UNION ALL SELECT 'figure', figure_id FROM figure UNION ALL SELECT 'dynasty', dynasty_id FROM dynasty
-                    UNION ALL SELECT 'artifact', artifact_id FROM artifact UNION ALL SELECT 'collection', collection_id FROM event_collection)
+                    UNION ALL SELECT 'artifact', artifact_id FROM artifact UNION ALL SELECT 'collection', collection_id FROM event_collection
+                    UNION ALL SELECT 'species', species_id FROM species UNION ALL SELECT 'forebear', forebear_id FROM forebear)
                 """);
         }
     }

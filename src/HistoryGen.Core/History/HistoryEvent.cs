@@ -2,9 +2,10 @@ using HistoryGen.Core.Schema;
 
 namespace HistoryGen.Core.History;
 
-public enum DatePrecision { Exact, Decade, Century }
+public enum DatePrecision { Exact, Decade, Century, Millennium }
 
-public enum Era { Backstory, Chronicle }
+/// <summary>The numbers are stored in the database. The origins came first, but were added last.</summary>
+public enum Era { Backstory, Chronicle, Origins }
 
 /// <summary>
 /// One thing that happened. Its type is a text key: the sentence is made later,
@@ -44,13 +45,14 @@ public sealed class HistoryEvent
     public List<HistoryEvent> Causes { get; } = [];
 
     /// <summary>
-    /// The last 60 years are known exactly, 300 years to the decade, and older
-    /// times to the century. The limits keep rounded dates in order.
+    /// The last 60 years are known exactly, 300 years to the decade, older
+    /// times to the century, and the origins to the millennium. The limits keep rounded dates in order.
     /// </summary>
     public static DatePrecision PrecisionOf(int year) => year switch
     {
         >= -60 => DatePrecision.Exact,
         >= -300 => DatePrecision.Decade,
-        _ => DatePrecision.Century,
+        >= -10_000 => DatePrecision.Century,
+        _ => DatePrecision.Millennium,
     };
 }

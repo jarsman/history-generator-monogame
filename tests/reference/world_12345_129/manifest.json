@@ -3,11 +3,11 @@
     "backstory_years": 300,
     "chronicle_start_year": 1,
     "chronicle_years": 50,
-    "note": "Years before the chronicle are 0 or negative (-250 = 250 years before it starts). The backstory (event.era 0) ends at year 0; the chronicle (event.era 1) runs from year 1 to simulated_to_year, month by month. Every table holds the world as it stands at the end.",
+    "note": "Years before the chronicle are 0 or negative (-250 = 250 years before it starts). The backstory (event.era 0) ends at year 0; the chronicle (event.era 1) runs from year 1 to simulated_to_year, month by month. The origins of the peoples (event.era 2) lie hundreds of thousands of years before both. Every table holds the world as it stands at the end.",
     "now_year": 0,
     "simulated_to_year": 50
   },
-  "content_hash": "sha256:34c0ecb9bf19b43f33a73bf58cbf29a9b6ad9ea0c6672d3636c5bd53cb9c76b3",
+  "content_hash": "sha256:ef073619f83a1b9c418b8b2a63cdd06fe0241d55459ac1174d4b68576334c8d3",
   "defs_versions": {
     "ascension": 1,
     "biomes": 1,
@@ -22,8 +22,8 @@
     "tech": 1,
     "wild": 1
   },
-  "format_version": "0.10.0",
-  "generator_version": "0.15.0",
+  "format_version": "0.11.0",
+  "generator_version": "0.16.0",
   "grid": {
     "cell_bytes": 24,
     "compression": "zstd",

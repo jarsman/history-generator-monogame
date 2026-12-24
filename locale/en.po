@@ -3091,3 +3091,168 @@ msgstr "Once the mortal"
 
 msgid "legends.throne_from"
 msgstr "Took the throne of"
+
+msgid "date.thousands_ago"
+msgstr "about {thousands},000 years ago"
+
+msgid "speciesform"
+msgstr "the {name} kin"
+
+msgid "event.first_pair"
+msgstr "{date}, {god} gave life to {first} and {second} in the {biome} of {region}. They were the first of {species}, from whom every people descends."
+
+msgid "event.species_shaped.home"
+msgstr "{date}, {god}, the god of {domain}, wanted {wish}, and changed those of {parent} who had stayed in the {biome} of {region}. {change} They became {species}."
+
+msgid "event.species_shaped.land"
+msgstr "{date}, {god}, the god of {domain}, wanted {wish}, and led some of {parent} to the {biome} of {region}. {change} They became {species}."
+
+msgid "event.species_shaped.sea"
+msgstr "{date}, {god}, the god of {domain}, wanted {wish}, and led some of {parent} across the sea to the {biome} of {region}. {change} They became {species}."
+
+msgid "event.species_faded"
+msgstr "{date}, the last of {species} were gone. {cause}"
+
+msgid "fade.descendants"
+msgstr "Only those who came from them lived on."
+
+msgid "fade.cold"
+msgstr "A long winter had taken them."
+
+msgid "fade.hunger"
+msgstr "The land could no longer feed them."
+
+msgid "fade.kin"
+msgstr "Their own kin had driven them from the good land."
+
+msgid "fade.forsaken"
+msgstr "Their god had turned to other peoples."
+
+msgid "wish.domain.war"
+msgstr "a people that does not flinch"
+
+msgid "wish.domain.harvest"
+msgstr "hands to sow and to reap"
+
+msgid "wish.domain.forge"
+msgstr "hands that could master stone and iron"
+
+msgid "wish.domain.healing"
+msgstr "a people that tends its weak"
+
+msgid "wish.domain.storm"
+msgstr "a people that sings in the storm"
+
+msgid "wish.domain.death"
+msgstr "a people that remembers its dead"
+
+msgid "wish.domain.stars"
+msgstr "eyes that look up at night"
+
+msgid "wish.domain.wild"
+msgstr "guardians for the wild"
+
+msgid "wish.domain.hearth"
+msgstr "a people that gathers around a fire"
+
+msgid "change.race.human"
+msgstr "They came to live fast, to learn anything and to settle anywhere."
+
+msgid "change.race.dwarf"
+msgstr "They grew short, strong and stubborn, and lived long."
+
+msgid "change.race.elf"
+msgstr "They grew slender and quiet, and age hardly touched them."
+
+msgid "change.race.orc"
+msgstr "They grew tusks and thick hides, and their children were soon grown."
+
+msgid "change.biome.glacier"
+msgstr "Their fur turned white, and they learned to live on the ice."
+
+msgid "change.biome.tundra"
+msgstr "Their fur grew thick, and they followed the herds."
+
+msgid "change.biome.taiga"
+msgstr "They grew broad and learned to keep a fire through the winter."
+
+msgid "change.biome.temperate_forest"
+msgstr "Their hands grew nimble among the branches."
+
+msgid "change.biome.temperate_rainforest"
+msgstr "Their hearing grew sharp under the dripping trees."
+
+msgid "change.biome.grassland"
+msgstr "They stood upright to look over the grass."
+
+msgid "change.biome.shrubland"
+msgstr "They grew lean and could walk for days."
+
+msgid "change.biome.desert"
+msgstr "They shed their fur and learned where water hides."
+
+msgid "change.biome.savanna"
+msgstr "Their legs grew long, and they hunted together."
+
+msgid "change.biome.jungle"
+msgstr "They grew small and quick, and slept in the trees."
+
+msgid "change.biome.swamp"
+msgstr "They learned to swim and to breathe the heavy air."
+
+msgid "change.biome.mountain"
+msgstr "Their lungs grew deep, and their grip became as hard as rock."
+
+msgid "sex.female"
+msgstr "female"
+
+msgid "sex.male"
+msgstr "male"
+
+msgid "legends.origins"
+msgstr "Origins"
+
+msgid "legends.origins_hint"
+msgstr "The first pair, and how the peoples came from them"
+
+msgid "legends.people_today"
+msgstr "a people of today"
+
+msgid "legends.ancestor"
+msgstr "an ancestor"
+
+msgid "legends.lost_branch"
+msgstr "a branch that died out"
+
+msgid "legends.forebear_of"
+msgstr "one of the first two of {species}"
+
+msgid "legends.region"
+msgstr "the {biome} of {region}"
+
+msgid "legends.descends_from"
+msgstr "Descends from"
+
+msgid "legends.shaped_by"
+msgstr "Shaped by"
+
+msgid "legends.made_by"
+msgstr "Given life by"
+
+msgid "legends.change"
+msgstr "How they changed"
+
+msgid "legends.gone"
+msgstr "Gone since"
+
+msgid "legends.descendants"
+msgstr "Who came from them"
+
+msgid "legends.peoples_today"
+msgstr "Their descendants today"
+
+msgid "legends.people_of"
+msgstr "People"
+
+msgid "legends.sex"
+msgstr "Sex"

@@ -8,7 +8,7 @@ public abstract class Subject(int id)
 {
     public int Id { get; } = id;
 
-    /// <summary>The word for it in the database: entity, site, figure, dynasty, artifact or collection.</summary>
+    /// <summary>The word for it in the database: entity, site, figure, dynasty, artifact, collection, species or forebear.</summary>
     public abstract string Kind { get; }
 }
 
@@ -500,4 +500,55 @@ public sealed class Relation(Realm a, Realm b, int standing, int sinceYear)
 
     /// <summary>The last thing that turned them against each other.</summary>
     internal HistoryEvent? SouredBy { get; set; }
+}
+
+/// <summary>A kind of creature that the peoples of today come from, or one of those peoples.</summary>
+/// <param name="raceKey">Only for a people of today.</param>
+/// <param name="name">Null for a people of today, which has the name of its race.</param>
+/// <param name="shaper">The god who made it what it is.</param>
+/// <param name="cell">Where it arose.</param>
+/// <param name="changeKey">The text key for how it came to differ from its parent. The first species has none.</param>
+public sealed class Species(
+    int id, Species? parent, string? raceKey, Name? name, Deity shaper, int cell, int regionId, string biomeKey,
+    int emergedYear, string? changeKey) : Subject(id)
+{
+    public override string Kind => "species";
+
+    public Species? Parent { get; } = parent;
+
+    public List<Species> Children { get; } = [];
+
+    public string? RaceKey { get; } = raceKey;
+
+    public Name? Name { get; } = name;
+
+    public Deity Shaper { get; } = shaper;
+
+    public int Cell { get; } = cell;
+
+    public int RegionId { get; } = regionId;
+
+    public string BiomeKey { get; } = biomeKey;
+
+    public int EmergedYear { get; } = emergedYear;
+
+    public string? ChangeKey { get; } = changeKey;
+
+    public HistoryEvent EmergedEvent { get; set; } = null!;
+
+    public int? EndedYear { get; set; }
+
+    public HistoryEvent? EndedEvent { get; set; }
+}
+
+/// <summary>One of the two creatures that everyone descends from.</summary>
+public sealed class Forebear(int id, Species species, string sex, Name name) : Subject(id)
+{
+    public override string Kind => "forebear";
+
+    public Species Species { get; } = species;
+
+    public string Sex { get; } = sex;
+
+    public Name Name { get; } = name;
 }

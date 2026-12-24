@@ -12,7 +12,7 @@ public sealed record Table(string Name, IReadOnlyList<Column> Columns, IReadOnly
 /// </summary>
 public static class WorldSchema
 {
-    public const string FormatVersion = "0.10.0";
+    public const string FormatVersion = "0.11.0";
 
     /// <summary>Every table, sorted by name. This is the order they are hashed and written in.</summary>
     public static IReadOnlyList<Table> Tables { get; } =
@@ -48,6 +48,8 @@ public static class WorldSchema
             "goal_ref_id"),
         Define("figure_link", "figure_id other_id link_type",
             "figure_id other_id link_type:text start_year end_year strength cause_event_id"),
+        Define("forebear", "forebear_id",
+            "forebear_id species_id sex:text name_slots:text created_event_id"),
         Define("holy_site", "faith_id site_id",
             "faith_id site_id reason_key:text since_year event_id"),
         Define("lang_word", "lang_key slot_key",
@@ -71,6 +73,9 @@ public static class WorldSchema
             "site_id good_key:text amount"),
         Define("site_snapshot", "site_id year",
             "site_id year population wealth owner"),
+        Define("species", "species_id",
+            "species_id parent_species_id race_id:text name_slots:text shaper_entity_id region_id cell_x cell_y " +
+            "biome_key:text change_key:text emerged_year emerged_event_id ended_year ended_event_id"),
         Define("story_seed", "story_seed_id",
             "story_seed_id type:text importance cause_event_id params_json:text era status:text " +
             "resolved_event_id resolved_year outcome_key:text"),
