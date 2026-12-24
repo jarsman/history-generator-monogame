@@ -168,13 +168,13 @@ public sealed partial class LegendPages
         Dictionary<string, string> customs = Facts["realm_custom"].Where(c => c.Number("entity_id") == self.Id)
             .ToDictionary(c => c.Text("facet"), c => c.Text("custom_key"));
         page.AddField("legends.livelihood", customs.TryGetValue("facet.livelihood", out string? way) ? Phrases[way] : "");
-        page.AddItems("legends.customs", ((string[])["facet.feast", "facet.burial", "facet.law"]).Where(customs.ContainsKey)
-            .Select(f => Phrases.Fill("legends.field", ("label", Phrases[f]), ("value", Phrases[customs[f]]))));
         bool isLiving = !realm.Has("ended_event_id");
         if (isLiving && _plain.LastYearOf("realm_faith").GetValueOrDefault(self.Id) is { } faith)
         {
             page.AddField("legends.faith", _book.Display("entity", faith.Number("faith_id")));
         }
+        page.AddItems("legends.customs", ((string[])["facet.feast", "facet.burial", "facet.law"]).Where(customs.ContainsKey)
+            .Select(f => Phrases.Fill("legends.field", ("label", Phrases[f]), ("value", Phrases[customs[f]]))));
         page.AddItems("legends.rulers", Facts["position_held"].Where(p => p.Number("entity_id") == self.Id && IsReign(p)).OrderBy(p => p.Number("start_year"))
             .Select(p => Phrases.Fill("legends.with_note",
                 ("name", _book.Display("figure", p.Number("figure_id"))), ("note", TermOf(p.Number("start_year"), p.NumberOrNull("end_year"))))));
@@ -189,7 +189,8 @@ public sealed partial class LegendPages
                 .Where(r => !Facts.Get("entity", r.Other).Has("ended_event_id")).OrderByDescending(r => r.Standing)
                 .Select(r => Phrases.Fill("legends.with_note", ("name", _book.Display("entity", r.Other)), ("note", FeelingOf(r.Standing)))));
         }
-        page.AddItems("legends.wars", Facts["event_collection"].Where(w => SidesOf(w.Number("collection_id")).Contains(self.Id)).Select(TellWarItem));
+        page.AddItems("legends.wars", Facts["event_collection"].Where(w => SidesOf(w.Number("collection_id")).Contains(self.Id))
+            .OrderBy(w => w.Number("start_year")).Select(TellWarItem));
         page.AddItems("legends.places", TownsOf(self.Id).OrderByDescending(LegendBook.PeopleOf)
             .Select(s => Phrases.Fill("legends.with_note",
                 ("name", _book.Display("site", s.Number("site_id"))),

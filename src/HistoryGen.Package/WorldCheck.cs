@@ -239,7 +239,7 @@ public static class WorldCheck
             SELECT h.type || ' ' || story_seed_id FROM open_party h JOIN open_party r USING (story_seed_id)
             LEFT JOIN artifact a ON r.kind = 'artifact' AND a.artifact_id = r.ref_id
             LEFT JOIN site s ON r.kind = 'site' AND s.site_id = r.ref_id
-            WHERE h.role = 'holder' AND r.kind IN ('artifact', 'site')
+            WHERE h.role = 'holder' AND r.role <> 'holder' AND r.kind IN ('artifact', 'site')
                 AND (h.kind, h.ref_id) IS NOT (coalesce(a.holder_kind, 'entity'), coalesce(a.holder_id, s.owner_entity_id))
             """),
         ("An open story seed names the wrong ruler", """

@@ -47,6 +47,11 @@ another way. Herds trample fields and farmers burn groves, and wars begin over i
 choose: open the granaries, shut them, ask a neighbour, or take food by force. None of it is forgotten
 (`Chronicles/Livelihoods.cs` and `Chronicles/Hunger.cs`, with the numbers in `data/defs/livelihoods.json`).
 
+Customs move people too (`Chronicles/Traditions.cs`). Someone breaks the law of the realm, and the ruler punishes
+them or lets a friend go, which the victim remembers. A guest who is killed can bring a war. A family with two
+peoples in it quarrels over a grave, and a conqueror forbids the burials of a town until someone defies the ban.
+At a feast, people become friends or enemies, or make peace and give up their plots.
+
 Mortals can become gods. Whoever walks the path of ascension has a reason, such as a murdered spouse,
 a disgrace or the fear of death, and the later stages take something from them: faith, mercy, joy, or
 the memory of someone dear. On the throne of heaven they still remember who they were. A new god may

@@ -3939,7 +3939,7 @@ msgid "event.granary_shut"
 msgstr "{date}, {figure} menutup lumbung {civ} dan menyimpan makanan untuk istana; {deaths} orang lagi mati kelaparan."
 
 msgid "event.hunger_oath"
-msgstr "{date}, {figure} dari {site} menguburkan anaknya yang mati kelaparan, lalu bersumpah menjatuhkan {ruler}."
+msgstr "{date}, {figure} dari {site} menguburkan {child}, anaknya yang mati kelaparan, lalu bersumpah menjatuhkan {ruler}."
 
 msgid "event.grain_given"
 msgstr "{date}, {asker} dari {to} meminta makanan kepada {civ}, dan {figure} mengirimkannya."
@@ -3997,3 +3997,120 @@ msgstr "{name} dan Tahun Kelaparan"
 
 msgid "tale.kind_accuser"
 msgstr "Sumpah {name}"
+
+msgid "event.law_broken.granary"
+msgstr "{date}, {figure} mencuri dari lumbung bersama di {site}, dan {victim} melihatnya. Hukum {civ}: {custom}."
+
+msgid "event.law_broken.boundary"
+msgstr "{date}, {figure} memindahkan batu batas di dekat {site} dan mengambil sebidang tanah {victim}. Hukum {civ}: {custom}."
+
+msgid "event.law_broken.stolen_herd"
+msgstr "{date}, {figure} menggiring pergi ternak {victim} pada malam hari di dekat {site}. Hukum {civ}: {custom}."
+
+msgid "event.law_broken.castaway"
+msgstr "{date}, {figure} melihat {victim} terapung di air dekat {site} dan terus mendayung; orang lain yang menyelamatkannya. Hukum {civ}: {custom}."
+
+msgid "event.law_broken.wreck"
+msgstr "{date}, {figure} merampas dari {victim} apa yang dihanyutkan air ke tepian dekat {site}. Hukum {civ}: {custom}."
+
+msgid "event.law_broken.share"
+msgstr "{date}, {figure} memakan hasil buruan sendirian di dekat {site} sementara {victim} kelaparan. Hukum {civ}: {custom}."
+
+msgid "event.law_broken.trespass"
+msgstr "{date}, {figure} berburu di tanah {victim} dekat {site} tanpa izin. Hukum {civ}: {custom}."
+
+msgid "event.law_broken.axe"
+msgstr "{date}, {figure} menebang pohon buah milik {victim} di dekat {site}. Hukum {civ}: {custom}."
+
+msgid "event.law_broken.third_fruit"
+msgstr "{date}, {figure} memetik habis pohon-pohon di dekat {site}, padahal {victim} sudah memperingatkan. Hukum {civ}: {custom}."
+
+msgid "event.law_broken.sealed_store"
+msgstr "{date}, {figure} membuka gudang tersegel di {site} dengan kunci palsu, dan {victim} menemukan segelnya rusak. Hukum {civ}: {custom}."
+
+msgid "event.law_broken.debt"
+msgstr "{date}, di {site}, {figure} menolak membayar utang mendiang orang tuanya kepada {victim}. Hukum {civ}: {custom}."
+
+msgid "event.guest_slain"
+msgstr "{date}, {slayer} membunuh {figure} dari {from}, yang sedang bertamu di {site}. Hukum {civ}: {custom}."
+
+msgid "event.law_pardoned.wronged"
+msgstr "{date}, {ruler} membiarkan {figure} tanpa hukuman, dan {victim} meninggalkan istana tanpa sepatah kata."
+
+msgid "event.law_pardoned.slain"
+msgstr "{date}, {ruler} membiarkan {figure} tanpa hukuman atas kematian {victim}."
+
+msgid "event.law_enforced.hand"
+msgstr "{date}, {ruler} menegakkan hukum, dan {figure} kehilangan satu tangan."
+
+msgid "event.law_enforced.labour"
+msgstr "{date}, {ruler} menegakkan hukum, dan {figure} harus bekerja paksa setahun di depan mata semua orang."
+
+msgid "event.burial_quarrel.forbidden"
+msgstr "{date}, {figure} ingin memakamkan {dead} menurut adat ini: {custom}. {other} tidak mengizinkannya."
+
+msgid "event.burial_quarrel.stolen"
+msgstr "{date}, {other} melarang {figure} memakamkan {dead} menurut adat ini: {custom}. {figure} membawa pergi jenazahnya pada malam hari dan melakukannya sendiri."
+
+msgid "event.rite_banned"
+msgstr "{date}, {figure} melarang penduduk {site} memakamkan orang mati menurut adat {old_civ}: {custom}."
+
+msgid "event.rite_defied"
+msgstr "{date}, {figure} dari {site} memakamkan orang mati pada malam hari menurut adat {old_civ}: {custom}. Ketika {ruler} bertanya, {figure} tidak menyangkal."
+
+msgid "event.feast.last_sheaf"
+msgstr "{date}, {figure} memotong ikatan gandum terakhir di {civ}, memerintah pesta selama satu malam, dan memakainya untuk mengejek {other} di depan semua orang."
+
+msgid "event.feast.first_furrow"
+msgstr "{date}, {figure} dan {other} bersama-sama menuang bir di ladang pertama {civ}, lalu menjadi sahabat."
+
+msgid "event.feast.shearing"
+msgstr "{date}, {figure} dan {other} bergulat setelah pencukuran bulu domba di {civ}, dan permusuhan mereka berakhir."
+
+msgid "event.feast.races"
+msgstr "{date}, {figure} memenangkan pacuan besar {civ} dengan selisih tipis, dan {other} tidak pernah memaafkannya."
+
+msgid "event.feast.first_catch"
+msgstr "{date}, {figure} diam-diam menjual tangkapan pertama {civ}, dan {other} membongkarnya di depan semua orang saat pesta."
+
+msgid "event.feast.boats"
+msgstr "{date}, {figure} dan {other} menghanyutkan pelita berdampingan di {civ}, lalu menjadi sahabat."
+
+msgid "event.feast.great_hunt"
+msgstr "{date}, {figure} menyelamatkan {other} dari babi hutan yang terluka dalam perburuan besar {civ}, lalu mereka menjadi sahabat."
+
+msgid "event.feast.long_night"
+msgstr "{date}, {figure} menyebut nama {other} pada malam terpanjang {civ}, dan semua orang menganggapnya kutukan."
+
+msgid "event.feast.blossom"
+msgstr "{date}, {figure} membentak {other} di bawah pohon yang sedang berbunga di {civ}, lalu mereka menjadi musuh."
+
+msgid "event.feast.honey"
+msgstr "{date}, {figure} memberi tahu lebah {civ} bahwa pertengkarannya dengan {other} sudah mati tahun itu, dan begitulah adanya."
+
+msgid "event.feast.lamps"
+msgstr "{date}, {figure} menyalakan pelita {other} ketika semua cahaya padam di {civ}, dan permusuhan mereka berakhir."
+
+msgid "event.feast.deep_ale"
+msgstr "{date}, {figure} meminum tong bir pertama di {civ} bersama {other}, musuh terburuknya, dan paginya mereka sudah bersahabat."
+
+msgid "cause.broken_law"
+msgstr "pelanggaran hukum adat"
+
+msgid "cause.old_rites"
+msgstr "menjalankan adat lama"
+
+msgid "cause.slain_guest"
+msgstr "tamu yang dibunuh"
+
+msgid "tale.kind_lawbreaker"
+msgstr "{name} Sang Pelanggar Hukum"
+
+msgid "tale.kind_rites"
+msgstr "{name} dan Adat Lama"
+
+msgid "event.law_pardoned.forgiven"
+msgstr "{date}, {ruler} sendiri yang dirugikan, tetapi membiarkan {figure} tanpa hukuman."
+
+msgid "event.starved"
+msgstr "{date}, {figure}, seorang anak, mati kelaparan di {site}."

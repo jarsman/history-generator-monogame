@@ -3939,7 +3939,7 @@ msgid "event.granary_shut"
 msgstr "{date}, {figure} shut the granaries of {civ} and kept the food for the court; {deaths} more starved."
 
 msgid "event.hunger_oath"
-msgstr "{date}, {figure} of {site} buried a child who had starved, and swore to bring down {ruler}."
+msgstr "{date}, {figure} of {site} buried {child}, who had starved, and swore to bring down {ruler}."
 
 msgid "event.grain_given"
 msgstr "{date}, {asker} of {to} asked {civ} for food, and {figure} sent it."
@@ -3997,3 +3997,120 @@ msgstr "{name} and the Year of Hunger"
 
 msgid "tale.kind_accuser"
 msgstr "The Oath of {name}"
+
+msgid "event.law_broken.granary"
+msgstr "{date}, {figure} stole from the common granary at {site}, and {victim} saw it. The law of {civ}: {custom}."
+
+msgid "event.law_broken.boundary"
+msgstr "{date}, {figure} moved a boundary stone near {site} and took a strip of the land of {victim}. The law of {civ}: {custom}."
+
+msgid "event.law_broken.stolen_herd"
+msgstr "{date}, {figure} drove off the herd of {victim} by night near {site}. The law of {civ}: {custom}."
+
+msgid "event.law_broken.castaway"
+msgstr "{date}, {figure} saw {victim} in the water near {site} and rowed on; others pulled them out. The law of {civ}: {custom}."
+
+msgid "event.law_broken.wreck"
+msgstr "{date}, {figure} took from {victim} what the water had washed ashore near {site}. The law of {civ}: {custom}."
+
+msgid "event.law_broken.share"
+msgstr "{date}, {figure} ate the kill alone near {site} while {victim} went hungry. The law of {civ}: {custom}."
+
+msgid "event.law_broken.trespass"
+msgstr "{date}, {figure} hunted on the ground of {victim} near {site} without asking. The law of {civ}: {custom}."
+
+msgid "event.law_broken.axe"
+msgstr "{date}, {figure} felled a fruit tree that belonged to {victim} near {site}. The law of {civ}: {custom}."
+
+msgid "event.law_broken.third_fruit"
+msgstr "{date}, {figure} stripped the trees near {site} bare, though {victim} had warned against it. The law of {civ}: {custom}."
+
+msgid "event.law_broken.sealed_store"
+msgstr "{date}, {figure} opened the sealed stores at {site} with a false key, and {victim} found the seal broken. The law of {civ}: {custom}."
+
+msgid "event.law_broken.debt"
+msgstr "{date}, {figure} refused at {site} to pay {victim} the debt of a dead parent. The law of {civ}: {custom}."
+
+msgid "event.guest_slain"
+msgstr "{date}, {slayer} killed {figure} of {from}, who was a guest at {site}. The law of {civ}: {custom}."
+
+msgid "event.law_pardoned.wronged"
+msgstr "{date}, {ruler} let {figure} go unpunished, and {victim} left the court without a word."
+
+msgid "event.law_pardoned.slain"
+msgstr "{date}, {ruler} let {figure} go unpunished for the death of {victim}."
+
+msgid "event.law_enforced.hand"
+msgstr "{date}, {ruler} held to the law, and {figure} lost a hand."
+
+msgid "event.law_enforced.labour"
+msgstr "{date}, {ruler} held to the law, and {figure} did a year of labour before the eyes of all."
+
+msgid "event.burial_quarrel.forbidden"
+msgstr "{date}, {figure} wanted to bury {dead} as they do where {custom}. {other} would not allow it."
+
+msgid "event.burial_quarrel.stolen"
+msgstr "{date}, {other} would not let {figure} bury {dead} as they do where {custom}. {figure} took the body away by night and did it alone."
+
+msgid "event.rite_banned"
+msgstr "{date}, {figure} forbade the people of {site} to bury their dead in the way of {old_civ}, where {custom}."
+
+msgid "event.rite_defied"
+msgstr "{date}, {figure} of {site} buried the dead by night in the way of {old_civ}, where {custom}, and did not deny it when {ruler} asked."
+
+msgid "event.feast.last_sheaf"
+msgstr "{date}, {figure} cut the last sheaf of {civ}, ruled the feast for one night, and used it to mock {other} before everyone."
+
+msgid "event.feast.first_furrow"
+msgstr "{date}, {figure} and {other} poured the beer on the first field of {civ} together, and became friends."
+
+msgid "event.feast.shearing"
+msgstr "{date}, {figure} and {other} wrestled after the shearing in {civ}, and their enmity was over."
+
+msgid "event.feast.races"
+msgstr "{date}, {figure} won the great race of {civ} by a head, and {other} never forgave it."
+
+msgid "event.feast.first_catch"
+msgstr "{date}, {figure} secretly sold the first catch of {civ}, and {other} told everyone at the feast."
+
+msgid "event.feast.boats"
+msgstr "{date}, {figure} and {other} set their lamps on the water side by side in {civ}, and became friends."
+
+msgid "event.feast.great_hunt"
+msgstr "{date}, {figure} pulled {other} out from under a wounded boar in the great hunt of {civ}, and they became friends."
+
+msgid "event.feast.long_night"
+msgstr "{date}, {figure} said the name of {other} aloud in the longest night of {civ}, and everyone took it for a curse."
+
+msgid "event.feast.blossom"
+msgstr "{date}, {figure} shouted at {other} under the blossoming trees of {civ}, and they became enemies."
+
+msgid "event.feast.honey"
+msgstr "{date}, {figure} told the bees of {civ} that the quarrel with {other} had died that year, and so it was."
+
+msgid "event.feast.lamps"
+msgstr "{date}, {figure} lit the lamp of {other} when all lights were out in {civ}, and their enmity was over."
+
+msgid "event.feast.deep_ale"
+msgstr "{date}, {figure} drank the first barrel of ale in {civ} with {other}, the worst enemy of all, and by morning they were friends."
+
+msgid "cause.broken_law"
+msgstr "breaking the law"
+
+msgid "cause.old_rites"
+msgstr "keeping the old rites"
+
+msgid "cause.slain_guest"
+msgstr "a guest who was killed"
+
+msgid "tale.kind_lawbreaker"
+msgstr "{name}, Who Broke the Law"
+
+msgid "tale.kind_rites"
+msgstr "{name} and the Old Rites"
+
+msgid "event.law_pardoned.forgiven"
+msgstr "{date}, {ruler} was the one who had been wronged, and let {figure} go unpunished."
+
+msgid "event.starved"
+msgstr "{date}, {figure}, a child, starved at {site}."

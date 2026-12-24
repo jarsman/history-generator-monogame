@@ -123,7 +123,12 @@ internal sealed class Hunger(Chronicle story) : Chapter(story)
         Figure accuser = Story.AddPerson(realm, realm.Dice.Range(maturity + 6, maturity + 25), home);
         accuser.Traits["ambition"] = Math.Max(accuser.Traits["ambition"], 75); // who swears this does not give up
         accuser.Traits["bravery"] = Math.Max(accuser.Traits["bravery"], 60);
-        HistoryEvent oath = Tell("event.hunger_oath", 45, [("figure", accuser), ("ruler", ruler), ("civ", realm)], causes: [shame], site: home);
+        Figure child = Story.AddPerson(realm, realm.Dice.Range(2, 6), home, race: Story.RaceOf(accuser));
+        accuser.Children++;
+        State.Links.Add(new FigureLink(accuser, child, "link.child", child.BirthYear));
+        State.Links.Add(new FigureLink(child, accuser, "link.parent", child.BirthYear));
+        HistoryEvent death = Story.Kill(child, "event.starved", 35, [("civ", realm)], causes: [shame], site: home);
+        HistoryEvent oath = Tell("event.hunger_oath", 45, [("figure", accuser), ("child", child), ("ruler", ruler), ("civ", realm)], causes: [death, shame], site: home);
         Story.Bonds.Strengthen(accuser, ruler, Bonds.Rival, 80, oath);
         Story.SetGoal(accuser, new Goal("goal.rule", realm) { Cause = oath });
     }

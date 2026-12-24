@@ -47,6 +47,7 @@ internal sealed class Uprisings(Chronicle story) : Chapter(story)
         int unrest = 14 + 6 * Math.Min(towns.Length, 5);
         unrest += kin.Race != realm.Race ? 8 : 0;
         unrest += kin.Faith != realm.Faith ? 5 : 0;
+        unrest += Array.Exists(towns, t => t.RiteBan is not null) ? 15 : 0;
         unrest += realm.YearsBroke > 0 ? 15 : 0;
         unrest += Story.War.InWar(realm) ? 10 : 0;
         unrest -= realm.Ruler.Traits["skill_rule"] / 10 + Chronicle.BonusOf(realm, "order") / 2;
@@ -62,7 +63,7 @@ internal sealed class Uprisings(Chronicle story) : Chapter(story)
         int maturity = kin.Race.MaturityAge;
         Figure leader = heir ?? Story.AddPerson(master, dice.Range(maturity + 5, maturity + 30), seat, race: kin.Race);
         HistoryEvent uprising = Tell("event.uprising", 60,
-            [("figure", leader), ("site", seat), ("civ", master), ("old_civ", kin)], causes: [kin.EndedEvent], site: seat);
+            [("figure", leader), ("site", seat), ("civ", master), ("old_civ", kin)], causes: [kin.EndedEvent, .. towns.Select(t => t.RiteBan)], site: seat);
 
         int rebels = Chronicle.ArmyOf(kin.ValueOf("war"), towns.Sum(s => s.TotalPopulation)) * 3 + leader.Traits["skill_war"] / 4;
         int army = Story.ArmyOf(master) / (Story.War.InWar(master) ? 2 : 1);

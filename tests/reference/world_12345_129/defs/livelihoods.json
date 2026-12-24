@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "comment": "How people find their food, and what that makes of them. A site lives by what suits the land within its reach: land = points for a cell of each biome (ocean and lake cells too), river = points if a river is near, races = how well a race takes to it in percent (missing = 100). shifts: added to what the race is like, for a realm that mostly lives this way: craft, honor, trade, tradition, nature, war, aggression, expansion, cohesion. traits: added to those of everyone who grows up at such a site. hunger: permille of a lean year; drought: that chance in percent during a drought. A realm takes one feast, one burial and one law from its first way of life and keeps them, even if it later lives in another way. quarrels: neighbours whose ways of life clash; the first does the harm.",
+  "comment": "How people find their food, and what that makes of them. A site lives by what suits the land within its reach: land = points for a cell of each biome (ocean and lake cells too), river = points if a river is near, races = how well a race takes to it in percent (missing = 100). shifts: added to what the race is like, for a realm that mostly lives this way: craft, honor, trade, tradition, nature, war, aggression, expansion, cohesion. traits: added to those of everyone who grows up at such a site. hunger: permille of a lean year; drought: that chance in percent during a drought. A realm takes one feast, one burial and one law from its first way of life and keeps them, even if it later lives in another way. A feast brings a quarrel, a friendship or peace between enemies; a law has a punishment: death, exile, hand or labour. quarrels: neighbours whose ways of life clash; the first does the harm. traditions, all in permille: feast and crime = for each realm in a year; favour and mercy = that the ruler lets off someone dear, or anyone else; grave = that mourners of two peoples quarrel over a burial; ban and defy = for each conquered town in a year.",
   "livelihoods": [
     {
       "key": "livelihood.farming", "river": 15,
@@ -9,11 +9,11 @@
       "shifts": {"aggression": -6, "expansion": 15, "cohesion": 8, "tradition": 10, "war": -5},
       "traits": {"piety": 10, "bravery": -5},
       "hunger": 12, "drought": 500,
-      "feasts": ["custom.feast_last_sheaf", "custom.feast_first_furrow"],
+      "feasts": [{"key": "custom.feast_last_sheaf", "effect": "quarrel"}, {"key": "custom.feast_first_furrow", "effect": "friendship"}],
       "burials": ["custom.burial_field", "custom.burial_seed"],
       "laws": [
-        {"key": "custom.law_granary", "shifts": {"cohesion": 10}},
-        {"key": "custom.law_boundary", "shifts": {"honor": 10, "aggression": 6}}
+        {"key": "custom.law_granary", "punishment": "exile", "shifts": {"cohesion": 10}},
+        {"key": "custom.law_boundary", "punishment": "hand", "shifts": {"honor": 10, "aggression": 6}}
       ]
     },
     {
@@ -23,11 +23,11 @@
       "shifts": {"aggression": 16, "expansion": 10, "cohesion": -8, "honor": 12, "war": 12, "craft": -8},
       "traits": {"bravery": 12, "ambition": 5},
       "hunger": 14, "drought": 350,
-      "feasts": ["custom.feast_shearing", "custom.feast_races"],
+      "feasts": [{"key": "custom.feast_shearing", "effect": "peace"}, {"key": "custom.feast_races", "effect": "quarrel"}],
       "burials": ["custom.burial_sky", "custom.burial_horse"],
       "laws": [
-        {"key": "custom.law_stolen_herd", "shifts": {"aggression": 8, "honor": 5}},
-        {"key": "custom.law_guest", "shifts": {"trade": 12, "aggression": -6}}
+        {"key": "custom.law_stolen_herd", "punishment": "death", "shifts": {"aggression": 8, "honor": 5}},
+        {"key": "custom.law_guest", "punishment": "death", "shifts": {"trade": 12, "aggression": -6}}
       ]
     },
     {
@@ -37,11 +37,11 @@
       "shifts": {"aggression": -5, "trade": 15, "nature": 5, "cohesion": 4, "tradition": -8},
       "traits": {"bravery": 8, "piety": 5, "greed": -5},
       "hunger": 7, "drought": 100,
-      "feasts": ["custom.feast_first_catch", "custom.feast_boats"],
+      "feasts": [{"key": "custom.feast_first_catch", "effect": "quarrel"}, {"key": "custom.feast_boats", "effect": "friendship"}],
       "burials": ["custom.burial_boat", "custom.burial_tide"],
       "laws": [
-        {"key": "custom.law_castaway", "shifts": {"trade": 8, "aggression": -5}},
-        {"key": "custom.law_wreck", "shifts": {"trade": -5, "aggression": 8}}
+        {"key": "custom.law_castaway", "punishment": "exile", "shifts": {"trade": 8, "aggression": -5}},
+        {"key": "custom.law_wreck", "punishment": "hand", "shifts": {"trade": -5, "aggression": 8}}
       ]
     },
     {
@@ -51,11 +51,11 @@
       "shifts": {"aggression": 8, "expansion": -10, "nature": 12, "war": 10, "trade": -10},
       "traits": {"bravery": 12, "skill_war": 8, "greed": -5},
       "hunger": 14, "drought": 200,
-      "feasts": ["custom.feast_great_hunt", "custom.feast_long_night"],
+      "feasts": [{"key": "custom.feast_great_hunt", "effect": "friendship"}, {"key": "custom.feast_long_night", "effect": "quarrel"}],
       "burials": ["custom.burial_forest", "custom.burial_mound"],
       "laws": [
-        {"key": "custom.law_share", "shifts": {"cohesion": 12}},
-        {"key": "custom.law_trespass", "shifts": {"aggression": 10}}
+        {"key": "custom.law_share", "punishment": "labour", "shifts": {"cohesion": 12}},
+        {"key": "custom.law_trespass", "punishment": "death", "shifts": {"aggression": 10}}
       ]
     },
     {
@@ -65,11 +65,11 @@
       "shifts": {"aggression": -8, "expansion": -10, "nature": 12, "tradition": 8, "war": -5},
       "traits": {"piety": 8, "skill_lore": 8, "cruelty": -8},
       "hunger": 9, "drought": 250,
-      "feasts": ["custom.feast_blossom", "custom.feast_honey"],
+      "feasts": [{"key": "custom.feast_blossom", "effect": "quarrel"}, {"key": "custom.feast_honey", "effect": "peace"}],
       "burials": ["custom.burial_tree", "custom.burial_leaves"],
       "laws": [
-        {"key": "custom.law_axe", "shifts": {"nature": 10, "aggression": 8}},
-        {"key": "custom.law_third_fruit", "shifts": {"tradition": 10}}
+        {"key": "custom.law_axe", "punishment": "labour", "shifts": {"nature": 10, "aggression": 8}},
+        {"key": "custom.law_third_fruit", "punishment": "labour", "shifts": {"tradition": 10}}
       ]
     },
     {
@@ -79,11 +79,11 @@
       "shifts": {"aggression": -5, "expansion": -10, "craft": 8, "cohesion": 10, "trade": -5},
       "traits": {"greed": 8, "skill_craft": 8},
       "hunger": 8, "drought": 100,
-      "feasts": ["custom.feast_lamps", "custom.feast_deep_ale"],
+      "feasts": [{"key": "custom.feast_lamps", "effect": "peace"}, {"key": "custom.feast_deep_ale", "effect": "peace"}],
       "burials": ["custom.burial_stone", "custom.burial_spores"],
       "laws": [
-        {"key": "custom.law_sealed_store", "shifts": {"cohesion": 8}},
-        {"key": "custom.law_debt", "shifts": {"honor": 8, "aggression": 5}}
+        {"key": "custom.law_sealed_store", "punishment": "exile", "shifts": {"cohesion": 8}},
+        {"key": "custom.law_debt", "punishment": "labour", "shifts": {"honor": 8, "aggression": 5}}
       ]
     }
   ],
@@ -93,5 +93,6 @@
     {"doer": "livelihood.farming", "victim": "livelihood.gathering", "permille": 35, "variant": "groves"},
     {"doer": "livelihood.farming", "victim": "livelihood.herding", "permille": 25, "variant": "pasture"},
     {"doer": "livelihood.fishing", "victim": "livelihood.fishing", "permille": 25, "variant": "waters"}
-  ]
+  ],
+  "traditions": {"feast_permille": 35, "crime_permille": 18, "favour_permille": 650, "mercy_permille": 150, "grave_permille": 700, "ban_permille": 120, "defy_permille": 90}
 }

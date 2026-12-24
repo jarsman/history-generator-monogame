@@ -49,6 +49,11 @@ public sealed class ChronicleDefinitions
         {
             throw new DefinitionException($"{bare.Key} needs a feast, a burial and a law.");
         }
+        if (livelihoods.Livelihoods.SelectMany(l => l.Laws).Any(l => !Punishment.All.Contains(l.Punishment))
+            || livelihoods.Livelihoods.SelectMany(l => l.Feasts).Any(f => !FeastEffect.All.Contains(f.Effect)))
+        {
+            throw new DefinitionException("livelihoods.json has an unknown punishment or effect of a feast.");
+        }
         if (livelihoods.Quarrels.SelectMany(q => (string[])[q.Doer, q.Victim]).FirstOrDefault(
             k => !Array.Exists(livelihoods.Livelihoods, l => l.Key == k)) is { } unknown)
         {
@@ -204,7 +209,7 @@ public sealed record SchoolRules(int JoinPermille, int SplitPermille, int FeudPe
 /// <param name="Madness">Of those who fail, how many permille lose their mind.</param>
 public sealed record Stage(string Key, int Need, int Life, int Power, int Odds = 0, int Death = 0, int Madness = 0);
 
-public sealed record LivelihoodRules(Livelihood[] Livelihoods, LivelihoodQuarrel[] Quarrels);
+public sealed record LivelihoodRules(Livelihood[] Livelihoods, LivelihoodQuarrel[] Quarrels, TraditionOdds Traditions);
 
 /// <summary>A way to find food.</summary>
 /// <param name="Land">Points for a cell of each biome.</param>
@@ -216,10 +221,48 @@ public sealed record LivelihoodRules(Livelihood[] Livelihoods, LivelihoodQuarrel
 /// <param name="Drought">That chance in percent during a drought.</param>
 public sealed record Livelihood(
     string Key, Dictionary<string, int> Land, int River, Dictionary<string, int> Races, Dictionary<string, int> Shifts,
-    Dictionary<string, int> Traits, int Hunger, int Drought, string[] Feasts, string[] Burials, Law[] Laws);
+    Dictionary<string, int> Traits, int Hunger, int Drought, Feast[] Feasts, string[] Burials, Law[] Laws);
 
 /// <summary>What everyone of a people holds to, such as sharing the kill.</summary>
-public sealed record Law(string Key, Dictionary<string, int> Shifts);
+/// <param name="Punishment">One of <see cref="Definitions.Punishment"/>.</param>
+public sealed record Law(string Key, string Punishment, Dictionary<string, int> Shifts)
+{
+    /// <summary>Only a stranger can be wronged by breaking it.</summary>
+    public bool IsAboutGuests => Key == "custom.law_guest";
+}
+
+public static class Punishment
+{
+    public const string Death = "death";
+    public const string Exile = "exile";
+    public const string Hand = "hand";
+    public const string Labour = "labour";
+
+    internal static readonly string[] All = [Death, Exile, Hand, Labour];
+}
+
+/// <param name="Effect">One of <see cref="FeastEffect"/>.</param>
+public sealed record Feast(string Key, string Effect);
+
+public static class FeastEffect
+{
+    public const string Quarrel = "quarrel";
+    public const string Friendship = "friendship";
+
+    /// <summary>Two enemies make up.</summary>
+    public const string Peace = "peace";
+
+    internal static readonly string[] All = [Quarrel, Friendship, Peace];
+}
+
+/// <summary>How often customs lead to something, in permille.</summary>
+/// <param name="FavourPermille">That the ruler lets off someone dear.</param>
+/// <param name="MercyPermille">That the ruler lets off anyone else.</param>
+/// <param name="GravePermille">That mourners of two peoples quarrel over a burial.</param>
+/// <param name="BanPermille">That a hard ruler forbids the rites of a conquered town in a year.</param>
+/// <param name="DefyPermille">That someone keeps them all the same.</param>
+public sealed record TraditionOdds(
+    int FeastPermille, int CrimePermille, int FavourPermille, int MercyPermille, int GravePermille, int BanPermille, int DefyPermille);
 
 /// <summary>Neighbours whose ways of life clash.</summary>
 /// <param name="Doer">Who does the harm.</param>

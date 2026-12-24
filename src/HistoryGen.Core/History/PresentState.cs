@@ -150,7 +150,7 @@ public sealed partial class Realm
 }
 
 /// <summary>What a people keeps from its first way of life, even if it finds its food in another way today.</summary>
-public sealed record Customs(string Feast, string Burial, Law Law);
+public sealed record Customs(Feast Feast, string Burial, Law Law);
 
 /// <summary>Supply, demand and price of one good in one realm.</summary>
 internal sealed class GoodMarket
@@ -189,6 +189,11 @@ public sealed partial class Site
     /// <summary>How its people find their food.</summary>
     public Livelihood? Livelihood { get; internal set; }
 
+    /// <summary>The newest event about the rites its conquerors forbade.</summary>
+    internal HistoryEvent? RiteBan { get; set; }
+
+    internal bool HasDefied { get; set; }
+
     /// <summary>A band of monsters lives in it.</summary>
     internal bool IsNest { get; set; }
 }
@@ -200,6 +205,9 @@ public sealed partial class Figure
 
     /// <summary>How the people they grew up with find their food. It stays when they move away.</summary>
     public Livelihood? Upbringing { get; internal set; }
+
+    /// <summary>The customs they grew up with.</summary>
+    internal Customs? Customs { get; set; }
 
     /// <summary>What they want.</summary>
     public Goal? Goal { get; internal set; }
