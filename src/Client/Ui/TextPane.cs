@@ -18,7 +18,7 @@ public enum TextStyle
     /// <summary>One of a list that stands out, with a bar beside it.</summary>
     MarkedItem,
 
-    /// <summary>One of a list of things to open, easy to hit with a finger. The first line is its name.</summary>
+    /// <summary>One of a list of things to open, easy to hit with a finger. Its name ends at the first line break.</summary>
     Row,
 }
 
@@ -246,7 +246,7 @@ public sealed class TextPane : Widget
         Color color = block.Style switch
         {
             TextStyle.Title or TextStyle.Heading => Theme.Gold,
-            TextStyle.Row => line.IsFirst ? Theme.Link : Theme.Faded,
+            TextStyle.Row => line.IsName ? Theme.Link : Theme.Faded,
             _ => Theme.Paper,
         };
         foreach (Run run in line.Runs)
@@ -313,15 +313,17 @@ public sealed class TextPane : Widget
             }
             string[] texts = [.. TextWrapper.Wrap(block.Text, width - indent, t => font.MeasureString(t).X)];
             int from = 0;
+            int nameEnd = block.Text.IndexOf('\n');
             for (int n = 0; n < texts.Length; n++)
             {
                 // Only spaces and line breaks are lost between two lines.
                 from = block.Text.IndexOf(texts[n], from, StringComparison.Ordinal);
                 bool isFirst = n == 0;
                 bool isLast = n == texts.Length - 1;
+                bool isName = nameEnd < 0 || from < nameEnd;
                 int above = block.Style == TextStyle.Row && isFirst ? RowPadding : 0;
                 int below = block.Style == TextStyle.Row && isLast ? RowPadding : 0;
-                _lines.Add(new Line(i, font, isFirst, isLast, _height, above + lineHeight + below, above, RunsOf(block, texts[n], from, font, indent)));
+                _lines.Add(new Line(i, font, isFirst, isLast, isName, _height, above + lineHeight + below, above, RunsOf(block, texts[n], from, font, indent)));
                 _height += above + lineHeight + below;
                 from += texts[n].Length;
             }
@@ -356,6 +358,7 @@ public sealed class TextPane : Widget
 
     private sealed record Run(string Text, float Left, float Right, LegendRef? Target);
 
+    /// <param name="IsName">Whether it is part of the name of a row, which a narrow screen may break into several lines.</param>
     /// <param name="Inset">From the top of the line to that of its letters.</param>
-    private sealed record Line(int Block, SpriteFontBase Font, bool IsFirst, bool IsLast, float Top, int Height, int Inset, Run[] Runs);
+    private sealed record Line(int Block, SpriteFontBase Font, bool IsFirst, bool IsLast, bool IsName, float Top, int Height, int Inset, Run[] Runs);
 }
