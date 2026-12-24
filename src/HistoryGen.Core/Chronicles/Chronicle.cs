@@ -50,6 +50,7 @@ public sealed class Chronicle
         Livelihoods = new Livelihoods(this);
         Hunger = new Hunger(this);
         Traditions = new Traditions(this);
+        Oaths = new OldOaths(this);
         Offices = new Offices(this);
         Ambitions = new Ambitions(this);
         Bonds = new Bonds(this);
@@ -106,6 +107,8 @@ public sealed class Chronicle
     internal Hunger Hunger { get; }
 
     internal Traditions Traditions { get; }
+
+    internal OldOaths Oaths { get; }
 
     internal Offices Offices { get; }
 
@@ -522,6 +525,8 @@ public sealed class Chronicle
         Bonds.SetUp();
         Faith.SetUp();
         Origins.Write(State);
+        Myths.Write(State);
+        Oaths.SetUp();
         Disasters.SetUp();
         Tech.SetUp();
         Economy.SetUp();
@@ -568,6 +573,7 @@ public sealed class Chronicle
         Quests.SendHunters();
         Livelihoods.EndYear();
         Traditions.EndYear();
+        Oaths.EndYear();
         Faith.BreakAway();
         Court.EndYear();
         Bonds.Fade();

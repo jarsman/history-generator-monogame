@@ -9,6 +9,9 @@ public enum AgeKey
     /// <summary>All peoples arose and spread. Nothing they did is remembered.</summary>
     Peoples,
 
+    /// <summary>From the deed of the first hero until the first realms.</summary>
+    Heroes,
+
     /// <summary>From the first thing that is remembered until the chronicle begins: the backstory.</summary>
     Realms,
 

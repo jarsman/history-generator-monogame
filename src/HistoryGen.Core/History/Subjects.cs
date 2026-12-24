@@ -590,7 +590,7 @@ public sealed class Species(
     public HistoryEvent? EndedEvent { get; set; }
 }
 
-/// <summary>One of the two creatures that everyone descends from.</summary>
+/// <summary>One of the two creatures that everyone descends from, or the first hero of a people.</summary>
 public sealed class Forebear(int id, Species species, string sex, Name name) : Subject(id)
 {
     public override string Kind => "forebear";
@@ -600,4 +600,7 @@ public sealed class Forebear(int id, Species species, string sex, Name name) : S
     public string Sex { get; } = sex;
 
     public Name Name { get; } = name;
+
+    /// <summary>What they are first remembered for.</summary>
+    public HistoryEvent FirstEvent { get; set; } = null!;
 }

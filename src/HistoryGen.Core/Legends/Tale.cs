@@ -17,6 +17,7 @@ public enum TaleKind
 {
     Ascended,
     Challenger,
+    CurseBreaker,
     Mad,
     Author,
     Outcast,
@@ -30,7 +31,9 @@ public enum TaleKind
     Lawbreaker,
     Rites,
     Schemer,
+    Bane,
     Slayer,
+    Cursed,
     Martyr,
     Accuser,
     Hunger,

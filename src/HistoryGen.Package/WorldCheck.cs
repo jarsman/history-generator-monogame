@@ -135,7 +135,7 @@ public static class WorldCheck
         // Origins.
         ("The peoples do not come from one pair", """
             SELECT 'first species: ' || roots || ', forebears: ' || pair FROM (
-                SELECT (SELECT COUNT(*) FROM species WHERE parent_species_id IS NULL) AS roots, (SELECT COUNT(*) FROM forebear) AS pair)
+                SELECT (SELECT COUNT(*) FROM species WHERE parent_species_id IS NULL) AS roots, (SELECT COUNT(*) FROM forebear JOIN species USING (species_id) WHERE race_id IS NULL) AS pair)
             WHERE roots <> 1 OR pair <> 2
             """),
         ("A realm is of a people without an origin", """

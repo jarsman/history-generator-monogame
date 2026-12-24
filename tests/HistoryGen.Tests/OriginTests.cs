@@ -23,8 +23,8 @@ public class OriginTests
         Assert.All(Worlds, world =>
         {
             Species first = world.Species[0];
-            Assert.Equal(["sex.female", "sex.male"], world.Forebears.Select(f => f.Sex));
-            Assert.All(world.Forebears, f => Assert.Same(first, f.Species));
+            Assert.Equal(["sex.female", "sex.male"], world.Forebears.Take(2).Select(f => f.Sex));
+            Assert.All(world.Forebears.Take(2), f => Assert.Same(first, f.Species));
             string[] peoples = [.. world.Species.Select(s => s.RaceKey).OfType<string>().Order()];
             Assert.Equal(world.AllRealms.Select(r => r.RaceKey).Distinct().Order(), peoples);
             Assert.All(world.Species, s =>

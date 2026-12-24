@@ -60,7 +60,7 @@ public sealed partial class LegendPages
         return new Entry(new LegendLine(LineKind.Row, LinkedText.Parse($"{name}\n{LegendBook.Capitalize(about)}"), target, level), realms ?? NoRealms, kinds);
     }
 
-    /// <summary>The first pair, and below it the tree of the species.</summary>
+    /// <summary>The first pair, below it the tree of the species, and the first heroes.</summary>
     private IEnumerable<Entry> ListOrigins()
     {
         ILookup<int?, Fact> children = Facts["species"].ToLookup(s => s.NumberOrNull("parent_species_id"));
@@ -69,7 +69,8 @@ public sealed partial class LegendPages
             int id = s.Number("species_id");
             return Branch(id, level + 1).Prepend(Row("species", id, AboutSpecies(s), level, null, []));
         });
-        return Facts["forebear"].Select(f => Row("forebear", f.Number("forebear_id"), AboutForebear(f))).Concat(Branch(null, 0));
+        IEnumerable<Entry> Forebears(bool heroes) => Facts["forebear"].Where(f => IsHero(f) == heroes).Select(f => Row("forebear", f.Number("forebear_id"), AboutForebear(f)));
+        return [.. Forebears(false), .. Branch(null, 0), .. Forebears(true)];
     }
 
     private IEnumerable<Entry> ListEvents()
@@ -156,7 +157,10 @@ public sealed partial class LegendPages
         HomeOf(species),
     ]);
 
-    private string AboutForebear(Fact forebear) => Phrases.Fill("legends.forebear_of", ("species", _plain.Display("species", forebear.Number("species_id"))));
+    /// <summary>The first hero of a people, not one of the first pair.</summary>
+    private bool IsHero(Fact forebear) => Facts.Get("species", forebear.Number("species_id")).Has("race_id");
+
+    private string AboutForebear(Fact forebear) => Phrases.Fill(IsHero(forebear) ? "legends.hero_of" : "legends.forebear_of", ("species", _plain.Display("species", forebear.Number("species_id"))));
 
     private bool HasChildren(Fact species) => Facts["species"].Any(s => s.NumberOrNull("parent_species_id") == species.Number("species_id"));
 

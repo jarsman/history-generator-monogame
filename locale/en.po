@@ -4168,3 +4168,123 @@ msgstr "{date}, a companion in exile sold the plot of {figure} to {ruler}, and r
 
 msgid "event.plot_discovered.returned"
 msgstr "{date}, {figure} came back to {civ} in secret to raise a revolt, and was recognised at {site} by the people of {ruler}."
+
+msgid "age.heroes"
+msgstr "Age of Heroes"
+
+msgid "age.heroes_about"
+msgstr "The first heroes gave each people its way of life, and swore oaths to each other. Some of those oaths still hold, and one of them was broken."
+
+msgid "legends.hero_of"
+msgstr "the first hero among {species}"
+
+msgid "legends.curse"
+msgstr "Curse"
+
+msgid "curse.no_bed"
+msgstr "No ruler of your blood shall die in bed."
+
+msgid "curse.own_kin"
+msgstr "Your own kin shall raise the knife against you."
+
+msgid "curse.hunger"
+msgstr "Your blood shall rule over empty granaries."
+
+msgid "cause.old_betrayal"
+msgstr "an oath broken before there were realms"
+
+msgid "event.hero_deed.farming"
+msgstr "{date}, {hero}, the first hero among {species}, climbed into the garden of {god} and came back with a fistful of stolen seed. Before that, nobody had sown a field."
+
+msgid "event.hero_deed.herding"
+msgstr "{date}, {hero}, the first hero among {species}, followed a wild herd through the {biome} of {region} for a whole winter, until the animals followed {hero} home."
+
+msgid "event.hero_deed.fishing"
+msgstr "{date}, {hero}, the first hero among {species}, hollowed out a fallen tree and rowed beyond the sight of land. Everyone was in mourning when {hero} came back with a full net."
+
+msgid "event.hero_deed.hunting"
+msgstr "{date}, {hero}, the first hero among {species}, lived one winter with the wolves in the {biome} of {region}, and taught the others to hunt as they do."
+
+msgid "event.hero_deed.gathering"
+msgstr "{date}, {hero}, the first hero among {species}, tasted every fruit and root in the {biome} of {region}, nearly died three times, and so the others learned what could be eaten."
+
+msgid "event.hero_deed.deep_farming"
+msgstr "{date}, {hero}, the first hero among {species}, walked into the dark under {region} without a lamp, and came back with food that grows where no sun shines."
+
+msgid "event.hero_deed.fire"
+msgstr "{date}, {hero}, the first hero among {species}, asked {god} for fire, was refused, and took it."
+
+msgid "event.old_oath.grain"
+msgstr "{date}, {first} and {second} shared the last bread of a bad winter and swore that neither of their peoples, {species} and {other_species}, would ever let the other starve."
+
+msgid "event.old_oath.peace"
+msgstr "{date}, {first} and {second} fought for a day and a night, and neither could win. They buried their weapons under one stone and swore peace between {species} and {other_species}."
+
+msgid "event.old_oath.craft"
+msgstr "{date}, {first} and {second} taught each other all they knew, and swore that {species} and {other_species} would keep no secret from each other."
+
+msgid "event.oath_betrayed.grain"
+msgstr "{date}, hunger came to {other_species}, and {hero} went to {traitor} for the food that had been sworn. {traitor} barred the gate and listened to the knocking until it stopped."
+
+msgid "event.oath_betrayed.peace"
+msgstr "{date}, {traitor} dug up the weapons under the stone at night, and came with armed {species} to the feast where {hero} was sleeping."
+
+msgid "event.oath_betrayed.craft"
+msgstr "{date}, when {traitor} had learned everything {hero} knew, {traitor} cut the rope on the mountain and went home alone."
+
+msgid "event.cursed"
+msgstr "{date}, with a last breath {hero} called on {god} and cursed {traitor}: “{curse}”"
+
+msgid "event.curse_borne"
+msgstr "{date}, {dynasty} came to rule {civ}. It counted {traitor} among its ancestors, and with the blood came the old curse: “{curse}”"
+
+msgid "event.curse_death.horse"
+msgstr "{date}, {figure} rode out on a quiet morning and was thrown by a horse that had never thrown anyone. No ruler of {dynasty} dies in bed."
+
+msgid "event.curse_death.river"
+msgstr "{date}, {figure} drowned in water that came no higher than the knee. No ruler of {dynasty} dies in bed."
+
+msgid "event.curse_death.stair"
+msgstr "{date}, {figure} left the sickbed at night, nobody knows why, and was found at the foot of the stairs. No ruler of {dynasty} dies in bed."
+
+msgid "event.curse_death.lightning"
+msgstr "{date}, lightning struck {figure} under a clear sky. No ruler of {dynasty} dies in bed."
+
+msgid "event.curse_death.hunt"
+msgstr "{date}, an arrow meant for a deer killed {figure}, and nobody could say who had shot it. No ruler of {dynasty} dies in bed."
+
+msgid "event.curse_whisper"
+msgstr "{date}, {figure} dreamed of a knife and of {ruler}, as the curse on {dynasty} had foretold, and from that night on wanted the throne."
+
+msgid "event.curse_hunger"
+msgstr "{date}, the old people of {civ} said what nobody dared to tell {figure}: the granaries were empty because of what {traitor} had done."
+
+msgid "event.curse_defied"
+msgstr "{date}, {figure} had the stone of {hero} broken up for paving, to show that nobody in {dynasty} fears a curse."
+
+msgid "event.oath_renewed.together"
+msgstr "{date}, {figure} went unarmed to {other} of {to}, knelt at the stone of {hero}, and the two of them swore the old oath again. The curse on {dynasty} was lifted."
+
+msgid "event.oath_renewed.grave"
+msgstr "{date}, {figure} went alone to the stone of {hero}, whose people no longer had a ruler to ask, and swore the old oath again. The curse on {dynasty} was lifted."
+
+msgid "event.oath_spurned"
+msgstr "{date}, {figure} came to {to} to swear the old oath again and lift the curse on {dynasty}. {other} answered that {hero} was still dead."
+
+msgid "event.curse_ended"
+msgstr "{date}, the last of {dynasty} was gone, and the curse of {hero} had nobody left to follow."
+
+msgid "event.grain_given.oath"
+msgstr "{date}, {asker} of {to} asked {civ} for food. {figure} remembered the oath of {first} and {second}, and sent it."
+
+msgid "tale.kind_cursebreaker"
+msgstr "{name}, Who Lifted the Curse"
+
+msgid "tale.kind_cursed"
+msgstr "{name} and the Old Curse"
+
+msgid "tale.kind_bane"
+msgstr "{name}, Who Hunted the Corrupted"
+
+msgid "event.oath_renewed.ruins"
+msgstr "{date}, {figure} went unarmed to {other} of {to}, set up the broken stone of {hero} again, and the two of them swore the old oath beside it. The curse on {dynasty} was lifted."

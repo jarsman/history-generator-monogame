@@ -93,8 +93,11 @@ table of a seed, to find where two versions differ.
 - Build a world: terrain, climate, rivers, biomes, regions and resources.
 - Tell where its peoples come from: one pair of creatures, whose children the gods shaped into
   humans, dwarves, elves and orcs over hundreds of thousands of years. Each world has its own tree.
-- Keep one line of time from that pair until today, in four ages without a gap: of the First Pair,
-  of the Peoples, of Realms and of Chronicles. `Facts.Ages` gives them to a game, and the last one
+- Remember the age of heroes: the first hero of each people, the oaths they swore to each other, and
+  the one that was broken. Its curse follows a ruling house into the chronicle, where a ruler can
+  suffer it, mock it or lift it (`History/Myths.cs`, `Chronicles/OldOaths.cs`, `data/defs/myths.json`).
+- Keep one line of time from that pair until today, in five ages without a gap: of the First Pair,
+  of the Peoples, of Heroes, of Realms and of Chronicles. `Facts.Ages` gives them to a game, and the last one
   grows with every year that is played.
 - Give it a past: races, realms, dynasties, faiths, wars, ruins and relics.
 - Play 50 years of history month by month, and store it in a SQLite database.

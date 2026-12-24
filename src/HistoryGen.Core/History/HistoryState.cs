@@ -45,8 +45,14 @@ public sealed class HistoryState
     /// <summary>The peoples and all they come from, each after its parent. Empty until the chronicle begins.</summary>
     public List<Species> Species { get; } = [];
 
-    /// <summary>The first two creatures.</summary>
+    /// <summary>The first two creatures, and after them the first hero of each people.</summary>
     public List<Forebear> Forebears { get; } = [];
+
+    /// <summary>Those that nobody has broken.</summary>
+    internal List<OldOath> OldOaths { get; } = [];
+
+    /// <summary>What follows the house of an oath breaker.</summary>
+    public Curse? Curse { get; internal set; }
 
     /// <summary>In the order they were made, not by date.</summary>
     public List<HistoryEvent> Events { get; } = [];

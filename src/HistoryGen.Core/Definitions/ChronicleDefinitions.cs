@@ -1,3 +1,4 @@
+using HistoryGen.Core.History;
 using HistoryGen.Core.Random;
 
 namespace HistoryGen.Core.Definitions;
@@ -10,7 +11,7 @@ public sealed class ChronicleDefinitions
 
     private ChronicleDefinitions(
         EconomyRules economy, TechRules tech, FaithRules faith, DisasterRules disasters, WildRules wild, AscensionRules ascension,
-        LivelihoodRules livelihoods)
+        LivelihoodRules livelihoods, MythRules myths)
     {
         Economy = economy;
         Tech = tech;
@@ -19,6 +20,7 @@ public sealed class ChronicleDefinitions
         Wild = wild;
         Ascension = ascension;
         Livelihoods = livelihoods;
+        Myths = myths;
 
         foreach (Technology technology in tech.Techs)
         {
@@ -59,6 +61,10 @@ public sealed class ChronicleDefinitions
         {
             throw new DefinitionException($"There is no livelihood {unknown}.");
         }
+        if (myths.Oaths.Length == 0 || myths.Curses.Length == 0 || myths.Curses.Except(Curse.All).Any())
+        {
+            throw new DefinitionException("myths.json needs an oath and a curse, and knows no others than those of the chronicle.");
+        }
     }
 
     public EconomyRules Economy { get; }
@@ -74,6 +80,8 @@ public sealed class ChronicleDefinitions
     public AscensionRules Ascension { get; }
 
     public LivelihoodRules Livelihoods { get; }
+
+    public MythRules Myths { get; }
 
     public Technology Technology(string key) =>
         _technologies.GetValueOrDefault(key) ?? throw new DefinitionException($"There is no technology {key}.");
@@ -91,7 +99,8 @@ public sealed class ChronicleDefinitions
             DefinitionFile.Parse(files, "disasters", json.DisasterRules),
             DefinitionFile.Parse(files, "wild", json.WildRules),
             DefinitionFile.Parse(files, "ascension", json.AscensionRules),
-            DefinitionFile.Parse(files, "livelihoods", json.LivelihoodRules));
+            DefinitionFile.Parse(files, "livelihoods", json.LivelihoodRules),
+            DefinitionFile.Parse(files, "myths", json.MythRules));
     }
 }
 
@@ -208,6 +217,15 @@ public sealed record SchoolRules(int JoinPermille, int SplitPermille, int FeudPe
 /// <param name="Death">Of those who fail, how many permille die.</param>
 /// <param name="Madness">Of those who fail, how many permille lose their mind.</param>
 public sealed record Stage(string Key, int Need, int Life, int Power, int Odds = 0, int Death = 0, int Madness = 0);
+
+/// <summary>What the age of heroes leaves behind. The numbers are in permille.</summary>
+/// <param name="Oaths">What two heroes can promise each other.</param>
+/// <param name="Death">That a ruler whose house may not die in bed dies in a year.</param>
+/// <param name="Whisper">That the curse sets one of the house against the ruler in a year.</param>
+/// <param name="Hunger">Added to the odds of a lean year.</param>
+/// <param name="Answer">That a ruler does something about the curse in a year.</param>
+/// <param name="Grain">Added to the odds that a people feeds another it has an oath with.</param>
+public sealed record MythRules(string[] Oaths, string[] Curses, int Death, int Whisper, int Hunger, int Answer, int Grain);
 
 public sealed record LivelihoodRules(Livelihood[] Livelihoods, LivelihoodQuarrel[] Quarrels, TraditionOdds Traditions);
 

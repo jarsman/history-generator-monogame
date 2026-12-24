@@ -37,7 +37,7 @@ public sealed class HistoryRows
             ["lang_word"] = Rows(state.Names.Words, w => [w.Language, w.Slot, w.Word]),
             ["species"] = Rows(state.Species, rows.Species),
             ["forebear"] = Rows(state.Forebears, f =>
-                [f.Id, f.Species.Id, f.Sex, f.Name.ToJson(), rows.EventId(f.Species.EmergedEvent)]),
+                [f.Id, f.Species.Id, f.Sex, f.Name.ToJson(), rows.EventId(f.FirstEvent)]),
             ["event"] = Rows(rows._events, rows.Event),
             ["event_participant"] = Rows(rows._events.SelectMany(rows.Participants), r => r),
             ["event_cause"] = Rows(rows._events.SelectMany(rows.Causes), r => r),

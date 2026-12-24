@@ -144,6 +144,7 @@ public sealed class Facts
         [
             (AgeKey.FirstPair, FirstYear(OriginEvents.Select(e => e.Number("year")))),
             (AgeKey.Peoples, FirstYear(this["species"].Where(s => s.Has("race_id")).Select(s => s.Number("emerged_year")))),
+            (AgeKey.Heroes, FirstYear(OriginEvents.Where(e => e.Text("type") == "event.hero_deed").Select(e => e.Number("year")))),
             (AgeKey.Realms, FirstYear(this["event"].Where(e => e.Number("era") == (int)Era.Backstory).Select(e => e.Number("year")))),
             (AgeKey.Chronicles, EndYear > 0 ? 0 : null),
         ];

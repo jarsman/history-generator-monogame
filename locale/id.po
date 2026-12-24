@@ -4168,3 +4168,123 @@ msgstr "{date}, seorang teman di pengasingan menjual rencana {figure} kepada {ru
 
 msgid "event.plot_discovered.returned"
 msgstr "{date}, {figure} kembali diam-diam ke {civ} untuk mengobarkan pemberontakan, dan dikenali di {site} oleh orang-orang {ruler}."
+
+msgid "age.heroes"
+msgstr "Zaman Pahlawan"
+
+msgid "age.heroes_about"
+msgstr "Para pahlawan pertama memberi tiap ras cara hidupnya, dan saling mengikat sumpah. Sebagian sumpah itu masih dipegang, dan satu dilanggar."
+
+msgid "legends.hero_of"
+msgstr "pahlawan pertama di antara {species}"
+
+msgid "legends.curse"
+msgstr "Kutukan"
+
+msgid "curse.no_bed"
+msgstr "Tidak seorang pun penguasa dari darahmu akan mati di ranjang."
+
+msgid "curse.own_kin"
+msgstr "Kerabatmu sendiri akan mengangkat pisau terhadapmu."
+
+msgid "curse.hunger"
+msgstr "Darahmu akan berkuasa atas lumbung yang kosong."
+
+msgid "cause.old_betrayal"
+msgstr "sumpah yang dilanggar sebelum ada negeri"
+
+msgid "event.hero_deed.farming"
+msgstr "{date}, {hero}, pahlawan pertama di antara {species}, memanjat masuk ke kebun {god} dan pulang membawa segenggam benih curian. Sebelumnya tidak ada yang pernah menanam ladang."
+
+msgid "event.hero_deed.herding"
+msgstr "{date}, {hero}, pahlawan pertama di antara {species}, mengikuti kawanan liar di {biome} {region} sepanjang musim dingin, sampai kawanan itulah yang mengikuti {hero} pulang."
+
+msgid "event.hero_deed.fishing"
+msgstr "{date}, {hero}, pahlawan pertama di antara {species}, melubangi batang pohon tumbang dan mendayung sampai daratan tak terlihat. Semua orang sudah berkabung ketika {hero} pulang dengan jala penuh."
+
+msgid "event.hero_deed.hunting"
+msgstr "{date}, {hero}, pahlawan pertama di antara {species}, hidup semusim dingin bersama serigala di {biome} {region}, lalu mengajari yang lain berburu seperti mereka."
+
+msgid "event.hero_deed.gathering"
+msgstr "{date}, {hero}, pahlawan pertama di antara {species}, mencicipi setiap buah dan akar di {biome} {region} dan tiga kali hampir mati. Dari situlah yang lain tahu apa yang bisa dimakan."
+
+msgid "event.hero_deed.deep_farming"
+msgstr "{date}, {hero}, pahlawan pertama di antara {species}, berjalan tanpa lampu ke dalam kegelapan di bawah {region}, lalu kembali membawa makanan yang tumbuh tanpa matahari."
+
+msgid "event.hero_deed.fire"
+msgstr "{date}, {hero}, pahlawan pertama di antara {species}, meminta api kepada {god}, ditolak, lalu mengambilnya."
+
+msgid "event.old_oath.grain"
+msgstr "{date}, {first} dan {second} berbagi roti terakhir pada musim dingin yang buruk. Mereka bersumpah bahwa ras mereka, {species} dan {other_species}, tidak akan pernah membiarkan yang lain kelaparan."
+
+msgid "event.old_oath.peace"
+msgstr "{date}, {first} dan {second} bertarung sehari semalam tanpa ada yang menang. Mereka mengubur senjata di bawah satu batu dan bersumpah menjaga damai antara {species} dan {other_species}."
+
+msgid "event.old_oath.craft"
+msgstr "{date}, {first} dan {second} saling mengajarkan semua yang mereka ketahui, dan bersumpah bahwa {species} dan {other_species} tidak akan menyimpan rahasia satu sama lain."
+
+msgid "event.oath_betrayed.grain"
+msgstr "{date}, kelaparan melanda {other_species}, dan {hero} mendatangi {traitor} untuk meminta makanan yang dulu disumpahkan. {traitor} memalang gerbang dan mendengarkan ketukan itu sampai berhenti."
+
+msgid "event.oath_betrayed.peace"
+msgstr "{date}, {traitor} menggali senjata di bawah batu itu pada malam hari, lalu datang bersama {species} bersenjata ke pesta tempat {hero} tertidur."
+
+msgid "event.oath_betrayed.craft"
+msgstr "{date}, setelah {traitor} mempelajari semua yang diketahui {hero}, {traitor} memotong tali di gunung dan pulang sendirian."
+
+msgid "event.cursed"
+msgstr "{date}, dengan napas terakhir {hero} memanggil {god} dan mengutuk {traitor}: “{curse}”"
+
+msgid "event.curse_borne"
+msgstr "{date}, {dynasty} mulai memerintah {civ}. {traitor} termasuk leluhur mereka, dan bersama darah itu datang kutukan lama: “{curse}”"
+
+msgid "event.curse_death.horse"
+msgstr "{date}, {figure} berkuda pada pagi yang tenang dan terlempar dari kuda yang belum pernah melempar siapa pun. Tidak ada penguasa {dynasty} yang mati di ranjang."
+
+msgid "event.curse_death.river"
+msgstr "{date}, {figure} tenggelam di air yang hanya setinggi lutut. Tidak ada penguasa {dynasty} yang mati di ranjang."
+
+msgid "event.curse_death.stair"
+msgstr "{date}, {figure} meninggalkan ranjang sakitnya pada malam hari, entah mengapa, dan ditemukan di kaki tangga. Tidak ada penguasa {dynasty} yang mati di ranjang."
+
+msgid "event.curse_death.lightning"
+msgstr "{date}, petir menyambar {figure} di bawah langit cerah. Tidak ada penguasa {dynasty} yang mati di ranjang."
+
+msgid "event.curse_death.hunt"
+msgstr "{date}, anak panah yang diarahkan ke seekor rusa menewaskan {figure}, dan tidak ada yang tahu siapa pemanahnya. Tidak ada penguasa {dynasty} yang mati di ranjang."
+
+msgid "event.curse_whisper"
+msgstr "{date}, {figure} memimpikan sebilah pisau dan {ruler}, seperti yang diramalkan kutukan atas {dynasty}, dan sejak malam itu menginginkan takhta."
+
+msgid "event.curse_hunger"
+msgstr "{date}, para tetua {civ} mengatakan apa yang tidak berani disampaikan kepada {figure}: lumbung kosong karena perbuatan {traitor}."
+
+msgid "event.curse_defied"
+msgstr "{date}, {figure} menyuruh orang memecah batu peringatan {hero} untuk melapisi jalan, supaya semua tahu bahwa {dynasty} tidak takut pada kutukan."
+
+msgid "event.oath_renewed.together"
+msgstr "{date}, {figure} datang tanpa senjata kepada {other} dari {to} dan berlutut di depan batu peringatan {hero}. Keduanya mengucapkan kembali sumpah lama itu, dan kutukan atas {dynasty} pun terangkat."
+
+msgid "event.oath_renewed.grave"
+msgstr "{date}, {figure} pergi sendirian ke batu peringatan {hero}, karena kaumnya tidak lagi punya penguasa yang bisa ditemui, lalu mengucapkan kembali sumpah lama itu. Kutukan atas {dynasty} pun terangkat."
+
+msgid "event.oath_spurned"
+msgstr "{date}, {figure} datang ke {to} untuk mengucapkan kembali sumpah lama dan mengangkat kutukan atas {dynasty}. {other} menjawab bahwa {hero} tetap sudah mati."
+
+msgid "event.curse_ended"
+msgstr "{date}, orang terakhir dari {dynasty} telah tiada, dan kutukan {hero} tidak punya siapa pun lagi untuk diikuti."
+
+msgid "event.grain_given.oath"
+msgstr "{date}, {asker} dari {to} meminta makanan kepada {civ}. {figure} mengingat sumpah {first} dan {second}, lalu mengirimkannya."
+
+msgid "tale.kind_cursebreaker"
+msgstr "{name} Sang Pengangkat Kutukan"
+
+msgid "tale.kind_cursed"
+msgstr "{name} dan Kutukan Lama"
+
+msgid "tale.kind_bane"
+msgstr "{name} Sang Pemburu Kultivator Sesat"
+
+msgid "event.oath_renewed.ruins"
+msgstr "{date}, {figure} datang tanpa senjata kepada {other} dari {to} dan menegakkan kembali batu peringatan {hero} yang pernah dihancurkan. Di sampingnya keduanya mengucapkan kembali sumpah lama itu, dan kutukan atas {dynasty} pun terangkat."
