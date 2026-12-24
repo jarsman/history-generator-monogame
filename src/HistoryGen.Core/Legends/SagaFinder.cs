@@ -22,7 +22,7 @@ internal sealed class SagaFinder(Facts facts, Ties ties, TaleFinder tales)
     private static readonly HashSet<string> Strikes = ["event.curse_death", "event.curse_hunger", "event.curse_whisper"];
 
     private static readonly HashSet<string> CurseEvents =
-        [.. Strikes, "event.curse_defied", "event.curse_ended", "event.oath_renewed", "event.oath_spurned"];
+        [.. Strikes, "event.curse_defied", "event.curse_ended", "event.curse_returned", "event.oath_renewed", "event.oath_spurned"];
 
     /// <summary>Harm that divides a house, if both are of it.</summary>
     private static readonly HashSet<string> KinHarm =
@@ -108,7 +108,8 @@ internal sealed class SagaFinder(Facts facts, Ties ties, TaleFinder tales)
         BurdenPart PartOf(Term term, Fact[] own)
         {
             bool Has(string type) => own.Any(e => e.Text("type") == type);
-            return Has("event.oath_renewed") ? BurdenPart.Ended
+            return Has("event.curse_returned") ? BurdenPart.Returned
+                : Has("event.oath_renewed") ? BurdenPart.Ended
                 : Has("event.curse_defied") ? BurdenPart.Worsened
                 : Has("event.oath_spurned") ? BurdenPart.Tried
                 : own.Any(e => Strikes.Contains(e.Text("type"))) ? BurdenPart.Suffered
@@ -190,7 +191,7 @@ internal sealed class SagaFinder(Facts facts, Ties ties, TaleFinder tales)
         {
             Fact[] own = [.. burden.Where(e => IdOf(e) >= term.From && IdOf(e) < term.Until)];
             BurdenPart part = partOf(term, own);
-            part = part == BurdenPart.Carried && reigns.Exists(r => r.Part == BurdenPart.Ended) ? BurdenPart.Free : part;
+            part = part == BurdenPart.Carried && reigns.FindLast(r => r.Part is BurdenPart.Ended or BurdenPart.Returned)?.Part == BurdenPart.Ended ? BurdenPart.Free : part;
             reigns.Add(new Reign(term.Ruler, term.Start, term.End, part, ScenesOf(term, own)));
         }
         int touched = reigns.Count(r => r.Part is not (BurdenPart.Carried or BurdenPart.Free));
@@ -199,7 +200,7 @@ internal sealed class SagaFinder(Facts facts, Ties ties, TaleFinder tales)
             return null;
         }
         int parts = reigns.Select(r => r.Part).Distinct().Count();
-        int score = bonus + (touched * 10) + (parts * 5) + (reigns.Any(r => r.Part == BurdenPart.Ended) ? 8 : 0);
+        int score = bonus + (touched * 10) + (parts * 5) + (8 * reigns.Count(r => r.Part is BurdenPart.Ended or BurdenPart.Returned));
         if (reigns.Count > MostReigns)
         {
             reigns = [.. reigns.Where((r, i) => r.Part != BurdenPart.Carried || i == reigns.Count - 1)];

@@ -51,9 +51,9 @@ internal sealed class Hunger(Chronicle story) : Chapter(story)
         realm.HungryYear = Year;
         realm.Famine = famine;
         Story.Oaths.OnFamine(realm, famine);
-        if (!Story.Faith.EndsFamine(realm, deaths, famine) && realm.Ruler.IsAlive && Story.IsAdult(realm.Ruler))
+        if (!Story.Faith.EndsFamine(realm, deaths, famine) && Regents.VoiceOf(realm) is { IsAlive: true } voice && Story.IsAdult(voice))
         {
-            Decide(realm, realm.Ruler, deaths, famine);
+            Decide(realm, voice, deaths, famine);
         }
         Story.Livelihoods.Turn(realm, famine);
     }
@@ -69,7 +69,7 @@ internal sealed class Hunger(Chronicle story) : Chapter(story)
         // An oath reaches further than a border.
         int BondWith(Realm o) => Story.StandingOf(realm, o) + (Story.Oaths.OathBetween(realm, o) is null ? 0 : 50);
         Realm? friend = others.Where(o => o.HungryYear < Year && (neighbours.Contains(o) || Story.Oaths.OathBetween(realm, o) is not null)).MaxBy(BondWith);
-        (Realm Owner, Site Site)? prey = neighbours.Where(o => !realm.SwornAllies.Contains(o))
+        (Realm Owner, Site Site)? prey = neighbours.Where(o => !realm.SwornAllies.Contains(o) && Story.Oaths.OathBetween(realm, o) is null)
             .OrderBy(o => Story.StandingOf(realm, o)).ThenBy(o => o.Id)
             .Select(o => (o, Chronicle.Nearest(Story.SitesOf(o).Where(s => !s.IsCapital), realm.Capital)))
             .Where(p => p.Item2 is not null).Select(p => ((Realm, Site)?)(p.o, p.Item2!)).FirstOrDefault();
@@ -120,7 +120,8 @@ internal sealed class Hunger(Chronicle story) : Chapter(story)
         }
         HistoryEvent shame = Tell("event.granary_shut", 55, [("figure", ruler), ("civ", realm)],
             [("deaths", Math.Max(dead, 5))], [famine], realm.Capital);
-        if (!realm.Dice.ChancePermille(AccuserPermille))
+        // Who falls with the throne is the ruler, and not the regent who gave the order.
+        if (!realm.Dice.ChancePermille(AccuserPermille) || ruler != realm.Ruler)
         {
             return;
         }
@@ -142,7 +143,7 @@ internal sealed class Hunger(Chronicle story) : Chapter(story)
     /// <summary>A neighbour who gives is remembered for it, and so is one who does not.</summary>
     private void Beg(Realm realm, Figure ruler, Realm other, int deaths, HistoryEvent famine)
     {
-        Figure giver = other.Ruler;
+        Figure giver = Regents.VoiceOf(other);
         if (!giver.IsAlive)
         {
             return;
@@ -165,6 +166,7 @@ internal sealed class Hunger(Chronicle story) : Chapter(story)
         Story.ShiftStanding(realm, other, -25, refusal);
         realm.Grudges[other] = new Grudge("cause.refused_grain", refusal);
         Story.Bonds.Strengthen(ruler, giver, Bonds.Rival, 45, refusal);
+        Story.Oaths.OnRefusal(other, realm, refusal);
     }
 
     private void TakeFood(Realm realm, Figure ruler, Realm other, Site target, int deaths, HistoryEvent famine)

@@ -33,7 +33,7 @@ internal sealed class Ties
     {
         _links = facts["figure_link"].ToLookup(l => (l.Number("figure_id"), l.Number("other_id")));
         _parents = facts["figure_link"].Where(l => l.Text("link_type") == "link.parent").ToLookup(l => l.Number("figure_id"), l => l.Number("other_id"));
-        _reigns = facts["position_held"].Where(p => !Offices.All.Contains(p.Text("position_key"))).ToLookup(p => p.Number("entity_id"));
+        _reigns = facts["position_held"].Where(p => !Offices.IsBelowThrone(p.Text("position_key"))).ToLookup(p => p.Number("entity_id"));
     }
 
     /// <summary>What the first was to the second, blood and marriage before friendship.</summary>

@@ -54,7 +54,8 @@ public class MythTests
             foreach (PositionHeld reign in world.Positions.Where(p => p.Key == p.Realm.Race.Position && p.Figure.House == curse.House && p.Figure.DeathYear > 0 && p.EndYear == p.Figure.DeathYear))
             {
                 HistoryEvent death = reign.Figure.DeathEvent!;
-                if (curse.EndedEvent is null || death.Order < curse.EndedEvent.Order)
+                HistoryEvent? change = world.Events.LastOrDefault(e => e.Type is "event.oath_renewed" or "event.curse_ended" or "event.curse_returned" && e.Order < death.Order);
+                if (change is null or { Type: "event.curse_returned" })
                 {
                     cursed++;
                     Assert.NotEqual("event.figure_died", death.Type);
@@ -64,8 +65,45 @@ public class MythTests
         Assert.True(cursed > 0);
     }
 
+    /// <summary>The oath binds those who come after: they keep it or break it, and never both in one breath.</summary>
+    [Fact]
+    public void Heirs_keep_or_break_an_oath()
+    {
+        HashSet<string> types = [.. Worlds.SelectMany(w => w.Events).Select(e => e.Type)];
+        Assert.All(["event.oath_kept", "event.oath_broken", "event.curse_returned"], type => Assert.Contains(type, types));
+        Assert.All(Worlds, world =>
+        {
+            Assert.All(world.Events.Where(e => e.Type == "event.curse_returned"), e =>
+            {
+                HistoryEvent broken = Assert.Single(e.Causes, c => c.Type == "event.oath_broken");
+                Assert.Contains(broken.Causes, c => c.Type == "event.oath_renewed");
+            });
+            // An oath is broken once.
+            HistoryEvent[] oaths = [.. world.Events.Where(e => e.Type == "event.oath_broken").Select(e => e.Causes.First(c => c.Type is "event.old_oath" or "event.oath_renewed"))];
+            Assert.Equal(oaths.Distinct(), oaths);
+        });
+    }
+
+    /// <summary>The first war between two peoples who had kept their oath since the age of heroes breaks it.</summary>
+    [Fact]
+    public void No_war_goes_on_beside_an_oath() => Assert.All(Worlds, world =>
+    {
+        foreach (HistoryEvent oath in world.Events.Where(o => o.Type == "event.old_oath" && !world.Events.Any(e => e.Type == "event.oath_betrayed" && e.Causes.Contains(o))))
+        {
+            HashSet<string?> peoples = [RaceIn<Forebear>(oath, "first", h => h.Species.RaceKey), RaceIn<Forebear>(oath, "second", h => h.Species.RaceKey)];
+            if (world.Events.Any(e => e.Type == "event.war_declared" && e.Era == Era.Chronicle
+                && peoples.SetEquals([RaceIn<Realm>(e, "attacker", r => r.RaceKey), RaceIn<Realm>(e, "defender", r => r.RaceKey)])))
+            {
+                Assert.Contains(world.Events, e => e.Type == "event.oath_broken" && e.Causes.Contains(oath));
+            }
+        }
+    });
+
+    private static string? RaceIn<T>(HistoryEvent e, string role, Func<T, string?> raceOf) where T : Subject =>
+        raceOf((T)e.Participants.First(p => p.Role == role).Subject);
+
     // The definitions are arguments, because the threads would wait for static fields until the class is ready.
-    private static HistoryState[] WriteAll(WorldDefinitions world, HistoryDefinitions history) =>
+    internal static HistoryState[] WriteAll(WorldDefinitions world, HistoryDefinitions history) =>
         [.. Enumerable.Range(1, 40).AsParallel().AsOrdered().Select(seed =>
         {
             HistoryState state = Backstory.Write(WorldGenerator.Generate(new WorldSettings(seed), world), history);

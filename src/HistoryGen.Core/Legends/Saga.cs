@@ -39,6 +39,9 @@ public enum BurdenPart
     Began,
     Ended,
 
-    /// <summary>Came after the one who ended it.</summary>
+    /// <summary>Brought back what one before them had ended.</summary>
+    Returned,
+
+    /// <summary>Came after the one who ended it, while it was gone.</summary>
     Free,
 }

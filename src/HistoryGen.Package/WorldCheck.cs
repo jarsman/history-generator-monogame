@@ -80,7 +80,7 @@ public static class WorldCheck
             UNION ALL SELECT 'forebear', forebear_id, created_event_id FROM forebear;
         CREATE TEMP VIEW throne AS
             SELECT * FROM position_held
-            WHERE position_key NOT IN ('position.marshal', 'position.high_priest', 'position.champion', 'position.steward');
+            WHERE position_key NOT IN ('position.marshal', 'position.high_priest', 'position.champion', 'position.steward', 'position.regent');
         CREATE TEMP VIEW open_party AS
             SELECT s.story_seed_id, s.type, p.role, p.kind, p.ref_id
             FROM story_seed s JOIN story_seed_party p USING (story_seed_id) WHERE s.status = 'seed_status.open';

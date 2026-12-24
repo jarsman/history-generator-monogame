@@ -6,6 +6,7 @@ namespace HistoryGen.Core.Chronicles;
 /// <summary>
 /// What the age of heroes left behind. Peoples whose oath held help each other. The house of the one
 /// who broke an oath bears a curse, and each of its rulers can fear it, mock it, or make good what was done.
+/// An oath binds those who come after, too: whoever wants a war with the other people, or is asked for food by them, keeps it or breaks it.
 /// </summary>
 internal sealed class OldOaths(Chronicle story) : Chapter(story)
 {
@@ -41,6 +42,119 @@ internal sealed class OldOaths(Chronicle story) : Chapter(story)
 
     /// <summary>The oath that binds the peoples of two realms, or null.</summary>
     public OldOath? OathBetween(Realm a, Realm b) => State.OldOaths.Find(o => o.Binds(a.RaceKey, b.RaceKey));
+
+    /// <summary>Whether the one who decides in a realm has sworn or chosen to keep the peace with another.</summary>
+    public bool IsKept(Realm realm, Realm other) => OathBetween(realm, other)?.Keepers.Contains((Regents.VoiceOf(realm), realm, other)) == true;
+
+    /// <summary>Everything speaks for a war, but there is an oath. Whoever holds to it does so for as long as they rule.</summary>
+    public bool HoldsBack(Realm realm, Realm other, HistoryEvent? why)
+    {
+        if (OathBetween(realm, other) is not { } oath)
+        {
+            return false;
+        }
+        Figure voice = Regents.VoiceOf(realm);
+        if (!IsTrue(voice, other))
+        {
+            return false;
+        }
+        oath.Keepers.Add((voice, realm, other));
+        (string, Subject)[] who = PartiesOf(oath, voice, realm, other);
+        // The marshal had the army ready.
+        Figure? marshal = Offices.HolderOf(realm, Offices.Marshal) is { } m && m != voice && m.Traits["bravery"] + m.Traits["ambition"] >= 100 ? m : null;
+        HistoryEvent kept = Tell("event.oath_kept", 50, marshal is null ? who : [.. who, ("other", marshal)],
+            [("variant", marshal is null ? "alone" : "marshal")], [oath.Event, why], realm.Capital);
+        Story.ShiftStanding(realm, other, 20);
+        if (marshal is not null)
+        {
+            Story.Bonds.Strengthen(marshal, voice, Bonds.Rival, 35, kept);
+        }
+        return true;
+    }
+
+    /// <summary>Whether someone holds to what others swore before them.</summary>
+    private bool IsTrue(Figure voice, Realm other)
+    {
+        Dictionary<string, int> traits = voice.Traits;
+        int odds = Rules.Myths.Keep + (traits["piety"] - 50) * 7 - (traits["cruelty"] + traits["ambition"] - 100) * 4
+            + Bonds.FriendshipOf(voice, Regents.VoiceOf(other)) * 3;
+        return _dice.ChancePermille(Math.Clamp(odds, 80, 920));
+    }
+
+    private static (string, Subject)[] PartiesOf(OldOath oath, Figure voice, Realm realm, Realm other) =>
+        [("figure", voice), ("civ", realm), ("to", other), ("first", oath.First), ("second", oath.Second)];
+
+    /// <summary>An oath that lifted a curse must be sworn at the stone by every ruler of the house. Who does not come has broken it.</summary>
+    private void CallToStone(Curse curse)
+    {
+        if (State.OldOaths.Find(o => o.Event == curse.EndedEvent) is not { } oath
+            || curse.House.Realm is not { IsFallen: false } realm || realm.House != curse.House)
+        {
+            return;
+        }
+        Figure ruler = realm.Ruler;
+        if (!ruler.IsAlive || !Story.IsAdult(ruler) || ruler.IsBusy || Regents.VoiceOf(realm) != ruler || Array.Exists([.. oath.Keepers], k => k.Ruler == ruler)
+            || WrongedRealms(curse).Where(r => !Story.War.AreAtWar(realm, r) && r.Ruler.IsAlive).MaxBy(r => Story.StandingOf(realm, r)) is not { } other
+            || !_dice.ChancePermille(Rules.Myths.Call))
+        {
+            return;
+        }
+        if (!IsTrue(ruler, other))
+        {
+            Break(realm, other, "stone", ruler.CrownedEvent);
+            return;
+        }
+        Figure host = Regents.VoiceOf(other);
+        oath.Keepers.UnionWith([(ruler, realm, other), (host, other, realm)]);
+        HistoryEvent kept = Tell("event.oath_kept", 50, [.. PartiesOf(oath, ruler, realm, other), ("other", host)], [("variant", "stone")],
+            [oath.Event, ruler.CrownedEvent], other.Capital);
+        Story.Bonds.Strengthen(ruler, host, Bonds.Friend, 40, kept);
+        Story.ShiftStanding(realm, other, 20);
+    }
+
+    /// <summary>A war against a people one is sworn to breaks the oath for everyone.</summary>
+    public void OnWar(Realm attacker, Realm defender, HistoryEvent declaration) => Break(attacker, defender, "war", declaration);
+
+    /// <summary>So does letting them starve.</summary>
+    public void OnRefusal(Realm refuser, Realm asker, HistoryEvent refusal) => Break(refuser, asker, "grain", refusal);
+
+    private void Break(Realm breaker, Realm wronged, string how, HistoryEvent? deed)
+    {
+        if (OathBetween(breaker, wronged) is not { } oath)
+        {
+            return;
+        }
+        Figure voice = Regents.VoiceOf(breaker);
+        HistoryEvent broken = Tell("event.oath_broken", 70,
+            PartiesOf(oath, voice, breaker, wronged), [("variant", how)], [oath.Event, deed], site: breaker.Capital);
+        State.OldOaths.Remove(oath);
+        foreach (Relation relation in State.Relations.Where(r => oath.Binds(r.A.RaceKey, r.B.RaceKey)))
+        {
+            relation.Usual = Math.Clamp(relation.Usual - Trust, -100, 100);
+        }
+        foreach (Realm other in Story.LivingRealms.Where(r => r != breaker && r.RaceKey == wronged.RaceKey))
+        {
+            Story.ShiftStanding(breaker, other, Bitterness, broken);
+        }
+        wronged.Grudges[breaker] = new Grudge("cause.broken_oath", broken);
+        Story.Bonds.Strengthen(voice, Regents.VoiceOf(wronged), Bonds.Rival, 60, broken);
+        if (State.Curse is { } curse && curse.EndedEvent == oath.Event && breaker.House == curse.House)
+        {
+            Return(curse, breaker, voice, broken);
+        }
+    }
+
+    /// <summary>The oath that had lifted the curse is broken by the same house, and it is as if nobody had sworn it.</summary>
+    private void Return(Curse curse, Realm realm, Figure breaker, HistoryEvent broken)
+    {
+        curse.BorneEvent = Tell("event.curse_returned", 70,
+            [("figure", breaker), ("dynasty", curse.House), ("civ", realm), ("hero", curse.Wronged), ("traitor", curse.Traitor)],
+            [("curse_key", curse.Key)], [curse.BorneEvent.Causes[0], broken], realm.Capital);
+        curse.EndedEvent = null;
+        curse.LastStrike = null;
+        curse.Mocker = null;
+        curse.Answered.Add(breaker);
+    }
 
     /// <summary>Permille added to the odds of a lean year.</summary>
     public int HungerOf(Realm realm) => IsCursed(realm, Curse.Hunger) ? Rules.Myths.Hunger * Haste() : 0;
@@ -81,6 +195,10 @@ internal sealed class OldOaths(Chronicle story) : Chapter(story)
     {
         if (Curse is not { } curse)
         {
+            if (State.Curse is { } lifted)
+            {
+                CallToStone(lifted);
+            }
             return;
         }
         Realm realm = curse.House.Realm;
@@ -189,7 +307,9 @@ internal sealed class OldOaths(Chronicle story) : Chapter(story)
         {
             to.Grudges.Remove(realm);
         }
-        State.OldOaths.Add(new OldOath(curse.Traitor, curse.Wronged, curse.EndedEvent));
+        var oath = new OldOath(curse.Traitor, curse.Wronged, curse.EndedEvent);
+        oath.Keepers.UnionWith([(ruler, realm, to), (other, to, realm)]);
+        State.OldOaths.Add(oath);
     }
 
     /// <summary>Those whom the curse had set against their ruler wake from it, unless they are at war already.</summary>

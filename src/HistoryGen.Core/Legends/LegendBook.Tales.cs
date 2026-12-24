@@ -101,7 +101,7 @@ public sealed partial class LegendBook
 
     /// <summary>The highest place someone held.</summary>
     private string OfficeOf(int figure) =>
-        Facts["position_held"].Where(p => p.Number("figure_id") == figure).OrderBy(p => Offices.All.Contains(p.Text("position_key")))
+        Facts["position_held"].Where(p => p.Number("figure_id") == figure).OrderBy(p => Offices.IsBelowThrone(p.Text("position_key"))).ThenBy(p => p.Text("position_key") != Offices.Regent)
             .ThenBy(p => p.Number("start_year")).FirstOrDefault() is { } office
             ? Phrases.Fill("legends.office", ("position", Phrases[office.Text("position_key")]), ("civ", Display("entity", office.Number("entity_id"))))
             : "";

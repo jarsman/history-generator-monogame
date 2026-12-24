@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "comment": "What is remembered from before the first realms. The first hero of each people swears an oath with the hero of another. One oath is broken, and its curse follows a house that rules when the chronicle begins. oaths: what they promise each other. curses: what the wronged hero calls down. The rest is in permille: death = that a ruler under the curse of the bed dies in a year; whisper = that the curse sets one of the house against the ruler; hunger = added to the odds of a lean year; answer = that a ruler who has seen the curse strike does something about it in a year; grain = added to the odds that a people keeps an old oath in a year of hunger.",
+  "comment": "What is remembered from before the first realms. The first hero of each people swears an oath with the hero of another. One oath is broken, and its curse follows a house that rules when the chronicle begins. oaths: what they promise each other. curses: what the wronged hero calls down. The rest is in permille: death = that a ruler under the curse of the bed dies in a year; whisper = that the curse sets one of the house against the ruler; hunger = added to the odds of a lean year; answer = that a ruler who has seen the curse strike does something about it in a year; grain = added to the odds that a people keeps an old oath in a year of hunger; keep = that a ruler who wants a war with a people keeps the oath with them, before their character counts; call = that a new ruler of a house whose curse was lifted is called in a year to swear the oath as well.",
   "oaths": ["grain", "peace", "craft"],
   "curses": ["curse.no_bed", "curse.own_kin", "curse.hunger"],
-  "death": 40, "whisper": 120, "hunger": 50, "answer": 180, "grain": 350
+  "death": 40, "whisper": 120, "hunger": 50, "answer": 180, "grain": 350, "keep": 450, "call": 400
 }

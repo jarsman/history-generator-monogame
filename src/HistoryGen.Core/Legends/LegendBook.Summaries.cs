@@ -39,7 +39,7 @@ public sealed partial class LegendBook
     /// <param name="only">Only this realm.</param>
     public IEnumerable<string> TellRealms(int? only = null)
     {
-        Dictionary<int, int> rulers = OpenPositions(p => !Offices.All.Contains(p));
+        Dictionary<int, int> rulers = OpenPositions(p => !Offices.IsBelowThrone(p));
         Dictionary<int, int> houses = LastBy(Facts["dynasty"].Where(d => !d.Has("ended_year")), "entity_id", "dynasty_id");
         ILookup<int?, Fact> sites = Facts["site"].ToLookup(s => s.NumberOrNull("owner_entity_id"));
         foreach (Fact realm in Facts.Realms.Where(r => only is null || r.Number("entity_id") == only))
@@ -61,7 +61,7 @@ public sealed partial class LegendBook
     /// <summary>Who holds the offices of each living realm.</summary>
     public IEnumerable<string> TellCourts(int? only = null)
     {
-        Dictionary<int, int> rulers = OpenPositions(p => !Offices.All.Contains(p));
+        Dictionary<int, int> rulers = OpenPositions(p => !Offices.IsBelowThrone(p));
         (string Role, Dictionary<int, int> Holders)[] offices =
         [
             ("marshal", OpenPositions(p => p == Offices.Marshal)), ("priest", OpenPositions(p => p == Offices.HighPriest)),

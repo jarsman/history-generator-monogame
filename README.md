@@ -44,7 +44,7 @@ later with those who remained. `Legends/TaleFinder.cs` holds what makes one life
 Some stories are longer than a life. A saga follows a ruling house through its reigns and the burden that goes
 from one ruler to the next: a curse, a family that turns on itself, or a feud with another realm. For each ruler
 it says who they were to the one before, what happened, and whether they suffered the burden, made it
-worse or ended it (`Legends/SagaFinder.cs`). Not every world has one.
+worse, ended it or brought it back (`Legends/SagaFinder.cs`). Not every world has one.
 
 Everything begins with food. The land around a site decides how its people live: they farm, herd, fish, hunt,
 gather in the woods or grow mushrooms in the deep. That shapes the temper of a realm, the character of those
@@ -101,6 +101,10 @@ table of a seed, to find where two versions differ.
 - Remember the age of heroes: the first hero of each people, the oaths they swore to each other, and
   the one that was broken. Its curse follows a ruling house into the chronicle, where a ruler can
   suffer it, mock it or lift it (`History/Myths.cs`, `Chronicles/OldOaths.cs`, `data/defs/myths.json`).
+  An oath binds the rulers who come after. They keep it, or break it with a war, by letting the other people
+  starve, or by not coming to the stone, and an oath that had lifted the curse brings it back when it breaks.
+- Give a child on the throne a regent, who decides for them. When the child is grown, the regent gives the
+  seal back or clings to it, and then the ruler has to take it (`Chronicles/Regents.cs`).
 - Keep one line of time from that pair until today, in five ages without a gap: of the First Pair,
   of the Peoples, of Heroes, of Realms and of Chronicles. `Facts.Ages` gives them to a game, and the last one
   grows with every year that is played.

@@ -35,7 +35,10 @@ internal sealed class TaleFinder
         ["event.law_broken"] = 4,
         ["event.married"] = 3,
         ["event.murdered"] = 5,
+        ["event.oath_broken"] = 6,
         ["event.oath_renewed"] = 6,
+        ["event.regency_ended"] = Passing,
+        ["event.regent_ousted"] = 5,
         ["event.school_founded"] = 5,
         ["event.seized_throne"] = 5,
         ["event.slain_in_duel"] = 4,
@@ -87,6 +90,7 @@ internal sealed class TaleFinder
         ["event.curse_death"] = [("figure", 7)],
         ["event.curse_defied"] = [("figure", 6)],
         ["event.curse_hunger"] = [("figure", 5)],
+        ["event.curse_returned"] = [("figure", 7)],
         ["event.curse_whisper"] = [("figure", 7), ("ruler", 5)],
         ["event.dismissed"] = [("figure", 3)],
         ["event.divine_wrath"] = [("figure", 7)],
@@ -120,6 +124,8 @@ internal sealed class TaleFinder
         ["event.murder_discovered"] = [("figure", 5)],
         ["event.murder_failed"] = [("figure", 6), ("target", 5)],
         ["event.murdered"] = [("murderer", 8), ("figure", 6)],
+        ["event.oath_broken"] = [("figure", 8)],
+        ["event.oath_kept"] = [("figure", 6), ("other", 3)],
         ["event.oath_of_vengeance"] = [("figure", 5)],
         ["event.oath_renewed"] = [("figure", 9), ("other", 5)],
         ["event.oath_spurned"] = [("figure", 6), ("other", 5)],
@@ -132,6 +138,10 @@ internal sealed class TaleFinder
         ["event.quest_failed"] = [("figure", 3)],
         ["event.rebellion"] = [("figure", 7), ("ruler", 4)],
         ["event.rebellion_crushed"] = [("figure", 4)],
+        ["event.regency_ended"] = [("figure", 5), ("ruler", 4)],
+        ["event.regency_kept"] = [("figure", 8), ("ruler", 6)],
+        ["event.regent_named"] = [("figure", 4), ("ruler", 4)],
+        ["event.regent_ousted"] = [("ruler", 7), ("figure", 7)],
         ["event.rite_banned"] = [("figure", 4)],
         ["event.rite_defied"] = [("figure", 7), ("ruler", 3)],
         ["event.saint_venerated"] = [("figure", 4)],
@@ -181,11 +191,14 @@ internal sealed class TaleFinder
         (TaleKind.Ascended, "figure", ["event.ascended"]),
         (TaleKind.Challenger, "figure", ["event.heaven_challenged"]),
         (TaleKind.CurseBreaker, "figure", ["event.oath_renewed"]),
+        (TaleKind.OathBreaker, "figure", ["event.oath_broken"]),
         (TaleKind.Mad, "figure", ["event.cultivator_mad"]),
         (TaleKind.Author, "figure", ["event.canon_written"]),
         (TaleKind.Outcast, "figure", ["event.school_split"]),
         (TaleKind.Blood, "figure", ["event.blood_harvest"]),
         (TaleKind.Accuser, "figure", ["event.hunger_oath"]),
+        (TaleKind.FalseRegent, "figure", ["event.regency_kept"]),
+        (TaleKind.Reclaimer, "ruler", ["event.regent_ousted"]),
         (TaleKind.Usurper, "usurper", ["event.usurpation", "event.deposed"]),
         (TaleKind.Rebel, "figure", ["event.rebellion", "event.uprising", "event.civ_seceded"]),
         (TaleKind.Murderer, "murderer", ["event.murdered"]),
@@ -203,6 +216,8 @@ internal sealed class TaleFinder
         (TaleKind.Martyr, "figure", ["event.martyred"]),
         (TaleKind.Hunger, "figure", ["event.granary_shut", "event.granary_opened", "event.grain_refused", "event.food_raid"]),
         (TaleKind.Hunger, "asker", ["event.grain_refused", "event.grain_given"]),
+        (TaleKind.OathKeeper, "figure", ["event.oath_kept"]),
+        (TaleKind.Regent, "figure", ["event.regency_ended"]),
         (TaleKind.Exile, "figure", ["event.exiled"]),
         (TaleKind.Hunter, "figure", ["event.figure_slain", "event.figure_slain_by_band"]),
         (TaleKind.Seeker, "figure", ["event.artifact_recovered", "event.artifact_found", "event.canon_found"]),
@@ -234,6 +249,8 @@ internal sealed class TaleFinder
         ["event.plot_formed"] = ("figure", "target"),
         ["event.quarrel"] = ("figure", "other"),
         ["event.rebellion"] = ("figure", "ruler"),
+        ["event.regency_kept"] = ("figure", "ruler"),
+        ["event.regent_ousted"] = ("ruler", "figure"),
         ["event.school_clash"] = ("figure", "loser"),
         ["event.school_split"] = ("figure", "rival"),
         ["event.slain_by_blood_cultivator"] = ("slayer", "figure"),
@@ -330,6 +347,11 @@ internal sealed class TaleFinder
             .Where(e => e.Number("era") == 1))
         {
             weights.TryAdd(reason, Grave + 1);
+        }
+        // The oath that the hero broke may be younger than that.
+        foreach (Fact oath in own.Where(e => e.Text("type") == "event.oath_broken").SelectMany(_facts.CausesOf).Where(e => e.Number("era") == 1))
+        {
+            weights.TryAdd(oath, Grave + 1);
         }
         // The curse or the oath behind it is older than anyone, and the tale begins there.
         foreach (Fact old in own.SelectMany(AncientCausesOf))
@@ -453,7 +475,8 @@ internal sealed class TaleFinder
 
     /// <summary>What happened in the age of heroes that led to an event, and how a curse came to the house.</summary>
     private IEnumerable<Fact> AncientCausesOf(Fact e) => _facts.CausesOf(e)
-        .Where(c => c.Text("type") is "event.oath_betrayed" or "event.cursed" or "event.curse_borne" || (c.Text("type") == "event.old_oath" && e.Text("type") == "event.grain_given"))
+        .Where(c => c.Text("type") is "event.oath_betrayed" or "event.cursed" or "event.curse_borne"
+            || (c.Text("type") == "event.old_oath" && e.Text("type") is "event.grain_given" or "event.oath_kept" or "event.oath_broken"))
         .SelectMany(c => AncientCausesOf(c).Prepend(c));
 
     private int? DoerOf(Fact e) => PersonIn(e, e.Text("type") == "event.guest_slain" ? "slayer" : "figure");

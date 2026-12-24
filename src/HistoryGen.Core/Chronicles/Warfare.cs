@@ -215,7 +215,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
         foreach (Realm other in Story.LivingRealms)
         {
             if (other == realm || AreAtWar(realm, other) || realm.SwornAllies.Contains(other)
-                || Story.StandingOf(realm, other) >= -5 || !Story.AreNeighbours(realm, other)
+                || Story.StandingOf(realm, other) >= -5 || Story.Oaths.OathBetween(realm, other) is not null || !Story.AreNeighbours(realm, other)
                 || !Story.Stirs(realm, dice, 6 + realm.Aggression / 10)
                 || Chronicle.Nearest(Story.SitesOf(other), realm.Capital) is not { IsCapital: false } target)
             {
@@ -246,7 +246,8 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
         (Realm Enemy, int Will, string Cause, Site? Prize, HistoryEvent? Why)? best = null;
         foreach (Realm other in Story.LivingRealms)
         {
-            if (other == realm || AreAtWar(realm, other) || realm.SwornAllies.Contains(other) || InWar(other))
+            if (other == realm || AreAtWar(realm, other) || realm.SwornAllies.Contains(other) || InWar(other)
+                || Story.Oaths.IsKept(realm, other))
             {
                 continue;
             }
@@ -293,7 +294,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
             }
             int enemies = Story.ArmyOf(other) + other.SwornAllies.Where(IsLive).Sum(a => Story.ArmyOf(a) / 2);
             will += Math.Clamp((army - enemies) * 30 / Math.Max(enemies, 1), -40, 25);
-            will += realm.Ruler.Traits["ambition"] / 5 - 10;
+            will += Regents.VoiceOf(realm).Traits["ambition"] / 5 - 10;
             if (will > (best?.Will ?? 0))
             {
                 best = (other, will, cause, prize, why ?? Story.RelationOf(realm, other)?.SouredBy);
@@ -307,7 +308,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
         {
             bestCause = "cause.plunder";
         }
-        if (Story.Stirs(realm, dice, (bestWill - 60) / 4))
+        if (Story.Stirs(realm, dice, (bestWill - 60) / 4) && !Story.Oaths.HoldsBack(realm, enemy, bestWhy))
         {
             Declare(realm, enemy, bestCause, bestPrize, bestWhy);
         }
@@ -323,6 +324,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
             [("cause_key", cause)], [why], cell: defender.Capital.Cell, collection: collection);
         var war = new OpenWar(new Side(attacker), new Side(defender), collection, Story.Tick, declaration, prize);
         Begin(war);
+        Story.Oaths.OnWar(attacker, defender, declaration);
         Story.SetStanding(attacker, defender, Math.Min(-60, Story.StandingOf(attacker, defender)));
         CallAllies(war, war.Defender, 550);
         CallAllies(war, war.Attacker, 300);
@@ -332,9 +334,10 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
 
     private void CallAllies(OpenWar war, Side side, int permille)
     {
+        Realm enemy = side == war.Attacker ? war.Defender.Leader : war.Attacker.Leader;
         foreach (Realm ally in side.Leader.SwornAllies.OrderBy(a => a.Id))
         {
-            if (!IsLive(ally) || InWar(ally) || war.Attacker.Realms.Contains(ally) || war.Defender.Realms.Contains(ally)
+            if (!IsLive(ally) || InWar(ally) || Story.Oaths.OathBetween(ally, enemy) is not null || war.Attacker.Realms.Contains(ally) || war.Defender.Realms.Contains(ally)
                 || !war.Attacker.Leader.Dice.ChancePermille(permille))
             {
                 continue;
