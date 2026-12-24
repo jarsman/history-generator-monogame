@@ -3292,3 +3292,147 @@ msgstr "From the first deeds that are remembered until year 1. Faiths and realms
 
 msgid "age.chronicles_about"
 msgstr "From year 1 until today. Every month is written down, and this age goes on."
+
+msgid "legends.tales"
+msgstr "Tales"
+
+msgid "legends.tales_hint"
+msgstr "Heroes, betrayals and what came of them, ready to be told"
+
+msgid "tale.cast"
+msgstr "Those around them"
+
+msgid "tale.beginning"
+msgstr "How it began"
+
+msgid "tale.turn"
+msgstr "The turning point"
+
+msgid "tale.consequences"
+msgstr "What followed"
+
+msgid "tale.aftermath"
+msgstr "What was left behind"
+
+msgid "tale.open"
+msgstr "Still open"
+
+msgid "tale.note_sep"
+msgstr "; "
+
+msgid "tale.two_sentences"
+msgstr "{a} {b}"
+
+msgid "tale.then"
+msgstr "then"
+
+msgid "tale.month_later"
+msgstr "a month later"
+
+msgid "tale.months_later"
+msgstr "{months} months later"
+
+msgid "tale.year_later"
+msgstr "a year later"
+
+msgid "tale.years_later"
+msgstr "{years} years later"
+
+msgid "tale.by_order"
+msgstr "It was {name} who gave the order."
+
+msgid "tale.were_spouse"
+msgstr "{a} and {b} were married to each other."
+
+msgid "tale.were_parent"
+msgstr "{b} was the child of {a}."
+
+msgid "tale.were_child"
+msgstr "{a} was the child of {b}."
+
+msgid "tale.were_sibling"
+msgstr "{a} and {b} were siblings."
+
+msgid "tale.were_master"
+msgstr "{a} had been the master of {b}."
+
+msgid "tale.were_disciple"
+msgstr "{a} had been the disciple of {b}."
+
+msgid "tale.were_friend"
+msgstr "{a} and {b} were sworn friends."
+
+msgid "tale.were_formerfriend"
+msgstr "{a} and {b} had once been sworn friends."
+
+msgid "tale.old_enmity"
+msgstr "There was old bad blood between {a} and {b}, and it began like this."
+
+msgid "tale.secret_murder"
+msgstr "Nobody ever found out who murdered {name}."
+
+msgid "tale.still_enemies"
+msgstr "{a} and {b} are both alive, and still enemies."
+
+msgid "tale.relic_lies"
+msgstr "{artifact} now lies at {holder}."
+
+msgid "tale.relic_held"
+msgstr "{artifact} is now in the hands of {holder}."
+
+msgid "tale.relic_lost"
+msgstr "Nobody knows where {artifact} is now."
+
+msgid "tale.kind_ascended"
+msgstr "{name}, Who Became a God"
+
+msgid "tale.kind_challenger"
+msgstr "{name}, Who Challenged Heaven"
+
+msgid "tale.kind_mad"
+msgstr "The Madness of {name}"
+
+msgid "tale.kind_usurper"
+msgstr "{name} the Usurper"
+
+msgid "tale.kind_rebel"
+msgstr "{name} the Rebel"
+
+msgid "tale.kind_murderer"
+msgstr "The Blood on the Hands of {name}"
+
+msgid "tale.kind_traitor"
+msgstr "{name} the Turncoat"
+
+msgid "tale.kind_avenger"
+msgstr "The Vengeance of {name}"
+
+msgid "tale.kind_thief"
+msgstr "{name} the Thief"
+
+msgid "tale.kind_schemer"
+msgstr "The Schemes of {name}"
+
+msgid "tale.kind_slayer"
+msgstr "{name} the Slayer"
+
+msgid "tale.kind_martyr"
+msgstr "{name} the Martyr"
+
+msgid "tale.kind_exile"
+msgstr "The Exile of {name}"
+
+msgid "tale.kind_hunter"
+msgstr "The Last Hunt of {name}"
+
+msgid "tale.kind_seeker"
+msgstr "The Search of {name}"
+
+msgid "tale.kind_duellist"
+msgstr "{name} the Duellist"
+
+msgid "tale.kind_other"
+msgstr "The Tale of {name}"
+
+msgid "tale.envy"
+msgstr "{a} had hoped to be {position}, but {b} was chosen."

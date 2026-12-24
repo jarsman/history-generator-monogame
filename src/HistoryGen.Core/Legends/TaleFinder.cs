@@ -1,0 +1,320 @@
+namespace HistoryGen.Core.Legends;
+
+/// <summary>
+/// Finds the tales in a history. The chronicle is hundreds of events side by side. Here each person is
+/// tried as the hero of one, and those whose lives hold the most drama are kept.
+/// </summary>
+internal sealed class TaleFinder
+{
+    private const int MostScenes = 18;
+    private const int MostCast = 5;
+    private const int LeastScenes = 4;
+    private const int LeastScore = 30;
+
+    /// <summary>What someone close did counts for the tale if it weighs as much as this.</summary>
+    private const int Grave = 4;
+
+    /// <summary>Years after the end of the hero in which others may still finish the tale.</summary>
+    private const int Aftermath = 30;
+
+    /// <summary>How much an event means to each who has a part in it. What is not here is no scene.</summary>
+    private static readonly Dictionary<string, (string Role, int Weight)[]> Weights = new()
+    {
+        ["event.ambition"] = [("figure", 1)],
+        ["event.appointed"] = [("figure", 1)],
+        ["event.artifact_created"] = [("figure", 2)],
+        ["event.artifact_found"] = [("figure", 3)],
+        ["event.artifact_gifted"] = [("giver", 2), ("receiver", 2)],
+        ["event.artifact_lost_battle"] = [("figure", 3)],
+        ["event.artifact_recovered"] = [("figure", 5)],
+        ["event.artifact_stolen"] = [("thief", 6), ("victim", 4)],
+        ["event.ascended"] = [("figure", 10)],
+        ["event.assassinated"] = [("figure", 6)],
+        ["event.beast_slain"] = [("hero", 6)],
+        ["event.befriended"] = [("figure", 1), ("other", 1)],
+        ["event.breakthrough"] = [("figure", 2)],
+        ["event.cast_down"] = [("figure", 7)],
+        ["event.civ_seceded"] = [("figure", 7)],
+        ["event.civ_settled"] = [("figure", 4)],
+        ["event.claim_renounced"] = [("figure", 4)],
+        ["event.cultivator_mad"] = [("figure", 6)],
+        ["event.cultivator_rampage"] = [("figure", 4)],
+        ["event.deed_in_battle"] = [("figure", 2)],
+        ["event.defected"] = [("figure", 6)],
+        ["event.deposed"] = [("usurper", 7), ("figure", 7)],
+        ["event.died_in_battle"] = [("figure", 5)],
+        ["event.disciple_taken"] = [("figure", 2), ("master", 2)],
+        ["event.dismissed"] = [("figure", 3)],
+        ["event.divine_wrath"] = [("figure", 7)],
+        ["event.duel_fought"] = [("figure", 3), ("loser", 3)],
+        ["event.dynasty_founded"] = [("figure", 4)],
+        ["event.embezzled"] = [("figure", 2)],
+        ["event.embezzlement_discovered"] = [("figure", 5), ("ruler", 2)],
+        ["event.executed"] = [("figure", 6)],
+        ["event.exiled"] = [("figure", 5)],
+        ["event.figure_slain"] = [("figure", 5)],
+        ["event.figure_slain_by_band"] = [("figure", 5)],
+        ["event.fled_to"] = [("figure", 4)],
+        ["event.heaven_challenged"] = [("figure", 8)],
+        ["event.mad_cultivator_slain"] = [("figure", 6), ("slayer", 6)],
+        ["event.married"] = [("figure", 2), ("spouse", 2)],
+        ["event.martyred"] = [("figure", 6), ("ruler", 2)],
+        ["event.murder_discovered"] = [("figure", 5)],
+        ["event.murder_failed"] = [("figure", 6), ("target", 5)],
+        ["event.murdered"] = [("murderer", 8), ("figure", 6)],
+        ["event.oath_of_vengeance"] = [("figure", 5)],
+        ["event.path_taken"] = [("figure", 3)],
+        ["event.plot_discovered"] = [("figure", 5), ("ruler", 3)],
+        ["event.plot_formed"] = [("figure", 4), ("target", 3)],
+        ["event.quarrel"] = [("figure", 2), ("other", 2)],
+        ["event.quest_begun"] = [("figure", 2)],
+        ["event.quest_failed"] = [("figure", 3)],
+        ["event.rebellion"] = [("figure", 7), ("ruler", 4)],
+        ["event.rebellion_crushed"] = [("figure", 4)],
+        ["event.saint_venerated"] = [("figure", 4)],
+        ["event.schism"] = [("figure", 4)],
+        ["event.seized_throne"] = [("figure", 6)],
+        ["event.slain_by_mad_cultivator"] = [("figure", 6), ("slayer", 4)],
+        ["event.slain_in_duel"] = [("slayer", 5), ("figure", 6)],
+        ["event.slander_exposed"] = [("figure", 4), ("target", 2)],
+        ["event.slandered"] = [("figure", 5), ("target", 4)],
+        ["event.struck_from_heaven"] = [("figure", 8)],
+        ["event.succeeded"] = [("figure", 4)],
+        ["event.succession_disputed"] = [("figure", 3), ("rival", 4)],
+        ["event.theft_foiled"] = [("figure", 5), ("victim", 2)],
+        ["event.tribulation_death"] = [("figure", 7)],
+        ["event.uprising"] = [("figure", 6)],
+        ["event.uprising_crushed"] = [("figure", 4)],
+        ["event.usurpation"] = [("usurper", 8), ("figure", 7)],
+        ["event.vision"] = [("figure", 2)],
+        ["event.won_favour"] = [("figure", 1)],
+    };
+
+    /// <summary>What the hero must have done to be remembered as each kind, the first that fits.</summary>
+    private static readonly (TaleKind Kind, string Role, string[] Types)[] Kinds =
+    [
+        (TaleKind.Ascended, "figure", ["event.ascended"]),
+        (TaleKind.Challenger, "figure", ["event.heaven_challenged"]),
+        (TaleKind.Mad, "figure", ["event.cultivator_mad"]),
+        (TaleKind.Usurper, "usurper", ["event.usurpation", "event.deposed"]),
+        (TaleKind.Rebel, "figure", ["event.rebellion", "event.uprising", "event.civ_seceded"]),
+        (TaleKind.Murderer, "murderer", ["event.murdered"]),
+        (TaleKind.Traitor, "figure", ["event.defected"]),
+        (TaleKind.Avenger, "figure", ["event.oath_of_vengeance"]),
+        (TaleKind.Thief, "thief", ["event.artifact_stolen"]),
+        (TaleKind.Thief, "figure", ["event.theft_foiled", "event.embezzlement_discovered"]),
+        (TaleKind.Schemer, "figure", ["event.slandered", "event.slander_exposed", "event.murder_failed", "event.plot_formed"]),
+        (TaleKind.Slayer, "hero", ["event.beast_slain"]),
+        (TaleKind.Slayer, "slayer", ["event.mad_cultivator_slain"]),
+        (TaleKind.Martyr, "figure", ["event.martyred"]),
+        (TaleKind.Exile, "figure", ["event.exiled"]),
+        (TaleKind.Hunter, "figure", ["event.figure_slain", "event.figure_slain_by_band"]),
+        (TaleKind.Seeker, "figure", ["event.artifact_recovered", "event.artifact_found"]),
+        (TaleKind.Duellist, "slayer", ["event.slain_in_duel"]),
+    ];
+
+    /// <summary>Who does harm to whom. The first role is the one who does it.</summary>
+    private static readonly Dictionary<string, (string By, string To)> Harms = new()
+    {
+        ["event.artifact_stolen"] = ("thief", "victim"),
+        ["event.challenged"] = ("figure", "target"),
+        ["event.deposed"] = ("usurper", "figure"),
+        ["event.dismissed"] = ("ruler", "figure"),
+        ["event.duel_fought"] = ("figure", "loser"),
+        ["event.embezzlement_discovered"] = ("figure", "ruler"),
+        ["event.mad_cultivator_slain"] = ("slayer", "figure"),
+        ["event.martyred"] = ("ruler", "figure"),
+        ["event.murder_failed"] = ("figure", "target"),
+        ["event.murdered"] = ("murderer", "figure"),
+        ["event.plot_formed"] = ("figure", "target"),
+        ["event.quarrel"] = ("figure", "other"),
+        ["event.rebellion"] = ("figure", "ruler"),
+        ["event.slain_by_mad_cultivator"] = ("slayer", "figure"),
+        ["event.slain_in_duel"] = ("slayer", "figure"),
+        ["event.slander_exposed"] = ("figure", "target"),
+        ["event.slandered"] = ("figure", "target"),
+        ["event.succession_disputed"] = ("rival", "figure"),
+        ["event.theft_foiled"] = ("figure", "victim"),
+        ["event.usurpation"] = ("usurper", "figure"),
+    };
+
+    private static readonly HashSet<string> Rises =
+        ["event.ascended", "event.beast_slain", "event.civ_seceded", "event.dynasty_founded", "event.seized_throne", "event.succeeded"];
+
+    private static readonly HashSet<string> RelicMoves =
+        ["event.artifact_found", "event.artifact_lost_battle", "event.artifact_recovered", "event.artifact_stolen"];
+
+    private readonly Facts _facts;
+    private readonly Ties _ties;
+
+    public TaleFinder(Facts facts, Ties ties) => (_facts, _ties) = (facts, ties);
+
+    /// <summary>The best tales first. Two tales do not share most of their scenes.</summary>
+    public List<Tale> Find(int count)
+    {
+        var tales = new List<Tale>();
+        foreach (Tale tale in _facts["figure"].Where(f => !Facts.IsBeast(f)).Select(f => Write(f.Number("figure_id"))).OfType<Tale>()
+            .Where(t => t.Score >= LeastScore).OrderByDescending(t => t.Score).ThenBy(t => t.Hero))
+        {
+            if (tales.Count == count)
+            {
+                break;
+            }
+            if (tales.TrueForAll(t => tale.Scenes.Count(t.Scenes.Contains) * 5 < tale.Scenes.Count * 2))
+            {
+                tales.Add(tale);
+            }
+        }
+        return tales;
+    }
+
+    /// <summary>
+    /// The one who does harm in an event and the one it is done to, if both are people.
+    /// Behind a sentence of a realm stands its ruler.
+    /// </summary>
+    public (int By, int To)? HarmIn(Fact e)
+    {
+        string type = e.Text("type");
+        (int? By, int? To) pair = type is "event.executed" or "event.exiled"
+            ? (_facts.ParticipantsOf(e).FirstOrDefault(p => p.Text("role") == "civ") is { } realm ? _ties.RulerOf(realm.Number("ref_id"), e.Number("year")) : null,
+                PersonIn(e, "figure"))
+            : Harms.TryGetValue(type, out (string By, string To) roles) ? (PersonIn(e, roles.By), PersonIn(e, roles.To)) : (null, null);
+        return pair is ({ } by, { } to) && by != to ? (by, to) : null;
+    }
+
+    private Tale? Write(int hero)
+    {
+        Fact[] own = [.. _facts.ChronicleOf(hero).Where(e => WeightOf(e, hero) > 0)];
+        if (own.Length < LeastScenes)
+        {
+            return null;
+        }
+        var weights = own.ToDictionary(e => e, e => WeightOf(e, hero));
+        Fact? death = _facts.Get("figure", hero).NumberOrNull("death_event_id") is { } id ? _facts.Get("event", id) : null;
+        if (death is { } last && last.Number("era") == 1)
+        {
+            weights.TryAdd(last, Grave);
+        }
+        int[] cast = FindCast(hero, weights);
+        int first = IdOf(own[0]);
+        int lastYear = (death?.Number("year") ?? _facts.EndYear) + Aftermath;
+
+        // How the hero came to know them is part of the tale.
+        foreach (Fact e in own.Where(e => e.Text("type") is "event.married" or "event.quarrel" or "event.befriended" && cast.Any(c => PartOf(e, c))))
+        {
+            weights[e] = Grave;
+        }
+
+        // Those close to the hero have grave moments of their own.
+        foreach (int other in cast)
+        {
+            int met = weights.Keys.Where(e => PartOf(e, other)).Select(IdOf).DefaultIfEmpty(first).Min();
+            foreach (Fact e in _facts.ChronicleOf(other)
+                .Where(e => WeightOf(e, other) >= Grave && IdOf(e) > met && e.Number("year") <= lastYear && !weights.ContainsKey(e))
+                .OrderByDescending(e => WeightOf(e, other)).ThenBy(IdOf).Take(2).ToArray())
+            {
+                weights[e] = WeightOf(e, other) - 1;
+            }
+        }
+        // What the hero held goes on without them.
+        foreach (int relic in weights.Keys.SelectMany(_facts.ParticipantsOf).Where(p => p.Text("kind") == "artifact").Select(p => p.Number("ref_id")).ToHashSet())
+        {
+            foreach (Fact e in _facts.EventsOf("artifact", relic)
+                .Where(e => e.Number("era") == 1 && IdOf(e) > first && e.Number("year") <= lastYear && RelicMoves.Contains(e.Text("type"))).Take(2))
+            {
+                weights.TryAdd(e, 3);
+            }
+        }
+        // The war that killed the hero has a beginning, and a death has heirs.
+        if (death?.NumberOrNull("collection_id") is { } war && _facts.EventsOf("collection", war).FirstOrDefault() is { } outbreak && outbreak.Number("era") == 1)
+        {
+            weights.TryAdd(outbreak, Grave);
+        }
+        foreach (Fact e in death is null ? [] : _facts.EffectsOf(death).Where(e => Weights.ContainsKey(e.Text("type"))))
+        {
+            weights.TryAdd(e, 3);
+        }
+
+        HashSet<Fact> kept = [.. weights.OrderByDescending(w => w.Key == death).ThenByDescending(w => w.Value).ThenBy(w => IdOf(w.Key)).Take(MostScenes).Select(w => w.Key)];
+        // The start of it stays, however small it was.
+        kept.Add(own[0]);
+        Fact[] scenes = [.. kept.OrderBy(IdOf)];
+        int end = death is not null && Array.IndexOf(scenes, death) is >= 0 and var place ? place : Array.FindLastIndex(scenes, e => PartOf(e, hero));
+        int turn = Enumerable.Range(0, end + 1).Where(i => WeightOf(scenes[i], hero) > 0 && scenes[i] != death)
+            .OrderByDescending(i => WeightOf(scenes[i], hero)).ThenBy(i => i).FirstOrDefault();
+        if (WeightOf(scenes[turn], hero) <= Grave)
+        {
+            return null; // a life without a turning point
+        }
+        int[] seen = [.. cast.Where(c => scenes.Any(s => PartOf(s, c)))];
+        return new Tale(hero, KindOf(hero, own), scenes, turn, end, seen, ScoreOf(hero, scenes, death, seen));
+    }
+
+    /// <summary>The people the hero shares the weightiest scenes with.</summary>
+    private int[] FindCast(int hero, Dictionary<Fact, int> weights)
+    {
+        var shares = new Dictionary<int, int>();
+        foreach ((Fact e, int weight) in weights)
+        {
+            foreach (int other in PeopleIn(e).Where(p => p != hero))
+            {
+                int kin = _ties.Between(hero, other, e.Number("year")) is Tie.None ? 0 : 1;
+                shares[other] = shares.GetValueOrDefault(other) + weight + kin;
+            }
+        }
+        return [.. shares.OrderByDescending(s => s.Value).ThenBy(s => s.Key).Take(MostCast).Select(s => s.Key)];
+    }
+
+    /// <summary>Drama counts, and the same thing again counts for less. Betrayal and a fall from a height count for more.</summary>
+    private int ScoreOf(int hero, Fact[] scenes, Fact? death, int[] cast)
+    {
+        const int Betrayal = 8;
+        const int Fall = 6;
+        int score = cast.Length * 2;
+        foreach (IGrouping<string, Fact> same in scenes.GroupBy(e => e.Text("type")))
+        {
+            int share = 1;
+            foreach (Fact e in same)
+            {
+                score += (WeightOf(e, hero) > 0 ? WeightOf(e, hero) : 2) / share++;
+            }
+        }
+        score += Betrayal * scenes.Count(e => WeightOf(e, hero) > 0 && HarmIn(e) is { } harm
+            && _ties.Between(harm.By, harm.To, e.Number("year")) is not (Tie.None or Tie.Rival));
+        bool hasRisen = scenes.Any(e => Rises.Contains(e.Text("type")) && WeightOf(e, hero) > 0);
+        return hasRisen && death is not null && WeightOf(death, hero) >= Grave ? score + Fall : score;
+    }
+
+    private TaleKind KindOf(int hero, Fact[] own)
+    {
+        foreach ((TaleKind kind, string role, string[] types) in Kinds)
+        {
+            if (own.Any(e => types.Contains(e.Text("type")) && PersonIn(e, role) == hero))
+            {
+                return kind;
+            }
+        }
+        return TaleKind.Other;
+    }
+
+    private int WeightOf(Fact e, int figure)
+    {
+        if (!Weights.TryGetValue(e.Text("type"), out (string Role, int Weight)[]? parts))
+        {
+            return 0;
+        }
+        return parts.Where(p => _facts.ParticipantsOf(e).Any(x => x.Text("role") == p.Role && IsPerson(x, figure))).Select(p => p.Weight).DefaultIfEmpty().Max();
+    }
+
+    private bool PartOf(Fact e, int figure) => _facts.ParticipantsOf(e).Any(p => IsPerson(p, figure));
+
+    private IEnumerable<int> PeopleIn(Fact e) => _facts.ParticipantsOf(e)
+        .Where(p => p.Text("kind") == "figure" && !Facts.IsBeast(_facts.Get("figure", p.Number("ref_id")))).Select(p => p.Number("ref_id")).Distinct();
+
+    private int? PersonIn(Fact e, string role) => _facts.ParticipantsOf(e)
+        .FirstOrDefault(p => p.Text("role") == role && p.Text("kind") == "figure" && !Facts.IsBeast(_facts.Get("figure", p.Number("ref_id"))))?.Number("ref_id");
+
+    private static bool IsPerson(Fact participant, int figure) => participant.Text("kind") == "figure" && participant.Number("ref_id") == figure;
+
+    private static int IdOf(Fact e) => e.Number("event_id");
+}

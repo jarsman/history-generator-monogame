@@ -9,7 +9,6 @@ public sealed partial class LegendPages
     /// <summary>How far the page of an event follows what led to it, and what came of it.</summary>
     private const int LongestChain = 5;
 
-    private static readonly string[] Traits = ["ambition", "bravery", "cruelty", "greed", "piety"];
     private static readonly string[] Skills = ["skill_war", "skill_rule", "skill_lore", "skill_craft"];
 
     private LegendPage TellWorld()
@@ -50,6 +49,29 @@ public sealed partial class LegendPages
         return page.Finish();
     }
 
+    /// <param name="self">The id is that of the hero.</param>
+    private LegendPage TellTale(LegendRef self)
+    {
+        Tale tale = _tales.Value.First(t => t.Hero == self.Id);
+        TaleText text = _book.Tell(tale);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Tales, NameOf(Chapter.Tales), _plain.TitleOf(tale));
+        foreach (string line in text.About)
+        {
+            page.Add(LineKind.Body, line);
+        }
+        foreach (TalePart part in text.Parts)
+        {
+            page.Add(LineKind.Heading, part.Heading);
+            foreach ((string line, int? id) in part.Lines)
+            {
+                page.Add(LineKind.Item, line, id is { } scene ? new LegendRef("event", scene) : null);
+            }
+        }
+        page.Cell = Facts.Get("figure", tale.Hero).NumberOrNull("home_site_id") is { } home ? CellOf(Facts.Get("site", home)) : null;
+        return page.Finish();
+    }
+
     private LegendPage TellFigure(LegendRef self)
     {
         Fact figure = Facts.Get("figure", self.Id);
@@ -60,17 +82,17 @@ public sealed partial class LegendPages
 
         int born = figure.Number("birth_year");
         int? home = figure.NumberOrNull("home_site_id");
-        page.AddField("legends.born", YearOf(born));
+        page.AddField("legends.born", _plain.YearOf(born));
         page.AddField(isBeast ? "legends.lair" : "legends.home", home is { } site ? _book.Display("site", site) : "");
         if (figure.NumberOrNull("death_event_id") is { } death)
         {
-            page.AddField(HasAscended(figure) ? "legends.left" : "legends.died", Phrases.Fill("legends.age_when",
-                ("age", figure.Number("death_year") - born), ("when", YearOf(figure.Number("death_year")))));
+            page.AddField(_plain.HasAscended(figure) ? "legends.left" : "legends.died", Phrases.Fill("legends.age_when",
+                ("age", figure.Number("death_year") - born), ("when", _plain.YearOf(figure.Number("death_year")))));
             page.Lines.Add(LineOf(Facts.Get("event", death), self));
         }
         else
         {
-            page.AddField("legends.now_label", LegendBook.Capitalize(LifeOf(figure)));
+            page.AddField("legends.now_label", LegendBook.Capitalize(_plain.LifeOf(figure)));
         }
         if (Facts["entity"].FirstOrDefault(e => e.Text("type") == "entity.deity" && ValueOf(e, "mortal") == self.Id) is { } god)
         {
@@ -78,7 +100,7 @@ public sealed partial class LegendPages
         }
         if (!isBeast)
         {
-            page.AddField("legends.character", CharacterOf(figure));
+            page.AddField("legends.character", _plain.CharacterOf(figure));
             page.AddField("legends.skills", SkillsOf(figure));
         }
         if (figure.TextOrNull("goal_key") is { } goal)
@@ -96,7 +118,7 @@ public sealed partial class LegendPages
             .Select(l => l.Number("other_id")).Distinct().Where(id => id != self.Id);
         string Relative(string relation, int id) => Phrases.Fill("legends.field",
             ("label", Phrases["legends." + relation]),
-            ("value", Phrases.Fill("legends.with_note", ("name", _book.Display("figure", id)), ("note", LifeOf(Facts.Get("figure", id))))));
+            ("value", Phrases.Fill("legends.with_note", ("name", _book.Display("figure", id)), ("note", _plain.LifeOf(Facts.Get("figure", id))))));
         page.AddItems("legends.family",
         [
             .. parents.Select(id => Relative("parent", id)),
@@ -191,7 +213,7 @@ public sealed partial class LegendPages
                 .Select(p => Phrases[p.Text("position_key")]).Distinct());
             page.Add(LineKind.Item, Phrases.Fill("legends.with_note",
                 ("name", _book.Display("figure", id)),
-                ("note", Phrases.Join(((string[])[reigns, LifeOf(members[id])]).Where(p => p != "")))), level: level);
+                ("note", Phrases.Join(((string[])[reigns, _plain.LifeOf(members[id])]).Where(p => p != "")))), level: level);
             foreach (int child in children[id].OrderBy(BirthOf))
             {
                 AddBranch(child, level + 1);
@@ -217,7 +239,7 @@ public sealed partial class LegendPages
         page.AddItems("legends.relics", Facts["artifact"]
             .Where(a => a.TextOrNull("holder_kind") == "site" && a.NumberOrNull("holder_id") == self.Id).Select(a => TellRelicItem("legends.keeps", a)));
         page.AddItems("legends.monsters", Facts["figure"].Where(f => Facts.IsBeast(f) && f.NumberOrNull("home_site_id") == self.Id)
-            .Select(f => Phrases.Fill("legends.with_note", ("name", _book.Display("figure", f.Number("figure_id"))), ("note", LifeOf(f))))
+            .Select(f => Phrases.Fill("legends.with_note", ("name", _book.Display("figure", f.Number("figure_id"))), ("note", _plain.LifeOf(f))))
             .Concat(Facts["entity"].Where(e => e.Text("type") == "entity.band" && !e.Has("ended_event_id") && ValueOf(e, "site") == self.Id)
                 .Select(b => _book.Display("entity", b.Number("entity_id")))).Select(LegendBook.Capitalize));
         page.AddItems("legends.people", Facts["figure"].Where(f => !Facts.IsBeast(f) && f.NumberOrNull("home_site_id") == self.Id)
@@ -413,17 +435,6 @@ public sealed partial class LegendPages
     private string TellWarItem(Fact war) => LegendBook.Capitalize(Phrases.Fill("legends.with_note",
         ("name", _book.Display("collection", war.Number("collection_id"))),
         ("note", TermOf(war.Number("start_year"), war.NumberOrNull("end_year")))));
-
-    /// <summary>Only what sets someone apart. Most people are neither brave nor timid.</summary>
-    private string CharacterOf(Fact figure)
-    {
-        const int High = 75;
-        const int Low = 20;
-        JsonElement traits = figure.Json("traits_json");
-        return Phrases.Join(Traits.Select(t => (Name: t, Value: traits.GetProperty(t).GetInt32()))
-            .Where(t => t.Value is >= High or <= Low)
-            .Select(t => Phrases[$"legends.{t.Name}_{(t.Value >= High ? "high" : "low")}"]));
-    }
 
     private string SkillsOf(Fact figure)
     {

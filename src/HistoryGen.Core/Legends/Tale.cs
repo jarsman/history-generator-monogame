@@ -1,0 +1,34 @@
+namespace HistoryGen.Core.Legends;
+
+/// <summary>
+/// A story that lies in the history: one person who wants something, those who help or stand in the
+/// way, a turning point, and what came of it. It holds only events that did happen.
+/// </summary>
+/// <param name="Hero">The person it is about. No two tales of a world have the same.</param>
+/// <param name="Scenes">What happens in it, in the order of reading.</param>
+/// <param name="Turn">The place in the scenes of the one that changed the most.</param>
+/// <param name="End">The place in the scenes of the last one in the life of the hero. What follows is the aftermath.</param>
+/// <param name="Cast">The others who matter, those with the largest part first.</param>
+public sealed record Tale(int Hero, TaleKind Kind, IReadOnlyList<Fact> Scenes, int Turn, int End, IReadOnlyList<int> Cast, int Score);
+
+/// <summary>What the hero is remembered as. If more than one fits, the first of them.</summary>
+public enum TaleKind
+{
+    Ascended,
+    Challenger,
+    Mad,
+    Usurper,
+    Rebel,
+    Murderer,
+    Traitor,
+    Avenger,
+    Thief,
+    Schemer,
+    Slayer,
+    Martyr,
+    Exile,
+    Hunter,
+    Seeker,
+    Duellist,
+    Other,
+}

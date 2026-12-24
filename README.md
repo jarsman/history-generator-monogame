@@ -17,6 +17,7 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
     dotnet run --project src/App.Desktop
     dotnet run --project src/App.Cli -- generate 12345 worlds/12345
     dotnet run --project src/App.Cli -- legends worlds/12345
+    dotnet run --project src/App.Cli -- tales worlds/12345
     dotnet run --project src/App.Cli -- verify worlds/12345
     dotnet run --project src/App.Cli -- check 100
 
@@ -33,6 +34,12 @@ person has their family, offices, friends and rivals, and all they did; that of 
 tree; that of an event what led to it and what came of it. Pick a name to open its page, or the
 rest of a sentence to open the event. The lists can be searched, and narrowed to one realm.
 
+The chapter "Tales" is for those who look for a story. The generator reads its own history, and
+finds the lives in it with the most drama: usurpers, thieves, schemers, slayers and those who became
+gods. Each is told with the people around the hero and what they were to each other, how it began,
+the turning point, what followed, and what is still open for a new story. Everything in a tale did
+happen in that world. `Legends/TaleFinder.cs` holds what makes one life a better tale than another.
+
 The others are the command line tool.
 
 It also runs in a web browser, on a phone too:
@@ -44,7 +51,8 @@ It also runs in a web browser, on a phone too:
 `--viewer` after `web` makes a page that begins with the world viewer.
 
 `generate` makes a whole world and writes it to a folder. `legends` tells its history as
-Markdown; add `zh_Hans` or `id` for Chinese or Indonesian. `verify` checks a world against
+Markdown; add `zh_Hans` or `id` for Chinese or Indonesian. `tales` tells only the best stories in it,
+in the same languages. `verify` checks a world against
 its content hash. `check` makes many worlds and looks for contradictions in their history, such
 as the dead who act or a realm without a town. `terrain`, `backstory` and `chronicle` print the hashes of each layer and
 table of a seed, to find where two versions differ.

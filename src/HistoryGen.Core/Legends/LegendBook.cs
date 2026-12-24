@@ -125,9 +125,12 @@ public sealed partial class LegendBook
         }
     }
 
-    public string Tell(Fact e)
+    public string Tell(Fact e) => Tell(e, DateOf(e));
+
+    /// <param name="when">Stands in the place of the date, such as "two years later".</param>
+    private string Tell(Fact e, string when)
     {
-        var values = new Dictionary<string, string> { ["date"] = DateOf(e) };
+        var values = new Dictionary<string, string> { ["date"] = when };
         var roles = new HashSet<string>();
         foreach (Fact participant in Facts.ParticipantsOf(e))
         {

@@ -3292,3 +3292,147 @@ msgstr "从最早被记住的事迹，到第1年之前。信仰与国度兴起�
 
 msgid "age.chronicles_about"
 msgstr "从第1年到今天。每个月都有记载，这个时代仍在继续。"
+
+msgid "legends.tales"
+msgstr "故事"
+
+msgid "legends.tales_hint"
+msgstr "英雄、背叛与后果，等人讲述"
+
+msgid "tale.cast"
+msgstr "身边的人"
+
+msgid "tale.beginning"
+msgstr "起因"
+
+msgid "tale.turn"
+msgstr "转折"
+
+msgid "tale.consequences"
+msgstr "后来"
+
+msgid "tale.aftermath"
+msgstr "身后之事"
+
+msgid "tale.open"
+msgstr "未了之事"
+
+msgid "tale.note_sep"
+msgstr "；"
+
+msgid "tale.two_sentences"
+msgstr "{a}{b}"
+
+msgid "tale.then"
+msgstr "随后"
+
+msgid "tale.month_later"
+msgstr "一个月后"
+
+msgid "tale.months_later"
+msgstr "{months}个月后"
+
+msgid "tale.year_later"
+msgstr "一年后"
+
+msgid "tale.years_later"
+msgstr "{years}年后"
+
+msgid "tale.by_order"
+msgstr "下令的正是{name}。"
+
+msgid "tale.were_spouse"
+msgstr "{a}与{b}是夫妻。"
+
+msgid "tale.were_parent"
+msgstr "{b}是{a}的孩子。"
+
+msgid "tale.were_child"
+msgstr "{a}是{b}的孩子。"
+
+msgid "tale.were_sibling"
+msgstr "{a}与{b}是同胞手足。"
+
+msgid "tale.were_master"
+msgstr "{a}曾是{b}的师父。"
+
+msgid "tale.were_disciple"
+msgstr "{a}曾是{b}的弟子。"
+
+msgid "tale.were_friend"
+msgstr "{a}与{b}是结义之友。"
+
+msgid "tale.were_formerfriend"
+msgstr "{a}与{b}曾是结义之友。"
+
+msgid "tale.old_enmity"
+msgstr "{a}与{b}早有旧怨，起因如下。"
+
+msgid "tale.secret_murder"
+msgstr "始终无人查出是谁谋杀了{name}。"
+
+msgid "tale.still_enemies"
+msgstr "{a}与{b}都还活着，仍是仇敌。"
+
+msgid "tale.relic_lies"
+msgstr "{artifact}如今在{holder}。"
+
+msgid "tale.relic_held"
+msgstr "{artifact}如今在{holder}手中。"
+
+msgid "tale.relic_lost"
+msgstr "无人知晓{artifact}如今在何处。"
+
+msgid "tale.kind_ascended"
+msgstr "成神者{name}"
+
+msgid "tale.kind_challenger"
+msgstr "挑战上天的{name}"
+
+msgid "tale.kind_mad"
+msgstr "{name}的疯狂"
+
+msgid "tale.kind_usurper"
+msgstr "篡位者{name}"
+
+msgid "tale.kind_rebel"
+msgstr "反叛者{name}"
+
+msgid "tale.kind_murderer"
+msgstr "{name}手上的血"
+
+msgid "tale.kind_traitor"
+msgstr "变节者{name}"
+
+msgid "tale.kind_avenger"
+msgstr "{name}的复仇"
+
+msgid "tale.kind_thief"
+msgstr "窃贼{name}"
+
+msgid "tale.kind_schemer"
+msgstr "{name}的阴谋"
+
+msgid "tale.kind_slayer"
+msgstr "屠魔者{name}"
+
+msgid "tale.kind_martyr"
+msgstr "殉道者{name}"
+
+msgid "tale.kind_exile"
+msgstr "{name}的流亡"
+
+msgid "tale.kind_hunter"
+msgstr "{name}的最后一猎"
+
+msgid "tale.kind_seeker"
+msgstr "{name}的寻觅"
+
+msgid "tale.kind_duellist"
+msgstr "决斗者{name}"
+
+msgid "tale.kind_other"
+msgstr "{name}的故事"
+
+msgid "tale.envy"
+msgstr "{a}本想当{position}，当选的却是{b}。"
