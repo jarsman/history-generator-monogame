@@ -35,6 +35,7 @@ internal sealed class TaleFinder
         ["event.law_broken"] = 4,
         ["event.married"] = 3,
         ["event.murdered"] = 5,
+        ["event.oath_renewed"] = 6,
         ["event.school_founded"] = 5,
         ["event.seized_throne"] = 5,
         ["event.slain_in_duel"] = 4,
@@ -83,6 +84,10 @@ internal sealed class TaleFinder
         ["event.deposed"] = [("usurper", 7), ("figure", 7)],
         ["event.died_in_battle"] = [("figure", 5)],
         ["event.disciple_taken"] = [("figure", 5), ("master", 2)],
+        ["event.curse_death"] = [("figure", 7)],
+        ["event.curse_defied"] = [("figure", 6)],
+        ["event.curse_hunger"] = [("figure", 5)],
+        ["event.curse_whisper"] = [("figure", 7), ("ruler", 5)],
         ["event.dismissed"] = [("figure", 3)],
         ["event.divine_wrath"] = [("figure", 7)],
         ["event.duel_fought"] = [("figure", 3), ("loser", 3)],
@@ -116,6 +121,8 @@ internal sealed class TaleFinder
         ["event.murder_failed"] = [("figure", 6), ("target", 5)],
         ["event.murdered"] = [("murderer", 8), ("figure", 6)],
         ["event.oath_of_vengeance"] = [("figure", 5)],
+        ["event.oath_renewed"] = [("figure", 9), ("other", 5)],
+        ["event.oath_spurned"] = [("figure", 6), ("other", 5)],
         ["event.path_taken"] = [("figure", 5)],
         ["event.plot_discovered"] = [("figure", 5), ("ruler", 3)],
         ["event.plot_formed"] = [("figure", 4), ("target", 3)],
@@ -173,6 +180,7 @@ internal sealed class TaleFinder
     [
         (TaleKind.Ascended, "figure", ["event.ascended"]),
         (TaleKind.Challenger, "figure", ["event.heaven_challenged"]),
+        (TaleKind.CurseBreaker, "figure", ["event.oath_renewed"]),
         (TaleKind.Mad, "figure", ["event.cultivator_mad"]),
         (TaleKind.Author, "figure", ["event.canon_written"]),
         (TaleKind.Outcast, "figure", ["event.school_split"]),
@@ -190,7 +198,8 @@ internal sealed class TaleFinder
         (TaleKind.Rites, "figure", ["event.rite_defied", "event.burial_quarrel"]),
         (TaleKind.Schemer, "figure", ["event.slandered", "event.slander_exposed", "event.murder_failed", "event.plot_formed"]),
         (TaleKind.Slayer, "hero", ["event.beast_slain"]),
-        (TaleKind.Slayer, "slayer", ["event.mad_cultivator_slain", "event.blood_cultivator_slain"]),
+        (TaleKind.Bane, "slayer", ["event.mad_cultivator_slain", "event.blood_cultivator_slain"]),
+        (TaleKind.Cursed, "figure", ["event.curse_death", "event.curse_defied", "event.oath_spurned", "event.curse_hunger", "event.curse_whisper"]),
         (TaleKind.Martyr, "figure", ["event.martyred"]),
         (TaleKind.Hunger, "figure", ["event.granary_shut", "event.granary_opened", "event.grain_refused", "event.food_raid"]),
         (TaleKind.Hunger, "asker", ["event.grain_refused", "event.grain_given"]),
@@ -208,6 +217,7 @@ internal sealed class TaleFinder
         ["event.blood_cultivator_slain"] = ("slayer", "figure"),
         ["event.burial_quarrel"] = ("figure", "other"),
         ["event.challenged"] = ("figure", "target"),
+        ["event.curse_whisper"] = ("figure", "ruler"),
         ["event.deposed"] = ("usurper", "figure"),
         ["event.dismissed"] = ("ruler", "figure"),
         ["event.duel_fought"] = ("figure", "loser"),
@@ -217,6 +227,7 @@ internal sealed class TaleFinder
         ["event.law_broken"] = ("figure", "victim"),
         ["event.law_pardoned"] = ("ruler", "victim"),
         ["event.mad_cultivator_slain"] = ("slayer", "figure"),
+        ["event.oath_spurned"] = ("other", "figure"),
         ["event.martyred"] = ("ruler", "figure"),
         ["event.murder_failed"] = ("figure", "target"),
         ["event.murdered"] = ("murderer", "figure"),
@@ -320,6 +331,11 @@ internal sealed class TaleFinder
         {
             weights.TryAdd(reason, Grave + 1);
         }
+        // The curse or the oath behind it is older than anyone, and the tale begins there.
+        foreach (Fact old in own.SelectMany(AncientCausesOf))
+        {
+            weights.TryAdd(old, Grave + 1);
+        }
         // The hunger that forced the hero to choose.
         foreach (Fact famine in own.Where(e => HungerChoices.Contains(e.Text("type"))).SelectMany(e => _facts.CausesOf(e).SelectMany(c => _facts.CausesOf(c).Prepend(c)))
             .Where(e => e.Text("type") is "event.famine" or "event.granary_shut"))
@@ -395,11 +411,11 @@ internal sealed class TaleFinder
         }
         int[] seen = [.. cast.Where(c => scenes.Any(s => PartOf(s, c)))];
         int score = ScoreOf(hero, scenes, death, seen) + (divine.Count > 0 ? NewGod : 0);
-        return new Tale(hero, KindOf(hero, own), [.. scenes, .. EpilogueOf(scenes)], turn, end, scenes.Length, seen, score);
+        return new Tale(hero, KindOf(hero, own), [.. scenes, .. EpilogueOf(scenes, [hero, .. seen])], turn, end, scenes.Length, seen, score);
     }
 
     /// <summary>What became of the people in the scenes after the last of them, so that a tale does not stop with a death.</summary>
-    private Fact[] EpilogueOf(Fact[] scenes)
+    private Fact[] EpilogueOf(Fact[] scenes, HashSet<int> met)
     {
         HashSet<int> people = [.. scenes.SelectMany(PeopleIn)];
         HashSet<int> told = [.. scenes.Select(IdOf)];
@@ -410,8 +426,8 @@ internal sealed class TaleFinder
             weight += PeopleIn(e).Count(people.Contains) > 1 ? 4 : 0;
             return weight + (_facts.CausesOf(e).Any(c => told.Contains(IdOf(c))) ? 4 : 0);
         }
-        // Someone the reader has met has to do it, not a stranger who comes after them.
-        bool IsTheirs(Fact e) => ((string[])["usurper", "slayer", "murderer", "figure"]).Select(r => PersonIn(e, r)).FirstOrDefault(p => p is not null) is { } doer && people.Contains(doer);
+        // Someone who matters to the hero has to do it, not a stranger from one scene.
+        bool IsTheirs(Fact e) => ((string[])["usurper", "slayer", "murderer", "figure"]).Select(r => PersonIn(e, r)).FirstOrDefault(p => p is not null) is { } doer && met.Contains(doer);
         (Fact Event, int Weight)[] late =
         [
             .. people.SelectMany(_facts.ChronicleOf).Distinct().Where(e => e.Number("year") >= last.Number("year") + YearsLater && LateWeights.ContainsKey(e.Text("type")) && IsTheirs(e))
@@ -434,6 +450,11 @@ internal sealed class TaleFinder
         Fact? before = scenes.Take(index).LastOrDefault(s => s.Text("type") == scene.Text("type") && RealmIn(s) == RealmIn(scene) && DoerOf(s) is { } other && other != doer);
         return before is null ? null : (DoerOf(before)!.Value, before.Number("year"));
     }
+
+    /// <summary>What happened in the age of heroes that led to an event, and how a curse came to the house.</summary>
+    private IEnumerable<Fact> AncientCausesOf(Fact e) => _facts.CausesOf(e)
+        .Where(c => c.Text("type") is "event.oath_betrayed" or "event.cursed" or "event.curse_borne" || (c.Text("type") == "event.old_oath" && e.Text("type") == "event.grain_given"))
+        .SelectMany(c => AncientCausesOf(c).Prepend(c));
 
     private int? DoerOf(Fact e) => PersonIn(e, e.Text("type") == "event.guest_slain" ? "slayer" : "figure");
 

@@ -4168,3 +4168,123 @@ msgstr "{date}，流亡中的同伴把{figure}的图谋卖给了{ruler}，骑手
 
 msgid "event.plot_discovered.returned"
 msgstr "{date}，{figure}暗中回到{civ}准备起事，在{site}被{ruler}的人认了出来。"
+
+msgid "age.heroes"
+msgstr "英雄时代"
+
+msgid "age.heroes_about"
+msgstr "最初的英雄为每个种族带来了生存之道，并彼此立誓。有的誓言至今有效，也有一个被打破。"
+
+msgid "legends.hero_of"
+msgstr "{species}的第一位英雄"
+
+msgid "legends.curse"
+msgstr "诅咒"
+
+msgid "curse.no_bed"
+msgstr "你血脉中的君主，无一能死在床上。"
+
+msgid "curse.own_kin"
+msgstr "你的至亲将对你举刀。"
+
+msgid "curse.hunger"
+msgstr "你的血脉将统治空空的粮仓。"
+
+msgid "cause.old_betrayal"
+msgstr "建国之前被背弃的誓言"
+
+msgid "event.hero_deed.farming"
+msgstr "{date}，{species}的第一位英雄{hero}翻进{god}的园子，带回一把偷来的种子。在那之前，没有人种过田。"
+
+msgid "event.hero_deed.herding"
+msgstr "{date}，{species}的第一位英雄{hero}在{region}的{biome}中跟随一群野兽走了整个冬天，最后兽群跟着{hero}回了家。"
+
+msgid "event.hero_deed.fishing"
+msgstr "{date}，{species}的第一位英雄{hero}掏空一棵倒下的树，划到望不见陆地的地方。众人已在哀悼，{hero}却带着满网的鱼回来了。"
+
+msgid "event.hero_deed.hunting"
+msgstr "{date}，{species}的第一位英雄{hero}在{region}的{biome}里与狼群共度一冬，然后教会众人像狼一样打猎。"
+
+msgid "event.hero_deed.gathering"
+msgstr "{date}，{species}的第一位英雄{hero}尝遍了{region}的{biome}中的果实与根茎，三次险些丧命，众人由此知道什么可以吃。"
+
+msgid "event.hero_deed.deep_farming"
+msgstr "{date}，{species}的第一位英雄{hero}不带灯火走进{region}地下的黑暗，带回了不见阳光也能生长的食物。"
+
+msgid "event.hero_deed.fire"
+msgstr "{date}，{species}的第一位英雄{hero}向{god}求火，遭到拒绝，便自己取走了火。"
+
+msgid "event.old_oath.grain"
+msgstr "{date}，{first}与{second}在一个严冬分食了最后的面包，立誓两族{species}与{other_species}永不让对方挨饿。"
+
+msgid "event.old_oath.peace"
+msgstr "{date}，{first}与{second}激战一天一夜，不分胜负。他们把武器埋在同一块石头下，立誓{species}与{other_species}永世和平。"
+
+msgid "event.old_oath.craft"
+msgstr "{date}，{first}与{second}倾囊相授，立誓{species}与{other_species}之间不藏秘密。"
+
+msgid "event.oath_betrayed.grain"
+msgstr "{date}，饥荒降临{other_species}，{hero}去找{traitor}，要求兑现誓言中的粮食。{traitor}关上大门，听着敲门声，直到它停下。"
+
+msgid "event.oath_betrayed.peace"
+msgstr "{date}，{traitor}趁夜挖出石下的武器，带着武装的{species}来到{hero}安睡的宴会上。"
+
+msgid "event.oath_betrayed.craft"
+msgstr "{date}，{traitor}学尽了{hero}的本领，便在山上割断绳索，独自回了家。"
+
+msgid "event.cursed"
+msgstr "{date}，{hero}用最后一口气呼唤{god}，诅咒了{traitor}：“{curse}”"
+
+msgid "event.curse_borne"
+msgstr "{date}，{dynasty}开始统治{civ}。{traitor}是他们的先祖，古老的诅咒也随血脉而来：“{curse}”"
+
+msgid "event.curse_death.horse"
+msgstr "{date}，{figure}在一个宁静的早晨骑马出行，被一匹从未摔过人的马摔死。{dynasty}的君主无一死在床上。"
+
+msgid "event.curse_death.river"
+msgstr "{date}，{figure}溺死在只及膝深的水中。{dynasty}的君主无一死在床上。"
+
+msgid "event.curse_death.stair"
+msgstr "{date}，{figure}夜里离开病床，无人知道缘由，后来被发现倒在楼梯下。{dynasty}的君主无一死在床上。"
+
+msgid "event.curse_death.lightning"
+msgstr "{date}，晴空中一道闪电击中了{figure}。{dynasty}的君主无一死在床上。"
+
+msgid "event.curse_death.hunt"
+msgstr "{date}，一支射向鹿的箭射死了{figure}，没人说得清是谁放的箭。{dynasty}的君主无一死在床上。"
+
+msgid "event.curse_whisper"
+msgstr "{date}，{figure}梦见一把刀和{ruler}，正如{dynasty}所受诅咒的预言，从那夜起便觊觎王位。"
+
+msgid "event.curse_hunger"
+msgstr "{date}，{civ}的老人们说出了没人敢告诉{figure}的话：粮仓空了，是因为{traitor}当年的所作所为。"
+
+msgid "event.curse_defied"
+msgstr "{date}，{figure}命人砸碎{hero}的石碑用来铺路，以示{dynasty}无人惧怕诅咒。"
+
+msgid "event.oath_renewed.together"
+msgstr "{date}，{figure}不带武器去见{to}的{other}，跪在{hero}的石碑前，两人重立旧誓。{dynasty}的诅咒就此解除。"
+
+msgid "event.oath_renewed.grave"
+msgstr "{date}，{hero}的族人已无君主可求，{figure}便独自来到{hero}的石碑前重立旧誓。{dynasty}的诅咒就此解除。"
+
+msgid "event.oath_spurned"
+msgstr "{date}，{figure}来到{to}，想重立旧誓，解除{dynasty}的诅咒。{other}答道，{hero}终究已经死了。"
+
+msgid "event.curse_ended"
+msgstr "{date}，{dynasty}的最后一人已经不在，{hero}的诅咒再无人可追随。"
+
+msgid "event.grain_given.oath"
+msgstr "{date}，{to}的{asker}向{civ}求粮。{figure}记得{first}与{second}的誓言，送来了粮食。"
+
+msgid "tale.kind_cursebreaker"
+msgstr "解咒者{name}"
+
+msgid "tale.kind_cursed"
+msgstr "{name}与古老的诅咒"
+
+msgid "tale.kind_bane"
+msgstr "猎杀邪修者{name}"
+
+msgid "event.oath_renewed.ruins"
+msgstr "{date}，{figure}不带武器去见{to}的{other}，重新立起{hero}被砸碎的石碑，两人在碑旁重立旧誓。{dynasty}的诅咒就此解除。"

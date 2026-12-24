@@ -76,6 +76,7 @@ internal static class Origins
             species.EmergedEvent = state.AddEvent("event.first_pair", year, 90,
                 [("god", maker), ("first", pair[0]), ("second", pair[1]), ("species", species)],
                 [("biome_key", species.BiomeKey), ("region_id", species.RegionId)], cell: CellAt(cradle));
+            pair[0].FirstEvent = pair[1].FirstEvent = species.EmergedEvent;
             return species;
         }
 

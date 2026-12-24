@@ -33,6 +33,7 @@ internal sealed class Hunger(Chronicle story) : Chapter(story)
         int chance = way.Hunger + Math.Clamp((60 - Story.Livelihoods.YieldOf(realm.Capital, way)) / 5, 0, 8);
         chance = chance * (isDry ? way.Drought : 100) / 100;
         chance = chance * (100 - Math.Min(Chronicle.BonusOf(realm, "food"), 50)) / 100;
+        chance += Story.Oaths.HungerOf(realm);
         if (!realm.Dice.ChancePermille(chance))
         {
             return;
@@ -49,6 +50,7 @@ internal sealed class Hunger(Chronicle story) : Chapter(story)
             [("deaths", Math.Max(deaths, 10)), ("variant", Site.WithoutPrefix(way.Key))], [isDry ? realm.DroughtEvent : null], realm.Capital);
         realm.HungryYear = Year;
         realm.Famine = famine;
+        Story.Oaths.OnFamine(realm, famine);
         if (!Story.Faith.EndsFamine(realm, deaths, famine) && realm.Ruler.IsAlive && Story.IsAdult(realm.Ruler))
         {
             Decide(realm, realm.Ruler, deaths, famine);
@@ -62,9 +64,12 @@ internal sealed class Hunger(Chronicle story) : Chapter(story)
         Dictionary<string, int> traits = ruler.Traits;
         int cost = Upkeep + Story.PeopleOf(realm) / PeopleForACoin;
         Realm[] others = [.. Story.LivingRealms.Where(o => o != realm && !Story.War.AreAtWar(realm, o)
-            && Story.SitesOf(o).Length > 0 && Story.AreNeighbours(realm, o))];
-        Realm? friend = others.Where(o => o.HungryYear < Year).MaxBy(o => Story.StandingOf(realm, o));
-        (Realm Owner, Site Site)? prey = others.Where(o => !realm.SwornAllies.Contains(o))
+            && Story.SitesOf(o).Length > 0)];
+        Realm[] neighbours = [.. others.Where(o => Story.AreNeighbours(realm, o))];
+        // An oath reaches further than a border.
+        int BondWith(Realm o) => Story.StandingOf(realm, o) + (Story.Oaths.OathBetween(realm, o) is null ? 0 : 50);
+        Realm? friend = others.Where(o => o.HungryYear < Year && (neighbours.Contains(o) || Story.Oaths.OathBetween(realm, o) is not null)).MaxBy(BondWith);
+        (Realm Owner, Site Site)? prey = neighbours.Where(o => !realm.SwornAllies.Contains(o))
             .OrderBy(o => Story.StandingOf(realm, o)).ThenBy(o => o.Id)
             .Select(o => (o, Chronicle.Nearest(Story.SitesOf(o).Where(s => !s.IsCapital), realm.Capital)))
             .Where(p => p.Item2 is not null).Select(p => ((Realm, Site)?)(p.o, p.Item2!)).FirstOrDefault();
@@ -76,7 +81,7 @@ internal sealed class Hunger(Chronicle story) : Chapter(story)
         }
         if (friend is not null)
         {
-            choices.Add((Answer.Ask, 45 + realm.ValueOf("trade") / 3 + Story.StandingOf(realm, friend) / 4 + dice.Range(0, 30)));
+            choices.Add((Answer.Ask, 45 + realm.ValueOf("trade") / 3 + BondWith(friend) / 4 + dice.Range(0, 30)));
         }
         if (prey is not null && realm.Aggression >= Raiders)
         {
@@ -143,10 +148,13 @@ internal sealed class Hunger(Chronicle story) : Chapter(story)
             return;
         }
         (string, Subject)[] who = [("figure", giver), ("asker", ruler), ("civ", other), ("to", realm)];
-        int odds = 550 + Story.StandingOf(realm, other) * 5 - (giver.Traits["greed"] + giver.Traits["cruelty"] - 100) * 4;
+        OldOath? oath = Story.Oaths.OathBetween(realm, other);
+        int odds = 550 + (oath is null ? 0 : Rules.Myths.Grain) + Story.StandingOf(realm, other) * 5 - (giver.Traits["greed"] + giver.Traits["cruelty"] - 100) * 4;
         if (realm.Dice.ChancePermille(Math.Clamp(odds, 80, 920)))
         {
-            HistoryEvent gift = Tell("event.grain_given", 45, who, causes: [famine], site: realm.Capital);
+            HistoryEvent gift = oath is null
+                ? Tell("event.grain_given", 45, who, causes: [famine], site: realm.Capital)
+                : Tell("event.grain_given", 50, [.. who, ("first", oath.First), ("second", oath.Second)], [("variant", "oath")], [famine, oath.Event], realm.Capital);
             Chronicle.AddPeople(realm.Capital, deaths / 2);
             Story.ShiftStanding(realm, other, 25);
             Story.Bonds.Strengthen(ruler, giver, Bonds.Friend, 45, gift);

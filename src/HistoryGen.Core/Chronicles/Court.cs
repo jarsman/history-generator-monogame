@@ -187,6 +187,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
         {
             Join(spouse, realm);
         }
+        Dynasty? before = founder.House;
         house.Founder = founder;
         founder.House = house;
         Join(founder, realm);
@@ -200,6 +201,10 @@ internal sealed class Court(Chronicle story) : Chapter(story)
             [("how_key", isHeir ? "how.restored" : "how.with_realm")], [cause], realm.Capital);
         TakeThrone(realm, founder, house.FoundedEvent);
         founder.CrownedEvent = house.FoundedEvent;
+        if (isHeir)
+        {
+            Story.Oaths.OnReturn(before!, house);
+        }
     }
 
     public void Exile(Realm realm, Figure figure, HistoryEvent cause)
@@ -260,6 +265,10 @@ internal sealed class Court(Chronicle story) : Chapter(story)
         }
         if (dice.ChancePermille(risk))
         {
+            if (Story.Oaths.TakesFromBed(figure))
+            {
+                return;
+            }
             int importance = IsRuler(figure) ? 55 : figure.House is not null ? 30 : 20;
             Story.Kill(figure, "event.figure_died", importance,
                 details: [("cause_key", age >= old ? "cause.old_age" : "cause.illness")]);

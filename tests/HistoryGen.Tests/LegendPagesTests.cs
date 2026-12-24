@@ -103,7 +103,7 @@ public class LegendPagesTests
             Assert.Equal(facts.YearsSinceFirstPair(facts.EndYear), facts.Ages.Sum(a => a.Years));
             Assert.All(facts.ChronicleEvents, e => Assert.Equal(AgeKey.Chronicles, facts.AgeOf(e).Key));
             Assert.All(facts["event"].Where(e => e.Number("era") == 0), e => Assert.Equal(AgeKey.Realms, facts.AgeOf(e).Key));
-            Assert.All(facts.OriginEvents, e => Assert.True(facts.AgeOf(e).Key <= AgeKey.Peoples));
+            Assert.All(facts.OriginEvents, e => Assert.True(facts.AgeOf(e).Key <= AgeKey.Heroes));
         });
     }
 

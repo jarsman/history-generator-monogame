@@ -39,7 +39,7 @@ public class FateTests
     [Fact]
     public void The_world_waits_at_the_fourth_crossroads()
     {
-        FateGame game = NewGame(1);
+        FateGame game = NewGame(LongWorld);
         while (game.Advance())
         {
         }
@@ -182,8 +182,8 @@ public class FateTests
     [Fact]
     public void Time_passes_the_same_whether_the_game_is_open_or_closed()
     {
-        FateGame open = NewGame(1);
-        FateGame closed = NewGame(1);
+        FateGame open = NewGame(LongWorld);
+        FateGame closed = NewGame(LongWorld);
         var openClock = new WorldClock(open, 1_000_000);
         var closedClock = new WorldClock(closed, 1_000_000);
         for (long now = 1_000_000; now <= 8_300_000; now += 7_000)
@@ -201,6 +201,9 @@ public class FateTests
         closed.LetItBe();
         Assert.Equal(1, closedClock.CatchUp(1_000_150_000));
     }
+
+    /// <summary>A world that does not reach an ending of its own in the first 20 years.</summary>
+    private const long LongWorld = 2;
 
     private static HistoryState MakePast(long seed) =>
         Backstory.Write(WorldGenerator.Generate(new WorldSettings(seed), World), History);
