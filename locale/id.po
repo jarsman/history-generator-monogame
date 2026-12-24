@@ -4453,3 +4453,12 @@ msgstr "{date}, {figure} dari {civ} mendatangi batu peringatan itu seperti penda
 
 msgid "event.oath_broken.stone"
 msgstr "{date}, {to} menunggu {figure} dari {civ} di batu peringatan, tetapi ia tidak datang. Sumpah {first} dan {second} telah dikhianati."
+
+msgid "saga.shadow"
+msgstr "Di bayang-bayang takhta: {name}"
+
+msgid "saga.shadow_knew"
+msgstr "{name} berperan dalam lebih dari satu masa pemerintahan: {rulers}."
+
+msgid "saga.feud_gone"
+msgstr "Ketika {name} naik takhta, {enemy} sudah tidak ada."

@@ -17,6 +17,12 @@ internal sealed class SagaFinder(Facts facts, Ties ties, TaleFinder tales)
 
     private const int MostScenes = 5;
 
+    /// <summary>A life beside the throne is told if it has something to do with so many rulers, and enough of its own to tell.</summary>
+    private const int LeastRulers = 2;
+    private const int LeastOfLife = 4;
+    private const int MostOfLife = 7;
+    private const int Grave = 4;
+
     private static readonly HashSet<string> Thrones = ["event.dynasty_founded", "event.seized_throne", "event.succeeded"];
 
     private static readonly HashSet<string> Strikes = ["event.curse_death", "event.curse_hunger", "event.curse_whisper"];
@@ -205,7 +211,54 @@ internal sealed class SagaFinder(Facts facts, Ties ties, TaleFinder tales)
         {
             reigns = [.. reigns.Where((r, i) => r.Part != BurdenPart.Carried || i == reigns.Count - 1)];
         }
-        return new Saga(house, kind, enemy, origin, reigns, score);
+        return new Saga(house, kind, enemy, origin, reigns, FindShadow(terms, reigns), score);
+    }
+
+    /// <summary>The one whose life did the most to tie the reigns together, or null.</summary>
+    private Shadow? FindShadow(Term[] terms, List<Reign> reigns)
+    {
+        HashSet<int> told = [.. reigns.SelectMany(r => r.Scenes).Select(IdOf)];
+        int[] rulers = [.. reigns.Select(r => r.Ruler)];
+        // With whom each of the others shared an event while that ruler was on the throne.
+        var met = new Dictionary<int, HashSet<int>>();
+        foreach (Term term in terms.Where(t => rulers.Contains(t.Ruler)))
+        {
+            foreach (int other in facts.ChronicleOf(term.Ruler).Where(e => IdOf(e) >= term.From && IdOf(e) < term.Until).SelectMany(tales.PeopleIn)
+                .Where(p => !Array.Exists(terms, t => t.Ruler == p)))
+            {
+                if (!met.TryGetValue(other, out HashSet<int>? known))
+                {
+                    met[other] = known = [];
+                }
+                known.Add(term.Ruler);
+            }
+        }
+        (Shadow Shadow, int Score)? best = null;
+        foreach ((int figure, HashSet<int> known) in met.Where(m => m.Value.Count >= LeastRulers).OrderBy(m => m.Key))
+        {
+            int? death = facts.Get("figure", figure).NumberOrNull("death_event_id");
+            // What they did with or to a ruler ties the reigns together, and the rest is only their own.
+            bool IsShared(Fact e) => tales.PeopleIn(e).Any(known.Contains);
+            Fact[] own = [.. facts.ChronicleOf(figure).Where(e => tales.WeightOf(e, figure) > 2)];
+            if (own.Count(IsShared) < LeastRulers)
+            {
+                continue;
+            }
+            (Fact Event, int Weight)[] life =
+            [
+                .. facts.ChronicleOf(figure).Where(e => !told.Contains(IdOf(e)))
+                    .Select(e => (Event: e, Weight: Math.Max(tales.WeightOf(e, figure), IdOf(e) == death ? Grave : 0))).Where(e => e.Weight > 2)
+                    .Select(e => (e.Event, Weight: e.Weight + (IsShared(e.Event) ? Grave : 0)))
+                    .OrderByDescending(e => IdOf(e.Event) == death).ThenByDescending(e => e.Weight).ThenBy(e => IdOf(e.Event))
+                    .DistinctBy(e => e.Event.Text("type")).Take(MostOfLife),
+            ];
+            int score = life.Sum(e => e.Weight) + (own.Count(IsShared) * Grave) + (known.Count * 8);
+            if (life.Length >= LeastOfLife && score > (best?.Score ?? 0))
+            {
+                best = (new Shadow(figure, [.. rulers.Where(known.Contains).Distinct()], [.. life.Select(e => e.Event).OrderBy(IdOf)]), score);
+            }
+        }
+        return best?.Shadow;
     }
 
     /// <summary>What the burden did in a reign, the rest that mattered most to the ruler, and how it ended.</summary>

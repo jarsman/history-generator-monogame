@@ -6,8 +6,14 @@ namespace HistoryGen.Core.Legends;
 /// </summary>
 /// <param name="House">The id of the dynasty.</param>
 /// <param name="Enemy">The realm that the feud is with, if the burden is one.</param>
+/// <param name="Shadow">Someone who never ruled in the story, but whose life ran through more than one reign of it. Many stories have none.</param>
 /// <param name="Origin">How it began, long before the first reign that is told or just before it.</param>
-public sealed record Saga(int House, Burden Burden, int? Enemy, IReadOnlyList<Fact> Origin, IReadOnlyList<Reign> Reigns, int Score);
+public sealed record Saga(int House, Burden Burden, int? Enemy, IReadOnlyList<Fact> Origin, IReadOnlyList<Reign> Reigns, Shadow? Shadow, int Score);
+
+/// <summary>A life beside the throne that ties the reigns together.</summary>
+/// <param name="Rulers">Those of the story they had to do with, in the order of the reigns.</param>
+/// <param name="Scenes">What mattered in it and is not told with a reign, in the order of reading.</param>
+public sealed record Shadow(int Figure, IReadOnlyList<int> Rulers, IReadOnlyList<Fact> Scenes);
 
 /// <param name="Scenes">What mattered in it, in the order of reading. May be empty.</param>
 /// <param name="End">Null if it goes on.</param>

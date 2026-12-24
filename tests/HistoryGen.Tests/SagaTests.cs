@@ -39,6 +39,26 @@ public class SagaTests
         Assert.All(saga.Reigns, r => Assert.All(r.Scenes, e => Assert.InRange(e.Number("year"), Math.Max(1, r.Start), r.End ?? int.MaxValue)));
     });
 
+    /// <summary>Who stands beside the throne never sat on it in the story, met each ruler named, and did what is told of them.</summary>
+    [Fact]
+    public void The_shadow_of_the_throne_ties_reigns_together()
+    {
+        (LegendBook Book, Saga Saga)[] told = [.. All.Where(s => s.Saga.Shadow is not null)];
+        Assert.True(told.Length * 4 >= All.Count());
+        Assert.All(told, s =>
+        {
+            Shadow shadow = s.Saga.Shadow!;
+            Assert.DoesNotContain(shadow.Figure, s.Saga.Reigns.Select(r => r.Ruler));
+            Assert.True(shadow.Rulers.Distinct().Count() >= 2);
+            Fact[] life = [.. s.Book.Facts.ChronicleOf(shadow.Figure)];
+            Assert.All(shadow.Rulers, r => Assert.Contains(life, e => s.Book.Facts.ParticipantsOf(e).Any(p => p.Text("kind") == "figure" && p.Number("ref_id") == r)));
+            Assert.All(shadow.Scenes, e => Assert.Contains(e, life));
+            Assert.Empty(shadow.Scenes.Intersect(s.Saga.Reigns.SelectMany(r => r.Scenes)));
+            int[] order = [.. shadow.Scenes.Select(e => e.Number("event_id"))];
+            Assert.Equal(order.Distinct().Order(), order);
+        });
+    }
+
     /// <summary>Only who swore the oath again is said to have ended a curse, and only who broke it to have brought it back. It does not strike after that.</summary>
     [Fact]
     public void What_is_said_of_a_curse_is_true() => Assert.All(All.Where(s => s.Saga.Burden == Burden.Curse), s =>

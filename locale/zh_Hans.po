@@ -4453,3 +4453,12 @@ msgstr "{date}，{civ}的{figure}像先人一样来到石碑前，向{to}的{oth
 
 msgid "event.oath_broken.stone"
 msgstr "{date}，{to}在石碑前等候{civ}的{figure}，却没有等到。{first}与{second}的誓言就此被背弃。"
+
+msgid "saga.shadow"
+msgstr "王位的影子里：{name}"
+
+msgid "saga.shadow_knew"
+msgstr "{name}牵涉了不止一位君主的在位时期：{rulers}。"
+
+msgid "saga.feud_gone"
+msgstr "{name}登上王位时，{enemy}已不复存在。"

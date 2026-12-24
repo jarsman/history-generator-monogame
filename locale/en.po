@@ -4453,3 +4453,12 @@ msgstr "{date}, {figure} of {civ} went to the stone as those before had done, an
 
 msgid "event.oath_broken.stone"
 msgstr "{date}, {to} waited at the stone for {figure} of {civ}, who did not come. The oath of {first} and {second} was broken."
+
+msgid "saga.shadow"
+msgstr "In the shadow of the throne: {name}"
+
+msgid "saga.shadow_knew"
+msgstr "{name} had a part in more than one reign: {rulers}."
+
+msgid "saga.feud_gone"
+msgstr "When {name} came to the throne, {enemy} was no more."
