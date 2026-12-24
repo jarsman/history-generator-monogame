@@ -3541,3 +3541,6 @@ msgstr "{date}，{god}击杀了{figure}，其唯一的罪过，是身为杀害{l
 
 msgid "event.god_remembers.too_late"
 msgstr "{date}，{god}降临人间，要为{lost}复仇，却只找到{killer}的坟墓。"
+
+msgid "event.embezzlement_discovered.in_time"
+msgstr "{date}，{civ}的{position}{figure}正要侵吞国库，便被{ruler}当场识破。"

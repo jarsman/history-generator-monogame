@@ -191,6 +191,10 @@ public sealed partial class LegendBook
         {
             return type + (roles.Contains("parent") ? ".one_parent" : ".no_parent");
         }
+        if (type == "event.embezzlement_discovered" && Array.Exists(details, d => d.Name == "amount" && d.Value.GetInt64() == 0))
+        {
+            return type + ".in_time";
+        }
         return type;
     }
 

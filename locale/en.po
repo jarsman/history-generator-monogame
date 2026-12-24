@@ -3541,3 +3541,6 @@ msgstr "{date}, {god} struck down {figure}, whose only crime was to be the child
 
 msgid "event.god_remembers.too_late"
 msgstr "{date}, {god} came down to avenge {lost}, and found only the grave of {killer}."
+
+msgid "event.embezzlement_discovered.in_time"
+msgstr "{date}, {ruler} caught {figure}, {position} of {civ}, about to rob the treasury."
