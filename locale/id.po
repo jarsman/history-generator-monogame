@@ -4390,3 +4390,66 @@ msgstr "{curse} Terangkat pada {year}."
 
 msgid "saga.before"
 msgstr "{dynasty} sudah bertakhta sebelum {name}. Yang terakhir duduk di sana adalah {other}."
+
+msgid "position.regent"
+msgstr "wali penguasa"
+
+msgid "cause.broken_oath"
+msgstr "sumpah yang dikhianati"
+
+msgid "event.regent_named.parent"
+msgstr "{date}, {ruler} duduk di takhta {civ} pada umur {age} tahun. {figure}, orang tuanya, memerintah sebagai wali."
+
+msgid "event.regent_named.kin"
+msgstr "{date}, {ruler} duduk di takhta {civ} pada umur {age} tahun. {figure}, kerabat sewangsanya, memerintah sebagai wali."
+
+msgid "event.regent_named.court"
+msgstr "{date}, {ruler} duduk di takhta {civ} pada umur {age} tahun. Yang memerintah sebagai wali bukan keluarganya, melainkan {figure} dari istana."
+
+msgid "event.regency_ended"
+msgstr "{date}, {ruler} sudah dewasa. {figure} mengembalikan cap {civ} dan turun dari sisi takhta."
+
+msgid "event.regency_kept"
+msgstr "{date}, {ruler} sudah dewasa dan meminta cap {civ}. {figure} menjawab bahwa waktunya belum tiba, dan tetap memegangnya."
+
+msgid "event.regent_ousted"
+msgstr "{date}, {ruler} memasuki dewan {civ} bersama kawan-kawan bersenjata, lalu mengambil cap itu dari tangan {figure}."
+
+msgid "event.oath_kept.alone"
+msgstr "{date}, segalanya mendorong {civ} untuk memerangi {to}. {figure} mengingat sumpah {first} dan {second}, lalu memulangkan pasukan."
+
+msgid "event.oath_kept.marshal"
+msgstr "{date}, {other} sudah menyiapkan pasukan {civ} untuk menyerbu {to}. {figure} mengingat sumpah {first} dan {second}, lalu memulangkan pasukan itu. {other} menyebutnya pengecut."
+
+msgid "event.oath_broken.war"
+msgstr "{date}, {figure} mengirim pasukan {civ} melawan {to}. Sumpah {first} dan {second} telah dikhianati."
+
+msgid "event.curse_returned"
+msgstr "{date}, sumpah yang dulu mengangkat kutukan itu tidak berarti lagi. {figure} mengkhianatinya seperti {traitor}, dan kata-kata {hero} kembali kepada {dynasty}: \"{curse}\""
+
+msgid "saga.curse_returned"
+msgstr "{name} mengkhianati sumpah itu, dan kutukan pun kembali."
+
+msgid "tale.kind_oathbreaker"
+msgstr "{name} Sang Pengkhianat Sumpah"
+
+msgid "tale.kind_oathkeeper"
+msgstr "{name} Sang Penjaga Sumpah"
+
+msgid "tale.kind_falseregent"
+msgstr "{name}, Wali yang Enggan Turun"
+
+msgid "tale.kind_reclaimer"
+msgstr "{name} yang Merebut Kembali Takhtanya"
+
+msgid "tale.kind_regent"
+msgstr "{name} Sang Wali"
+
+msgid "event.oath_broken.grain"
+msgstr "{date}, {figure} dari {civ} membiarkan {to} kelaparan. Sumpah {first} dan {second} telah dikhianati."
+
+msgid "event.oath_kept.stone"
+msgstr "{date}, {figure} dari {civ} mendatangi batu peringatan itu seperti pendahulunya, dan mengucapkan sumpah {first} dan {second} di hadapan {other} dari {to}."
+
+msgid "event.oath_broken.stone"
+msgstr "{date}, {to} menunggu {figure} dari {civ} di batu peringatan, tetapi ia tidak datang. Sumpah {first} dan {second} telah dikhianati."

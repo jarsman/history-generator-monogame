@@ -52,6 +52,11 @@ public sealed partial class LegendBook
             && Facts.Get("figure", r.Number("figure_id")).NumberOrNull("dynasty_id") == saga.House)
         .MaxBy(r => r.Number("end_year"))?.Number("figure_id");
 
+    /// <summary>How the curse on a house was lifted or died out, or null if it is on the house today.</summary>
+    internal Fact? EndOfCurse(int house) => Facts.EventsOf("dynasty", house)
+        .LastOrDefault(e => e.Text("type") is "event.oath_renewed" or "event.curse_ended" or "event.curse_returned") is { } last
+        && last.Text("type") != "event.curse_returned" ? last : null;
+
     /// <summary>Who a ruler was to the one before.</summary>
     private string FollowOn(string who, Reign reign, Reign before)
     {
@@ -77,7 +82,7 @@ public sealed partial class LegendBook
         }
         bool isOver = saga.Burden switch
         {
-            Burden.Curse => Facts.EventsOf("dynasty", saga.House).Any(e => e.Text("type") is "event.oath_renewed" or "event.curse_ended"),
+            Burden.Curse => EndOfCurse(saga.House) is not null,
             Burden.Feud => !rules || saga.Reigns.Any(r => r.Part == BurdenPart.Ended) || Facts.Get("entity", saga.Enemy!.Value).Has("ended_event_id"),
             _ => !rules || saga.Reigns[^1].Part == BurdenPart.Carried,
         };

@@ -44,6 +44,14 @@ public sealed partial class Realm
     /// <summary>Who takes the throne when the ruler falls to their hand.</summary>
     internal Figure? Usurper { get; set; }
 
+    /// <summary>Who rules for a child on the throne, or still does although the child is grown.</summary>
+    internal Figure? Regent { get; set; }
+
+    /// <summary>How the regent came to rule, or why they still do.</summary>
+    internal HistoryEvent? RegencyEvent { get; set; }
+
+    internal bool RegentClings { get; set; }
+
     // The economy.
 
     internal int Treasury { get; set; }

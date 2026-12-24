@@ -15,10 +15,16 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
     public const string Champion = "position.champion";
     public const string Steward = "position.steward";
 
+    /// <summary>Who rules for a child. The court has none of its own, see <see cref="Regents"/>.</summary>
+    public const string Regent = "position.regent";
+
     /// <summary>Below this score nobody at court is fit for an office.</summary>
     private const int LeastScore = 150;
 
     public static IReadOnlyList<string> All { get; } = [Marshal, HighPriest, Champion, Steward];
+
+    /// <summary>Whether a position is something else than the throne.</summary>
+    public static bool IsBelowThrone(string position) => position == Regent || All.Contains(position);
 
     public static Figure? HolderOf(Realm realm, string office) =>
         realm.Offices.GetValueOrDefault(office) is { IsAlive: true } holder && holder.Realm == realm ? holder : null;
@@ -228,7 +234,7 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
     }
 
     /// <summary>Someone sent away and called back in the same year has one term, not two.</summary>
-    private void BeginTerm(Figure figure, Realm realm, string office)
+    public void BeginTerm(Figure figure, Realm realm, string office)
     {
         if (State.Positions.Find(p => p.Figure == figure && p.Realm == realm && p.Key == office && p.StartYear == Year) is { } term)
         {

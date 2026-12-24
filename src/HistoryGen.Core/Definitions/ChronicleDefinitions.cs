@@ -225,7 +225,9 @@ public sealed record Stage(string Key, int Need, int Life, int Power, int Odds =
 /// <param name="Hunger">Added to the odds of a lean year.</param>
 /// <param name="Answer">That a ruler does something about the curse in a year.</param>
 /// <param name="Grain">Added to the odds that a people feeds another it has an oath with.</param>
-public sealed record MythRules(string[] Oaths, string[] Curses, int Death, int Whisper, int Hunger, int Answer, int Grain);
+/// <param name="Keep">That a ruler who wants a war with such a people keeps the oath, before character counts.</param>
+/// <param name="Call">That a new ruler is called to the stone in a year, to swear what lifted the curse.</param>
+public sealed record MythRules(string[] Oaths, string[] Curses, int Death, int Whisper, int Hunger, int Answer, int Grain, int Keep, int Call);
 
 public sealed record LivelihoodRules(Livelihood[] Livelihoods, LivelihoodQuarrel[] Quarrels, TraditionOdds Traditions);
 

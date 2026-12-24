@@ -52,6 +52,7 @@ public sealed class Chronicle
         Traditions = new Traditions(this);
         Oaths = new OldOaths(this);
         Offices = new Offices(this);
+        Regents = new Regents(this);
         Ambitions = new Ambitions(this);
         Bonds = new Bonds(this);
         Economy = new Economy(this);
@@ -111,6 +112,8 @@ public sealed class Chronicle
     internal OldOaths Oaths { get; }
 
     internal Offices Offices { get; }
+
+    internal Regents Regents { get; }
 
     internal Ambitions Ambitions { get; }
 
@@ -476,6 +479,7 @@ public sealed class Chronicle
         figure.DeathEvent = death;
         Traditions.OnDeath(figure, death);
         Offices.OnDeath(figure);
+        Regents.OnDeath(figure);
         Bonds.OnDeath(figure, death);
         Court.OnDeath(figure, death);
         Faith.OnDeath(figure, death);
@@ -574,6 +578,7 @@ public sealed class Chronicle
         Livelihoods.EndYear();
         Traditions.EndYear();
         Oaths.EndYear();
+        Regents.EndYear();
         Faith.BreakAway();
         Court.EndYear();
         Bonds.Fade();

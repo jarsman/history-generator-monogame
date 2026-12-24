@@ -4390,3 +4390,66 @@ msgstr "{curse}{year}解除。"
 
 msgid "saga.before"
 msgstr "在{name}之前，{dynasty}已经坐在王位上，最后一位是{other}。"
+
+msgid "position.regent"
+msgstr "摄政"
+
+msgid "cause.broken_oath"
+msgstr "被背弃的誓言"
+
+msgid "event.regent_named.parent"
+msgstr "{date}，{ruler}年仅{age}岁便坐上了{civ}的王位。其亲{figure}摄政。"
+
+msgid "event.regent_named.kin"
+msgstr "{date}，{ruler}年仅{age}岁便坐上了{civ}的王位。同族的{figure}摄政。"
+
+msgid "event.regent_named.court"
+msgstr "{date}，{ruler}年仅{age}岁便坐上了{civ}的王位。摄政的不是亲人，而是朝中的{figure}。"
+
+msgid "event.regency_ended"
+msgstr "{date}，{ruler}已经成年。{figure}交还{civ}的王印，从王位旁退下。"
+
+msgid "event.regency_kept"
+msgstr "{date}，{ruler}已经成年，向{figure}索要{civ}的王印。{figure}说时候未到，没有交出。"
+
+msgid "event.regent_ousted"
+msgstr "{date}，{ruler}带着武装的友人走进{civ}的议事厅，从{figure}手中夺回了王印。"
+
+msgid "event.oath_kept.alone"
+msgstr "{date}，{civ}与{to}之战一触即发。{figure}记起{first}与{second}的誓言，让军队回了家。"
+
+msgid "event.oath_kept.marshal"
+msgstr "{date}，{other}已备好{civ}的军队，准备进攻{to}。{figure}记起{first}与{second}的誓言，让军队回了家。{other}说这是怯懦。"
+
+msgid "event.oath_broken.war"
+msgstr "{date}，{figure}派{civ}的军队攻打{to}。{first}与{second}的誓言就此被背弃。"
+
+msgid "event.curse_returned"
+msgstr "{date}，当年解除诅咒的誓言已成空话。{figure}像{traitor}一样背弃了它，{hero}的话又回到了{dynasty}身上：“{curse}”"
+
+msgid "saga.curse_returned"
+msgstr "{name}背弃了誓言，诅咒随之归来。"
+
+msgid "tale.kind_oathbreaker"
+msgstr "背誓者{name}"
+
+msgid "tale.kind_oathkeeper"
+msgstr "守誓者{name}"
+
+msgid "tale.kind_falseregent"
+msgstr "不肯还政的{name}"
+
+msgid "tale.kind_reclaimer"
+msgstr "夺回王位的{name}"
+
+msgid "tale.kind_regent"
+msgstr "摄政者{name}"
+
+msgid "event.oath_broken.grain"
+msgstr "{date}，{civ}的{figure}任由{to}挨饿。{first}与{second}的誓言就此被背弃。"
+
+msgid "event.oath_kept.stone"
+msgstr "{date}，{civ}的{figure}像先人一样来到石碑前，向{to}的{other}立下{first}与{second}的誓言。"
+
+msgid "event.oath_broken.stone"
+msgstr "{date}，{to}在石碑前等候{civ}的{figure}，却没有等到。{first}与{second}的誓言就此被背弃。"

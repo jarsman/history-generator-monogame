@@ -221,7 +221,7 @@ public sealed partial class LegendPages
             return "";
         }
         string curse = Phrases[borne.Json("params_json").GetProperty("curse_key").GetString()!];
-        return Find("event.oath_renewed") is { } lifted
+        return _book.EndOfCurse(house) is { } lifted && lifted.Text("type") == "event.oath_renewed"
             ? Phrases.Fill("legends.curse_lifted", ("curse", curse), ("year", _plain.YearOf(lifted.Number("year")))) : curse;
     }
 

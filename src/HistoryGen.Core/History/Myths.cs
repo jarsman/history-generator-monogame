@@ -7,6 +7,9 @@ namespace HistoryGen.Core.History;
 /// <summary>An oath between the first heroes of two peoples that nobody has broken.</summary>
 internal sealed record OldOath(Forebear First, Forebear Second, HistoryEvent Event)
 {
+    /// <summary>Who has sworn or decided to keep it for as long as they rule, and between which realms.</summary>
+    public HashSet<(Figure Ruler, Realm Realm, Realm Other)> Keepers { get; } = [];
+
     public bool Binds(string raceA, string raceB) =>
         (First.Species.RaceKey == raceA && Second.Species.RaceKey == raceB) || (First.Species.RaceKey == raceB && Second.Species.RaceKey == raceA);
 }
@@ -32,7 +35,7 @@ public sealed class Curse(string key, Forebear wronged, Forebear traitor, Dynast
     /// <summary>How the house came to bear it.</summary>
     public HistoryEvent BorneEvent { get; internal set; } = borne;
 
-    /// <summary>The last time it struck.</summary>
+    /// <summary>The last time it struck, since it last came to the house.</summary>
     public HistoryEvent? LastStrike { get; internal set; }
 
     /// <summary>How it was lifted, or died out.</summary>

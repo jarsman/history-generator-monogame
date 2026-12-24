@@ -263,7 +263,7 @@ public sealed partial class LegendPages
 
     // What the lists and the pages both need.
 
-    private static bool IsReign(Fact position) => !Chronicles.Offices.All.Contains(position.Text("position_key"));
+    private static bool IsReign(Fact position) => !Chronicles.Offices.IsBelowThrone(position.Text("position_key"));
 
     private int? RealmOf(Fact figure) => figure.NumberOrNull("entity_id")
         ?? (figure.NumberOrNull("dynasty_id") is { } house ? Facts.Get("dynasty", house).Number("entity_id") : null);

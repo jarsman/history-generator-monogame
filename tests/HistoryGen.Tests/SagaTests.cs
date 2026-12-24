@@ -39,7 +39,7 @@ public class SagaTests
         Assert.All(saga.Reigns, r => Assert.All(r.Scenes, e => Assert.InRange(e.Number("year"), Math.Max(1, r.Start), r.End ?? int.MaxValue)));
     });
 
-    /// <summary>Only who swore the oath again is said to have ended a curse, and it does not strike after that.</summary>
+    /// <summary>Only who swore the oath again is said to have ended a curse, and only who broke it to have brought it back. It does not strike after that.</summary>
     [Fact]
     public void What_is_said_of_a_curse_is_true() => Assert.All(All.Where(s => s.Saga.Burden == Burden.Curse), s =>
     {
@@ -49,6 +49,7 @@ public class SagaTests
             string[] deeds = [.. book.Facts.ChronicleOf(reign.Ruler).Where(e => book.Facts.ParticipantsOf(e)
                 .Any(p => p.Text("role") == "figure" && p.Number("ref_id") == reign.Ruler)).Select(e => e.Text("type"))];
             Assert.Equal(reign.Part == BurdenPart.Ended, deeds.Contains("event.oath_renewed"));
+            Assert.Equal(reign.Part == BurdenPart.Returned, deeds.Contains("event.curse_returned"));
             Assert.False(reign.Part is BurdenPart.Free or BurdenPart.Carried && deeds.Contains("event.curse_death"));
         }
     });

@@ -4390,3 +4390,66 @@ msgstr "{curse} Lifted in {year}."
 
 msgid "saga.before"
 msgstr "{dynasty} already held the throne before {name}. The last to sit there was {other}."
+
+msgid "position.regent"
+msgstr "regent"
+
+msgid "cause.broken_oath"
+msgstr "an oath that had been broken"
+
+msgid "event.regent_named.parent"
+msgstr "{date}, {ruler} sat on the throne of {civ} at the age of {age}. {figure}, who had raised the child, ruled as regent."
+
+msgid "event.regent_named.kin"
+msgstr "{date}, {ruler} sat on the throne of {civ} at the age of {age}. {figure}, of the same house, ruled as regent."
+
+msgid "event.regent_named.court"
+msgstr "{date}, {ruler} sat on the throne of {civ} at the age of {age}. No one of the house could rule for a child, so {figure} of the court did."
+
+msgid "event.regency_ended"
+msgstr "{date}, {ruler} was grown. {figure} gave back the seal of {civ} and stepped down from beside the throne."
+
+msgid "event.regency_kept"
+msgstr "{date}, {ruler} was grown and asked for the seal of {civ}. {figure} said that it was too early, and kept it."
+
+msgid "event.regent_ousted"
+msgstr "{date}, {ruler} walked into the council of {civ} with armed friends, and took the seal out of the hand of {figure}."
+
+msgid "event.oath_kept.alone"
+msgstr "{date}, everything spoke for a war of {civ} against {to}. {figure} remembered the oath of {first} and {second}, and sent the army home."
+
+msgid "event.oath_kept.marshal"
+msgstr "{date}, {other} had the army of {civ} ready to march on {to}. {figure} remembered the oath of {first} and {second}, and sent it home. {other} called it cowardice."
+
+msgid "event.oath_broken.war"
+msgstr "{date}, {figure} sent the army of {civ} against {to}. The oath of {first} and {second} was broken."
+
+msgid "event.curse_returned"
+msgstr "{date}, what had been sworn to lift the curse was worth nothing any more. {figure} had broken the oath as {traitor} did, and the words of {hero} came back to {dynasty}: \"{curse}\""
+
+msgid "saga.curse_returned"
+msgstr "{name} broke the oath, and brought the curse back."
+
+msgid "tale.kind_oathbreaker"
+msgstr "{name} the Oathbreaker"
+
+msgid "tale.kind_oathkeeper"
+msgstr "{name}, Who Kept the Oath"
+
+msgid "tale.kind_falseregent"
+msgstr "{name}, Who Kept the Seal"
+
+msgid "tale.kind_reclaimer"
+msgstr "{name}, Who Took Back the Throne"
+
+msgid "tale.kind_regent"
+msgstr "{name} the Regent"
+
+msgid "event.oath_broken.grain"
+msgstr "{date}, {figure} of {civ} let {to} go hungry. The oath of {first} and {second} was broken."
+
+msgid "event.oath_kept.stone"
+msgstr "{date}, {figure} of {civ} went to the stone as those before had done, and swore the oath of {first} and {second} to {other} of {to}."
+
+msgid "event.oath_broken.stone"
+msgstr "{date}, {to} waited at the stone for {figure} of {civ}, who did not come. The oath of {first} and {second} was broken."

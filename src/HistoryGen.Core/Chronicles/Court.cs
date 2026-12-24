@@ -141,6 +141,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
         {
             held.EndYear = Year;
         }
+        Story.Regents.End(realm);
     }
 
     /// <summary>Takes the throne by force, within the ruling house or as the founder of a new one.</summary>
@@ -432,6 +433,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
             figure.Goal = null;
         }
         Story.Offices.OnNewRuler(realm, figure, why);
+        Story.Regents.OnNewRuler(realm, why);
     }
 
     private void FoundHouse(Realm realm, Figure founder, string how, HistoryEvent cause)
@@ -513,6 +515,11 @@ internal sealed class Court(Chronicle story) : Chapter(story)
         if (Bonds.BestFriendOf(ruler) is { } watcher && watcher.Realm == realm)
         {
             risk += watcher.Traits["skill_lore"] * Bonds.FriendshipOf(ruler, watcher) / 400;
+        }
+        // A regent watches over the child.
+        if (realm.Regent is { } regent && regent != figure && !realm.RegentClings)
+        {
+            risk += regent.Traits["skill_lore"] / 4;
         }
         if (dice.ChancePermille(risk))
         {
