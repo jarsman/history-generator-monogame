@@ -66,7 +66,7 @@ internal static class Tensions
         }
     }
 
-    private static Relation RelationBetween(HistoryState state, Realm a, Realm b, bool neighbours)
+    internal static Relation RelationBetween(HistoryState state, Realm a, Realm b, bool neighbours)
     {
         int standing = a.Race == b.Race ? 20 : 0;
         int since = Math.Max(a.Founded, b.Founded);

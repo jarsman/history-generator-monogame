@@ -2701,3 +2701,18 @@ msgstr "Newer"
 
 msgid "fate.older"
 msgstr "Older"
+
+msgid "event.uprising"
+msgstr "{date}, {site} rose against {civ} under {figure}, in memory of {old_civ}."
+
+msgid "event.uprising_crushed"
+msgstr "{date}, {civ} put down the uprising of {figure} at {site}; {deaths} people died."
+
+msgid "event.civ_seceded.restored"
+msgstr "{date}, {figure}, heir of the old rulers, threw off the yoke of {from} and raised {civ} again at {site}."
+
+msgid "event.civ_seceded.new"
+msgstr "{date}, {figure} threw off the yoke of {from} and founded {civ}, with its seat at {site}."
+
+msgid "event.dynasty_founded.restored"
+msgstr "{date}, {figure} took the throne of {civ}, and {dynasty} ruled again."

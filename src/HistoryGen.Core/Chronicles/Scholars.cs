@@ -49,6 +49,16 @@ internal sealed class Scholars(Chronicle story) : Chapter(story)
     public void OnSiteTaken(Realm victor, Realm loser, HistoryEvent cause) =>
         LearnFrom(victor, loser, 250, "means.captured", [("variant", "captured")], cause);
 
+    /// <summary>A realm that breaks away knows what the one it left knows.</summary>
+    public void Inherit(Realm realm, Realm source, HistoryEvent why)
+    {
+        foreach (Technology technology in Rules.Tech.Techs.Where(t => source.Technologies.Contains(t.Key)))
+        {
+            Learn(realm, technology, "means.inherited", why, source);
+        }
+        realm.Age = AgeOf(realm);
+    }
+
     private int AgeOf(Realm realm) => Rules.Tech.AgeOf(realm.Technologies.Select(Rules.Technology));
 
     private void Learn(Realm realm, Technology technology, string means, HistoryEvent? why, Realm? source)

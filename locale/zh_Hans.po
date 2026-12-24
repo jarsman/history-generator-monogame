@@ -2701,3 +2701,18 @@ msgstr "较新"
 
 msgid "fate.older"
 msgstr "较旧"
+
+msgid "event.uprising"
+msgstr "{date}，{site}在{figure}的率领下起义反抗{civ}，以缅怀{old_civ}。"
+
+msgid "event.uprising_crushed"
+msgstr "{date}，{civ}镇压了{figure}在{site}的起义，{deaths}人丧生。"
+
+msgid "event.civ_seceded.restored"
+msgstr "{date}，旧王室的后裔{figure}挣脱了{from}的统治，在{site}重建了{civ}。"
+
+msgid "event.civ_seceded.new"
+msgstr "{date}，{figure}挣脱了{from}的统治，建立了{civ}，定都{site}。"
+
+msgid "event.dynasty_founded.restored"
+msgstr "{date}，{figure}登上{civ}的王位，{dynasty}重掌大权。"

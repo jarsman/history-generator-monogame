@@ -153,6 +153,9 @@ public sealed partial class Site
     /// <summary>The event of the chronicle that founded it, ruined it or gave it to another realm.</summary>
     internal HistoryEvent? ChangeEvent { get; set; }
 
+    /// <summary>The realm its people feel they belong to, if another took it in the chronicle.</summary>
+    internal Realm? Kin { get; set; }
+
     /// <summary>A band of monsters lives in it.</summary>
     internal bool IsNest { get; set; }
 }

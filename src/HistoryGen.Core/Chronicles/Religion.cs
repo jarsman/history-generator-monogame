@@ -37,6 +37,13 @@ internal sealed class Religion(Chronicle story) : Chapter(story)
     /// <summary>How hot the faith burns: devotion times the piety of the faith.</summary>
     public static int ZealOf(Realm realm) => realm.Devotion * realm.Faith.Piety / 100;
 
+    /// <summary>How a realm stands with its gods when it enters the chronicle.</summary>
+    public static void Enrol(Realm realm)
+    {
+        realm.Devotion = 30 + realm.Faith.Piety / 3;
+        realm.Favour = realm.Devotion;
+    }
+
     public void SetUp()
     {
         foreach (Faith faith in State.Faiths)
@@ -53,8 +60,7 @@ internal sealed class Religion(Chronicle story) : Chapter(story)
         }
         foreach (Realm realm in State.LivingRealms)
         {
-            realm.Devotion = 30 + realm.Faith.Piety / 3;
-            realm.Favour = realm.Devotion;
+            Enrol(realm);
             WriteDown(realm);
         }
     }

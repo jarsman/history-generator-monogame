@@ -86,13 +86,19 @@ internal sealed class Economy : Chapter
         return best;
     }
 
+    /// <summary>The first market and treasury of a realm.</summary>
+    public void Enrol(Realm realm)
+    {
+        UpdateMarket(realm);
+        CountMoney(realm);
+        realm.Treasury = realm.Income * 3;
+    }
+
     public void SetUp()
     {
         foreach (Realm realm in State.LivingRealms)
         {
-            UpdateMarket(realm);
-            CountMoney(realm);
-            realm.Treasury = realm.Income * 3;
+            Enrol(realm);
             WriteBooks(realm);
         }
     }

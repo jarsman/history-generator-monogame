@@ -2701,3 +2701,18 @@ msgstr "Lebih baru"
 
 msgid "fate.older"
 msgstr "Lebih lama"
+
+msgid "event.uprising"
+msgstr "{date}, {site} bangkit melawan {civ} di bawah pimpinan {figure}, demi kenangan akan {old_civ}."
+
+msgid "event.uprising_crushed"
+msgstr "{date}, {civ} memadamkan pemberontakan {figure} di {site}; {deaths} orang tewas."
+
+msgid "event.civ_seceded.restored"
+msgstr "{date}, {figure}, pewaris penguasa lama, melepaskan diri dari kekuasaan {from} dan mendirikan kembali {civ} di {site}."
+
+msgid "event.civ_seceded.new"
+msgstr "{date}, {figure} melepaskan diri dari kekuasaan {from} dan mendirikan {civ} dengan pusat di {site}."
+
+msgid "event.dynasty_founded.restored"
+msgstr "{date}, {figure} naik takhta di {civ}, dan {dynasty} kembali berkuasa."
