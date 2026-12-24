@@ -21,6 +21,7 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
     private const string LanguageSave = "language";
 
     private readonly GameFiles _files;
+    private readonly bool _opensViewer;
     private readonly GraphicsDeviceManager _graphics;
     private readonly Dictionary<string, Phrasebook> _phrases;
     private Desktop? _desktop;
@@ -29,8 +30,10 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
     private Point? _finger;
     private Point _mouse;
 
-    public GameClient(GameFiles files, ISaves saves)
+    /// <param name="opensViewer">Whether the first screen is the world viewer, and not the idle game.</param>
+    public GameClient(GameFiles files, ISaves saves, bool opensViewer = false)
     {
+        _opensViewer = opensViewer;
         _files = files;
         Saves = saves;
         _phrases = Phrasebook.Languages.ToDictionary(l => l, files.ReadPhrases);
@@ -88,7 +91,7 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
         _desktop = new Desktop { TransformOrigin = Vector2.Zero, BoundsFetcher = ScreenArea };
         FitWindow();
         Definitions = _files.ReadDefinitions();
-        Show(new FateStartScreen(this));
+        Show(_opensViewer ? new WorldScreen(this, Definitions) : new FateStartScreen(this));
     }
 
     protected override void Update(GameTime gameTime)

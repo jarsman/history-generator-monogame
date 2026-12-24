@@ -1,0 +1,223 @@
+namespace HistoryGen.Core.Legends;
+
+/// <summary>The parts of the legends. Each but the first is a list, and everything in it has its own page.</summary>
+public enum Chapter
+{
+    /// <summary>The state of the world in short, and the way to the other chapters.</summary>
+    World,
+    Timeline,
+    People,
+    Realms,
+    Places,
+    Houses,
+    Wars,
+    Relics,
+    Faiths,
+    Monsters,
+}
+
+public enum FilterKind
+{
+    All,
+
+    /// <summary>Only events that shaped the world.</summary>
+    Major,
+
+    /// <summary>Only events after year 0.</summary>
+    Chronicle,
+
+    /// <summary>Only events before year 1.</summary>
+    Backstory,
+
+    /// <summary>Only people who are alive.</summary>
+    Living,
+
+    /// <summary>Only people who have ruled a realm.</summary>
+    Rulers,
+
+    /// <summary>Only what belongs to one realm.</summary>
+    Realm,
+}
+
+/// <param name="Realm">Which one, if the kind is Realm.</param>
+public readonly record struct LegendFilter(FilterKind Kind, int Realm = 0);
+
+public enum LineKind
+{
+    Title,
+    Heading,
+    Body,
+
+    /// <summary>One of a list of sentences.</summary>
+    Item,
+
+    /// <summary>One of a list of things to open. The first line is its name.</summary>
+    Row,
+}
+
+/// <param name="Target">What to open when the line is picked and not a name in it.</param>
+/// <param name="Level">How deep the line stands in a tree. 0 is the root.</param>
+public sealed record LegendLine(LineKind Kind, LinkedText Text, LegendRef? Target = null, int Level = 0);
+
+/// <param name="Cell">Where on the map it is, if it has one place.</param>
+public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)? Cell = null);
+
+/// <summary>
+/// The legends of a world as pages that point to one another: a page for each person, realm, house,
+/// place, war, relic, faith, monster and event, and lists to find them in. In one language, as the book is.
+/// </summary>
+public sealed partial class LegendPages
+{
+    /// <summary>Events at least this important are major.</summary>
+    private const int Major = 45;
+
+    private readonly LegendBook _plain;
+    private readonly LegendBook _book;
+    private readonly Dictionary<Chapter, Entry[]> _entries = [];
+    private Dictionary<int, Fact>? _faithNow;
+
+    /// <param name="book">Tells the world. Whether it marks names makes no difference.</param>
+    public LegendPages(LegendBook book)
+    {
+        _plain = book.WithMarks(false);
+        _book = book.WithMarks(true);
+    }
+
+    private Facts Facts => _book.Facts;
+
+    public Phrasebook Phrases => _book.Phrases;
+
+    /// <summary>The ways to narrow a list. The first is the one to begin with.</summary>
+    public IReadOnlyList<LegendFilter> FiltersOf(Chapter chapter)
+    {
+        FilterKind[] kinds = chapter switch
+        {
+            Chapter.Timeline => [FilterKind.Major, FilterKind.All, FilterKind.Chronicle, FilterKind.Backstory],
+            Chapter.People => [FilterKind.All, FilterKind.Living, FilterKind.Rulers],
+            _ => [FilterKind.All],
+        };
+        bool hasRealms = chapter is Chapter.Timeline or Chapter.People or Chapter.Places or Chapter.Houses;
+        return
+        [
+            .. kinds.Select(k => new LegendFilter(k)),
+            .. hasRealms ? Facts.Realms.Select(r => new LegendFilter(FilterKind.Realm, r.Number("entity_id"))) : [],
+        ];
+    }
+
+    public string NameOf(LegendFilter filter) => filter.Kind == FilterKind.Realm
+        ? LegendBook.Capitalize(_plain.Display("entity", filter.Realm))
+        : Phrases["legends.filter_" + filter.Kind.ToString().ToLowerInvariant()];
+
+    public string NameOf(Chapter chapter) => Phrases["legends." + chapter.ToString().ToLowerInvariant()];
+
+    /// <summary>The list of a chapter.</summary>
+    /// <param name="search">Only what has all these words somewhere in its text.</param>
+    public LegendPage List(Chapter chapter, LegendFilter filter, string search = "")
+    {
+        if (chapter == Chapter.World)
+        {
+            return TellWorld();
+        }
+        string[] words = search.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        Entry[] found =
+        [
+            .. EntriesOf(chapter).Where(e => IsIn(e, filter)
+                && words.All(w => e.Line.Text.Text.Contains(w, StringComparison.OrdinalIgnoreCase))),
+        ];
+        var page = new Page(Phrases, null);
+        page.Add(LineKind.Title, Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", found.Length)));
+        if (found.Length == 0)
+        {
+            page.Add(LineKind.Body, Phrases["legends.nothing_found"]);
+        }
+        if (chapter == Chapter.Timeline)
+        {
+            foreach (IGrouping<int, Entry> year in found.GroupBy(e => Math.Max(0, Facts.Get("event", e.Line.Target!.Value.Id).Number("year"))))
+            {
+                page.Add(LineKind.Heading, year.Key == 0 ? Phrases["legends.before"] : LegendBook.Capitalize(YearOf(year.Key)));
+                page.Lines.AddRange(year.Select(e => e.Line));
+            }
+        }
+        else
+        {
+            page.Lines.AddRange(found.Select(e => e.Line));
+        }
+        return page.Finish();
+    }
+
+    /// <summary>The page of one thing.</summary>
+    /// <exception cref="ArgumentException">The reference is to a chapter, which <see cref="List"/> shows.</exception>
+    public LegendPage Open(LegendRef target) => target.Kind switch
+    {
+        "figure" => TellFigure(target),
+        "site" => TellSite(target),
+        "dynasty" => TellHouse(target),
+        "artifact" => TellRelic(target),
+        "collection" => TellWar(target),
+        "event" => TellEvent(target),
+        "entity" => Facts.Get("entity", target.Id).Text("type") switch
+        {
+            "entity.civilization" => TellRealm(target),
+            "entity.religion" => TellFaith(target),
+            "entity.deity" => TellGod(target),
+            _ => TellBand(target),
+        },
+        _ => throw new ArgumentException($"There is no page of a {target.Kind}.", nameof(target)),
+    };
+
+    /// <summary>"Year 12", or "97 years ago" before the chronicle.</summary>
+    private string YearOf(int year) => year > 0
+        ? Phrases.Fill("legends.year", ("year", year))
+        : (Facts.EndYear - year) switch
+        {
+            0 => Phrases["date.this_year"],
+            1 => Phrases["date.one_year_ago"],
+            var ago => Phrases.Fill("date.years_ago", ("years", ago)),
+        };
+
+    private string TermOf(int from, int? to) =>
+        Phrases.Fill("legends.term", ("from", YearOf(from)), ("to", to is { } end ? YearOf(end) : Phrases["legends.now"]));
+
+    /// <summary>A page while it is written.</summary>
+    private sealed class Page(Phrasebook phrases, LegendRef? self)
+    {
+        public List<LegendLine> Lines { get; } = [];
+
+        public (int X, int Y)? Cell { get; set; }
+
+        public void Add(LineKind kind, string marked, LegendRef? target = null, int level = 0) =>
+            Lines.Add(new LegendLine(kind, LinkedText.Parse(marked, self), target, level));
+
+        /// <summary>The chapter it is from, as the way back there, and its name.</summary>
+        public void Begin(Chapter chapter, string chapterName, string title)
+        {
+            Add(LineKind.Body, LinkedText.Mark(chapterName, new LegendRef(chapter)));
+            Add(LineKind.Title, LegendBook.Capitalize(title));
+        }
+
+        /// <summary>A line such as "Born: year 12".</summary>
+        public void AddField(string label, string value)
+        {
+            if (value != "")
+            {
+                Add(LineKind.Body, phrases.Fill("legends.field", ("label", phrases[label]), ("value", value)));
+            }
+        }
+
+        /// <summary>A part with a heading. Without items it is left out.</summary>
+        public void AddItems(string heading, IEnumerable<string> items)
+        {
+            string[] all = [.. items];
+            if (all.Length > 0)
+            {
+                Add(LineKind.Heading, phrases[heading]);
+                foreach (string item in all)
+                {
+                    Add(LineKind.Item, item);
+                }
+            }
+        }
+
+        public LegendPage Finish() => new(Lines, Cell);
+    }
+}

@@ -10,7 +10,7 @@ using Myra.Graphics2D.UI;
 
 namespace Client.Screens;
 
-/// <summary>Makes a world, shows its map and tells its history.</summary>
+/// <summary>Makes a world, shows its map and opens its legends.</summary>
 public sealed class WorldScreen : Screen
 {
     private static readonly (string Key, int Cells)[] Sizes = [("ui.size_small", 129), ("ui.size_medium", 257), ("ui.size_large", 513)];
@@ -19,6 +19,9 @@ public sealed class WorldScreen : Screen
 
     /// <summary>How near to a site a click must be, in cells.</summary>
     private const int Reach = 2;
+
+    /// <summary>Frames to draw before the work begins. In a browser the picture stands still from then on, so it must already say why.</summary>
+    private const int FramesToShowWait = 2;
 
     private readonly GameClient _game;
     private readonly IReadOnlyDictionary<string, string> _definitions;
@@ -34,23 +37,18 @@ public sealed class WorldScreen : Screen
     private readonly Picker _climate;
     private readonly Picker _view;
     private readonly Picker _names;
-    private readonly Picker _filter;
     private readonly TextPane _info = new();
-    private readonly TextPane _legends = new();
+    private readonly LegendBrowser _legends = new();
     private readonly MapPane _map;
     private readonly Panel _root = new();
     private readonly List<Container> _boxes = [];
-    private readonly Button _legendsTab;
-    private readonly Label _legendsTabText;
-    private readonly Button _worldTab;
-    private readonly Label _worldTabText;
+    private readonly (Tab Tab, Button Button, Label Text)[] _tabs;
     private bool _isUpright;
-    private bool _isOnLegends;
+    private Tab _tab = Tab.Legends;
+    private int? _framesToWait;
     private Task<WorldView>? _making;
     private WorldView? _world;
     private LegendBook? _book;
-    private int[] _realms = [];
-    private int? _site;
     private string? _problem;
 
     public WorldScreen(GameClient game, IReadOnlyDictionary<string, string> definitions)
@@ -64,14 +62,10 @@ public sealed class WorldScreen : Screen
         _climate = new Picker(() => { }, index: 1); // temperate
         _view = new Picker(() => _map!.SetView((MapView)_view!.Index));
         _names = new Picker(() => Translate(_game.Phrases));
-        _filter = new Picker(() =>
-        {
-            _site = null;
-            ShowLegends();
-        });
         _map = new MapPane(game.GraphicsDevice);
         _map.CellPointed += _ => ShowInfo();
         _map.CellPicked += PickSite;
+        _legends.Opened += _map.PointOut;
         _seed.KeyDown += (_, e) =>
         {
             if (e.Data == Keys.Enter)
@@ -79,23 +73,32 @@ public sealed class WorldScreen : Screen
                 Generate();
             }
         };
-        _seed.TouchDown += (_, _) => AskSeed();
-        _legendsTab = Theme.Button(() => Open(legends: true), out _legendsTabText);
-        _worldTab = Theme.Button(() => Open(legends: false), out _worldTabText);
+        _seed.WithPhoneKeyboard(() => _game.Phrases["ui.seed"]);
+        _tabs = [.. Enum.GetValues<Tab>().Select(tab => (tab, Theme.TallButton(() => Open(tab), out Label text), text))];
         Generate();
+    }
+
+    /// <summary>The pages of a window that is taller than wide.</summary>
+    private enum Tab
+    {
+        Legends,
+        Map,
+        World,
     }
 
     public override Widget Root => _root;
 
     /// <summary>Whether a world is being made.</summary>
-    public bool IsBusy => _making is not null;
+    public bool IsBusy => _making is not null || _framesToWait is not null;
 
     public override void Translate(Phrasebook phrases)
     {
         _title.Write(phrases["ui.title"]);
         _seedCaption.Write(phrases["ui.seed"]);
-        _legendsTabText.Write(phrases["ui.legends"]);
-        _worldTabText.Write(phrases["ui.world"]);
+        foreach ((Tab tab, _, Label text) in _tabs)
+        {
+            text.Write(phrases[tab switch { Tab.Legends => "ui.legends", Tab.Map => "legends.map", _ => "ui.world" }]);
+        }
         _backText.Write(phrases["ui.back"]);
         _generateText.Write(phrases["ui.generate"]);
         _language.Fill(phrases["ui.language"], Picker.LanguageNames, Phrasebook.Languages.ToList().IndexOf(_game.Language));
@@ -120,7 +123,16 @@ public sealed class WorldScreen : Screen
 
     public override void Update(GameTime time, bool areKeysFree)
     {
-        if (_making is { IsCompleted: true } done)
+        if (_framesToWait is > 0)
+        {
+            _framesToWait--;
+        }
+        else if (_framesToWait == 0)
+        {
+            _framesToWait = null;
+            _making = WorldView.MakeAsync(Settings, _definitions);
+        }
+        else if (_making is { IsCompleted: true } done)
         {
             _making = null;
             _generate.Enabled = true;
@@ -132,6 +144,7 @@ public sealed class WorldScreen : Screen
             {
                 _problem = done.Exception!.GetBaseException().Message;
                 ShowInfo();
+                _legends.Say(_problem);
             }
         }
         _map.UpdateFingers(TouchPanel.GetState());
@@ -147,29 +160,40 @@ public sealed class WorldScreen : Screen
         Grid left = Rows([ProportionType.Auto, ProportionType.Fill],
             Stack(_title, _language.Root, SeedField(), _size.Root, _climate.Root, _generate, _view.Root, _names.Root, _back), _info).AsPanel();
         left.Width = 310;
-        Grid right = Rows([ProportionType.Auto, ProportionType.Fill], _filter.Root, _legends).AsPanel();
-        right.Width = 400;
-        return Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto], left, _map, right);
+        _info.Height = null;
+        _legends.Root.AsPanel();
+        _legends.Root.Width = 430;
+        return Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto], left, _map, _legends.Root);
     }
 
-    /// <summary>The map above, and below it either the legends or the controls.</summary>
+    /// <summary>One page at a time, with the tabs below it, where a thumb reaches them.</summary>
     private Grid BuildUpright()
     {
         ProportionType[] halves = [ProportionType.Part, ProportionType.Part];
-        Grid tabs = Columns(halves, _legendsTab, _worldTab);
-        Theme.MarkTab(_legendsTab, _legendsTabText, _isOnLegends);
-        Theme.MarkTab(_worldTab, _worldTabText, !_isOnLegends);
-        Grid page = _isOnLegends
-            ? Rows([ProportionType.Auto, ProportionType.Fill], _filter.Root, _legends)
-            : Rows([ProportionType.Auto, ProportionType.Fill],
+        foreach ((Tab tab, Button button, Label text) in _tabs)
+        {
+            Theme.MarkTab(button, text, tab == _tab);
+        }
+        _info.Height = _tab == Tab.Map ? 190 : null;
+        _legends.Root.Width = null;
+        Widget page = _tab switch
+        {
+            Tab.Legends => _legends.Root,
+            Tab.Map => Rows([ProportionType.Fill, ProportionType.Auto], _map, Fill(new Panel(), [_info]).AsPanel()),
+            _ => Rows([ProportionType.Auto, ProportionType.Fill],
                 Stack(
                     Columns(halves, SeedField(), Bottom(_generate)),
                     Columns(halves, _size.Root, _climate.Root),
                     Columns(halves, _view.Root, _names.Root),
                     Columns(halves, _language.Root, Bottom(_back))),
-                _info);
-        page.AsPanel();
-        return Rows([ProportionType.Part, ProportionType.Auto, ProportionType.Part], _map, tabs, page);
+                _info),
+        };
+        if (_tab != Tab.Map)
+        {
+            page.AsPanel();
+        }
+        return Rows([ProportionType.Fill, ProportionType.Auto], page,
+            Columns([.. _tabs.Select(_ => ProportionType.Part)], [.. _tabs.Select(t => t.Button)]));
     }
 
     private VerticalStackPanel SeedField() => Stack(3, _seedCaption, _seed);
@@ -224,25 +248,14 @@ public sealed class WorldScreen : Screen
         return box;
     }
 
-    private void Open(bool legends)
+    private void Open(Tab tab)
     {
-        _isOnLegends = legends;
+        _tab = tab;
         Arrange(_isUpright);
     }
 
-    /// <summary>A finger on the seed opens the keyboard of the phone, which a text box of ours does not.</summary>
-    private async void AskSeed()
-    {
-        if (TouchPanel.GetState().Count == 0 || KeyboardInput.IsVisible)
-        {
-            return;
-        }
-        string? seed = await KeyboardInput.Show(_game.Phrases["ui.seed"], "", _seed.Text ?? "");
-        if (seed is not null)
-        {
-            _seed.Text = seed.Trim();
-        }
-    }
+    private WorldSettings Settings => new(
+        SeedStreams.SeedFromText(_seed.Text ?? ""), Sizes[_size.Index].Cells, TempOffset: Climates[_climate.Index].Degrees);
 
     private void Generate()
     {
@@ -252,49 +265,56 @@ public sealed class WorldScreen : Screen
         }
         _problem = null;
         _generate.Enabled = false;
-        var settings = new WorldSettings(
-            SeedStreams.SeedFromText(_seed.Text ?? ""), Sizes[_size.Index].Cells, TempOffset: Climates[_climate.Index].Degrees);
-        _making = WorldView.MakeAsync(settings, _definitions);
+        _framesToWait = FramesToShowWait;
+        _legends.Say(_game.Phrases["ui.working"]);
         ShowInfo();
+        if (_isUpright)
+        {
+            Open(Tab.Legends);
+        }
     }
 
     private void ShowWorld(WorldView world)
     {
         _world = world;
-        _site = null;
-        _realms = [.. world.Facts.LivingRealms.Select(r => r.Number("entity_id"))];
         _map.Show(world.Map, (MapView)_view.Index);
-        TellAnew();
+        OpenBook();
+        _legends.Read(_book!);
+        ShowInfo();
     }
 
-    /// <summary>Opens the book of the world in the language and the style of names that are picked now.</summary>
+    /// <summary>Tells everything in the language and the style of names that are picked now.</summary>
     private void TellAnew()
     {
-        Phrasebook phrases = _game.Phrases;
         if (_world is not null)
         {
-            _book = new LegendBook(_world.Facts, _world.History, phrases) { NameStyle = (NameStyle)_names.Index };
-            _map.NameOf = site => _book.NameOf(_world.Facts.Get("site", site).Text("name_slots"));
+            OpenBook();
         }
-        string[] filters =
-        [
-            phrases["ui.filter_major"], phrases["ui.filter_all"], phrases["ui.filter_chronicle"], phrases["ui.filter_backstory"],
-            .. _realms.Select(r => phrases.Fill("ui.filter_realm", ("civ", _book!.Display("entity", r)))),
-        ];
-        _filter.Fill(phrases["ui.legends"], filters, Math.Min(_filter.Index, filters.Length - 1));
+        if (IsBusy)
+        {
+            _legends.Say(_game.Phrases["ui.working"]);
+        }
+        else if (_book is not null && _problem is null)
+        {
+            _legends.ReadAnew(_book);
+        }
         ShowInfo();
-        ShowLegends();
+    }
+
+    private void OpenBook()
+    {
+        _book = new LegendBook(_world!.Facts, _world.History, _game.Phrases) { NameStyle = (NameStyle)_names.Index };
+        _map.NameOf = site => _book.NameOf(_world.Facts.Get("site", site).Text("name_slots"));
     }
 
     private void PickSite(Point cell)
     {
         if (_world?.Facts.SiteNear(cell.X, cell.Y, Reach) is { } site)
         {
-            _site = site.Number("site_id");
-            ShowLegends();
-            if (_isUpright && !_isOnLegends)
+            _legends.Open(new LegendRef("site", site.Number("site_id")));
+            if (_isUpright)
             {
-                Open(legends: true);
+                Open(Tab.Legends);
             }
         }
     }
@@ -308,17 +328,5 @@ public sealed class WorldScreen : Screen
             : _map.PointedCell is { } cell ? WorldTexts.Cell(_world, _book, cell)
             : $"{WorldTexts.Summary(_world, phrases)}\n\n{WorldTexts.Hint(phrases)}");
         _info.Show([new TextBlock(TextStyle.Body, text)]);
-    }
-
-    private void ShowLegends()
-    {
-        if (_book is null)
-        {
-            return;
-        }
-        int realm = _filter.Index - (int)LegendFilter.Realm;
-        _legends.Show(realm >= 0
-            ? WorldTexts.Legends(_book, LegendFilter.Realm, _realms[realm], _site)
-            : WorldTexts.Legends(_book, (LegendFilter)_filter.Index, null, _site));
     }
 }

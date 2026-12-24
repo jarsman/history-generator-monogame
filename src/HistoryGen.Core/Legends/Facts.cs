@@ -36,6 +36,9 @@ public sealed class Facts
     private readonly ILookup<int, Fact> _participants;
     private readonly ILookup<int, Fact> _seedParties;
     private readonly ILookup<int, Fact> _chronicleOf;
+    private readonly Lazy<ILookup<(string Kind, int Id), Fact>> _eventsOf;
+    private readonly Lazy<ILookup<int, int>> _causes;
+    private readonly Lazy<ILookup<int, int>> _effects;
 
     /// <param name="tables">Rows by table name, from a world that was just made or from a world package.</param>
     public Facts(IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>> tables)
@@ -56,6 +59,9 @@ public sealed class Facts
             .SelectMany(e => ParticipantsOf(e).Where(p => p.Text("kind") == "figure").Select(p => p.Number("ref_id")).Distinct(),
                 (e, figure) => (figure, e))
             .ToLookup(p => p.figure, p => p.e);
+        _eventsOf = new(() => this["event"].SelectMany(SubjectsOf, (e, subject) => (subject, e)).ToLookup(p => p.subject, p => p.e));
+        _causes = new(() => this["event_cause"].ToLookup(c => c.Number("event_id"), c => c.Number("cause_event_id")));
+        _effects = new(() => this["event_cause"].ToLookup(c => c.Number("cause_event_id"), c => c.Number("event_id")));
         // Every year has a snapshot of every site, so the last one is now.
         EndYear = this["site_snapshot"].Select(s => s.Number("year")).DefaultIfEmpty().Max();
     }
@@ -87,6 +93,16 @@ public sealed class Facts
     /// <summary>The events of the chronicle that a figure took part in.</summary>
     public IEnumerable<Fact> ChronicleOf(int figure) => _chronicleOf[figure];
 
+    /// <summary>Everything that someone or something took part in, before year 1 and after, in the order of reading.</summary>
+    /// <param name="kind">entity, site, figure, artifact, dynasty or collection.</param>
+    public IEnumerable<Fact> EventsOf(string kind, int id) => _eventsOf.Value[(kind, id)];
+
+    /// <summary>The events that led to this one.</summary>
+    public IEnumerable<Fact> CausesOf(Fact e) => _causes.Value[e.Number("event_id")].Select(id => Get("event", id));
+
+    /// <summary>The events that this one led to.</summary>
+    public IEnumerable<Fact> EffectsOf(Fact e) => _effects.Value[e.Number("event_id")].Order().Select(id => Get("event", id));
+
     /// <summary>Events in the order of reading.</summary>
     /// <param name="realm">Only what happened to this realm or to its ruling houses.</param>
     /// <param name="site">Only what happened at this site or was about it.</param>
@@ -104,7 +120,21 @@ public sealed class Facts
             .MinBy(s => X(s) * X(s) + Y(s) * Y(s));
     }
 
-    internal static bool IsBeast(Fact figure) => figure.Text("race_id").StartsWith("creature.", StringComparison.Ordinal);
+    public static bool IsBeast(Fact figure) => figure.Text("race_id").StartsWith("creature.", StringComparison.Ordinal);
+
+    /// <summary>All that an event is about: who took part, where it was and in which war.</summary>
+    private HashSet<(string Kind, int Id)> SubjectsOf(Fact e)
+    {
+        HashSet<(string, int)> subjects = [.. ParticipantsOf(e).Select(p => (p.Text("kind"), p.Number("ref_id")))];
+        foreach ((string kind, string column) in (ReadOnlySpan<(string, string)>)[("site", "site_id"), ("collection", "collection_id")])
+        {
+            if (e.NumberOrNull(column) is { } id)
+            {
+                subjects.Add((kind, id));
+            }
+        }
+        return subjects;
+    }
 
     private static bool Is(Fact participant, string kind, int id) =>
         participant.Text("kind") == kind && participant.Number("ref_id") == id;

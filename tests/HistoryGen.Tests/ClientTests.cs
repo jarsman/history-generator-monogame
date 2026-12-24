@@ -68,7 +68,6 @@ public class ClientTests
     [Fact]
     public void Everything_beside_the_map_can_be_told_in_every_language()
     {
-        int realm = World.Facts.LivingRealms.First().Number("entity_id");
         MapMarker seat = World.Map.Markers.First(m => m.Kind == MarkerKind.Seat);
         foreach (Phrasebook phrases in Phrasebook.Languages.Select(l => Phrasebook.Parse(Reference.ReadLocale(l))))
         {
@@ -76,8 +75,6 @@ public class ClientTests
             string[] texts =
             [
                 WorldTexts.Hint(phrases), WorldTexts.Summary(World, phrases), WorldTexts.Cell(World, book, new Point(seat.X, seat.Y)),
-                .. Enum.GetValues<LegendFilter>().SelectMany(f =>
-                    WorldTexts.Legends(book, f, f == LegendFilter.Realm ? realm : null, seat.SiteId)).Select(b => b.Text),
             ];
             Assert.All(texts, t => Assert.DoesNotMatch(@"\{\w+\}|\b(ui|event|biome|name|seed)\.\w", t));
         }

@@ -2722,3 +2722,372 @@ msgstr "{date}, {figure} memimpin pemukim keluar dari {from} ke alam liar dan me
 
 msgid "event.civ_settled.ruin"
 msgstr "{date}, {figure} memimpin pemukim keluar dari {from} ke reruntuhan {site} dan mendirikan {civ} di sana."
+
+msgid "legends.world"
+msgstr "Dunia"
+
+msgid "legends.timeline"
+msgstr "Garis waktu"
+
+msgid "legends.people"
+msgstr "Tokoh"
+
+msgid "legends.realms"
+msgstr "Negeri"
+
+msgid "legends.places"
+msgstr "Tempat"
+
+msgid "legends.houses"
+msgstr "Wangsa penguasa"
+
+msgid "legends.wars"
+msgstr "Perang"
+
+msgid "legends.relics"
+msgstr "Pusaka"
+
+msgid "legends.faiths"
+msgstr "Agama dan dewa"
+
+msgid "legends.monsters"
+msgstr "Monster"
+
+msgid "legends.timeline_hint"
+msgstr "Semua peristiwa, tahun demi tahun"
+
+msgid "legends.people_hint"
+msgstr "Penguasa, pahlawan, imam, dan keluarga mereka"
+
+msgid "legends.realms_hint"
+msgstr "Yang masih berdiri dan yang sudah runtuh"
+
+msgid "legends.places_hint"
+msgstr "Kota, reruntuhan, tempat suci, dan sarang"
+
+msgid "legends.houses_hint"
+msgstr "Silsilah para penguasa"
+
+msgid "legends.wars_hint"
+msgstr "Siapa yang berperang, sebabnya, dan akhirnya"
+
+msgid "legends.relics_hint"
+msgstr "Siapa pembuatnya dan siapa saja yang pernah memegangnya"
+
+msgid "legends.faiths_hint"
+msgstr "Yang dipercaya orang, dan mukjizatnya"
+
+msgid "legends.monsters_hint"
+msgstr "Binatang buas raksasa dan gerombolan di alam liar"
+
+msgid "legends.world_title"
+msgstr "Dunia di tahun {year}"
+
+msgid "legends.counted"
+msgstr "{chapter} ({count})"
+
+msgid "legends.nothing_found"
+msgstr "Tidak ada yang cocok dengan pencarian ini."
+
+msgid "legends.search"
+msgstr "Cari"
+
+msgid "legends.contents"
+msgstr "Daftar isi"
+
+msgid "legends.map"
+msgstr "Peta"
+
+msgid "legends.filter"
+msgstr "Tampilkan"
+
+msgid "legends.filter_all"
+msgstr "Semua"
+
+msgid "legends.filter_major"
+msgstr "Peristiwa besar"
+
+msgid "legends.filter_chronicle"
+msgstr "Mulai tahun 1"
+
+msgid "legends.filter_backstory"
+msgstr "Sebelum tahun 1"
+
+msgid "legends.filter_living"
+msgstr "Yang masih hidup"
+
+msgid "legends.filter_rulers"
+msgstr "Penguasa"
+
+msgid "legends.before"
+msgstr "Sebelum tahun 1"
+
+msgid "legends.year"
+msgstr "tahun {year}"
+
+msgid "legends.term"
+msgstr "{from} sampai {to}"
+
+msgid "legends.now"
+msgstr "sekarang"
+
+msgid "legends.field"
+msgstr "{label}: {value}"
+
+msgid "legends.with_note"
+msgstr "{name} ({note})"
+
+msgid "legends.office"
+msgstr "{position} {civ}"
+
+msgid "legends.aged"
+msgstr "berusia {age} tahun"
+
+msgid "legends.died_at"
+msgstr "wafat pada usia {age} tahun, {when}"
+
+msgid "legends.ascended_at"
+msgstr "naik ke langit pada usia {age} tahun, {when}"
+
+msgid "legends.age_when"
+msgstr "pada usia {age} tahun, {when}"
+
+msgid "legends.race.human"
+msgstr "manusia"
+
+msgid "legends.race.dwarf"
+msgstr "kurcaci"
+
+msgid "legends.race.elf"
+msgstr "elf"
+
+msgid "legends.race.orc"
+msgstr "orc"
+
+msgid "legends.fell"
+msgstr "runtuh {when}"
+
+msgid "legends.towns_people"
+msgstr "{sites} tempat, {population} jiwa"
+
+msgid "legends.people_count"
+msgstr "{population} jiwa"
+
+msgid "legends.no_followers"
+msgstr "Tidak ada negeri yang masih menganutnya"
+
+msgid "legends.god_of"
+msgstr "dewa {domain}"
+
+msgid "legends.broken"
+msgstr "ditumpas {when}"
+
+msgid "legends.strength"
+msgstr "masih berkeliaran, kekuatan {strength}"
+
+msgid "legends.relic_make"
+msgstr "{type} dari {material}"
+
+msgid "legends.held_by"
+msgstr "dipegang {holder}"
+
+msgid "legends.lies_at"
+msgstr "tersimpan di {holder}"
+
+msgid "legends.lost"
+msgstr "hilang"
+
+msgid "legends.born"
+msgstr "Lahir"
+
+msgid "legends.died"
+msgstr "Wafat"
+
+msgid "legends.left"
+msgstr "Naik ke langit"
+
+msgid "legends.now_label"
+msgstr "Sekarang"
+
+msgid "legends.home"
+msgstr "Tempat tinggal"
+
+msgid "legends.lair"
+msgstr "Sarang"
+
+msgid "legends.throne"
+msgstr "Kini di takhta langit"
+
+msgid "legends.character"
+msgstr "Watak"
+
+msgid "legends.skills"
+msgstr "Keahlian"
+
+msgid "legends.goal"
+msgstr "Keinginan"
+
+msgid "legends.family"
+msgstr "Keluarga"
+
+msgid "legends.parent"
+msgstr "Orang tua"
+
+msgid "legends.sibling"
+msgstr "Saudara"
+
+msgid "legends.spouse"
+msgstr "Pasangan"
+
+msgid "legends.child"
+msgstr "Anak"
+
+msgid "legends.offices"
+msgstr "Jabatan"
+
+msgid "legends.bonds"
+msgstr "Sahabat dan musuh"
+
+msgid "legends.friend"
+msgstr "Sahabat"
+
+msgid "legends.rival"
+msgstr "Musuh"
+
+msgid "legends.master"
+msgstr "Guru"
+
+msgid "legends.disciple"
+msgstr "Murid"
+
+msgid "legends.made"
+msgstr "Membuat"
+
+msgid "legends.keeps"
+msgstr "Menyimpan"
+
+msgid "legends.story"
+msgstr "Kisah"
+
+msgid "legends.ambition_high"
+msgstr "ambisius"
+
+msgid "legends.ambition_low"
+msgstr "mudah puas"
+
+msgid "legends.bravery_high"
+msgstr "pemberani"
+
+msgid "legends.bravery_low"
+msgstr "penakut"
+
+msgid "legends.cruelty_high"
+msgstr "kejam"
+
+msgid "legends.cruelty_low"
+msgstr "lembut"
+
+msgid "legends.greed_high"
+msgstr "serakah"
+
+msgid "legends.greed_low"
+msgstr "dermawan"
+
+msgid "legends.piety_high"
+msgstr "saleh"
+
+msgid "legends.piety_low"
+msgstr "meragukan para dewa"
+
+msgid "legends.skill_war"
+msgstr "perang"
+
+msgid "legends.skill_rule"
+msgstr "pemerintahan"
+
+msgid "legends.skill_lore"
+msgstr "ilmu"
+
+msgid "legends.skill_craft"
+msgstr "kerajinan"
+
+msgid "legends.faith"
+msgstr "Agama"
+
+msgid "legends.rulers"
+msgstr "Para penguasa"
+
+msgid "legends.neighbours"
+msgstr "Hubungan sekarang"
+
+msgid "legends.close"
+msgstr "sahabat dekat"
+
+msgid "legends.friendly"
+msgstr "bersahabat"
+
+msgid "legends.cool"
+msgstr "bukan kawan, bukan lawan"
+
+msgid "legends.unfriendly"
+msgstr "kurang akur"
+
+msgid "legends.hostile"
+msgstr "bermusuhan"
+
+msgid "legends.realm"
+msgstr "Negeri"
+
+msgid "legends.founder"
+msgstr "Pendiri"
+
+msgid "legends.time"
+msgstr "Masa"
+
+msgid "legends.family_tree"
+msgstr "Silsilah"
+
+msgid "legends.holy"
+msgstr "Suci bagi"
+
+msgid "legends.quality"
+msgstr "Mutu"
+
+msgid "legends.of_hundred"
+msgstr "{value} dari 100"
+
+msgid "legends.maker"
+msgstr "Pembuat"
+
+msgid "legends.sides"
+msgstr "Pihak yang berperang"
+
+msgid "legends.battles_won"
+msgstr "Pertempuran yang dimenangkan"
+
+msgid "legends.why"
+msgstr "Mengapa ini terjadi"
+
+msgid "legends.effects"
+msgstr "Akibatnya"
+
+msgid "legends.part_of"
+msgstr "Bagian dari"
+
+msgid "legends.grew_from"
+msgstr "Memisahkan diri dari"
+
+msgid "legends.gods"
+msgstr "Dewa"
+
+msgid "legends.followers"
+msgstr "Penganut"
+
+msgid "legends.holy_places"
+msgstr "Tempat suci"
+
+msgid "legends.once_mortal"
+msgstr "Dulunya manusia fana"
+
+msgid "legends.throne_from"
+msgstr "Merebut takhta"

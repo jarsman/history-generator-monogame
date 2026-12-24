@@ -2722,3 +2722,372 @@ msgstr "{date}，{figure}率领移民离开{from}，深入荒野，在{site}建�
 
 msgid "event.civ_settled.ruin"
 msgstr "{date}，{figure}率领移民离开{from}，来到{site}的废墟，在那里建立了{civ}。"
+
+msgid "legends.world"
+msgstr "世界"
+
+msgid "legends.timeline"
+msgstr "年表"
+
+msgid "legends.people"
+msgstr "人物"
+
+msgid "legends.realms"
+msgstr "国度"
+
+msgid "legends.places"
+msgstr "地点"
+
+msgid "legends.houses"
+msgstr "王室家族"
+
+msgid "legends.wars"
+msgstr "战争"
+
+msgid "legends.relics"
+msgstr "圣物"
+
+msgid "legends.faiths"
+msgstr "信仰与神明"
+
+msgid "legends.monsters"
+msgstr "怪物"
+
+msgid "legends.timeline_hint"
+msgstr "所有事件，逐年记录"
+
+msgid "legends.people_hint"
+msgstr "统治者、英雄、祭司及其家人"
+
+msgid "legends.realms_hint"
+msgstr "现存与灭亡的"
+
+msgid "legends.places_hint"
+msgstr "城镇、废墟、圣地与巢穴"
+
+msgid "legends.houses_hint"
+msgstr "统治者的家谱"
+
+msgid "legends.wars_hint"
+msgstr "谁参战、为何而战、如何结束"
+
+msgid "legends.relics_hint"
+msgstr "由谁制作，经过谁的手"
+
+msgid "legends.faiths_hint"
+msgstr "人们的信仰与神迹"
+
+msgid "legends.monsters_hint"
+msgstr "巨兽与荒野中的兽群"
+
+msgid "legends.world_title"
+msgstr "{year}年的世界"
+
+msgid "legends.counted"
+msgstr "{chapter}（{count}）"
+
+msgid "legends.nothing_found"
+msgstr "没有符合搜索的内容。"
+
+msgid "legends.search"
+msgstr "搜索"
+
+msgid "legends.contents"
+msgstr "目录"
+
+msgid "legends.map"
+msgstr "地图"
+
+msgid "legends.filter"
+msgstr "显示"
+
+msgid "legends.filter_all"
+msgstr "全部"
+
+msgid "legends.filter_major"
+msgstr "重大事件"
+
+msgid "legends.filter_chronicle"
+msgstr "元年以后"
+
+msgid "legends.filter_backstory"
+msgstr "元年以前"
+
+msgid "legends.filter_living"
+msgstr "在世的人"
+
+msgid "legends.filter_rulers"
+msgstr "统治者"
+
+msgid "legends.before"
+msgstr "元年以前"
+
+msgid "legends.year"
+msgstr "{year}年"
+
+msgid "legends.term"
+msgstr "{from}至{to}"
+
+msgid "legends.now"
+msgstr "今日"
+
+msgid "legends.field"
+msgstr "{label}：{value}"
+
+msgid "legends.with_note"
+msgstr "{name}（{note}）"
+
+msgid "legends.office"
+msgstr "{civ}{position}"
+
+msgid "legends.aged"
+msgstr "{age}岁"
+
+msgid "legends.died_at"
+msgstr "{when}去世，享年{age}岁"
+
+msgid "legends.ascended_at"
+msgstr "{when}升天，时年{age}岁"
+
+msgid "legends.age_when"
+msgstr "{when}，{age}岁"
+
+msgid "legends.race.human"
+msgstr "人类"
+
+msgid "legends.race.dwarf"
+msgstr "矮人"
+
+msgid "legends.race.elf"
+msgstr "精灵"
+
+msgid "legends.race.orc"
+msgstr "兽人"
+
+msgid "legends.fell"
+msgstr "{when}灭亡"
+
+msgid "legends.towns_people"
+msgstr "{sites}处聚落，人口{population}"
+
+msgid "legends.people_count"
+msgstr "人口{population}"
+
+msgid "legends.no_followers"
+msgstr "已没有国度信奉"
+
+msgid "legends.god_of"
+msgstr "{domain}之神"
+
+msgid "legends.broken"
+msgstr "{when}被剿灭"
+
+msgid "legends.strength"
+msgstr "仍在流窜，实力{strength}"
+
+msgid "legends.relic_make"
+msgstr "{material}{type}"
+
+msgid "legends.held_by"
+msgstr "由{holder}持有"
+
+msgid "legends.lies_at"
+msgstr "存放于{holder}"
+
+msgid "legends.lost"
+msgstr "下落不明"
+
+msgid "legends.born"
+msgstr "出生"
+
+msgid "legends.died"
+msgstr "去世"
+
+msgid "legends.left"
+msgstr "升天"
+
+msgid "legends.now_label"
+msgstr "现状"
+
+msgid "legends.home"
+msgstr "居所"
+
+msgid "legends.lair"
+msgstr "巢穴"
+
+msgid "legends.throne"
+msgstr "如今位列天庭"
+
+msgid "legends.character"
+msgstr "性格"
+
+msgid "legends.skills"
+msgstr "技能"
+
+msgid "legends.goal"
+msgstr "心愿"
+
+msgid "legends.family"
+msgstr "家人"
+
+msgid "legends.parent"
+msgstr "父母"
+
+msgid "legends.sibling"
+msgstr "兄弟姐妹"
+
+msgid "legends.spouse"
+msgstr "配偶"
+
+msgid "legends.child"
+msgstr "子女"
+
+msgid "legends.offices"
+msgstr "职位"
+
+msgid "legends.bonds"
+msgstr "朋友与对手"
+
+msgid "legends.friend"
+msgstr "朋友"
+
+msgid "legends.rival"
+msgstr "对手"
+
+msgid "legends.master"
+msgstr "师父"
+
+msgid "legends.disciple"
+msgstr "弟子"
+
+msgid "legends.made"
+msgstr "制作"
+
+msgid "legends.keeps"
+msgstr "保管"
+
+msgid "legends.story"
+msgstr "经历"
+
+msgid "legends.ambition_high"
+msgstr "野心勃勃"
+
+msgid "legends.ambition_low"
+msgstr "知足"
+
+msgid "legends.bravery_high"
+msgstr "勇敢"
+
+msgid "legends.bravery_low"
+msgstr "胆小"
+
+msgid "legends.cruelty_high"
+msgstr "残忍"
+
+msgid "legends.cruelty_low"
+msgstr "温和"
+
+msgid "legends.greed_high"
+msgstr "贪婪"
+
+msgid "legends.greed_low"
+msgstr "慷慨"
+
+msgid "legends.piety_high"
+msgstr "虔诚"
+
+msgid "legends.piety_low"
+msgstr "怀疑神明"
+
+msgid "legends.skill_war"
+msgstr "战斗"
+
+msgid "legends.skill_rule"
+msgstr "统治"
+
+msgid "legends.skill_lore"
+msgstr "学识"
+
+msgid "legends.skill_craft"
+msgstr "工艺"
+
+msgid "legends.faith"
+msgstr "信仰"
+
+msgid "legends.rulers"
+msgstr "历代统治者"
+
+msgid "legends.neighbours"
+msgstr "当今关系"
+
+msgid "legends.close"
+msgstr "亲密"
+
+msgid "legends.friendly"
+msgstr "友好"
+
+msgid "legends.cool"
+msgstr "不冷不热"
+
+msgid "legends.unfriendly"
+msgstr "不睦"
+
+msgid "legends.hostile"
+msgstr "敌对"
+
+msgid "legends.realm"
+msgstr "国度"
+
+msgid "legends.founder"
+msgstr "创立者"
+
+msgid "legends.time"
+msgstr "时间"
+
+msgid "legends.family_tree"
+msgstr "家谱"
+
+msgid "legends.holy"
+msgstr "圣地所属信仰"
+
+msgid "legends.quality"
+msgstr "品质"
+
+msgid "legends.of_hundred"
+msgstr "{value}/100"
+
+msgid "legends.maker"
+msgstr "制作者"
+
+msgid "legends.sides"
+msgstr "交战方"
+
+msgid "legends.battles_won"
+msgstr "获胜战役"
+
+msgid "legends.why"
+msgstr "起因"
+
+msgid "legends.effects"
+msgstr "后果"
+
+msgid "legends.part_of"
+msgstr "属于"
+
+msgid "legends.grew_from"
+msgstr "分裂自"
+
+msgid "legends.gods"
+msgstr "神明"
+
+msgid "legends.followers"
+msgstr "信徒"
+
+msgid "legends.holy_places"
+msgstr "圣地"
+
+msgid "legends.once_mortal"
+msgstr "曾是凡人"
+
+msgid "legends.throne_from"
+msgstr "夺得其神位"
