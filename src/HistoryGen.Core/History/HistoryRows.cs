@@ -25,7 +25,7 @@ public sealed class HistoryRows
         }
     }
 
-    /// <summary>All 27 tables. Those that only the chronicle fills are empty if there was none.</summary>
+    /// <summary>All 29 tables. Those that only the chronicle fills are empty if there was none.</summary>
     public static IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>> Build(HistoryState state)
     {
         var rows = new HistoryRows(state);
@@ -35,6 +35,9 @@ public sealed class HistoryRows
             ["region"] = WorldRows.Regions(state.Map),
             ["cell_resource"] = WorldRows.Deposits(state.Map),
             ["lang_word"] = Rows(state.Names.Words, w => [w.Language, w.Slot, w.Word]),
+            ["species"] = Rows(state.Species, rows.Species),
+            ["forebear"] = Rows(state.Forebears, f =>
+                [f.Id, f.Species.Id, f.Sex, f.Name.ToJson(), rows.EventId(f.Species.EmergedEvent)]),
             ["event"] = Rows(rows._events, rows.Event),
             ["event_participant"] = Rows(rows._events.SelectMany(rows.Participants), r => r),
             ["event_cause"] = Rows(rows._events.SelectMany(rows.Causes), r => r),
@@ -191,6 +194,24 @@ public sealed class HistoryRows
             Id(goal?.Target),
         ];
     }
+
+    private DbValue[] Species(Species s) =>
+    [
+        s.Id,
+        Id(s.Parent),
+        s.RaceKey,
+        s.Name?.ToJson(),
+        s.Shaper.Id,
+        s.RegionId,
+        s.Cell % _state.Map.Size,
+        s.Cell / _state.Map.Size,
+        s.BiomeKey,
+        s.ChangeKey,
+        s.EmergedYear,
+        EventId(s.EmergedEvent),
+        Number(s.EndedYear),
+        EventId(s.EndedEvent),
+    ];
 
     private DbValue[] Artifact(Artifact a) =>
     [

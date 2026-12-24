@@ -3091,3 +3091,168 @@ msgstr "Dulunya manusia fana"
 
 msgid "legends.throne_from"
 msgstr "Merebut takhta"
+
+msgid "date.thousands_ago"
+msgstr "sekitar {thousands}.000 tahun yang lalu"
+
+msgid "speciesform"
+msgstr "kaum {name}"
+
+msgid "event.first_pair"
+msgstr "{date}, {god} memberi hidup kepada {first} dan {second} di {biome} {region}. Merekalah yang pertama dari {species}, leluhur semua ras."
+
+msgid "event.species_shaped.home"
+msgstr "{date}, {god}, dewa {domain}, menginginkan {wish}, lalu mengubah sebagian dari {parent} yang tinggal di {biome} {region}. {change} Lahirlah {species}."
+
+msgid "event.species_shaped.land"
+msgstr "{date}, {god}, dewa {domain}, menginginkan {wish}, lalu menuntun sebagian dari {parent} ke {biome} {region}. {change} Lahirlah {species}."
+
+msgid "event.species_shaped.sea"
+msgstr "{date}, {god}, dewa {domain}, menginginkan {wish}, lalu menuntun sebagian dari {parent} menyeberangi laut ke {biome} {region}. {change} Lahirlah {species}."
+
+msgid "event.species_faded"
+msgstr "{date}, {species} yang terakhir tiada. {cause}"
+
+msgid "fade.descendants"
+msgstr "Hanya keturunan mereka yang tetap hidup."
+
+msgid "fade.cold"
+msgstr "Musim dingin yang panjang merenggut mereka."
+
+msgid "fade.hunger"
+msgstr "Tanah mereka tidak lagi memberi cukup makanan."
+
+msgid "fade.kin"
+msgstr "Kerabat mereka sendiri mengusir mereka dari tanah yang subur."
+
+msgid "fade.forsaken"
+msgstr "Dewa mereka berpaling kepada kaum lain."
+
+msgid "wish.domain.war"
+msgstr "kaum yang tidak gentar"
+
+msgid "wish.domain.harvest"
+msgstr "tangan yang menabur dan menuai"
+
+msgid "wish.domain.forge"
+msgstr "tangan yang menguasai batu dan besi"
+
+msgid "wish.domain.healing"
+msgstr "kaum yang merawat yang lemah"
+
+msgid "wish.domain.storm"
+msgstr "kaum yang bernyanyi di tengah badai"
+
+msgid "wish.domain.death"
+msgstr "kaum yang mengingat leluhurnya yang mati"
+
+msgid "wish.domain.stars"
+msgstr "mata yang menatap langit malam"
+
+msgid "wish.domain.wild"
+msgstr "penjaga bagi alam liar"
+
+msgid "wish.domain.hearth"
+msgstr "kaum yang berkumpul di sekeliling api"
+
+msgid "change.race.human"
+msgstr "Hidup mereka singkat, tetapi mereka belajar apa saja dan menetap di mana saja."
+
+msgid "change.race.dwarf"
+msgstr "Mereka menjadi pendek, kuat, keras kepala, dan berumur panjang."
+
+msgid "change.race.elf"
+msgstr "Mereka menjadi ramping dan senyap, dan usia hampir tidak menyentuh mereka."
+
+msgid "change.race.orc"
+msgstr "Mereka bertaring dan berkulit tebal, dan anak-anak mereka cepat dewasa."
+
+msgid "change.biome.glacier"
+msgstr "Bulu mereka memutih, dan mereka belajar hidup di atas es."
+
+msgid "change.biome.tundra"
+msgstr "Bulu mereka menebal, dan mereka mengikuti kawanan hewan."
+
+msgid "change.biome.taiga"
+msgstr "Tubuh mereka melebar, dan mereka belajar menjaga api sepanjang musim dingin."
+
+msgid "change.biome.temperate_forest"
+msgstr "Tangan mereka menjadi cekatan di antara dahan."
+
+msgid "change.biome.temperate_rainforest"
+msgstr "Pendengaran mereka menajam di bawah pohon-pohon yang basah."
+
+msgid "change.biome.grassland"
+msgstr "Mereka berdiri tegak untuk memandang melampaui rerumputan."
+
+msgid "change.biome.shrubland"
+msgstr "Tubuh mereka menjadi liat, dan mereka sanggup berjalan berhari-hari."
+
+msgid "change.biome.desert"
+msgstr "Bulu mereka rontok, dan mereka belajar menemukan air yang tersembunyi."
+
+msgid "change.biome.savanna"
+msgstr "Kaki mereka memanjang, dan mereka berburu bersama."
+
+msgid "change.biome.jungle"
+msgstr "Tubuh mereka menjadi kecil dan gesit, dan mereka tidur di pepohonan."
+
+msgid "change.biome.swamp"
+msgstr "Mereka belajar berenang dan terbiasa dengan udara yang pengap."
+
+msgid "change.biome.mountain"
+msgstr "Napas mereka menjadi panjang, dan genggaman mereka sekeras batu."
+
+msgid "sex.female"
+msgstr "perempuan"
+
+msgid "sex.male"
+msgstr "laki-laki"
+
+msgid "legends.origins"
+msgstr "Asal-usul"
+
+msgid "legends.origins_hint"
+msgstr "Pasangan pertama, dan bagaimana semua ras berasal dari mereka"
+
+msgid "legends.people_today"
+msgstr "ras yang hidup sekarang"
+
+msgid "legends.ancestor"
+msgstr "leluhur"
+
+msgid "legends.lost_branch"
+msgstr "cabang yang punah"
+
+msgid "legends.forebear_of"
+msgstr "satu dari dua yang pertama dari {species}"
+
+msgid "legends.region"
+msgstr "{biome} {region}"
+
+msgid "legends.descends_from"
+msgstr "Keturunan dari"
+
+msgid "legends.shaped_by"
+msgstr "Dibentuk oleh"
+
+msgid "legends.made_by"
+msgstr "Diberi hidup oleh"
+
+msgid "legends.change"
+msgstr "Perubahannya"
+
+msgid "legends.gone"
+msgstr "Tiada sejak"
+
+msgid "legends.descendants"
+msgstr "Keturunannya"
+
+msgid "legends.peoples_today"
+msgstr "Keturunannya sekarang"
+
+msgid "legends.people_of"
+msgstr "Ras"
+
+msgid "legends.sex"
+msgstr "Jenis kelamin"

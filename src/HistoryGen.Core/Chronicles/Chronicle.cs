@@ -507,6 +507,7 @@ public sealed class Chronicle
         TakeUpStorySeeds();
         Bonds.SetUp();
         Faith.SetUp();
+        Origins.Write(State);
         Disasters.SetUp();
         Tech.SetUp();
         Economy.SetUp();

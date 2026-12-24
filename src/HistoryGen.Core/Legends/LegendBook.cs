@@ -74,7 +74,7 @@ public sealed partial class LegendBook
     }
 
     /// <summary>A name with its kind: "the Kingdom of Stonecrown", "the village of Ashmere", "Vyrax the Wyrm".</summary>
-    /// <param name="kind">entity, site, figure, artifact, dynasty or collection.</param>
+    /// <param name="kind">entity, site, figure, artifact, dynasty, collection, species or forebear.</param>
     public string Display(string kind, int id)
     {
         if (Facts.Find(kind, id) is not { } fact)
@@ -88,9 +88,10 @@ public sealed partial class LegendBook
             "figure" => _creatureForms.GetValueOrDefault(fact.Text("race_id")),
             "dynasty" => "houseform",
             "collection" => "warform",
+            "species" when !fact.Has("race_id") => "speciesform",
             _ => null,
         };
-        string name = NameOf(fact.Text("name_slots"));
+        string name = fact.TextOrNull("name_slots") is { } slots ? NameOf(slots) : Phrases[fact.Text("race_id")];
         string shown = form is null ? name : Phrases.Fill(form, ("name", name));
         return MarksNames ? LinkedText.Mark(shown, new LegendRef(kind, id)) : shown;
     }
@@ -112,6 +113,8 @@ public sealed partial class LegendBook
                 return Phrases.Fill("date.about_ago", ("years", Math.Max(10, (ago + 5) / 10 * 10)));
             case DatePrecision.Century:
                 return Phrases.Fill("date.about_ago", ("years", Math.Max(50, (ago + 25) / 50 * 50)));
+            case DatePrecision.Millennium:
+                return Phrases.Fill("date.thousands_ago", ("thousands", (ago + 500) / 1000));
             default:
                 return ago switch
                 {
@@ -144,6 +147,10 @@ public sealed partial class LegendBook
         foreach (JsonProperty detail in details.Where(d => !IsKey(d)))
         {
             values[detail.Name] = detail.Value.ToString();
+        }
+        if (Array.Find(details, d => d.Name == "region_id") is { Value.ValueKind: JsonValueKind.Number } region)
+        {
+            values["region"] = NameOf(Facts.Get("region", region.Value.GetInt32()).Text("name_slots"));
         }
         // The text of a key may have places of its own, such as "{party_a} won".
         foreach (JsonProperty detail in details.Where(IsKey))

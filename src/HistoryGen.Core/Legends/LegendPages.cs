@@ -1,3 +1,5 @@
+using HistoryGen.Core.History;
+
 namespace HistoryGen.Core.Legends;
 
 /// <summary>The parts of the legends. Each but the first is a list, and everything in it has its own page.</summary>
@@ -5,6 +7,9 @@ public enum Chapter
 {
     /// <summary>The state of the world in short, and the way to the other chapters.</summary>
     World,
+
+    /// <summary>The first pair, and the tree of all that came from it.</summary>
+    Origins,
     Timeline,
     People,
     Realms,
@@ -132,9 +137,14 @@ public sealed partial class LegendPages
         }
         if (chapter == Chapter.Timeline)
         {
-            foreach (IGrouping<int, Entry> year in found.GroupBy(e => Math.Max(0, Facts.Get("event", e.Line.Target!.Value.Id).Number("year"))))
+            foreach (IGrouping<int, Entry> year in found.GroupBy(e => HeadingYearOf(Facts.Get("event", e.Line.Target!.Value.Id))))
             {
-                page.Add(LineKind.Heading, year.Key == 0 ? Phrases["legends.before"] : LegendBook.Capitalize(YearOf(year.Key)));
+                page.Add(LineKind.Heading, year.Key switch
+                {
+                    < 0 => Phrases["legends.origins"],
+                    0 => Phrases["legends.before"],
+                    _ => LegendBook.Capitalize(YearOf(year.Key)),
+                });
                 page.Lines.AddRange(year.Select(e => e.Line));
             }
         }
@@ -155,6 +165,8 @@ public sealed partial class LegendPages
         "artifact" => TellRelic(target),
         "collection" => TellWar(target),
         "event" => TellEvent(target),
+        "species" => TellSpecies(target),
+        "forebear" => TellForebear(target),
         "entity" => Facts.Get("entity", target.Id).Text("type") switch
         {
             "entity.civilization" => TellRealm(target),
@@ -164,6 +176,9 @@ public sealed partial class LegendPages
         },
         _ => throw new ArgumentException($"There is no page of a {target.Kind}.", nameof(target)),
     };
+
+    /// <summary>The year of an event, 0 for all of the backstory, and -1 for the origins.</summary>
+    private static int HeadingYearOf(Fact e) => e.Number("era") == (int)Era.Origins ? -1 : Math.Max(0, e.Number("year"));
 
     /// <summary>"Year 12", or "97 years ago" before the chronicle.</summary>
     private string YearOf(int year) => year > 0

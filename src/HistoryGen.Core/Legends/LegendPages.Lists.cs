@@ -21,6 +21,7 @@ public sealed partial class LegendPages
         {
             IEnumerable<Entry> all = chapter switch
             {
+                Chapter.Origins => ListOrigins(),
                 Chapter.Timeline => ListEvents(),
                 Chapter.People => ListPeople(),
                 Chapter.Realms => Facts.Realms.OrderBy(r => r.Has("ended_event_id"))
@@ -43,11 +44,27 @@ public sealed partial class LegendPages
     }
 
     /// <summary>A name to open, with a line about it below.</summary>
-    private Entry Row(string kind, int id, string about, IReadOnlySet<int>? realms = null, params FilterKind[] kinds)
+    private Entry Row(string kind, int id, string about, IReadOnlySet<int>? realms = null, params FilterKind[] kinds) =>
+        Row(kind, id, about, 0, realms, kinds);
+
+    /// <param name="level">How deep it stands in a tree.</param>
+    private Entry Row(string kind, int id, string about, int level, IReadOnlySet<int>? realms, FilterKind[] kinds)
     {
         var target = new LegendRef(kind, id);
         string name = LegendBook.Capitalize(_book.Display(kind, id));
-        return new Entry(new LegendLine(LineKind.Row, LinkedText.Parse($"{name}\n{LegendBook.Capitalize(about)}"), target), realms ?? NoRealms, kinds);
+        return new Entry(new LegendLine(LineKind.Row, LinkedText.Parse($"{name}\n{LegendBook.Capitalize(about)}"), target, level), realms ?? NoRealms, kinds);
+    }
+
+    /// <summary>The first pair, and below it the tree of the species.</summary>
+    private IEnumerable<Entry> ListOrigins()
+    {
+        ILookup<int?, Fact> children = Facts["species"].ToLookup(s => s.NumberOrNull("parent_species_id"));
+        IEnumerable<Entry> Branch(int? parent, int level) => children[parent].OrderBy(s => s.Number("emerged_year")).SelectMany(s =>
+        {
+            int id = s.Number("species_id");
+            return Branch(id, level + 1).Prepend(Row("species", id, AboutSpecies(s), level, null, []));
+        });
+        return Facts["forebear"].Select(f => Row("forebear", f.Number("forebear_id"), AboutForebear(f))).Concat(Branch(null, 0));
     }
 
     private IEnumerable<Entry> ListEvents()
@@ -126,6 +143,26 @@ public sealed partial class LegendPages
     /// <summary>An event as one of a list. Picking it, and not a name in it, opens its own page.</summary>
     private LegendLine LineOf(Fact e, LegendRef? self = null, int level = 0) =>
         new(LineKind.Item, LinkedText.Parse(_book.Tell(e), self), new LegendRef("event", e.Number("event_id")), level);
+
+    /// <summary>Whether it is still there, when it arose and where.</summary>
+    private string AboutSpecies(Fact species) => Phrases.Join(
+    [
+        Phrases[species.Has("race_id") ? "legends.people_today" : HasChildren(species) ? "legends.ancestor" : "legends.lost_branch"],
+        AgeOf(species, "emerged_event_id"),
+        HomeOf(species),
+    ]);
+
+    private string AboutForebear(Fact forebear) => Phrases.Fill("legends.forebear_of", ("species", _plain.Display("species", forebear.Number("species_id"))));
+
+    private bool HasChildren(Fact species) => Facts["species"].Any(s => s.NumberOrNull("parent_species_id") == species.Number("species_id"));
+
+    /// <summary>"About 210,000 years ago", from the column with the event.</summary>
+    private string AgeOf(Fact species, string column) =>
+        species.NumberOrNull(column) is { } id ? _plain.DateOf(Facts.Get("event", id)) : "";
+
+    private string HomeOf(Fact species) => Phrases.Fill("legends.region",
+        ("biome", Phrases[species.Text("biome_key")]),
+        ("region", _plain.NameOf(Facts.Get("region", species.Number("region_id")).Text("name_slots"))));
 
     private string AboutPerson(Fact figure)
     {

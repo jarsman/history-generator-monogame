@@ -112,6 +112,8 @@ public sealed partial class LegendPages
         {
             page.Add(LineKind.Body, line);
         }
+        page.AddField("legends.people_of", Facts["species"].FirstOrDefault(s => s.TextOrNull("race_id") == realm.Text("race_id")) is { } people
+            ? _book.Display("species", people.Number("species_id")) : "");
         bool isLiving = !realm.Has("ended_event_id");
         if (isLiving && _plain.LastYearOf("realm_faith").GetValueOrDefault(self.Id) is { } faith)
         {
@@ -284,6 +286,45 @@ public sealed partial class LegendPages
         page.AddField("legends.once_mortal", ValueOf(god, "mortal") is { } mortal ? _book.Display("figure", mortal) : "");
         page.AddField("legends.throne_from", ValueOf(god, "replaced") is { } replaced ? _book.Display("entity", replaced) : "");
         AddStory(page, Facts.EventsOf("entity", self.Id), self);
+        return page.Finish();
+    }
+
+    private LegendPage TellSpecies(LegendRef self)
+    {
+        Fact species = Facts.Get("species", self.Id);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Origins, NameOf(Chapter.Origins), _plain.Display("species", self.Id));
+        page.Add(LineKind.Body, LegendBook.Capitalize(AboutSpecies(species)));
+        page.AddField("legends.descends_from", species.NumberOrNull("parent_species_id") is { } parent
+            ? _book.Display("species", parent)
+            : Phrases.Join(Facts["forebear"].Select(f => _book.Display("forebear", f.Number("forebear_id")))));
+        page.AddField("legends.shaped_by", _book.TellGod(species.Number("shaper_entity_id")));
+        page.AddField("legends.change", species.TextOrNull("change_key") is { } change ? Phrases[change] : "");
+        page.AddField("legends.gone", AgeOf(species, "ended_event_id"));
+        page.AddItems("legends.descendants", Facts["species"].Where(s => s.NumberOrNull("parent_species_id") == self.Id).OrderBy(s => s.Number("emerged_year"))
+            .Select(s => Phrases.Fill("legends.with_note", ("name", _book.Display("species", s.Number("species_id"))), ("note", AboutSpecies(s)))).Select(LegendBook.Capitalize));
+        if (species.TextOrNull("race_id") is { } race)
+        {
+            page.AddItems("legends.realms", Facts.Realms.Where(r => r.Text("race_id") == race).Select(r => _book.Display("entity", r.Number("entity_id"))).Select(LegendBook.Capitalize));
+        }
+        AddStory(page, Facts.EventsOf("species", self.Id), self);
+        page.Cell = CellOf(species);
+        return page.Finish();
+    }
+
+    private LegendPage TellForebear(LegendRef self)
+    {
+        Fact forebear = Facts.Get("forebear", self.Id);
+        Fact species = Facts.Get("species", forebear.Number("species_id"));
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Origins, NameOf(Chapter.Origins), _plain.Display("forebear", self.Id));
+        page.Add(LineKind.Body, LegendBook.Capitalize(Phrases.Fill("legends.forebear_of", ("species", _book.Display("species", species.Number("species_id"))))));
+        page.AddField("legends.sex", Phrases[forebear.Text("sex")]);
+        page.AddField("legends.made_by", _book.TellGod(species.Number("shaper_entity_id")));
+        page.AddItems("legends.peoples_today", Facts["species"].Where(s => s.Has("race_id"))
+            .Select(s => _book.Display("species", s.Number("species_id"))).Select(LegendBook.Capitalize));
+        AddStory(page, Facts.EventsOf("forebear", self.Id), self);
+        page.Cell = CellOf(species);
         return page.Finish();
     }
 

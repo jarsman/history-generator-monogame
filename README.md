@@ -27,7 +27,8 @@ as you play, and goes on while the game is closed. "World viewer" makes
 a world from a seed to look at, with its map and its legends. Add `-- --viewer` to begin there. Drag to move the map, use the wheel to zoom, and click a town to read about it.
 
 The legends are the whole history as pages that lead to one another. There is a page for each
-person, realm, ruling house, place, war, relic, faith, god, monster and event. The page of a
+person, realm, ruling house, place, war, relic, faith, god, monster and event, and for the first
+pair and every species that came from it. The page of a
 person has their family, offices, friends and rivals, and all they did; that of a house its family
 tree; that of an event what led to it and what came of it. Pick a name to open its page, or the
 rest of a sentence to open the event. The lists can be searched, and narrowed to one realm.
@@ -51,6 +52,8 @@ table of a seed, to find where two versions differ.
 ## What it will do
 
 - Build a world: terrain, climate, rivers, biomes, regions and resources.
+- Tell where its peoples come from: one pair of creatures, whose children the gods shaped into
+  humans, dwarves, elves and orcs over hundreds of thousands of years. Each world has its own tree.
 - Give it a past: races, realms, dynasties, faiths, wars, ruins and relics.
 - Play 50 years of history month by month, and store it in a SQLite database.
 - Tell that history in English, Simplified Chinese and Indonesian.

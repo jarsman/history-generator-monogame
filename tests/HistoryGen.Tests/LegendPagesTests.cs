@@ -35,7 +35,7 @@ public class LegendPagesTests
                 Assert.NotEmpty(page.Lines);
                 foreach (LegendLine line in page.Lines)
                 {
-                    Assert.DoesNotMatch(@"\{\w+\}|[\uE000-\uE002]|\b(ui|legends|event|name|seed|race|cause|state|goal)\.\w|^\W*$", line.Text.Text);
+                    Assert.DoesNotMatch(@"\{\w+\}|[\uE000-\uE002]|\b(ui|legends|event|name|seed|race|cause|state|goal|biome|change|wish|fade|sex)\.\w|^\W*$", line.Text.Text);
                     Assert.All(line.Text.Links, l =>
                     {
                         Assert.InRange(l.End, l.Start + 1, line.Text.Text.Length);
@@ -53,6 +53,7 @@ public class LegendPagesTests
                 [
                     ("figure", "figure"), ("entity", "entity"), ("site", "site"), ("dynasty", "dynasty"),
                     ("artifact", "artifact"), ("collection", "event_collection"),
+                    ("species", "species"), ("forebear", "forebear"),
                 ])
             {
                 Assert.Equal(world.Tables[table].Count, seen.Count(s => s.Kind == kind));
