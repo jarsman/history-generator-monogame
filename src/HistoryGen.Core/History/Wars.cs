@@ -30,11 +30,9 @@ internal static class Wars
         HistoryEvent? causedBy = null, Site? lastStand = null)
     {
         EventCollection collection = state.AddCollection("collection.war", rng, attacker, start, end);
-        var war = new War(attacker, defender, collection)
-        {
-            LastEvent = state.AddEvent("event.war_declared", start, 70, [("attacker", attacker), ("defender", defender)],
-                [("cause_key", causeKey)], [causedBy], cell: defender.Capital.Cell, collection: collection, month: HistoryState.Month(rng)),
-        };
+        HistoryEvent declaration = state.AddEvent("event.war_declared", start, 70, [("attacker", attacker), ("defender", defender)],
+            [("cause_key", causeKey)], [causedBy], cell: defender.Capital.Cell, collection: collection, month: HistoryState.Month(rng));
+        var war = new War(attacker, defender, collection) { CauseKey = causeKey, Declaration = declaration, LastEvent = declaration };
         int battles = rng.Range(1, 3) + (end - start > 6 ? 1 : 0);
         int wonByAttacker = 0;
         for (int k = 0; k < battles; k++)
@@ -59,6 +57,28 @@ internal static class Wars
         war.AttackerWon = wonByAttacker * 2 > war.Battles.Count;
         state.Wars.Add(war);
         return war;
+    }
+
+    /// <summary>
+    /// Links every first war between two realms to what it was about. Written late,
+    /// when all towns have their founding.
+    /// </summary>
+    public static void TellReasons(HistoryState state)
+    {
+        Pcg32 rng = state.Stream("war_reasons");
+        foreach (War war in state.Wars.Where(w => w.Declaration.Causes.Count == 0))
+        {
+            HistoryEvent? reason = war.CauseKey switch
+            {
+                "cause.border" => NewTownNear(state, war),
+                "cause.claim" => state.Sites.Find(s => s.CapturedFrom == war.Defender && s.CapturedEvent?.Collection == war.Collection)
+                    ?.FoundedEvent ?? NewTownNear(state, war),
+                "cause.plunder" => RaidBefore(state, rng, war),
+                _ => null, // the younger realm brought its faith along
+            };
+            HistoryEvent arrival = (war.Attacker.Founded > war.Defender.Founded ? war.Attacker : war.Defender).FoundedEvent!;
+            war.Declaration.Causes.Add(reason ?? arrival);
+        }
     }
 
     public static string PickCause(Pcg32 rng, Realm attacker, Realm defender, bool foughtBefore)
@@ -117,6 +137,24 @@ internal static class Wars
             previous = war;
             year = end;
         }
+    }
+
+    /// <summary>The founding of the town with which the defender came closest to an attacker who was there before it.</summary>
+    private static HistoryEvent? NewTownNear(HistoryState state, War war) => state.SitesFoundedBy(war.Defender)
+        .Where(s => !s.IsCapital && s.FoundedYear > war.Attacker.Founded && s.FoundedYear < war.Start)
+        .MinBy(s => s.SquaredDistanceTo(war.Attacker.Capital))?.FoundedEvent;
+
+    /// <summary>Before a war for plunder came a raid. Null if there was nothing to raid.</summary>
+    private static HistoryEvent? RaidBefore(HistoryState state, Pcg32 rng, War war)
+    {
+        int year = war.Start - rng.Range(1, 3);
+        Site? target = state.SitesFoundedBy(war.Defender)
+            .Where(s => s.FoundedYear < year && s.ExistsIn(year))
+            .MinBy(s => s.SquaredDistanceTo(war.Attacker.Capital));
+        return target is null || war.Attacker.Founded >= year
+            ? null
+            : state.AddEvent("event.raid", year, 45, [("attacker", war.Attacker), ("defender", war.Defender), ("site", target)],
+                [("deaths", rng.Range(5, 60))], site: target, month: HistoryState.Month(rng));
     }
 
     /// <summary>One of the defender's sites near the attacker, or the other way round if the tide turned.</summary>

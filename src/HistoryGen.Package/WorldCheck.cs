@@ -118,6 +118,11 @@ public static class WorldCheck
             FROM event e JOIN event_collection c USING (collection_id) WHERE e.year < c.start_year OR e.year > c.end_year
             """),
 
+        ("A war of the backstory has no cause", """
+            SELECT 'event ' || event_id || ' in ' || year FROM event e WHERE type = 'event.war_declared' AND era = 0
+                AND NOT EXISTS (SELECT 1 FROM event_cause k WHERE k.event_id = e.event_id)
+            """),
+
         // Lives.
         ("The death of a figure does not match its event", """
             SELECT 'figure ' || figure_id FROM figure LEFT JOIN event e ON e.event_id = death_event_id

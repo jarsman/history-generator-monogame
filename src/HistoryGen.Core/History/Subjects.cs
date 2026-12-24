@@ -385,6 +385,10 @@ public sealed class War(Realm attacker, Realm defender, EventCollection collecti
 
     public List<Battle> Battles { get; } = [];
 
+    public required string CauseKey { get; init; }
+
+    public required HistoryEvent Declaration { get; init; }
+
     public bool AttackerWon { get; set; }
 
     /// <summary>The newest battle, or the declaration if there was none.</summary>
