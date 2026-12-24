@@ -55,6 +55,10 @@ internal sealed class Economy : Chapter
     public bool AreTrading(Realm a, Realm b) =>
         OpenRoutes.Any(r => (r.From == a && r.To == b) || (r.From == b && r.To == a));
 
+    /// <summary>The end of the last trade between two realms, if it ended.</summary>
+    public HistoryEvent? EndOfTrade(Realm a, Realm b) =>
+        Records.TradeRoutes.Where(r => r.Involves(a) && r.Involves(b)).MaxBy(r => r.ClosedEvent?.Order ?? -1)?.ClosedEvent;
+
     /// <summary>A site of the other realm that makes a good this one lacks badly.</summary>
     public Site? Coveted(Realm realm, Realm other)
     {

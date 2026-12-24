@@ -193,8 +193,9 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
     {
         realm.SwornAllies.Remove(other);
         other.SwornAllies.Remove(realm);
-        Tell("event.alliance_broken", 55, [("party_a", realm), ("party_b", other)], causes: [why], cell: realm.Capital.Cell);
-        Story.ShiftStanding(realm, other, -20);
+        HistoryEvent breach = Tell("event.alliance_broken", 55, [("party_a", realm), ("party_b", other)],
+            causes: [why ?? Story.RelationOf(realm, other)?.SouredBy], cell: realm.Capital.Cell);
+        Story.ShiftStanding(realm, other, -20, breach);
     }
 
     private bool ShareAnEnemy(Realm a, Realm b) =>
@@ -225,9 +226,10 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
             Economy.Plunder(realm, loot * target.TotalPopulation / 40);
             int dead = Math.Max(1, target.TotalPopulation * dice.Range(1, 5) / 100);
             Chronicle.AddPeople(target, -dead);
-            Tell("event.raid", 45, [("attacker", realm), ("defender", other), ("site", target)], [("deaths", dead)], site: target);
-            Story.ShiftStanding(realm, other, -8);
-            other.Grudges[realm] = "cause.plunder";
+            HistoryEvent raid = Tell("event.raid", 45, [("attacker", realm), ("defender", other), ("site", target)],
+                [("deaths", dead)], [Story.RelationOf(realm, other)?.SouredBy], target);
+            Story.ShiftStanding(realm, other, -8, raid);
+            other.Grudges[realm] = new Grudge("cause.plunder", raid);
             return;
         }
     }
@@ -241,7 +243,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
         }
         Pcg32 dice = realm.Dice;
         int army = Story.ArmyOf(realm);
-        (Realm Enemy, int Will, string Cause, Site? Prize)? best = null;
+        (Realm Enemy, int Will, string Cause, Site? Prize, HistoryEvent? Why)? best = null;
         foreach (Realm other in Story.LivingRealms)
         {
             if (other == realm || AreAtWar(realm, other) || realm.SwornAllies.Contains(other) || InWar(other))
@@ -251,29 +253,33 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
             bool isNear = Story.AreNeighbours(realm, other);
             int will = -Story.StandingOf(realm, other) + realm.Race.Aggression / 2 + (isNear ? 15 : 0);
             string cause = "cause.border";
+            HistoryEvent? why = null;
             Site? prize = null;
             foreach (Site claim in realm.Claims.Where(s => s.Owner == other))
             {
                 will += 35;
                 cause = "cause.claim";
+                why = claim.ChangeEvent ?? claim.CapturedEvent;
                 prize = claim;
             }
-            bool hasGrudge = realm.Grudges.TryGetValue(other, out string? grudge);
+            bool hasGrudge = realm.Grudges.TryGetValue(other, out Grudge? grudge);
             if (hasGrudge)
             {
                 will += 25;
-                cause = grudge!;
+                (cause, why) = grudge!;
             }
             if (isNear && prize is null && !hasGrudge && Story.Economy.Coveted(realm, other) is { } source)
             {
                 will += 30;
                 cause = "cause.resource";
+                why = Story.Economy.EndOfTrade(realm, other);
                 prize = source;
             }
             if (prize is null && Story.Faith.HolyPlaceHeldBy(realm, other) is { } shrine)
             {
                 will += 20 + Religion.ZealOf(realm) / 2;
                 cause = "cause.holy_site";
+                why = Story.Faith.ReasonFor(realm.Faith, shrine);
                 prize = shrine;
             }
             if (!isNear && prize is null && !hasGrudge)
@@ -290,10 +296,10 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
             will += realm.Ruler.Traits["ambition"] / 5 - 10;
             if (will > (best?.Will ?? 0))
             {
-                best = (other, will, cause, prize);
+                best = (other, will, cause, prize, why ?? Story.RelationOf(realm, other)?.SouredBy);
             }
         }
-        if (best is not var (enemy, bestWill, bestCause, bestPrize))
+        if (best is not var (enemy, bestWill, bestCause, bestPrize, bestWhy))
         {
             return;
         }
@@ -303,13 +309,13 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
         }
         if (Story.Stirs(realm, dice, (bestWill - 60) / 4))
         {
-            Declare(realm, enemy, bestCause, bestPrize);
+            Declare(realm, enemy, bestCause, bestPrize, bestWhy);
         }
     }
 
     // Wars.
 
-    /// <param name="why">What drove them to it, if not only their own will.</param>
+    /// <param name="why">What the war is about, or the push of fate. Null if nothing ever happened between the two.</param>
     public void Declare(Realm attacker, Realm defender, string cause, Site? prize, HistoryEvent? why = null)
     {
         EventCollection collection = State.AddCollection("collection.war", attacker.Dice, attacker, Year, Year);
@@ -581,6 +587,10 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
         };
         HistoryEvent treaty = Tell("event.peace_treaty", 60, [("party_a", attacker), ("party_b", defender)],
             [("outcome_key", outcome)], [war.LastEvent], cell: attacker.Capital.Cell, collection: war.Collection);
+        if (Story.RelationOf(attacker, defender) is { } relation)
+        {
+            relation.SouredBy = treaty;
+        }
         End(war, outcome);
         if (winner == attacker && war.Prize is { } prize && prize.Owner == defender)
         {
@@ -599,9 +609,9 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
         {
             return;
         }
-        if (war.Captured.Exists(s => s.Owner == winner && s.CapturedFrom == loser))
+        if (war.Captured.FindLast(s => s.Owner == winner && s.CapturedFrom == loser) is { } lost)
         {
-            loser.Grudges[winner] = "cause.revenge";
+            loser.Grudges[winner] = new Grudge("cause.revenge", lost.ChangeEvent ?? treaty);
         }
         // A ruler who swore vengeance counts the debt as paid.
         Figure ruler = winner.Ruler;

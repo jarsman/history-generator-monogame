@@ -425,10 +425,10 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
             HistoryEvent death = Story.Kill(figure, "event.martyred", 50, [("civ", host), ("ruler", ruler)],
                 causes: [sermon], site: host.Capital);
             Religion.OnMartyr(host, faith, death);
-            Story.ShiftStanding(home, host, -15);
+            Story.ShiftStanding(home, host, -15, death);
             if (host.Faith != faith)
             {
-                home.Grudges[host] = "cause.faith";
+                home.Grudges[host] = new Grudge("cause.faith", death);
             }
         }
     }
@@ -522,7 +522,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
             if (figure.Goal is { Key: "goal.rule" } goal)
             {
                 goal.Cause = flight;
-                Story.ShiftStanding(realm, refuge, -10);
+                Story.ShiftStanding(realm, refuge, -10, flight);
                 figure.IsExiled = true;
             }
         }

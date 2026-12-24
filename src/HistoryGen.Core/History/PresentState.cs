@@ -24,8 +24,8 @@ public sealed partial class Realm
 
     internal HashSet<Realm> SwornAllies { get; } = [];
 
-    /// <summary>The realms it has a score to settle with, and why (a text key).</summary>
-    internal Dictionary<Realm, string> Grudges { get; } = [];
+    /// <summary>The realms it has a score to settle with, and why.</summary>
+    internal Dictionary<Realm, Grudge> Grudges { get; } = [];
 
     /// <summary>How many percent stronger fate makes its armies.</summary>
     internal int HostBlessing { get; set; }
@@ -210,6 +210,10 @@ public sealed partial class Figure
     /// <summary>Neither exiled, gone abroad nor withdrawn from the world, so they can still inherit.</summary>
     internal bool IsAtHome => !IsExiled && !HasFled && !IsRecluse;
 }
+
+/// <param name="CauseKey">The text key of the reason, such as cause.relic.</param>
+/// <param name="Why">What the other realm did.</param>
+internal sealed record Grudge(string CauseKey, HistoryEvent? Why);
 
 /// <param name="Strength">1 to 100.</param>
 internal sealed record Bond(string Kind, int Strength);

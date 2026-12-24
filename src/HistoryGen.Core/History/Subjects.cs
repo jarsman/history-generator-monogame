@@ -489,4 +489,7 @@ public sealed class Relation(Realm a, Realm b, int standing, int sinceYear)
 
     /// <summary>What the standing drifts back to in the chronicle.</summary>
     public int Usual { get; set; } = standing;
+
+    /// <summary>The last thing that turned them against each other.</summary>
+    internal HistoryEvent? SouredBy { get; set; }
 }

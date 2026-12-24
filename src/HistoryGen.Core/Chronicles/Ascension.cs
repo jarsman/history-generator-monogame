@@ -521,8 +521,8 @@ internal sealed class Ascension : Chapter
         realm.Favour = 40;
         if (homeland is not null)
         {
-            realm.Grudges[homeland] = "cause.false_god";
-            Story.ShiftStanding(realm, homeland, -40);
+            realm.Grudges[homeland] = new Grudge("cause.false_god", refusal);
+            Story.ShiftStanding(realm, homeland, -40, refusal);
         }
     }
 }
