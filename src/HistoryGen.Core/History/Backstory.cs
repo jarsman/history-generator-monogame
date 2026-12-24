@@ -36,6 +36,7 @@ public static class Backstory
         Dynasties.BuildAll(state);
         Relics.Make(state);
         Founding.TellSiteFoundings(state);
+        Wars.TellReasons(state);
         Tensions.PlantStorySeeds(state);
         Tensions.SetRelations(state);
         return state;

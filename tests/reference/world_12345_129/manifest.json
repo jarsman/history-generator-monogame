@@ -7,7 +7,7 @@
     "now_year": 0,
     "simulated_to_year": 50
   },
-  "content_hash": "sha256:954ef73f878ab7a24395306027464a6f93e4f3935a6b4661ab18e10b932efab7",
+  "content_hash": "sha256:34c0ecb9bf19b43f33a73bf58cbf29a9b6ad9ea0c6672d3636c5bd53cb9c76b3",
   "defs_versions": {
     "ascension": 1,
     "biomes": 1,
@@ -23,7 +23,7 @@
     "wild": 1
   },
   "format_version": "0.10.0",
-  "generator_version": "0.14.0",
+  "generator_version": "0.15.0",
   "grid": {
     "cell_bytes": 24,
     "compression": "zstd",
