@@ -234,10 +234,15 @@ public sealed class Chronicle
 
     internal int StandingOf(Realm a, Realm b) => RelationOf(a, b)?.Standing ?? 0;
 
-    internal void ShiftStanding(Realm? a, Realm? b, int change)
+    /// <param name="why">Remembered if the standing falls: it may be what a later war is about.</param>
+    internal void ShiftStanding(Realm? a, Realm? b, int change, HistoryEvent? why = null)
     {
         if (RelationOf(a, b) is { } relation)
         {
+            if (change < 0 && why is not null)
+            {
+                relation.SouredBy = why;
+            }
             SetStanding(a!, b!, relation.Standing + change);
         }
     }
@@ -459,6 +464,7 @@ public sealed class Chronicle
         foreach (Relation relation in State.Relations)
         {
             _relations[(relation.A, relation.B)] = relation;
+            relation.SouredBy = State.Wars.Where(w => w.Involves(relation.A) && w.Involves(relation.B)).MaxBy(w => w.End)?.PeaceEvent;
         }
         foreach (Realm realm in State.LivingRealms)
         {
@@ -505,7 +511,7 @@ public sealed class Chronicle
                     Realm? thief = seed.Party<Subject>("holder") as Realm ?? seed.Party<Artifact>("artifact").HolderRealm;
                     if (IsLive(victim) && thief is not null && thief != victim)
                     {
-                        victim.Grudges[thief] = "cause.relic";
+                        victim.Grudges[thief] = new Grudge("cause.relic", seed.Cause);
                     }
                     break;
             }

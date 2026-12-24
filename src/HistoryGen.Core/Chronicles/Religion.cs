@@ -177,6 +177,10 @@ internal sealed class Religion(Chronicle story) : Chapter(story)
             ? null
             : HolySitesOf(realm.Faith).FirstOrDefault(s => s.Owner == other);
 
+    /// <summary>What made a site holy to a faith.</summary>
+    public HistoryEvent? ReasonFor(Faith faith, Site site) =>
+        Records.HolySites.Find(h => h.Faith == faith && h.Site == site)?.Event;
+
     /// <summary>A zealous conqueror may tear down the altars of another faith.</summary>
     public void OnCaptured(Site site, Realm victor, HistoryEvent cause)
     {
@@ -347,7 +351,7 @@ internal sealed class Religion(Chronicle story) : Chapter(story)
         }
         else if (State.LivingRealms.Find(o => o.Faith == oldFaith && o != realm) is { } enemy)
         {
-            realm.Grudges[enemy] = "cause.faith";
+            realm.Grudges[enemy] = new Grudge("cause.faith", split.Cause);
         }
     }
 

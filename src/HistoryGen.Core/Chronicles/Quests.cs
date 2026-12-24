@@ -257,12 +257,12 @@ internal sealed class Quests(Chronicle story) : Chapter(story)
                 causes: [quest], site: capital);
             RelicKeeper.Give(relic, home, capital, recovery);
             relic.TakenFrom = null;
-            Story.ShiftStanding(home, holder, -10);
+            Story.ShiftStanding(home, holder, -10, recovery);
         }
         else if (holder is not null && dice.ChancePermille(500))
         {
-            Story.Kill(seeker, "event.executed", 50, [("civ", holder)], [("cause_key", "cause.theft")], [quest], holder.Capital);
-            Story.ShiftStanding(home, holder, -15);
+            HistoryEvent death = Story.Kill(seeker, "event.executed", 50, [("civ", holder)], [("cause_key", "cause.theft")], [quest], holder.Capital);
+            Story.ShiftStanding(home, holder, -15, death);
         }
         else
         {

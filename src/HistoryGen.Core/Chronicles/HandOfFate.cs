@@ -234,16 +234,17 @@ public sealed class HandOfFate
     {
         realm.HostBlessing = HostPercent;
         _hosts.Add((realm, _story.Tick + HostYears * 12));
+        HistoryEvent push = Tell("host", 55, [("civ", realm)], realm.Capital);
         foreach (Realm other in State.LivingRealms)
         {
             if (other != realm && _story.AreNeighbours(realm, other) && !realm.SwornAllies.Contains(other)
                 && _story.StandingOf(realm, other) < 0)
             {
-                other.Grudges.TryAdd(realm, "cause.envy");
-                _story.ShiftStanding(realm, other, HostEnvy);
+                other.Grudges.TryAdd(realm, new Grudge("cause.envy", push));
+                _story.ShiftStanding(realm, other, HostEnvy, push);
             }
         }
-        return Tell("host", 55, [("civ", realm)], realm.Capital);
+        return push;
     }
 
     private HistoryEvent SwearPeace(Realm a, Realm b)

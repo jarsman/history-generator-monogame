@@ -1,6 +1,6 @@
 {
   "comment": "Texts of worlds, named like chronicles.json. For each language the first 16 hex digits of the SHA-256 of the legends document (en), and of every event, site, story seed, region name and living realm with its number of events, in the three styles of names (en_all). Written by the tests with UPDATE_REFERENCE=1.",
-  "generator_version": "0.11.0",
+  "generator_version": "0.12.0",
   "worlds": {
     "1_129_40_0_50": {"en":"1160de28a52c2cd1","en_all":"933409c47a132403","id":"e86c3bda7c535e4a","id_all":"f1ee8a2906117a51","zh_Hans":"4b9a8c6eae840fd2","zh_Hans_all":"48864efb57a95231"},
     "1_257_40_0_50": {"en":"f032f6753a00f13e","en_all":"e296e60033ba7286","id":"0e6f207aed7cfb2d","id_all":"fa9d84fa35d7f7f6","zh_Hans":"67c24f3ce1273f06","zh_Hans_all":"06ebd0f9f4fd08b7"},

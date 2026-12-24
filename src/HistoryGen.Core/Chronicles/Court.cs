@@ -512,7 +512,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
         }
         if (IsRuler(figure))
         {
-            figure.Realm!.Grudges[enemy] = "cause.revenge";
+            figure.Realm!.Grudges[enemy] = new Grudge("cause.revenge", goal.Cause);
             return;
         }
         Pcg32 dice = Story.DiceOf(figure);
@@ -549,7 +549,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
             figure.AvengedEvent = Story.Kill(target, "event.slain_in_duel", importance, [("slayer", figure)],
                 causes: [cause], site: enemy.Capital);
             figure.Goal = null;
-            Story.ShiftStanding(figure.Realm, enemy, -15);
+            Story.ShiftStanding(figure.Realm, enemy, -15, figure.AvengedEvent);
         }
         else
         {

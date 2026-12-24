@@ -27,6 +27,17 @@ public class ChronicleTests
         }
     }
 
+    /// <summary>A game can tell why a war broke out. Only realms that never had anything to do with each other have no reason.</summary>
+    [Fact]
+    public void Wars_have_a_cause()
+    {
+        HistoryEvent[] wars = [.. Enumerable.Range(1, 30).AsParallel().AsOrdered().SelectMany(seed =>
+            Write($"{seed}_129_40_0_50").Events.Where(e => e is { Era: Era.Chronicle, Type: "event.war_declared" }))];
+        Assert.True(wars.Length > 100);
+        int unexplained = wars.Count(w => w.Causes.Count == 0);
+        Assert.True(unexplained * 20 < wars.Length, $"{unexplained} of {wars.Length} wars have no cause");
+    }
+
     /// <summary>A game plays the months one by one, for longer than a generated world has.</summary>
     [Fact]
     public void A_game_can_play_on_after_fifty_years()
