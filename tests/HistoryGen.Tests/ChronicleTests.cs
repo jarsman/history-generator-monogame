@@ -44,7 +44,7 @@ public class ChronicleTests
     {
         HistoryState[] worlds = [.. Enumerable.Range(1, 16).AsParallel().AsOrdered().Select(seed => Write($"{seed}_129_40_0_300"))];
         (HistoryState World, Realm Realm)[] founded =
-            [.. worlds.SelectMany(w => w.AllRealms.Where(r => r.FoundedEvent!.Era == Era.Chronicle).Select(r => (w, r)))];
+            [.. worlds.SelectMany(w => w.AllRealms.Where(r => r.FoundedEvent!.Type == "event.civ_seceded").Select(r => (w, r)))];
         Assert.Contains(founded, f => f.Realm.Name == ((Realm)f.Realm.Parent!).Name);
         Assert.Contains(founded, f => f.Realm.Name != ((Realm)f.Realm.Parent!).Name);
         Assert.All(founded, f =>
@@ -54,6 +54,17 @@ public class ChronicleTests
             Assert.All(f.World.LivingRealms.Where(o => o != f.Realm && !f.Realm.IsFallen), o =>
                 Assert.Single(f.World.Relations, r => (r.A == o && r.B == f.Realm) || (r.A == f.Realm && r.B == o)));
         });
+    }
+
+    /// <summary>Pioneers found realms in the wild and in ruins, each with a town, a ruler and the realm they came from.</summary>
+    [Fact]
+    public void Pioneers_found_realms()
+    {
+        Realm[] founded = [.. Enumerable.Range(1, 24).AsParallel().AsOrdered().SelectMany(seed =>
+            Write($"{seed}_129_40_0_300").AllRealms.Where(r => r.FoundedEvent!.Type == "event.civ_settled"))];
+        string[] places = [.. founded.Select(r => r.FoundedEvent!.Details.First(d => d.Key == "variant").Value.Text!).Distinct().Order()];
+        Assert.Equal(["ruin", "wild"], places);
+        Assert.All(founded, r => Assert.Equal((r.Race, r.House.Realm), (((Realm)r.Parent!).Race, r)));
     }
 
     /// <summary>A game plays the months one by one, for longer than a generated world has.</summary>

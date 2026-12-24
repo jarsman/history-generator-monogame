@@ -2716,3 +2716,9 @@ msgstr "{date}，{figure}挣脱了{from}的统治，建立了{civ}，定都{site
 
 msgid "event.dynasty_founded.restored"
 msgstr "{date}，{figure}登上{civ}的王位，{dynasty}重掌大权。"
+
+msgid "event.civ_settled.wild"
+msgstr "{date}，{figure}率领移民离开{from}，深入荒野，在{site}建立了{civ}。"
+
+msgid "event.civ_settled.ruin"
+msgstr "{date}，{figure}率领移民离开{from}，来到{site}的废墟，在那里建立了{civ}。"

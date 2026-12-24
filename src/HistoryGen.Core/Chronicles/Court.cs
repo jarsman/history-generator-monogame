@@ -165,25 +165,31 @@ internal sealed class Court(Chronicle story) : Chapter(story)
         f is { IsAlive: true, IsBusy: false, IsRecluse: false, Office: null } && f.House?.Realm == realm
         && !IsLive(f.Realm) && Story.IsAdult(f))).FirstOrDefault();
 
-    /// <summary>The first ruler of a realm that broke away from another.</summary>
+    /// <summary>The most ambitious of a ruling house without a throne or an office, or null if all are content.</summary>
+    public Figure? RestlessNobleOf(Realm realm) => MembersOf(realm.House)
+        .Where(f => f != realm.Ruler && f is { IsBusy: false, IsRecluse: false, Office: null }
+            && f.Realm == realm && Story.IsAdult(f) && f.Traits["ambition"] >= 60)
+        .MaxBy(f => f.Traits["ambition"]);
+
+    /// <summary>The first ruler of a realm that begins in the chronicle. Spouse and children come along.</summary>
     /// <param name="isHeir">Of the house that ruled the realm of old, which returns with them.</param>
     public void EnthroneFounder(Realm realm, Figure founder, bool isHeir, HistoryEvent cause)
     {
         Dynasty house = State.AddHouse(realm.Dice, realm, Year, isHeir ? founder.House!.Name : null);
-        foreach (Figure child in ChildrenOf(founder).Where(c => c.House == founder.House && !IsLive(c.Realm)))
+        Realm? old = founder.Realm;
+        bool ComesAlong(Figure f) => !IsLive(f.Realm) || (f.Realm == old && !IsRuler(f) && f is { IsBusy: false, Office: null });
+        foreach (Figure child in ChildrenOf(founder).Where(c => c.House == founder.House && ComesAlong(c)).ToArray())
         {
             child.House = house;
-            child.Realm = realm;
-            child.Home = realm.Capital;
+            Join(child, realm);
         }
-        if (founder.Spouse is { } spouse && !IsLive(spouse.Realm))
+        if (founder.Spouse is { } spouse && ComesAlong(spouse))
         {
-            spouse.Realm = realm;
-            spouse.Home = realm.Capital;
+            Join(spouse, realm);
         }
         house.Founder = founder;
         founder.House = house;
-        founder.Home = realm.Capital;
+        Join(founder, realm);
         founder.IsExiled = false;
         if (founder.Goal?.Key != "goal.avenge")
         {
@@ -214,6 +220,17 @@ internal sealed class Court(Chronicle story) : Chapter(story)
             causes: [death]);
         Story.SetGoal(child, new Goal("goal.avenge", enemy) { Slain = slain, Cause = oath });
         State.Links.Add(new FigureLink(child, slain, "link.avenging", Year));
+    }
+
+    /// <summary>Someone moves to the seat of a new realm, with all they carry.</summary>
+    private void Join(Figure figure, Realm realm)
+    {
+        figure.Realm = realm;
+        figure.Home = realm.Capital;
+        foreach (Artifact relic in Story.Relics.HeldBy(figure))
+        {
+            relic.HolderRealm = realm;
+        }
     }
 
     private static IEnumerable<Figure> OldestFirst(IEnumerable<Figure> figures) =>
