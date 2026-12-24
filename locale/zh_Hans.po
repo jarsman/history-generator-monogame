@@ -3603,7 +3603,7 @@ msgid "event.flock_scattered"
 msgstr "{date}，{faith}的祭司驱散了在{site}附近朝拜{figure}的信众。"
 
 msgid "event.school_founded"
-msgstr "{date}，{figure}在{site}附近创立{school}，传授{way}。"
+msgstr "{date}，{figure}在{site}附近创立{school}，传授{way}，首徒为{disciple}。"
 
 msgid "event.school_passed.died"
 msgstr "{date}，{old_head}已逝，{figure}接任{school}掌门。"
@@ -3660,10 +3660,10 @@ msgid "tale.kind_master"
 msgstr "{name}的门派"
 
 msgid "legends.schools"
-msgstr "飞升门派"
+msgstr "飞升门派与典籍"
 
 msgid "legends.schools_hint"
-msgstr "师父、弟子与门派恩怨"
+msgstr "师徒、恩怨与失传的典籍"
 
 msgid "legends.head"
 msgstr "掌门"
@@ -3685,3 +3685,72 @@ msgstr "飞升之路"
 
 msgid "legends.school"
 msgstr "门派"
+
+msgid "canonform"
+msgstr "《{name}经》"
+
+msgid "gift.swift"
+msgstr "进境神速却易乱心神"
+
+msgid "gift.steady"
+msgstr "身心皆安"
+
+msgid "gift.fierce"
+msgstr "战力强横却修习凶险"
+
+msgid "event.canon_remembered.single"
+msgstr "{date}，古老的歌谣传唱着{canon}，一部以{way}通天的典籍：{gift}。它早已失落于{site}。"
+
+msgid "event.canon_remembered.joined"
+msgstr "{date}，古老的歌谣传唱着{canon}，一部融合{way}与{second}的典籍：{gift}。它早已失落于{site}。"
+
+msgid "event.canon_written.single"
+msgstr "{date}，{figure}在{site}附近于{way}中另辟新途，写成{canon}：{gift}。"
+
+msgid "event.canon_written.joined"
+msgstr "{date}，{figure}在{site}附近将{way}与{second}合而为一，写成{canon}：{gift}。"
+
+msgid "event.canon_taught"
+msgstr "{date}，{school}开始传授{figure}带来的{canon}。"
+
+msgid "event.canon_lost"
+msgstr "{date}，再无人能读懂{canon}；它遗落在{site}附近，{figure}曾在那里最后一次翻开它。"
+
+msgid "event.canon_found.lost"
+msgstr "{date}，{figure}在{site}附近找到了{canon}，距其最后一位读者已有{years}年。"
+
+msgid "event.canon_found.ancient"
+msgstr "{date}，{figure}在{site}找到了{canon}，那部传唱于古老歌谣中的典籍。"
+
+msgid "event.school_split.heresy"
+msgstr "{date}，{rival}斥{canon}为邪说，{figure}离开{old_school}，另立{school}以传其道。"
+
+msgid "motive.book"
+msgstr "书中所载令{figure}无法释怀。"
+
+msgid "tale.kind_author"
+msgstr "{name}之书"
+
+msgid "legends.canon"
+msgstr "典籍"
+
+msgid "legends.author"
+msgstr "作者"
+
+msgid "legends.author_unknown"
+msgstr "无人知晓"
+
+msgid "legends.learned_from"
+msgstr "脱胎于"
+
+msgid "legends.taught_at"
+msgstr "传授它的门派"
+
+msgid "legends.readers"
+msgstr "修习者"
+
+msgid "legends.lost_book"
+msgstr "已失传"
+
+msgid "legends.lost_near"
+msgstr "遗落于"

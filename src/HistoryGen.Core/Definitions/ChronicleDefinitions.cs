@@ -146,7 +146,24 @@ public sealed record BandKind(string Key, int Weight, string[] Biomes, IntRange 
 public sealed record AscensionRules(
     Stage[] Stages, int MaxWalkers, int PathPermille, int CommonerPermille, int HermitPermille, int DisciplePermille,
     int BandPermille, int BandReach, int RampagePermille, int RampageReach, int HeavenRest, int GodStrength, int Patience,
-    int BeastPermille, int RelicPermille, int RefusePermille, Way[] Ways, SchoolRules Schools);
+    int BeastPermille, int RelicPermille, int RefusePermille, Way[] Ways, SchoolRules Schools, CanonRules Canons);
+
+/// <summary>What a book does better than the bare way, and at what cost.</summary>
+/// <param name="Pace">Extra progress a year.</param>
+/// <param name="Power">Extra strength in a fight.</param>
+/// <param name="Death">How often a failure kills, in percent of the usual.</param>
+/// <param name="Madness">How often a failure drives mad, in percent of the usual.</param>
+public sealed record CanonGift(string Key, int Pace, int Power, int Death, int Madness);
+
+/// <param name="LeastGift">The least sum of talent and learning of an author.</param>
+/// <param name="WritePermille">That such a master writes a book in a year.</param>
+/// <param name="JoinPermille">That a book joins two ways.</param>
+/// <param name="HeresyPermille">That the head of the school calls the book of another member a heresy.</param>
+/// <param name="FindPermille">That someone finds a lost book in a year.</param>
+/// <param name="MostAncient">How many books may be lost from the start.</param>
+/// <param name="AncientPermille">The odds of each of them.</param>
+public sealed record CanonRules(
+    int LeastGift, int WritePermille, int JoinPermille, int HeresyPermille, int FindPermille, int MostAncient, int AncientPermille, CanonGift[] Gifts);
 
 /// <summary>One way to ascend.</summary>
 /// <param name="Pace">Extra progress a year.</param>

@@ -22,7 +22,7 @@ public static class WorldCheck
     [
         "artifact.creator_figure_id figure.figure_id", "artifact.created_event_id event.event_id",
         "cultivator.figure_id figure.figure_id", "cultivator.master_id figure.figure_id", "cultivator.god_entity_id entity.entity_id",
-        "cultivator.school_entity_id entity.entity_id",
+        "cultivator.school_entity_id entity.entity_id", "cultivator.canon_entity_id entity.entity_id",
         "dynasty.entity_id entity.entity_id", "dynasty.founder_figure_id figure.figure_id", "dynasty.founded_event_id event.event_id",
         "entity.parent_entity_id entity.entity_id", "entity.founded_event_id event.event_id",
         "entity.ended_event_id event.event_id", "entity.capital_site_id site.site_id",
@@ -217,6 +217,14 @@ public static class WorldCheck
             """),
         ("A disciple does not go the way of the school", """
             SELECT 'figure ' || c.figure_id FROM cultivator c JOIN entity e ON e.entity_id = c.school_entity_id WHERE e.race_id <> c.way_key
+            """),
+
+        ("A lost book of ascension still has a reader", """
+            SELECT 'figure ' || c.figure_id FROM cultivator c JOIN entity e ON e.entity_id = c.canon_entity_id JOIN figure f USING (figure_id)
+            WHERE json_extract(e.values_json, '$.site') IS NOT NULL AND c.state_key = 'cultivation.walking' AND f.death_year IS NULL
+            """),
+        ("Someone reads a book of another way", """
+            SELECT 'figure ' || c.figure_id FROM cultivator c JOIN entity e ON e.entity_id = c.canon_entity_id WHERE e.race_id <> c.way_key
             """),
 
         // Relics and story seeds.

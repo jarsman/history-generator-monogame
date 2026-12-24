@@ -38,9 +38,9 @@ internal sealed class Schools : Chapter
             .MaxBy(s => Ways.FitOf(figure, s.Way) + (s.Head.Figure.Realm == figure.Realm ? 40 : 0));
     }
 
-    public void Found(Cultivator master, HistoryEvent cause)
+    public void Found(Cultivator master, Cultivator disciple)
     {
-        master.School = Add(master, "event.school_founded", 50, null, [("figure", master.Figure), ("site", master.Figure.Home!)], cause);
+        master.School = Add(master, "event.school_founded", 50, null, [("figure", master.Figure), ("site", master.Figure.Home!), ("disciple", disciple.Figure)], [disciple.LastEvent]);
     }
 
     /// <summary>A realm outlaws a school, and may come for it later.</summary>
@@ -58,6 +58,34 @@ internal sealed class Schools : Chapter
         if (SchoolOf(slayer) is { } one && SchoolOf(dead) is { } other)
         {
             StartFeud(other, one, "feud.killing", death);
+        }
+    }
+
+    /// <summary>
+    /// A member has a book that the others do not know. The head may teach it to all, or call it a heresy.
+    /// </summary>
+    public void OnWriting(Cultivator reader, Canon canon)
+    {
+        if (reader.School is not { EndedEvent: null } school)
+        {
+            return;
+        }
+        Cultivator head = school.Head;
+        if (head != reader && IsLed(school) && _dice.ChancePermille(Rules.Ascension.Canons.HeresyPermille))
+        {
+            School branch = Add(reader, "event.school_split", 60, school,
+                [("figure", reader.Figure), ("rival", head.Figure), ("old_school", school), ("canon", canon)], [reader.LastEvent], "heresy");
+            reader.School = branch;
+            Story.Bonds.Strengthen(reader.Figure, head.Figure, Bonds.Rival, 60, branch.FoundedEvent);
+            school.Feuds[branch] = branch.Feuds[school] = branch.FoundedEvent!;
+            return;
+        }
+        school.Canon = canon;
+        HistoryEvent lesson = Tell("event.canon_taught", 45, [("school", school), ("canon", canon), ("figure", reader.Figure)], causes: [reader.LastEvent], site: reader.Figure.Home);
+        foreach (Cultivator member in MembersOf(school))
+        {
+            member.Canon = canon;
+            member.LastEvent = member == reader ? member.LastEvent : lesson;
         }
     }
 
@@ -91,13 +119,17 @@ internal sealed class Schools : Chapter
         Records.Cultivators.Find(c => c.Figure == figure)?.School is { EndedEvent: null } school ? school : null;
 
     private School Add(
-        Cultivator head, string type, int importance, School? parent, (string Role, Subject Subject)[] who, params HistoryEvent?[] causes)
+        Cultivator head, string type, int importance, School? parent, (string Role, Subject Subject)[] who, HistoryEvent?[] causes, string? variant = null)
     {
         Race race = Story.RaceOf(head.Figure)!;
-        var school = new School(State.Entities.Count + 1, head.Way, State.Names.Pick("entity", _dice, "faith", race.Language), head) { Parent = parent };
+        var school = new School(State.Entities.Count + 1, head.Way, State.Names.Pick("entity", _dice, "faith", race.Language), head)
+        {
+            Parent = parent,
+            Canon = head.Canon,
+        };
         State.Entities.Add(school);
         _schools.Add(school);
-        school.FoundedEvent = Tell(type, importance, [.. who, ("school", school)], [("way_key", head.Way.Key)], causes, head.Figure.Home);
+        school.FoundedEvent = Tell(type, importance, [.. who, ("school", school)], variant is null ? [("way_key", head.Way.Key)] : [("way_key", head.Way.Key), ("variant", variant)], causes, head.Figure.Home);
         return school;
     }
 
@@ -128,7 +160,7 @@ internal sealed class Schools : Chapter
     private void Split(School school, Cultivator heir, Cultivator passedOver, Cultivator[] others, HistoryEvent passing)
     {
         School branch = Add(passedOver, "event.school_split", 55, school,
-            [("figure", passedOver.Figure), ("rival", heir.Figure), ("old_school", school)], passing);
+            [("figure", passedOver.Figure), ("rival", heir.Figure), ("old_school", school)], [passing]);
         passedOver.School = branch;
         foreach (Cultivator other in others.Where(_ => _dice.ChancePermille(400)))
         {
@@ -189,10 +221,10 @@ internal sealed class Schools : Chapter
             return;
         }
         School other = _dice.Pick(others);
-        bool isHeresy = school.Way.Key == Ways.Blood != (other.Way.Key == Ways.Blood);
-        if (isHeresy || school.Head.Figure.Realm == other.Head.Figure.Realm)
+        bool isBlood = school.SpillsBlood != other.SpillsBlood;
+        if (isBlood || school.Head.Figure.Realm == other.Head.Figure.Realm)
         {
-            StartFeud(school, other, isHeresy ? "feud.blood" : "feud.disciples", null);
+            StartFeud(school, other, isBlood ? "feud.blood" : "feud.disciples", null);
         }
     }
 

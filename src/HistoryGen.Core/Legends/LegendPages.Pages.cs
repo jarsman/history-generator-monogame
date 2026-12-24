@@ -102,6 +102,7 @@ public sealed partial class LegendPages
         {
             page.AddField("legends.way", LegendBook.Capitalize(Phrases.Join([Phrases[cultivator.Text("way_key")], Phrases[cultivator.Text("stage_key")]])));
             page.AddField("legends.school", cultivator.NumberOrNull("school_entity_id") is { } school ? _book.Display("entity", school) : "");
+            page.AddField("legends.canon", cultivator.NumberOrNull("canon_entity_id") is { } canon ? _book.Display("entity", canon) : "");
         }
         if (!isBeast)
         {
@@ -392,11 +393,29 @@ public sealed partial class LegendPages
         page.AddField("legends.founder", _book.Display("figure", ValueOf(school, "founder")!.Value));
         page.AddField(school.Has("ended_event_id") ? "legends.last_head" : "legends.head", _book.Display("figure", ValueOf(school, "head")!.Value));
         page.AddField("legends.broke_from", school.NumberOrNull("parent_entity_id") is { } parent ? _book.Display("entity", parent) : "");
+        page.AddField("legends.canon", ValueOf(school, "canon") is { } canon ? _book.Display("entity", canon) : "");
         page.AddItems("legends.branches", Facts["entity"].Where(e => e.Text("type") == "entity.school" && e.NumberOrNull("parent_entity_id") == self.Id)
             .Select(e => _book.Display("entity", e.Number("entity_id"))).Select(LegendBook.Capitalize));
         page.AddItems("legends.members", MembersOf(self.Id).Select(c => Phrases.Fill("legends.with_note",
             ("name", _book.Display("figure", c.Number("figure_id"))),
             ("note", Phrases.Join([Phrases[c.Text("stage_key")], _plain.LifeOf(Facts.Get("figure", c.Number("figure_id")))])))));
+        AddStory(page, Facts.EventsOf("entity", self.Id), self);
+        return page.Finish();
+    }
+
+    private LegendPage TellCanon(LegendRef self)
+    {
+        Fact canon = Facts.Get("entity", self.Id);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Schools, NameOf(Chapter.Schools), _plain.Display("entity", self.Id));
+        page.Add(LineKind.Body, LegendBook.Capitalize(AboutCanon(canon)));
+        page.AddField("legends.author", ValueOf(canon, "author") is { } author ? _book.Display("figure", author) : Phrases["legends.author_unknown"]);
+        page.AddField("legends.learned_from", canon.NumberOrNull("parent_entity_id") is { } parent ? _book.Display("entity", parent) : "");
+        page.AddField("legends.lost_near", ValueOf(canon, "site") is { } site ? _book.Display("site", site) : "");
+        page.AddItems("legends.taught_at", Facts["entity"].Where(e => e.Text("type") == "entity.school" && ValueOf(e, "canon") == self.Id)
+            .Select(e => _book.Display("entity", e.Number("entity_id"))).Select(LegendBook.Capitalize));
+        page.AddItems("legends.readers", Facts["cultivator"].Where(c => c.NumberOrNull("canon_entity_id") == self.Id)
+            .Select(c => _book.Display("figure", c.Number("figure_id"))));
         AddStory(page, Facts.EventsOf("entity", self.Id), self);
         return page.Finish();
     }

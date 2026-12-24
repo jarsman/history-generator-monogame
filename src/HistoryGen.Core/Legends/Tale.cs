@@ -17,6 +17,7 @@ public enum TaleKind
     Ascended,
     Challenger,
     Mad,
+    Author,
     Outcast,
     Blood,
     Usurper,

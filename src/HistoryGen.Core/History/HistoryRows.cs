@@ -84,7 +84,7 @@ public sealed class HistoryRows
                 [h.Faith.Id, h.Site.Id, h.Reason, h.Year, rows.EventId(h.Event)]),
             ["cultivator"] = Rows(records.Cultivators.OrderBy(c => c.Figure.Id), c =>
                 [c.Figure.Id, c.StateKey, c.Stage + 1, state.Definitions.Chronicle.Ascension.Stages[c.Stage].Key, c.Talent, c.SetOut,
-                    Id(c.Master?.Figure), c.Hermitage.X, c.Hermitage.Y, Id(c.God), c.Way.Key, Id(c.School)]),
+                    Id(c.Master?.Figure), c.Hermitage.X, c.Hermitage.Y, Id(c.God), c.Way.Key, Id(c.School), Id(c.Canon)]),
         };
         foreach (Table table in WorldSchema.Tables)
         {
@@ -148,8 +148,11 @@ public sealed class HistoryRows
                     ("cell", CanonicalJson.Row(band.X, band.Y)),
                     ("site", band.Nest is { } nest ? $"{nest.Id}" : "null"),
                     ("strength", $"{band.KnownStrength}"));
+            case Canon canon:
+                return CanonicalJson.Object([("author", Id(canon.Author)), ("gift", canon.Gift.Key),
+                    ("second", canon.Second is { } second ? second.Key : DbValue.Null), ("site", Id(canon.LostAt))]);
             case School school:
-                return CanonicalJson.Object([("founder", school.Founder.Id), ("head", school.Head.Figure.Id)]);
+                return CanonicalJson.Object([("canon", Id(school.Canon)), ("founder", school.Founder.Id), ("head", school.Head.Figure.Id)]);
             case Deity { Ascent: { } ascent } god:
                 return CanonicalJson.Object([("domain", god.Domain), ("mortal", ascent.Mortal.Id), ("replaced", ascent.Replaced.Id), ("since", ascent.Year)]);
             case Deity god:

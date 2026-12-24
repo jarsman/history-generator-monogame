@@ -7,12 +7,12 @@ public sealed record Column(string Name, ColumnType Type);
 public sealed record Table(string Name, IReadOnlyList<Column> Columns, IReadOnlyList<string> PrimaryKey);
 
 /// <summary>
-/// The tables of world.histdb, format 0.12.0. The column order is also the order
+/// The tables of world.histdb, format 0.13.0. The column order is also the order
 /// used for the content hash, so changing it changes every world's hash.
 /// </summary>
 public static class WorldSchema
 {
-    public const string FormatVersion = "0.12.0";
+    public const string FormatVersion = "0.13.0";
 
     /// <summary>Every table, sorted by name. This is the order they are hashed and written in.</summary>
     public static IReadOnlyList<Table> Tables { get; } =
@@ -24,7 +24,7 @@ public static class WorldSchema
             "cell_x cell_y resource_key:text abundance"),
         Define("cultivator", "figure_id",
             "figure_id state_key:text stage stage_key:text talent since_year master_id cell_x cell_y " +
-            "god_entity_id way_key:text school_entity_id"),
+            "god_entity_id way_key:text school_entity_id canon_entity_id"),
         Define("dynasty", "dynasty_id",
             "dynasty_id entity_id founder_figure_id name_slots:text founded_year ended_year " +
             "founded_event_id"),

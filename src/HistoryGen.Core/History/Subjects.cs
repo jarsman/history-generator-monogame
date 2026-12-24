@@ -86,6 +86,30 @@ public sealed class Band(int id, BandKind kind, Name name, int x, int y, Site? n
     internal HistoryEvent? RousedEvent { get; set; }
 }
 
+/// <summary>A book that teaches a way to ascend. The parent is the book its author learned from.</summary>
+/// <param name="second">Another way that it joins with the first.</param>
+/// <param name="gift">What it does better, and at what cost.</param>
+/// <param name="author">Nobody knows who wrote a book from before the chronicle.</param>
+public sealed class Canon(int id, Way way, Way? second, CanonGift gift, Name name, Figure? author) : Entity(id, "entity.canon", way.Key, name)
+{
+    public Way Way { get; } = way;
+
+    public Way? Second { get; } = second;
+
+    public CanonGift Gift { get; } = gift;
+
+    public Figure? Author { get; } = author;
+
+    /// <summary>Where it lies, if nobody reads it any more.</summary>
+    public Site? LostAt { get; internal set; }
+
+    internal int LostYear { get; set; }
+
+    internal HistoryEvent? LossEvent { get; set; }
+
+    internal Cultivator? LastReader { get; set; }
+}
+
 /// <summary>A school of one way to ascend. For a branch, the parent is the school it broke away from.</summary>
 public sealed class School(int id, Way way, Name name, Cultivator founder) : Entity(id, "entity.school", way.Key, name)
 {
@@ -95,6 +119,11 @@ public sealed class School(int id, Way way, Name name, Cultivator founder) : Ent
 
     /// <summary>Who leads it, or led it last.</summary>
     public Cultivator Head { get; internal set; } = founder;
+
+    /// <summary>The book it teaches from, if it has one.</summary>
+    public Canon? Canon { get; internal set; }
+
+    internal bool SpillsBlood => Way.Key == Chronicles.Ways.Blood || Canon?.Second?.Key == Chronicles.Ways.Blood;
 
     /// <summary>The realms that outlawed it.</summary>
     internal HashSet<Realm> Bans { get; } = [];

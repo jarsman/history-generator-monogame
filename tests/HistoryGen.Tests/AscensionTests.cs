@@ -99,6 +99,37 @@ public class AscensionTests
                 e.Book.Facts.Get("entity", SubjectIn(e.Book, e.Event, "school")).Text("race_id")));
     }
 
+    [Fact]
+    public void Books_are_written_lost_and_found_again()
+    {
+        Assert.All((string[])["event.canon_remembered", "event.canon_written", "event.canon_taught", "event.canon_lost"], type => Assert.NotEmpty(EventsOf(type)));
+        Assert.Equal(["ancient", "lost"], EventsOf("event.canon_found").Select(e => DetailOf(e.Event, "variant")!).Distinct().Order(StringComparer.Ordinal));
+        Assert.Contains(EventsOf("event.school_split"), e => DetailOf(e.Event, "variant") == "heresy");
+        // Only a lost book can be found, and only a book that is read can be lost.
+        foreach (LegendBook book in Books)
+        {
+            foreach (Fact canon in book.Facts["entity"].Where(e => e.Text("type") == "entity.canon"))
+            {
+                bool isLost = false;
+                foreach (Fact e in book.Facts.EventsOf("entity", canon.Number("entity_id")))
+                {
+                    string type = e.Text("type");
+                    if (type is "event.canon_remembered" or "event.canon_lost")
+                    {
+                        Assert.False(isLost);
+                        isLost = true;
+                    }
+                    else if (type == "event.canon_found")
+                    {
+                        Assert.True(isLost);
+                        isLost = false;
+                    }
+                }
+                Assert.Equal(isLost, canon.Json("values_json").GetProperty("site").ValueKind == JsonValueKind.Number);
+            }
+        }
+    }
+
     private static IEnumerable<(LegendBook Book, Fact Event)> EventsOf(string type) =>
         Books.SelectMany(b => b.Facts.ChronicleEvents.Where(e => e.Text("type") == type).Select(e => (b, e)));
 

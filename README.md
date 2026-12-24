@@ -52,6 +52,11 @@ fast but every realm hunts it, and incense lives on the prayers of a flock. Mast
 pass from head to head, split when someone is passed over, feud, are outlawed and destroyed, or die out
 (`Chronicles/Schools.cs`).
 
+The ways grow too. A gifted master writes a book, which is swifter, safer or fiercer than the bare way, or
+joins two ways in one. The school learns from it, or calls it a heresy and drives its author out. When
+the last reader is gone the book is lost, until someone finds it. A few were lost before the chronicle
+begins (`Chronicles/Canons.cs`).
+
 The others are the command line tool.
 
 It also runs in a web browser, on a phone too:
