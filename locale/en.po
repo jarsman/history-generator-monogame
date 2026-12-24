@@ -3436,3 +3436,108 @@ msgstr "The Tale of {name}"
 
 msgid "tale.envy"
 msgstr "{a} had hoped to be {position}, but {b} was chosen."
+
+msgid "tale.on_throne"
+msgstr "On the throne of heaven"
+
+msgid "event.path_taken.why"
+msgstr "{date}, {figure} left {site} for the wilds to walk the path of ascension. {motive}"
+
+msgid "event.disciple_taken.why"
+msgstr "{date}, {master} took {figure} of {site} as a disciple. {motive}"
+
+msgid "event.breakthrough.price"
+msgstr "{date}, in a hermitage near {site}, {figure} broke through to the stage of {stage}. {price}"
+
+msgid "motive.wrong"
+msgstr "{lost} had been killed, and only a god could set it right."
+
+msgid "motive.grief"
+msgstr "The death of {lost} had left {figure} with nothing to stay for."
+
+msgid "motive.shame"
+msgstr "After the disgrace at court, {figure} would never bow to anyone again."
+
+msgid "motive.vision"
+msgstr "What {figure} had seen in a vision would not let go."
+
+msgid "motive.misfortune"
+msgstr "{site} had suffered, and no god had answered."
+
+msgid "motive.power"
+msgstr "No throne on earth was high enough for {figure}."
+
+msgid "motive.doubt"
+msgstr "{figure} did not believe the gods were better than anyone else."
+
+msgid "motive.knowledge"
+msgstr "{figure} had read every book, and none said what lies above the sky."
+
+msgid "motive.devotion"
+msgstr "{figure} wanted to stand before the gods and see them."
+
+msgid "motive.fear"
+msgstr "{figure} was afraid to die."
+
+msgid "motive.wonder"
+msgstr "{figure} never said why."
+
+msgid "price.tie"
+msgstr "The price was a memory: {figure} no longer knew who {left} was."
+
+msgid "price.faith"
+msgstr "The price was faith: {figure} would never pray again."
+
+msgid "price.mercy"
+msgstr "The price was mercy: something gentle in {figure} was gone."
+
+msgid "price.joy"
+msgstr "The price was joy: {figure} never laughed again."
+
+msgid "event.god_remembers.vengeance"
+msgstr "{date}, {god} struck down {figure}, who had killed {lost}. The throne of heaven had not made the god forget."
+
+msgid "event.god_remembers.old_enemy"
+msgstr "{date}, {god} struck down {figure}, an enemy from the days when the god was mortal."
+
+msgid "event.god_remembers.mercy"
+msgstr "{date}, {god} appeared to {figure}, {tie}, and forgave them."
+
+msgid "event.god_remembers.forgotten"
+msgstr "{date}, {figure}, {tie}, called on {god} by the old name, and the god did not know the voice."
+
+msgid "event.god_remembers.gift"
+msgstr "{date}, {god} came down in the night and blessed {figure}, {tie}."
+
+msgid "tie.killer"
+msgstr "a killer the god remembered"
+
+msgid "tie.forgotten"
+msgstr "once dear to the god"
+
+msgid "tie.rival"
+msgstr "once an enemy"
+
+msgid "tie.spouse"
+msgstr "once married to the god"
+
+msgid "tie.child"
+msgstr "the child of the god"
+
+msgid "tie.parent"
+msgstr "who had raised the god"
+
+msgid "tie.master"
+msgstr "once the master of the god"
+
+msgid "tie.disciple"
+msgstr "once a disciple of the god"
+
+msgid "tie.friend"
+msgstr "once a friend of the god"
+
+msgid "event.god_remembers.blood_debt"
+msgstr "{date}, {god} struck down {figure}, whose only crime was to be the child of {killer}, the killer of {lost}."
+
+msgid "event.god_remembers.too_late"
+msgstr "{date}, {god} came down to avenge {lost}, and found only the grave of {killer}."

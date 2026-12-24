@@ -3436,3 +3436,108 @@ msgstr "{name}的故事"
 
 msgid "tale.envy"
 msgstr "{a}本想当{position}，当选的却是{b}。"
+
+msgid "tale.on_throne"
+msgstr "天上的宝座"
+
+msgid "event.path_taken.why"
+msgstr "{date}，{figure}离开{site}，入荒野修仙。{motive}"
+
+msgid "event.disciple_taken.why"
+msgstr "{date}，{master}收{site}的{figure}为弟子。{motive}"
+
+msgid "event.breakthrough.price"
+msgstr "{date}，{figure}在{site}附近的隐居之地突破至{stage}境。{price}"
+
+msgid "motive.wrong"
+msgstr "{lost}被人杀害，只有神才能讨回公道。"
+
+msgid "motive.grief"
+msgstr "{lost}死后，{figure}再无留恋。"
+
+msgid "motive.shame"
+msgstr "在宫廷蒙羞之后，{figure}再也不愿向任何人低头。"
+
+msgid "motive.vision"
+msgstr "{figure}在异象中所见之物，始终挥之不去。"
+
+msgid "motive.misfortune"
+msgstr "{site}受苦受难，却没有神回应。"
+
+msgid "motive.power"
+msgstr "世间没有一座王座配得上{figure}。"
+
+msgid "motive.doubt"
+msgstr "{figure}不相信神比任何人更高明。"
+
+msgid "motive.knowledge"
+msgstr "{figure}读遍群书，却没有一本说明天外有什么。"
+
+msgid "motive.devotion"
+msgstr "{figure}想站在众神面前，亲眼看见他们。"
+
+msgid "motive.fear"
+msgstr "{figure}害怕死亡。"
+
+msgid "motive.wonder"
+msgstr "{figure}从未说过原因。"
+
+msgid "price.tie"
+msgstr "代价是一段记忆：{figure}再也不认得{left}。"
+
+msgid "price.faith"
+msgstr "代价是信仰：{figure}再也不会祈祷。"
+
+msgid "price.mercy"
+msgstr "代价是仁慈：{figure}心中的温柔消失了。"
+
+msgid "price.joy"
+msgstr "代价是欢乐：{figure}再也没有笑过。"
+
+msgid "event.god_remembers.vengeance"
+msgstr "{date}，{god}击杀了曾杀害{lost}的{figure}。登上天上的宝座，也没有让这位神忘记。"
+
+msgid "event.god_remembers.old_enemy"
+msgstr "{date}，{god}击杀了{figure}，那是这位神身为凡人时的仇敌。"
+
+msgid "event.god_remembers.mercy"
+msgstr "{date}，{god}向{tie}{figure}显现，并宽恕了一切。"
+
+msgid "event.god_remembers.forgotten"
+msgstr "{date}，{tie}{figure}以旧名呼唤{god}，那位神却认不出这声音。"
+
+msgid "event.god_remembers.gift"
+msgstr "{date}，{god}在夜里降临，赐福给{tie}{figure}。"
+
+msgid "tie.killer"
+msgstr "这位神记得的凶手"
+
+msgid "tie.forgotten"
+msgstr "曾为这位神所爱的"
+
+msgid "tie.rival"
+msgstr "昔日的仇敌"
+
+msgid "tie.spouse"
+msgstr "这位神昔日的伴侣"
+
+msgid "tie.child"
+msgstr "这位神的孩子"
+
+msgid "tie.parent"
+msgstr "养育过这位神的"
+
+msgid "tie.master"
+msgstr "这位神昔日的师父"
+
+msgid "tie.disciple"
+msgstr "这位神昔日的弟子"
+
+msgid "tie.friend"
+msgstr "这位神昔日的朋友"
+
+msgid "event.god_remembers.blood_debt"
+msgstr "{date}，{god}击杀了{figure}，其唯一的罪过，是身为杀害{lost}的{killer}之子女。"
+
+msgid "event.god_remembers.too_late"
+msgstr "{date}，{god}降临人间，要为{lost}复仇，却只找到{killer}的坟墓。"

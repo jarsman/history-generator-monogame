@@ -40,6 +40,12 @@ gods. Each is told with the people around the hero and what they were to each ot
 the turning point, what followed, and what is still open for a new story. Everything in a tale did
 happen in that world. `Legends/TaleFinder.cs` holds what makes one life a better tale than another.
 
+Mortals can become gods. Whoever walks the path of ascension has a reason, such as a murdered spouse,
+a disgrace or the fear of death, and the later stages take something from them: faith, mercy, joy, or
+the memory of someone dear. On the throne of heaven they still remember who they were. A new god may
+bless a child or a disciple, or come for a killer, sometimes too late. `Chronicles/MortalTies.cs` holds
+the reasons, the prices and the memories.
+
 The others are the command line tool.
 
 It also runs in a web browser, on a phone too:

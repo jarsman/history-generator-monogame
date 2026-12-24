@@ -1,0 +1,84 @@
+using System.Text.Json;
+using HistoryGen.Core.Definitions;
+using HistoryGen.Core.Legends;
+using HistoryGen.Core.World;
+using HistoryGen.Package;
+
+namespace HistoryGen.Tests;
+
+/// <summary>Those who walk the path of ascension have a reason, pay a price, and remember who they were.</summary>
+public class AscensionTests
+{
+    private const int Worlds = 32;
+
+    /// <summary>Long enough for many mortals to become gods.</summary>
+    private const int Years = 200;
+
+    private static readonly LegendBook[] Books =
+    [
+        .. Enumerable.Range(1, Worlds).AsParallel().AsOrdered().Select(seed => new LegendBook(
+            new Facts(WorldBuilder.Build(new WorldSettings(seed), Reference.ReadDefinitions(), Years).Tables),
+            HistoryDefinitions.Parse(Reference.ReadDefinitions()), Phrasebook.Parse(Reference.ReadLocale("en")))),
+    ];
+
+    [Fact]
+    public void Everyone_who_sets_out_has_a_reason()
+    {
+        string?[] motives = [.. EventsOf("event.path_taken").Select(e => DetailOf(e.Event, "motive_key"))];
+        Assert.All(motives, Assert.NotNull);
+        Assert.Superset(new HashSet<string>(["motive.grief", "motive.wrong", "motive.shame", "motive.power", "motive.misfortune"]), motives.OfType<string>().ToHashSet());
+    }
+
+    [Fact]
+    public void Nobody_pays_the_same_price_twice()
+    {
+        var paid = new HashSet<(LegendBook, int, string)>();
+        foreach ((LegendBook book, Fact e) in EventsOf("event.breakthrough"))
+        {
+            if (DetailOf(e, "price_key") is { } price)
+            {
+                Assert.True(paid.Add((book, SubjectIn(book, e, "figure"), price)));
+            }
+        }
+        Assert.Equal(4, paid.Select(p => p.Item3).Distinct().Count());
+    }
+
+    [Fact]
+    public void A_new_god_turns_to_the_life_before()
+    {
+        (LegendBook Book, Fact Event)[] deeds = [.. EventsOf("event.god_remembers")];
+        Assert.Superset(new HashSet<string>(["forgotten", "gift"]), deeds.Select(d => DetailOf(d.Event, "variant")!).ToHashSet());
+        Assert.All(deeds, d =>
+        {
+            Fact god = d.Book.Facts.Get("entity", SubjectIn(d.Book, d.Event, "god"));
+            int mortal = god.Json("values_json").GetProperty("mortal").GetInt32();
+            Assert.Equal("event.ascended", d.Book.Facts.Get("event", d.Book.Facts.Get("figure", mortal).Number("death_event_id")).Text("type"));
+        });
+        // The one the god hunts, alive or dead, did kill the one who was lost.
+        (LegendBook Book, Fact Event)[] revenge = [.. deeds.Where(d => DetailOf(d.Event, "variant") is "vengeance" or "blood_debt" or "too_late")];
+        Assert.NotEmpty(revenge);
+        Assert.All(revenge, d =>
+        {
+            int death = d.Book.Facts.Get("figure", SubjectIn(d.Book, d.Event, "lost")).Number("death_event_id");
+            Assert.Contains(d.Book.Facts.ParticipantsOf(d.Book.Facts.Get("event", death)),
+                p => p.Text("kind") == "figure" && p.Number("ref_id") == SubjectIn(d.Book, d.Event, DetailOf(d.Event, "variant") == "vengeance" ? "figure" : "killer"));
+        });
+    }
+
+    [Fact]
+    public void The_tale_of_a_god_does_not_end_with_the_throne()
+    {
+        (LegendBook Book, Tale Tale)[] tales = [.. Books.SelectMany(b => b.FindTales(12).Where(t => t.Kind == TaleKind.Ascended).Select(t => (b, t)))];
+        Assert.NotEmpty(tales);
+        Assert.All(tales, t => Assert.Contains(t.Tale.Scenes, s => s.Text("type") == "event.god_fallen"));
+    }
+
+    private static IEnumerable<(LegendBook Book, Fact Event)> EventsOf(string type) =>
+        Books.SelectMany(b => b.Facts.ChronicleEvents.Where(e => e.Text("type") == type).Select(e => (b, e)));
+
+    private static int SubjectIn(LegendBook book, Fact e, string role) =>
+        book.Facts.ParticipantsOf(e).First(p => p.Text("role") == role).Number("ref_id");
+
+    private static string? DetailOf(Fact e, string key) =>
+        e.Json("params_json").TryGetProperty(key, out JsonElement value) ? value.GetString() : null;
+}

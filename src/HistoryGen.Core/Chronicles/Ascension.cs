@@ -21,6 +21,7 @@ internal sealed class Ascension : Chapter
 
     private readonly Pcg32 _dice;
     private readonly AscensionRules _rules;
+    private readonly MortalTies _ties;
     private readonly Dictionary<Figure, Cultivator> _cultivators = [];
     private int _lastThrone = -1000;
     private int _monthOfLeaving;
@@ -30,6 +31,7 @@ internal sealed class Ascension : Chapter
     {
         _rules = Rules.Ascension;
         _dice = State.Stream("ascension");
+        _ties = new MortalTies(story);
     }
 
     public IEnumerable<Cultivator> Walking => Records.Cultivators.Where(c => c.State == CultivatorState.Walking);
@@ -72,6 +74,10 @@ internal sealed class Ascension : Chapter
             {
                 Rampage(cultivator);
             }
+            else if (cultivator.State == CultivatorState.Ascended)
+            {
+                _ties.LookBack(cultivator);
+            }
         }
     }
 
@@ -102,17 +108,25 @@ internal sealed class Ascension : Chapter
     private void SetOut()
     {
         Figure[] fit = [.. Story.Living.Where(IsFit)];
+        // Those with a killer to hunt come first.
+        Figure[] wronged = [.. fit.Where(f => _ties.LossOf(f)?.Killer is not null)];
+        fit = wronged.Length > 0 ? wronged : fit;
         Figure figure = fit.Length > 0 && !_dice.ChancePermille(_rules.CommonerPermille) ? _dice.Pick(fit) : AddCommoner();
-        Cultivator cultivator = Begin(figure, 0, null);
-        cultivator.LastEvent = Tell("event.path_taken", 35, PartsOf(figure), site: figure.Home);
+        Motive motive = _ties.FindMotive(figure);
+        Cultivator cultivator = Begin(figure, 0, null, motive);
+        cultivator.LastEvent = Tell("event.path_taken", 40, [.. PartsOf(figure), .. LostOf(motive)],
+            [("variant", "why"), ("motive_key", motive.Key)], [motive.Why], figure.Home);
+        _ties.LeaveBehind(cultivator);
     }
+
+    private static (string, Subject)[] LostOf(Motive motive) => motive.Lost is { } lost ? [("lost", lost)] : [];
 
     private bool IsFit(Figure figure) =>
         figure is { IsAlive: true, Goal: null, IsBusy: false, Home: not null }
         && !_cultivators.ContainsKey(figure)
         && Story.RaceOf(figure) is { } race && Story.IsAdult(figure) && !IsRuler(figure)
         && Story.AgeOf(figure) < race.Lifespan.Low
-        && figure.Traits["piety"] + figure.Traits["skill_lore"] + figure.Traits["ambition"] >= 180;
+        && figure.Traits["piety"] + figure.Traits["skill_lore"] + figure.Traits["ambition"] >= (_ties.LossOf(figure) is null ? 180 : 130);
 
     private Figure AddCommoner()
     {
@@ -135,7 +149,7 @@ internal sealed class Ascension : Chapter
         Harden(figure, stage * 8);
     }
 
-    public Cultivator Begin(Figure figure, int stage, Cultivator? master)
+    public Cultivator Begin(Figure figure, int stage, Cultivator? master, Motive? motive = null)
     {
         Pcg32 dice = State.Stream("cultivator", figure.Id);
         (int, int) hermitage = FindHermitage(figure.Home!, dice);
@@ -144,7 +158,11 @@ internal sealed class Ascension : Chapter
         {
             talent = Math.Max(talent, 50); // a master does not take just anyone
         }
-        var cultivator = new Cultivator(figure, dice, talent, Year, master, hermitage) { Stage = stage };
+        if (motive?.Killer is not null)
+        {
+            talent = Math.Max(talent, 70); // nothing drives anyone like a wrong
+        }
+        var cultivator = new Cultivator(figure, dice, talent, Year, master, hermitage) { Stage = stage, Motive = motive };
         Records.Cultivators.Add(cultivator);
         _cultivators[figure] = cultivator;
         Story.Offices.Vacate(figure);
@@ -190,7 +208,8 @@ internal sealed class Ascension : Chapter
         }
         (int x, int y) = cultivator.Hermitage;
         cultivator.Progress += 3 + cultivator.Talent / 10 + State.Map.Strangeness[y * State.Map.Size + x] / 25
-            + (cultivator.Master?.State == CultivatorState.Walking ? 3 : 0);
+            + (cultivator.Master?.State == CultivatorState.Walking ? 3 : 0)
+            + (cultivator.Motive?.Killer is { IsAlive: true } ? 5 : 0);
         if (cultivator.Stage >= MasterStage)
         {
             if (cultivator.Dice.ChancePermille(_rules.DisciplePermille))
@@ -240,12 +259,23 @@ internal sealed class Ascension : Chapter
         (string, DbValue)[] details = [("stage_key", next.Key)];
         if (cultivator.Dice.ChancePermille(stage.Odds + cultivator.Talent * 2 + luck))
         {
+            (string Key, Figure? Left)? price = _ties.PriceOf(cultivator);
             cultivator.Stage++;
             cultivator.Progress = 0;
             Harden(figure, 8);
             figure.Renown += 10;
-            cultivator.LastEvent = Tell("event.breakthrough", BreakthroughImportance[cultivator.Stage - 1], PartsOf(figure),
+            (string, Subject)[] who = PartsOf(figure);
+            if (price is { } paid)
+            {
+                who = paid.Left is { } left ? [.. who, ("left", left)] : who;
+                details = [.. details, ("variant", "price"), ("price_key", paid.Key)];
+            }
+            cultivator.LastEvent = Tell("event.breakthrough", BreakthroughImportance[cultivator.Stage - 1], who,
                 details, [cultivator.LastEvent], figure.Home);
+            if (price is { } owed)
+            {
+                _ties.Pay(cultivator, owed.Key, owed.Left, cultivator.LastEvent);
+            }
             return;
         }
         int roll = cultivator.Dice.Index(1000);
@@ -286,11 +316,12 @@ internal sealed class Ascension : Chapter
         Realm realm = home.Owner;
         int maturity = realm.Race.MaturityAge;
         Figure figure = Story.AddPerson(realm, master.Dice.Range(maturity, maturity + 10), home);
-        Cultivator disciple = Begin(figure, 0, master);
+        Motive motive = _ties.FindMotive(figure);
+        Cultivator disciple = Begin(figure, 0, master, motive);
         State.Links.Add(new FigureLink(master.Figure, figure, "link.disciple", Year));
         State.Links.Add(new FigureLink(figure, master.Figure, "link.master", Year));
-        disciple.LastEvent = Tell("event.disciple_taken", 30, [("figure", figure), ("master", master.Figure), ("site", home)],
-            causes: [master.LastEvent], site: home);
+        disciple.LastEvent = Tell("event.disciple_taken", 30, [("figure", figure), ("master", master.Figure), ("site", home), .. LostOf(motive)],
+            [("variant", "why"), ("motive_key", motive.Key)], [master.LastEvent, motive.Why], home);
     }
 
     /// <summary>A strong hermit clears out monsters that live too near.</summary>
@@ -417,6 +448,7 @@ internal sealed class Ascension : Chapter
         _lastThrone = Year;
         cultivator.God = god;
         cultivator.State = CultivatorState.Ascended;
+        _ties.Remember(cultivator);
         HistoryEvent ascent = Story.Kill(figure, "event.ascended", 95, [("god", god), ("old_god", old), ("site", home)],
             [("domain_key", god.Domain)], [challenge], home);
         cultivator.LastEvent = ascent;
