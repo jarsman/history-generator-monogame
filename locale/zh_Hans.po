@@ -4386,4 +4386,7 @@ msgid "saga.feud_free"
 msgstr "{name}在位时，与{enemy}和平相处。"
 
 msgid "legends.curse_lifted"
-msgstr "{curse}（{year}解除）"
+msgstr "{curse}{year}解除。"
+
+msgid "saga.before"
+msgstr "在{name}之前，{dynasty}已经坐在王位上，最后一位是{other}。"

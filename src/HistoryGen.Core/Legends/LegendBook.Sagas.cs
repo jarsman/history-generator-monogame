@@ -17,9 +17,15 @@ public sealed partial class LegendBook
     public TaleText Tell(Saga saga)
     {
         var parts = new List<TalePart>();
-        if (saga.Origin.Count > 0)
+        List<(string, int?)> beginning = [.. saga.Origin.Select(e => (Tell(e), (int?)e.Number("event_id")))];
+        if (LastBefore(saga) is { } last)
         {
-            parts.Add(new(Phrases["tale.beginning"], [.. saga.Origin.Select(e => (Tell(e), (int?)e.Number("event_id")))]));
+            beginning.Add((Sentence("saga.before", ("name", Display("figure", saga.Reigns[0].Ruler)), ("dynasty", Display("dynasty", saga.House)),
+                ("other", Display("figure", last))), null));
+        }
+        if (beginning.Count > 0)
+        {
+            parts.Add(new(Phrases["tale.beginning"], beginning));
         }
         for (int i = 0; i < saga.Reigns.Count; i++)
         {
@@ -39,6 +45,12 @@ public sealed partial class LegendBook
         parts.Add(new(Phrases["saga.today"], [.. TellToday(saga)]));
         return new TaleText(TitleOf(saga), [Summarize(saga)], parts);
     }
+
+    /// <summary>The last of the house on the throne before the story, which starts with the chronicle.</summary>
+    private int? LastBefore(Saga saga) => Ties.ReignsOf(RealmOf(saga))
+        .Where(r => r.NumberOrNull("end_year") <= saga.Reigns[0].Start && r.Number("figure_id") != saga.Reigns[0].Ruler
+            && Facts.Get("figure", r.Number("figure_id")).NumberOrNull("dynasty_id") == saga.House)
+        .MaxBy(r => r.Number("end_year"))?.Number("figure_id");
 
     /// <summary>Who a ruler was to the one before.</summary>
     private string FollowOn(string who, Reign reign, Reign before)
