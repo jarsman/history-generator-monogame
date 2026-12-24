@@ -3436,3 +3436,108 @@ msgstr "Kisah {name}"
 
 msgid "tale.envy"
 msgstr "{a} berharap menjadi {position}, tetapi {b} yang dipilih."
+
+msgid "tale.on_throne"
+msgstr "Di takhta langit"
+
+msgid "event.path_taken.why"
+msgstr "{date}, {figure} meninggalkan {site} menuju alam liar untuk menempuh jalan kenaikan. {motive}"
+
+msgid "event.disciple_taken.why"
+msgstr "{date}, {master} mengangkat {figure} dari {site} sebagai murid. {motive}"
+
+msgid "event.breakthrough.price"
+msgstr "{date}, di pertapaan dekat {site}, {figure} berhasil menembus tingkat {stage}. {price}"
+
+msgid "motive.wrong"
+msgstr "{lost} telah dibunuh, dan hanya dewa yang bisa menegakkan keadilan."
+
+msgid "motive.grief"
+msgstr "Sejak {lost} meninggal, tidak ada lagi yang menahan {figure}."
+
+msgid "motive.shame"
+msgstr "Setelah dipermalukan, {figure} tidak mau lagi tunduk kepada siapa pun."
+
+msgid "motive.vision"
+msgstr "Apa yang dilihat {figure} dalam penglihatan tidak pernah hilang dari pikiran."
+
+msgid "motive.misfortune"
+msgstr "Penduduk {site} menderita, dan tidak ada dewa yang menjawab."
+
+msgid "motive.power"
+msgstr "Tidak ada takhta di bumi yang cukup tinggi bagi {figure}."
+
+msgid "motive.doubt"
+msgstr "{figure} tidak percaya para dewa lebih baik daripada siapa pun."
+
+msgid "motive.knowledge"
+msgstr "{figure} sudah membaca semua buku, dan tidak satu pun menjelaskan apa yang ada di atas langit."
+
+msgid "motive.devotion"
+msgstr "{figure} ingin berdiri di hadapan para dewa dan melihat mereka."
+
+msgid "motive.fear"
+msgstr "{figure} takut mati."
+
+msgid "motive.wonder"
+msgstr "{figure} tidak pernah mengatakan alasannya."
+
+msgid "price.tie"
+msgstr "Harganya sebuah ingatan: {figure} tidak lagi mengenali {left}."
+
+msgid "price.faith"
+msgstr "Harganya iman: {figure} tidak akan pernah berdoa lagi."
+
+msgid "price.mercy"
+msgstr "Harganya belas kasih: kelembutan dalam diri {figure} lenyap."
+
+msgid "price.joy"
+msgstr "Harganya kegembiraan: {figure} tidak pernah tertawa lagi."
+
+msgid "event.god_remembers.vengeance"
+msgstr "{date}, {god} membinasakan {figure}, yang dulu membunuh {lost}. Takhta langit tidak membuat sang dewa lupa."
+
+msgid "event.god_remembers.old_enemy"
+msgstr "{date}, {god} membinasakan {figure}, musuh lama dari masa ketika sang dewa masih manusia."
+
+msgid "event.god_remembers.mercy"
+msgstr "{date}, {god} menampakkan diri kepada {figure}, {tie}, dan memaafkannya."
+
+msgid "event.god_remembers.forgotten"
+msgstr "{date}, {figure}, {tie}, memanggil {god} dengan nama lama, tetapi sang dewa tidak mengenali suaranya."
+
+msgid "event.god_remembers.gift"
+msgstr "{date}, {god} turun pada malam hari dan memberkati {figure}, {tie}."
+
+msgid "tie.killer"
+msgstr "pembunuh yang diingat sang dewa"
+
+msgid "tie.forgotten"
+msgstr "yang dulu disayangi sang dewa"
+
+msgid "tie.rival"
+msgstr "yang dulu musuhnya"
+
+msgid "tie.spouse"
+msgstr "yang dulu menikah dengan sang dewa"
+
+msgid "tie.child"
+msgstr "anak sang dewa"
+
+msgid "tie.parent"
+msgstr "yang membesarkan sang dewa"
+
+msgid "tie.master"
+msgstr "yang dulu guru sang dewa"
+
+msgid "tie.disciple"
+msgstr "yang dulu murid sang dewa"
+
+msgid "tie.friend"
+msgstr "yang dulu sahabat sang dewa"
+
+msgid "event.god_remembers.blood_debt"
+msgstr "{date}, {god} membinasakan {figure}, yang satu-satunya dosanya adalah menjadi anak {killer}, pembunuh {lost}."
+
+msgid "event.god_remembers.too_late"
+msgstr "{date}, {god} turun untuk membalaskan kematian {lost}, tetapi hanya menemukan makam {killer}."

@@ -58,7 +58,7 @@ public sealed partial class LegendBook
             Part("tale.beginning", 0, tale.Turn),
             Part("tale.turn", tale.Turn, tale.Turn + 1),
             Part("tale.consequences", tale.Turn + 1, tale.End + 1),
-            Part("tale.aftermath", tale.End + 1, tale.Scenes.Count),
+            Part(tale.Kind == TaleKind.Ascended ? "tale.on_throne" : "tale.aftermath", tale.End + 1, tale.Scenes.Count),
             new(Phrases["tale.open"], [.. OpenEndsOf(tale).Distinct().Take(MostOpenEnds).Select(t => (t, (int?)null))]),
         ];
         return new TaleText(TitleOf(tale), about, [.. parts.Where(p => p.Lines.Count > 0)]);
@@ -126,7 +126,8 @@ public sealed partial class LegendBook
                 int[] pair = [.. Facts.ParticipantsOf(scene).Where(p => p.Text("kind") == "figure").Select(p => p.Number("ref_id"))];
                 known.Add((pair.Min(), pair.Max(), false));
             }
-            if (Array.FindIndex([.. tale.Cast], c => IsIn(scene, c)) is >= 0 and var index && !IsIn(scene, tale.Hero))
+            if (Array.FindIndex([.. tale.Cast], c => IsIn(scene, c)) is >= 0 and var index && !IsIn(scene, tale.Hero)
+                && scene.Text("type") != "event.god_remembers") // which says so itself
             {
                 sentences.AddRange(TellTie(scene, tale.Cast[index], tale.Hero, known));
             }

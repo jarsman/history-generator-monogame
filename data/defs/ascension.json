@@ -10,7 +10,7 @@
   ],
   "max_walkers": 5,
   "path_permille": 130,
-  "commoner_permille": 450,
+  "commoner_permille": 250,
   "hermit_permille": 600,
   "disciple_permille": 80,
   "band_permille": 200,

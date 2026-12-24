@@ -11,6 +11,9 @@ internal sealed class TaleFinder
     private const int LeastScenes = 4;
     private const int LeastScore = 30;
 
+    /// <summary>Nothing changes a world as much as a mortal who takes the throne of a god.</summary>
+    private const int NewGod = 15;
+
     /// <summary>What someone close did counts for the tale if it weighs as much as this.</summary>
     private const int Grave = 4;
 
@@ -55,6 +58,7 @@ internal sealed class TaleFinder
         ["event.figure_slain"] = [("figure", 5)],
         ["event.figure_slain_by_band"] = [("figure", 5)],
         ["event.fled_to"] = [("figure", 4)],
+        ["event.god_remembers"] = [("figure", 6)],
         ["event.heaven_challenged"] = [("figure", 8)],
         ["event.mad_cultivator_slain"] = [("figure", 6), ("slayer", 6)],
         ["event.married"] = [("figure", 2), ("spouse", 2)],
@@ -63,7 +67,7 @@ internal sealed class TaleFinder
         ["event.murder_failed"] = [("figure", 6), ("target", 5)],
         ["event.murdered"] = [("murderer", 8), ("figure", 6)],
         ["event.oath_of_vengeance"] = [("figure", 5)],
-        ["event.path_taken"] = [("figure", 3)],
+        ["event.path_taken"] = [("figure", 5)],
         ["event.plot_discovered"] = [("figure", 5), ("ruler", 3)],
         ["event.plot_formed"] = [("figure", 4), ("target", 3)],
         ["event.quarrel"] = [("figure", 2), ("other", 2)],
@@ -88,6 +92,20 @@ internal sealed class TaleFinder
         ["event.usurpation"] = [("usurper", 8), ("figure", 7)],
         ["event.vision"] = [("figure", 2)],
         ["event.won_favour"] = [("figure", 1)],
+    };
+
+    /// <summary>How much an event weighs in the tale of a mortal who became the god in it.</summary>
+    private static readonly Dictionary<string, int> DivineWeights = new()
+    {
+        ["event.ascended"] = 10,
+        ["event.divine_wrath"] = 4,
+        ["event.god_accepted"] = 2,
+        ["event.god_fallen"] = 6,
+        ["event.god_remembers"] = 9,
+        ["event.god_welcomed"] = 3,
+        ["event.heaven_challenged"] = 8,
+        ["event.miracle"] = 2,
+        ["event.old_rite"] = 6,
     };
 
     /// <summary>What the hero must have done to be remembered as each kind, the first that fits.</summary>
@@ -146,8 +164,16 @@ internal sealed class TaleFinder
 
     private readonly Facts _facts;
     private readonly Ties _ties;
+    private readonly Dictionary<int, int> _godOf;
 
-    public TaleFinder(Facts facts, Ties ties) => (_facts, _ties) = (facts, ties);
+    public TaleFinder(Facts facts, Ties ties)
+    {
+        (_facts, _ties) = (facts, ties);
+        _godOf = facts["entity"].Where(e => e.Text("type") == "entity.deity")
+            .Select(e => (God: e.Number("entity_id"), Values: e.Json("values_json")))
+            .Where(g => g.Values.TryGetProperty("mortal", out _))
+            .ToDictionary(g => g.Values.GetProperty("mortal").GetInt32(), g => g.God);
+    }
 
     /// <summary>The best tales first. Two tales do not share most of their scenes.</summary>
     public List<Tale> Find(int count)
@@ -185,7 +211,10 @@ internal sealed class TaleFinder
     private Tale? Write(int hero)
     {
         Fact[] own = [.. _facts.ChronicleOf(hero).Where(e => WeightOf(e, hero) > 0)];
-        if (own.Length < LeastScenes)
+        Dictionary<Fact, int> divine = _godOf.TryGetValue(hero, out int god)
+            ? _facts.EventsOf("entity", god).Where(e => DivineWeights.ContainsKey(e.Text("type"))).ToDictionary(e => e, e => DivineWeights[e.Text("type")])
+            : [];
+        if (own.Length == 0 || own.Length + divine.Count < LeastScenes)
         {
             return null;
         }
@@ -194,6 +223,22 @@ internal sealed class TaleFinder
         if (death is { } last && last.Number("era") == 1)
         {
             weights.TryAdd(last, Grave);
+        }
+        // Why the hero took the path is where the tale begins, and as a god they are still in it.
+        foreach (Fact reason in own.Where(e => e.Text("type") is "event.path_taken" or "event.disciple_taken" && PersonIn(e, "figure") == hero)
+            .SelectMany(_facts.CausesOf))
+        {
+            weights.TryAdd(reason, Grave + 1);
+        }
+        foreach ((Fact e, int weight) in divine)
+        {
+            weights.TryAdd(e, weight);
+        }
+        // The war of a realm that would not kneel.
+        foreach (Fact holyWar in divine.Keys.Where(e => e.Text("type") == "event.old_rite").SelectMany(_facts.EffectsOf)
+            .Where(e => e.Text("type") == "event.war_declared"))
+        {
+            weights.TryAdd(holyWar, Grave + 1);
         }
         int[] cast = FindCast(hero, weights);
         int first = IdOf(own[0]);
@@ -235,7 +280,7 @@ internal sealed class TaleFinder
             weights.TryAdd(e, 3);
         }
 
-        HashSet<Fact> kept = [.. weights.OrderByDescending(w => w.Key == death).ThenByDescending(w => w.Value).ThenBy(w => IdOf(w.Key)).Take(MostScenes).Select(w => w.Key)];
+        HashSet<Fact> kept = [.. weights.OrderByDescending(w => w.Key == death).ThenByDescending(w => w.Value).ThenBy(w => IdOf(w.Key)).Take(MostScenes + (divine.Count > 0 ? 4 : 0)).Select(w => w.Key)];
         // The start of it stays, however small it was.
         kept.Add(own[0]);
         Fact[] scenes = [.. kept.OrderBy(IdOf)];
@@ -247,7 +292,7 @@ internal sealed class TaleFinder
             return null; // a life without a turning point
         }
         int[] seen = [.. cast.Where(c => scenes.Any(s => PartOf(s, c)))];
-        return new Tale(hero, KindOf(hero, own), scenes, turn, end, seen, ScoreOf(hero, scenes, death, seen));
+        return new Tale(hero, KindOf(hero, own), scenes, turn, end, seen, ScoreOf(hero, scenes, death, seen) + (divine.Count > 0 ? NewGod : 0));
     }
 
     /// <summary>The people the hero shares the weightiest scenes with.</summary>

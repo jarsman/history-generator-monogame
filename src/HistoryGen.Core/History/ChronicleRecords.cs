@@ -1,3 +1,4 @@
+using HistoryGen.Core.Chronicles;
 using HistoryGen.Core.Random;
 
 namespace HistoryGen.Core.History;
@@ -121,4 +122,22 @@ public sealed class Cultivator(
     internal int YearsWaited { get; set; }
 
     internal HistoryEvent? LastEvent { get; set; }
+
+    /// <summary>Why they went. Nobody knows it of a hermit found in the wild.</summary>
+    internal Motive? Motive { get; init; }
+
+    /// <summary>Whom the path made them forget.</summary>
+    internal Figure? Forgotten { get; set; }
+
+    /// <summary>Who stayed at home when they left, if they had no one else.</summary>
+    internal Figure? LeftBehind { get; set; }
+
+    /// <summary>What the path has taken from them, such as price.mercy.</summary>
+    internal HashSet<string> Paid { get; } = [];
+
+    /// <summary>Whom they will turn to as a god, and what each was to them.</summary>
+    internal List<(Figure Figure, string Tie)> Remembered { get; } = [];
+
+    /// <summary>How often they have turned to someone as a god.</summary>
+    internal int Deeds { get; set; }
 }
