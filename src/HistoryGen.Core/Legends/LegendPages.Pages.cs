@@ -98,6 +98,11 @@ public sealed partial class LegendPages
         {
             page.AddField("legends.throne", _book.TellGod(god.Number("entity_id")));
         }
+        if (Facts["cultivator"].FirstOrDefault(c => c.Number("figure_id") == self.Id) is { } cultivator)
+        {
+            page.AddField("legends.way", LegendBook.Capitalize(Phrases.Join([Phrases[cultivator.Text("way_key")], Phrases[cultivator.Text("stage_key")]])));
+            page.AddField("legends.school", cultivator.NumberOrNull("school_entity_id") is { } school ? _book.Display("entity", school) : "");
+        }
         if (!isBeast)
         {
             page.AddField("legends.character", _plain.CharacterOf(figure));
@@ -374,6 +379,25 @@ public sealed partial class LegendPages
             .Select(s => _book.Display("species", s.Number("species_id"))).Select(LegendBook.Capitalize));
         AddStory(page, Facts.EventsOf("forebear", self.Id), self);
         page.Cell = CellOf(species);
+        return page.Finish();
+    }
+
+    private LegendPage TellSchool(LegendRef self)
+    {
+        Fact school = Facts.Get("entity", self.Id);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Schools, NameOf(Chapter.Schools), _plain.Display("entity", self.Id));
+        page.Add(LineKind.Body, LegendBook.Capitalize(AboutSchool(school)));
+        page.Add(LineKind.Body, Phrases[school.Text("race_id") + "_about"]);
+        page.AddField("legends.founder", _book.Display("figure", ValueOf(school, "founder")!.Value));
+        page.AddField(school.Has("ended_event_id") ? "legends.last_head" : "legends.head", _book.Display("figure", ValueOf(school, "head")!.Value));
+        page.AddField("legends.broke_from", school.NumberOrNull("parent_entity_id") is { } parent ? _book.Display("entity", parent) : "");
+        page.AddItems("legends.branches", Facts["entity"].Where(e => e.Text("type") == "entity.school" && e.NumberOrNull("parent_entity_id") == self.Id)
+            .Select(e => _book.Display("entity", e.Number("entity_id"))).Select(LegendBook.Capitalize));
+        page.AddItems("legends.members", MembersOf(self.Id).Select(c => Phrases.Fill("legends.with_note",
+            ("name", _book.Display("figure", c.Number("figure_id"))),
+            ("note", Phrases.Join([Phrases[c.Text("stage_key")], _plain.LifeOf(Facts.Get("figure", c.Number("figure_id")))])))));
+        AddStory(page, Facts.EventsOf("entity", self.Id), self);
         return page.Finish();
     }
 

@@ -2277,7 +2277,7 @@ msgid "event.path_taken"
 msgstr "{date}，{figure}离开{site}，入荒野修仙。"
 
 msgid "event.hermit_found"
-msgstr "{date}，旅人在{site}附近遇见隐士{figure}，年已{age}岁，早已修至{stage}境。"
+msgstr "{date}，旅人在{site}附近遇见隐士{figure}，年已{age}岁，早已以{way}修至{stage}境。"
 
 msgid "event.breakthrough"
 msgstr "{date}，{figure}在{site}附近的隐居之地突破至{stage}境。"
@@ -3441,7 +3441,7 @@ msgid "tale.on_throne"
 msgstr "天上的宝座"
 
 msgid "event.path_taken.why"
-msgstr "{date}，{figure}离开{site}，入荒野修仙。{motive}"
+msgstr "{date}，{figure}离开{site}，入荒野修行{way}，以求成神。{motive}"
 
 msgid "event.disciple_taken.why"
 msgstr "{date}，{master}收{site}的{figure}为弟子。{motive}"
@@ -3544,3 +3544,144 @@ msgstr "{date}，{god}降临人间，要为{lost}复仇，却只找到{killer}�
 
 msgid "event.embezzlement_discovered.in_time"
 msgstr "{date}，{civ}的{position}{figure}正要侵吞国库，便被{ruler}当场识破。"
+
+msgid "way.stillness"
+msgstr "静修之道"
+
+msgid "way.sword"
+msgstr "剑道"
+
+msgid "way.blood"
+msgstr "血道"
+
+msgid "way.incense"
+msgstr "香火之道"
+
+msgid "way.stillness_about"
+msgstr "他们在荒野中静坐倾听，经年累月。此道缓慢，却比其他道途更能守住心神。"
+
+msgid "way.sword_about"
+msgstr "每胜一场决斗，便离天更近一步。许多行此道者死于途中。"
+
+msgid "way.blood_about"
+msgstr "力量夺自生者。没有哪条道更快，也没有哪条道让更多人疯狂，各国都在追捕他们。"
+
+msgid "way.incense_about"
+msgstr "祈祷造就神明，于是他们聚集信众来朝拜自己。正神的祭司们忧惧地注视着。"
+
+msgid "schoolform.stillness"
+msgstr "{name}观"
+
+msgid "schoolform.sword"
+msgstr "{name}剑宗"
+
+msgid "schoolform.blood"
+msgstr "{name}血教"
+
+msgid "schoolform.incense"
+msgstr "{name}香火宗"
+
+msgid "event.disciple_taken.school"
+msgstr "{date}，{master}将{site}的{figure}收入{school}门下。{motive}"
+
+msgid "event.blood_harvest"
+msgstr "{date}，{figure}为取血来到{civ}的{site}，留下{dead}具尸体。"
+
+msgid "event.blood_cultivator_slain"
+msgstr "{date}，{civ}的{slayer}在{site}追杀了{figure}，以偿血债。"
+
+msgid "event.slain_by_blood_cultivator"
+msgstr "{date}，{civ}的{figure}追捕{slayer}至{site}，反遭杀害。"
+
+msgid "event.flock_gathered.first"
+msgstr "{date}，第一批人带着香火与祈愿来到{site}附近拜见{figure}。"
+
+msgid "event.flock_gathered.crowd"
+msgstr "{date}，{civ}各地的人群聚到{site}附近，像敬神一般朝拜{figure}。"
+
+msgid "event.flock_scattered"
+msgstr "{date}，{faith}的祭司驱散了在{site}附近朝拜{figure}的信众。"
+
+msgid "event.school_founded"
+msgstr "{date}，{figure}在{site}附近创立{school}，传授{way}。"
+
+msgid "event.school_passed.died"
+msgstr "{date}，{old_head}已逝，{figure}接任{school}掌门。"
+
+msgid "event.school_passed.ascended"
+msgstr "{date}，{figure}接任{school}掌门，前任掌门{old_head}已登上天上的宝座。"
+
+msgid "event.school_passed.mad"
+msgstr "{date}，{old_head}走火入魔，{figure}接任{school}掌门。"
+
+msgid "event.school_split"
+msgstr "{date}，{figure}不肯向{rival}低头，离开{old_school}，另立{school}。"
+
+msgid "event.school_ended.empty"
+msgstr "{date}，{figure}之后，{school}再无人传道，从此大门紧闭。"
+
+msgid "event.school_ended.purged"
+msgstr "{date}，{civ}的士兵将{school}付之一炬，弟子四散。"
+
+msgid "event.school_banned"
+msgstr "{date}，{civ}取缔了{school}。"
+
+msgid "event.purge_repelled"
+msgstr "{date}，{civ}的士兵前来围剿{school}，被{figure}击退。"
+
+msgid "event.slain_in_purge"
+msgstr "{date}，{figure}在{school}门前迎战{civ}的士兵，力战而死。"
+
+msgid "event.school_feud"
+msgstr "{date}，{school}与{other}{reason}结下仇怨。"
+
+msgid "feud.blood"
+msgstr "因其中一方杀人取血"
+
+msgid "feud.disciples"
+msgstr "因争夺在此地传道之权"
+
+msgid "feud.killing"
+msgstr "因一条人命"
+
+msgid "event.school_clash"
+msgstr "{date}，{school}的{figure}与{other}的{loser}交手，并获胜。"
+
+msgid "event.slain_in_feud"
+msgstr "{date}，{school}的{slayer}杀死了{other}的{figure}。"
+
+msgid "tale.kind_outcast"
+msgstr "不肯低头的{name}"
+
+msgid "tale.kind_blood"
+msgstr "{name}与血道"
+
+msgid "tale.kind_master"
+msgstr "{name}的门派"
+
+msgid "legends.schools"
+msgstr "飞升门派"
+
+msgid "legends.schools_hint"
+msgstr "师父、弟子与门派恩怨"
+
+msgid "legends.head"
+msgstr "掌门"
+
+msgid "legends.last_head"
+msgstr "末代掌门"
+
+msgid "legends.broke_from"
+msgstr "分裂自"
+
+msgid "legends.branches"
+msgstr "分裂出的门派"
+
+msgid "legends.members"
+msgstr "门人"
+
+msgid "legends.way"
+msgstr "飞升之路"
+
+msgid "legends.school"
+msgstr "门派"

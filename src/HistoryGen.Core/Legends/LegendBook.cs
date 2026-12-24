@@ -211,6 +211,7 @@ public sealed partial class LegendBook
         "entity.religion" => "faithform",
         "entity.deity" => null,
         "entity.band" => "bandform." + Site.WithoutPrefix(entity.Text("race_id")),
+        "entity.school" => "schoolform." + Site.WithoutPrefix(entity.Text("race_id")),
         _ => _definitions.FindRace(entity.Text("race_id"))?.CivForm ?? "civform.kingdom",
     };
 

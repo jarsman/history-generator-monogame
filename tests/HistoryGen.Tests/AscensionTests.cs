@@ -73,6 +73,32 @@ public class AscensionTests
         Assert.All(tales, t => Assert.Contains(t.Tale.Scenes, s => s.Text("type") == "event.god_fallen"));
     }
 
+    [Fact]
+    public void Every_way_is_walked_and_can_lead_to_a_throne()
+    {
+        ILookup<string, Fact> walkers = Books.SelectMany(b => b.Facts["cultivator"]).ToLookup(c => c.Text("way_key"));
+        Assert.Equal(["way.blood", "way.incense", "way.stillness", "way.sword"], walkers.Select(w => w.Key).Order(StringComparer.Ordinal));
+        int all = walkers.Sum(w => w.Count());
+        Assert.All(walkers, way =>
+        {
+            Assert.True(way.Count() >= all / 20 && way.Count() <= all / 2, string.Join(" ", walkers.Select(w => $"{w.Key}={w.Count()}")));
+            Assert.Contains(way, c => c.Text("state_key") == "cultivation.ascended");
+        });
+    }
+
+    [Fact]
+    public void Schools_have_a_whole_life()
+    {
+        Assert.All((string[])["event.school_founded", "event.school_split", "event.school_banned", "event.school_feud", "event.slain_in_feud", "event.purge_repelled"],
+            type => Assert.NotEmpty(EventsOf(type)));
+        Assert.Equal(["ascended", "died", "mad"], EventsOf("event.school_passed").Select(e => DetailOf(e.Event, "variant")!).Distinct().Order(StringComparer.Ordinal));
+        Assert.Equal(["empty", "purged"], EventsOf("event.school_ended").Select(e => DetailOf(e.Event, "variant")!).Distinct().Order(StringComparer.Ordinal));
+        // A branch teaches the way of the school it left.
+        Assert.All(EventsOf("event.school_split"), e =>
+            Assert.Equal(e.Book.Facts.Get("entity", SubjectIn(e.Book, e.Event, "old_school")).Text("race_id"),
+                e.Book.Facts.Get("entity", SubjectIn(e.Book, e.Event, "school")).Text("race_id")));
+    }
+
     private static IEnumerable<(LegendBook Book, Fact Event)> EventsOf(string type) =>
         Books.SelectMany(b => b.Facts.ChronicleEvents.Where(e => e.Text("type") == type).Select(e => (b, e)));
 

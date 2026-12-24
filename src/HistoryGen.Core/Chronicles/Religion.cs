@@ -287,7 +287,7 @@ internal sealed class Religion(Chronicle story) : Chapter(story)
     /// <summary>Someone pious and famous becomes a saint, and their tomb a holy place.</summary>
     public void OnDeath(Figure figure, HistoryEvent death)
     {
-        if (death.Type == "event.ascended" // a god has no tomb
+        if (death.Type is "event.ascended" or "event.blood_cultivator_slain" // a god has no tomb, and who lived on blood is no saint
             || figure.Traits["piety"] < 85 || figure.Renown < 25 || !IsLive(figure.Realm))
         {
             return;

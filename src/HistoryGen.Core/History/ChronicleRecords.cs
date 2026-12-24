@@ -1,4 +1,5 @@
 using HistoryGen.Core.Chronicles;
+using HistoryGen.Core.Definitions;
 using HistoryGen.Core.Random;
 
 namespace HistoryGen.Core.History;
@@ -82,9 +83,10 @@ public sealed record HolySite(Faith Faith, Site Site, string Reason, int Year, H
 public enum CultivatorState { Walking, Mad, Dead, Ascended }
 
 /// <summary>Someone on the path of ascension.</summary>
+/// <param name="way">How they want to ascend.</param>
 /// <param name="hermitage">The cell in the wild where they live.</param>
 public sealed class Cultivator(
-    Figure figure, Pcg32 dice, int talent, int setOut, Cultivator? master, (int X, int Y) hermitage)
+    Figure figure, Pcg32 dice, int talent, int setOut, Way way, Cultivator? master, (int X, int Y) hermitage)
 {
     public Figure Figure { get; } = figure;
 
@@ -96,7 +98,17 @@ public sealed class Cultivator(
     /// <summary>The year they began.</summary>
     public int SetOut { get; } = setOut;
 
+    public Way Way { get; } = way;
+
     public Cultivator? Master { get; } = master;
+
+    /// <summary>The school they belong to, or belonged to when they left the path.</summary>
+    public School? School { get; internal set; }
+
+    /// <summary>How many pray to them, 0 to 100, on the way of incense.</summary>
+    internal int Flock { get; set; }
+
+    internal bool HasPreached { get; set; }
 
     public (int X, int Y) Hermitage { get; } = hermitage;
 

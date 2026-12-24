@@ -1,26 +1,33 @@
 {
   "version": 1,
-  "comment": "The path of ascension: how ordinary mortals become gods. All numbers are integers; every key has text in locale/. A stage: need = progress to gather before the next breakthrough can be tried; life = lifespan in percent of the race's own; power = strength in a fight; odds = permille chance that the breakthrough out of this stage succeeds (talent adds up to 200); death and madness = shares in permille of the failures that end so (the rest are setbacks). The last stage has no breakthrough: from there a mortal challenges a god.",
+  "comment": "The path of ascension: how ordinary mortals become gods. All numbers are integers; every key has text in locale/. A stage: need = progress to gather before the next breakthrough can be tried; life = lifespan in percent of the race's own; power = strength in a fight; odds = permille chance that the breakthrough out of this stage succeeds (talent adds up to 200); death and madness = shares in permille of the failures that end so (the rest are setbacks). The last stage has no breakthrough: from there a mortal challenges a god. A way: pace = extra progress a year; power = extra strength; death and madness = percent of the usual; traits = whom it draws; price = what it takes first; deed_permille = odds in a year of what only this way does (duels, blood harvests, preaching). Schools: odds in permille.",
   "stages": [
     {"key": "stage.breath", "need": 40, "life": 120, "power": 5, "odds": 550, "death": 50, "madness": 0},
     {"key": "stage.foundation", "need": 60, "life": 170, "power": 15, "odds": 400, "death": 150, "madness": 100},
     {"key": "stage.core", "need": 90, "life": 300, "power": 30, "odds": 340, "death": 250, "madness": 250},
-    {"key": "stage.soul", "need": 100, "life": 500, "power": 50, "odds": 250, "death": 450, "madness": 250},
+    {"key": "stage.soul", "need": 100, "life": 500, "power": 50, "odds": 190, "death": 450, "madness": 250},
     {"key": "stage.threshold", "need": 30, "life": 800, "power": 80}
   ],
-  "max_walkers": 5,
-  "path_permille": 130,
+  "max_walkers": 9,
+  "path_permille": 160,
   "commoner_permille": 250,
   "hermit_permille": 600,
-  "disciple_permille": 80,
+  "disciple_permille": 110,
   "band_permille": 200,
   "band_reach": 12,
   "rampage_permille": 450,
   "rampage_reach": 10,
-  "heaven_rest": 20,
-  "god_strength": 100,
+  "heaven_rest": 30,
+  "god_strength": 130,
   "patience": 4,
   "beast_permille": 500,
   "relic_permille": 700,
-  "refuse_permille": 550
+  "refuse_permille": 550,
+  "ways": [
+    {"key": "way.stillness", "pace": 0, "power": 0, "death": 100, "madness": 70, "traits": {"skill_lore": 60}, "price": "price.joy", "deed_permille": 0},
+    {"key": "way.sword", "pace": 0, "power": 15, "death": 120, "madness": 60, "traits": {"skill_war": 35, "bravery": 35}, "price": "price.tie", "deed_permille": 250},
+    {"key": "way.blood", "pace": 5, "power": 10, "death": 90, "madness": 200, "traits": {"cruelty": 85, "piety": -10}, "price": "price.mercy", "deed_permille": 200},
+    {"key": "way.incense", "pace": 0, "power": 0, "death": 70, "madness": 60, "traits": {"piety": 35, "ambition": 25}, "price": "price.faith", "deed_permille": 350}
+  ],
+  "schools": {"join_permille": 500, "split_permille": 200, "feud_permille": 80, "clash_permille": 220, "purge_permille": 150}
 }
