@@ -19,6 +19,9 @@ internal sealed class MortalTies(Chronicle story) : Chapter(story)
     /// <summary>The first stage that has a price.</summary>
     private const int FirstPrice = 2;
 
+    /// <summary>In permille, that a stage takes what the way always takes first.</summary>
+    private const int WayOdds = 700;
+
     /// <summary>In permille, that a stage takes the memory of someone dear and not something else.</summary>
     private const int TieOdds = 400;
 
@@ -124,11 +127,19 @@ internal sealed class MortalTies(Chronicle story) : Chapter(story)
             return null;
         }
         Figure figure = cultivator.Figure;
+        HashSet<string> paid = cultivator.Paid;
+        if (cultivator.Dice.ChancePermille(WayOdds) && !paid.Contains(cultivator.Way.Price))
+        {
+            Figure? dear = cultivator.Way.Price == "price.tie" ? DearestOf(cultivator) : null;
+            if (cultivator.Way.Price != "price.tie" || dear is not null)
+            {
+                return (cultivator.Way.Price, dear);
+            }
+        }
         if (cultivator.Forgotten is null && DearestOf(cultivator) is { } dearest && cultivator.Dice.ChancePermille(TieOdds))
         {
             return ("price.tie", dearest);
         }
-        HashSet<string> paid = cultivator.Paid;
         return figure.Traits["piety"] >= 50 && !paid.Contains("price.faith") ? ("price.faith", null)
             : figure.Traits["cruelty"] < Cruel && !paid.Contains("price.mercy") ? ("price.mercy", null)
             : !paid.Contains("price.joy") ? ("price.joy", null)

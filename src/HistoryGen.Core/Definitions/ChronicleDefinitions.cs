@@ -140,12 +140,31 @@ public sealed record WildRules(BandKind[] Bands, int SpawnPermille, int MaxBands
 /// <param name="Loot">It empties the treasury of the realms it raids.</param>
 public sealed record BandKind(string Key, int Weight, string[] Biomes, IntRange Strength, IntRange Growth, bool Loot = false);
 
+/// <param name="Ways">The ways to ascend.</param>
 /// <param name="HeavenRest">Years heaven stays shut after a mortal took a throne.</param>
 /// <param name="Patience">Years someone at the last stage waits for a god to weaken.</param>
 public sealed record AscensionRules(
     Stage[] Stages, int MaxWalkers, int PathPermille, int CommonerPermille, int HermitPermille, int DisciplePermille,
     int BandPermille, int BandReach, int RampagePermille, int RampageReach, int HeavenRest, int GodStrength, int Patience,
-    int BeastPermille, int RelicPermille, int RefusePermille);
+    int BeastPermille, int RelicPermille, int RefusePermille, Way[] Ways, SchoolRules Schools);
+
+/// <summary>One way to ascend.</summary>
+/// <param name="Pace">Extra progress a year.</param>
+/// <param name="Power">Extra strength in a fight.</param>
+/// <param name="Death">How often a failure kills, in percent of the usual.</param>
+/// <param name="Madness">How often a failure drives mad, in percent of the usual.</param>
+/// <param name="Traits">Whom it draws: the weight of each trait in percent.</param>
+/// <param name="Price">What it takes first, such as price.mercy.</param>
+/// <param name="DeedPermille">The odds in a year of what only this way does.</param>
+public sealed record Way(
+    string Key, int Pace, int Power, int Death, int Madness, Dictionary<string, int> Traits, string Price, int DeedPermille);
+
+/// <param name="JoinPermille">That someone who sets out asks a school to take them.</param>
+/// <param name="SplitPermille">That who is passed over founds a branch, before their ambition counts.</param>
+/// <param name="FeudPermille">That a school looks for a quarrel in a year.</param>
+/// <param name="ClashPermille">That two schools at feud meet in a year.</param>
+/// <param name="PurgePermille">That a realm comes for a school it outlawed in a year.</param>
+public sealed record SchoolRules(int JoinPermille, int SplitPermille, int FeudPermille, int ClashPermille, int PurgePermille);
 
 /// <param name="Need">Progress to gather before the next stage can be tried.</param>
 /// <param name="Life">Lifespan in percent of that of the race.</param>

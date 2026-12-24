@@ -21,6 +21,9 @@ public enum Chapter
     Wars,
     Relics,
     Faiths,
+
+    /// <summary>The schools of those who want to ascend.</summary>
+    Schools,
     Monsters,
 }
 
@@ -69,7 +72,7 @@ public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)?
 
 /// <summary>
 /// The legends of a world as pages that point to one another: a page for each person, realm, house,
-/// place, war, relic, faith, monster and event, and lists to find them in. In one language, as the book is.
+/// place, war, relic, faith, school, monster and event, and lists to find them in. In one language, as the book is.
 /// </summary>
 public sealed partial class LegendPages
 {
@@ -186,6 +189,7 @@ public sealed partial class LegendPages
             "entity.civilization" => TellRealm(target),
             "entity.religion" => TellFaith(target),
             "entity.deity" => TellGod(target),
+            "entity.school" => TellSchool(target),
             _ => TellBand(target),
         },
         _ => throw new ArgumentException($"There is no page of a {target.Kind}.", nameof(target)),

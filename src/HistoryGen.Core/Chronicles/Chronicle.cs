@@ -564,6 +564,7 @@ public sealed class Chronicle
         Disasters.EndYear();
         Wild.EndYear();
         Faith.EndYear();
+        Ascension.EndYear();
         StorySeeds.Review(this);
         TakeSnapshots();
         Living = [.. Living.Where(f => f.IsAlive)];

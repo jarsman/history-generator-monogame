@@ -38,6 +38,9 @@ public sealed partial class LegendPages
                 Chapter.Relics => Facts["artifact"].OrderByDescending(a => a.Number("quality"))
                     .Select(a => Row("artifact", a.Number("artifact_id"), AboutRelic(a))),
                 Chapter.Faiths => ListFaiths(),
+                Chapter.Schools => Facts["entity"].Where(e => e.Text("type") == "entity.school").OrderBy(s => s.Has("ended_event_id"))
+                    .ThenByDescending(s => MembersOf(s.Number("entity_id")).Count()).ThenBy(s => s.Number("entity_id"))
+                    .Select(s => Row("entity", s.Number("entity_id"), AboutSchool(s))),
                 Chapter.Monsters => ListMonsters(),
                 _ => [],
             };
@@ -213,6 +216,17 @@ public sealed partial class LegendPages
     private string AboutRelic(Fact relic) => Phrases.Join([MakeOf(relic), HolderOf(relic, _plain)]);
 
     private string AboutGod(Fact god) => Phrases.Fill("legends.god_of", ("domain", _plain.DomainOf(god)));
+
+    private string AboutSchool(Fact school) => Phrases.Join(
+        [Phrases[school.Text("race_id")], TermOf(YearOf(school, "founded_event_id")!.Value, YearOf(school, "ended_event_id"))]);
+
+    /// <summary>The year of the event in the column.</summary>
+    private int? YearOf(Fact entity, string column) =>
+        entity.NumberOrNull(column) is { } id ? Facts.Get("event", id).Number("year") : null;
+
+    /// <summary>Everyone who belonged to a school until the end, the one who came furthest first.</summary>
+    private IEnumerable<Fact> MembersOf(int school) =>
+        Facts["cultivator"].Where(c => c.NumberOrNull("school_entity_id") == school).OrderByDescending(c => c.Number("stage"));
 
     private string AboutBand(Fact band) => band.NumberOrNull("ended_event_id") is { } end
         ? Phrases.Fill("legends.broken", ("when", _plain.YearOf(Facts.Get("event", end).Number("year"))))

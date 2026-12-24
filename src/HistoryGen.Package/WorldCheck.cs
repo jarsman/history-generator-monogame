@@ -22,6 +22,7 @@ public static class WorldCheck
     [
         "artifact.creator_figure_id figure.figure_id", "artifact.created_event_id event.event_id",
         "cultivator.figure_id figure.figure_id", "cultivator.master_id figure.figure_id", "cultivator.god_entity_id entity.entity_id",
+        "cultivator.school_entity_id entity.entity_id",
         "dynasty.entity_id entity.entity_id", "dynasty.founder_figure_id figure.figure_id", "dynasty.founded_event_id event.event_id",
         "entity.parent_entity_id entity.entity_id", "entity.founded_event_id event.event_id",
         "entity.ended_event_id event.event_id", "entity.capital_site_id site.site_id",
@@ -207,6 +208,15 @@ public static class WorldCheck
         ("A number is below zero", """
             SELECT 'treasury of entity ' || entity_id FROM realm_economy WHERE treasury < 0
             UNION ALL SELECT 'people of site ' || site_id FROM site_snapshot WHERE population < 0 OR wealth < 0
+            """),
+
+        // Schools.
+        ("Someone still belongs to a school that is no more", """
+            SELECT 'figure ' || c.figure_id FROM cultivator c JOIN entity e ON e.entity_id = c.school_entity_id JOIN figure f USING (figure_id)
+            WHERE e.ended_event_id IS NOT NULL AND c.state_key = 'cultivation.walking' AND f.death_year IS NULL
+            """),
+        ("A disciple does not go the way of the school", """
+            SELECT 'figure ' || c.figure_id FROM cultivator c JOIN entity e ON e.entity_id = c.school_entity_id WHERE e.race_id <> c.way_key
             """),
 
         // Relics and story seeds.

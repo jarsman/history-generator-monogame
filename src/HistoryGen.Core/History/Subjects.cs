@@ -86,6 +86,25 @@ public sealed class Band(int id, BandKind kind, Name name, int x, int y, Site? n
     internal HistoryEvent? RousedEvent { get; set; }
 }
 
+/// <summary>A school of one way to ascend. For a branch, the parent is the school it broke away from.</summary>
+public sealed class School(int id, Way way, Name name, Cultivator founder) : Entity(id, "entity.school", way.Key, name)
+{
+    public Way Way { get; } = way;
+
+    public Figure Founder { get; } = founder.Figure;
+
+    /// <summary>Who leads it, or led it last.</summary>
+    public Cultivator Head { get; internal set; } = founder;
+
+    /// <summary>The realms that outlawed it.</summary>
+    internal HashSet<Realm> Bans { get; } = [];
+
+    internal HistoryEvent? LastBan { get; set; }
+
+    /// <summary>Its enemies, and what last happened between them.</summary>
+    internal Dictionary<School, HistoryEvent> Feuds { get; } = [];
+}
+
 /// <summary>A living realm, or one that fell.</summary>
 public sealed partial class Realm(int id, Race race, Name name, int seat) : Entity(id, "entity.civilization", race.Key, name)
 {

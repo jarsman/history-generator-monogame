@@ -2277,7 +2277,7 @@ msgid "event.path_taken"
 msgstr "{date}, {figure} meninggalkan {site} menuju alam liar untuk menempuh jalan kenaikan."
 
 msgid "event.hermit_found"
-msgstr "{date}, para pengelana di dekat {site} bertemu {figure}, pertapa berusia {age} tahun yang sudah lama mencapai tingkat {stage}."
+msgstr "{date}, para pengelana di dekat {site} bertemu {figure}, pertapa berusia {age} tahun yang sudah lama mencapai tingkat {stage} lewat {way}."
 
 msgid "event.breakthrough"
 msgstr "{date}, di pertapaan dekat {site}, {figure} berhasil menembus tingkat {stage}."
@@ -3441,7 +3441,7 @@ msgid "tale.on_throne"
 msgstr "Di takhta langit"
 
 msgid "event.path_taken.why"
-msgstr "{date}, {figure} meninggalkan {site} menuju alam liar untuk menempuh jalan kenaikan. {motive}"
+msgstr "{date}, {figure} meninggalkan {site} menuju alam liar untuk menjadi dewa lewat {way}. {motive}"
 
 msgid "event.disciple_taken.why"
 msgstr "{date}, {master} mengangkat {figure} dari {site} sebagai murid. {motive}"
@@ -3544,3 +3544,144 @@ msgstr "{date}, {god} turun untuk membalaskan kematian {lost}, tetapi hanya mene
 
 msgid "event.embezzlement_discovered.in_time"
 msgstr "{date}, {ruler} memergoki {figure}, {position} {civ}, tepat sebelum menggelapkan uang kas kerajaan."
+
+msgid "way.stillness"
+msgstr "jalan keheningan"
+
+msgid "way.sword"
+msgstr "jalan pedang"
+
+msgid "way.blood"
+msgstr "jalan darah"
+
+msgid "way.incense"
+msgstr "jalan dupa"
+
+msgid "way.stillness_about"
+msgstr "Mereka duduk di alam liar dan mendengarkannya bertahun-tahun. Jalan ini lambat, tetapi pikiran lebih sering tetap utuh dibanding jalan lain."
+
+msgid "way.sword_about"
+msgstr "Setiap duel yang dimenangkan adalah satu langkah ke langit. Banyak penempuhnya mati di jalan ini."
+
+msgid "way.blood_about"
+msgstr "Kekuatan diambil dari yang hidup. Tidak ada jalan yang lebih cepat, tidak ada yang lebih sering membuat gila, dan setiap negeri memburu mereka."
+
+msgid "way.incense_about"
+msgstr "Doa menciptakan dewa, maka mereka mengumpulkan orang yang berdoa kepada mereka. Para imam dewa sejati mengawasi dengan cemas."
+
+msgid "schoolform.stillness"
+msgstr "Padepokan {name}"
+
+msgid "schoolform.sword"
+msgstr "Balai Pedang {name}"
+
+msgid "schoolform.blood"
+msgstr "Sekte Darah {name}"
+
+msgid "schoolform.incense"
+msgstr "Rumah Dupa {name}"
+
+msgid "event.disciple_taken.school"
+msgstr "{date}, {master} menerima {figure} dari {site} ke dalam {school}. {motive}"
+
+msgid "event.blood_harvest"
+msgstr "{date}, {figure} datang ke {site} di {civ} mencari darah, dan meninggalkan {dead} orang mati."
+
+msgid "event.blood_cultivator_slain"
+msgstr "{date}, {slayer} dari {civ} memburu dan membunuh {figure} di {site} atas darah yang telah diambil."
+
+msgid "event.slain_by_blood_cultivator"
+msgstr "{date}, {figure} dari {civ} memburu {slayer} sampai ke {site}, dan terbunuh di sana."
+
+msgid "event.flock_gathered.first"
+msgstr "{date}, orang-orang pertama datang kepada {figure} di dekat {site} membawa dupa dan doa."
+
+msgid "event.flock_gathered.crowd"
+msgstr "{date}, orang berbondong-bondong dari seluruh {civ} berdoa kepada {figure} di dekat {site} seperti kepada dewa."
+
+msgid "event.flock_scattered"
+msgstr "{date}, para imam {faith} mengusir orang-orang yang berdoa kepada {figure} di dekat {site}."
+
+msgid "event.school_founded"
+msgstr "{date}, {figure} mendirikan {school} di dekat {site} untuk mengajarkan {way}."
+
+msgid "event.school_passed.died"
+msgstr "{date}, {old_head} telah tiada, dan {figure} menjadi ketua {school}."
+
+msgid "event.school_passed.ascended"
+msgstr "{date}, {figure} menjadi ketua {school}, yang ketua sebelumnya, {old_head}, kini duduk di takhta langit."
+
+msgid "event.school_passed.mad"
+msgstr "{date}, {old_head} hilang akal, dan {figure} menjadi ketua {school}."
+
+msgid "event.school_split"
+msgstr "{date}, {figure} tidak mau tunduk kepada {rival}, meninggalkan {old_school}, dan mendirikan {school}."
+
+msgid "event.school_ended.empty"
+msgstr "{date}, tidak ada lagi yang mengajar di {school} setelah {figure}, dan pintunya tetap tertutup."
+
+msgid "event.school_ended.purged"
+msgstr "{date}, tentara {civ} membakar habis {school}, dan murid-muridnya tercerai-berai."
+
+msgid "event.school_banned"
+msgstr "{date}, {civ} melarang {school}."
+
+msgid "event.purge_repelled"
+msgstr "{date}, tentara {civ} datang menyerbu {school}, dan {figure} memukul mundur mereka."
+
+msgid "event.slain_in_purge"
+msgstr "{date}, {figure} gugur di gerbang {school} saat menghadapi tentara {civ}."
+
+msgid "event.school_feud"
+msgstr "{date}, {school} dan {other} menjadi musuh {reason}."
+
+msgid "feud.blood"
+msgstr "karena darah yang ditumpahkan salah satunya"
+
+msgid "feud.disciples"
+msgstr "karena berebut hak mengajar di negeri itu"
+
+msgid "feud.killing"
+msgstr "karena sebuah kematian"
+
+msgid "event.school_clash"
+msgstr "{date}, {figure} dari {school} bertarung melawan {loser} dari {other}, dan menang."
+
+msgid "event.slain_in_feud"
+msgstr "{date}, {slayer} dari {school} membunuh {figure} dari {other}."
+
+msgid "tale.kind_outcast"
+msgstr "{name} yang Tidak Mau Tunduk"
+
+msgid "tale.kind_blood"
+msgstr "{name} dan Jalan Darah"
+
+msgid "tale.kind_master"
+msgstr "Perguruan {name}"
+
+msgid "legends.schools"
+msgstr "Perguruan kenaikan"
+
+msgid "legends.schools_hint"
+msgstr "Guru, murid, dan permusuhan mereka"
+
+msgid "legends.head"
+msgstr "Ketua"
+
+msgid "legends.last_head"
+msgstr "Ketua terakhir"
+
+msgid "legends.broke_from"
+msgstr "Pecahan dari"
+
+msgid "legends.branches"
+msgstr "Perguruan pecahannya"
+
+msgid "legends.members"
+msgstr "Anggota"
+
+msgid "legends.way"
+msgstr "Jalan kenaikan"
+
+msgid "legends.school"
+msgstr "Perguruan"

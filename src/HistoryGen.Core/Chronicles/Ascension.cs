@@ -22,6 +22,8 @@ internal sealed class Ascension : Chapter
     private readonly Pcg32 _dice;
     private readonly AscensionRules _rules;
     private readonly MortalTies _ties;
+    private readonly Schools _schools;
+    private readonly Ways _ways;
     private readonly Dictionary<Figure, Cultivator> _cultivators = [];
     private int _lastThrone = -1000;
     private int _monthOfLeaving;
@@ -32,6 +34,8 @@ internal sealed class Ascension : Chapter
         _rules = Rules.Ascension;
         _dice = State.Stream("ascension");
         _ties = new MortalTies(story);
+        _schools = new Schools(story);
+        _ways = new Ways(story, _schools);
     }
 
     public IEnumerable<Cultivator> Walking => Records.Cultivators.Where(c => c.State == CultivatorState.Walking);
@@ -81,6 +85,8 @@ internal sealed class Ascension : Chapter
         }
     }
 
+    public void EndYear() => _schools.EndYear();
+
     /// <summary>The god with the weakest following, among those someone still prays to.</summary>
     public Deity? WeakestGod() =>
         State.Entities.OfType<Deity>().Where(g => g.EndedEvent is null && FollowersOf(g).Any()).MinBy(MightOf);
@@ -113,9 +119,14 @@ internal sealed class Ascension : Chapter
         fit = wronged.Length > 0 ? wronged : fit;
         Figure figure = fit.Length > 0 && !_dice.ChancePermille(_rules.CommonerPermille) ? _dice.Pick(fit) : AddCommoner();
         Motive motive = _ties.FindMotive(figure);
+        if (_schools.FindFor(figure, _dice) is { } school)
+        {
+            Teach(school.Head, figure, motive);
+            return;
+        }
         Cultivator cultivator = Begin(figure, 0, null, motive);
         cultivator.LastEvent = Tell("event.path_taken", 40, [.. PartsOf(figure), .. LostOf(motive)],
-            [("variant", "why"), ("motive_key", motive.Key)], [motive.Why], figure.Home);
+            [("variant", "why"), ("motive_key", motive.Key), ("way_key", cultivator.Way.Key)], [motive.Why], figure.Home);
         _ties.LeaveBehind(cultivator);
     }
 
@@ -145,7 +156,7 @@ internal sealed class Ascension : Chapter
         figure.BirthYear = Year - _dice.Range(oldest, oldest * _rules.Stages[stage].Life / 100 * 3 / 5);
         Cultivator cultivator = Begin(figure, stage, null);
         cultivator.LastEvent = Tell("event.hermit_found", 45, PartsOf(figure),
-            [("age", Story.AgeOf(figure)), ("stage_key", StageOf(cultivator).Key)], site: figure.Home);
+            [("age", Story.AgeOf(figure)), ("stage_key", StageOf(cultivator).Key), ("way_key", cultivator.Way.Key)], site: figure.Home);
         Harden(figure, stage * 8);
     }
 
@@ -162,7 +173,11 @@ internal sealed class Ascension : Chapter
         {
             talent = Math.Max(talent, 70); // nothing drives anyone like a wrong
         }
-        var cultivator = new Cultivator(figure, dice, talent, Year, master, hermitage) { Stage = stage, Motive = motive };
+        var cultivator = new Cultivator(figure, dice, talent, Year, master?.Way ?? _ways.Choose(figure, dice), master, hermitage)
+        {
+            Stage = stage,
+            Motive = motive,
+        };
         Records.Cultivators.Add(cultivator);
         _cultivators[figure] = cultivator;
         Story.Offices.Vacate(figure);
@@ -207,7 +222,7 @@ internal sealed class Ascension : Chapter
             return;
         }
         (int x, int y) = cultivator.Hermitage;
-        cultivator.Progress += 3 + cultivator.Talent / 10 + State.Map.Strangeness[y * State.Map.Size + x] / 25
+        cultivator.Progress += 3 + cultivator.Way.Pace + cultivator.Talent / 10 + State.Map.Strangeness[y * State.Map.Size + x] / 25
             + (cultivator.Master?.State == CultivatorState.Walking ? 3 : 0)
             + (cultivator.Motive?.Killer is { IsAlive: true } ? 5 : 0);
         if (cultivator.Stage >= MasterStage)
@@ -220,6 +235,12 @@ internal sealed class Ascension : Chapter
             {
                 SlayBand(cultivator);
             }
+        }
+        _ways.Practice(cultivator);
+        if (!cultivator.Figure.IsAlive)
+        {
+            Die(cultivator);
+            return;
         }
         if (cultivator.Progress < StageOf(cultivator).Need)
         {
@@ -279,12 +300,13 @@ internal sealed class Ascension : Chapter
             return;
         }
         int roll = cultivator.Dice.Index(1000);
-        if (roll < stage.Death)
+        int death = stage.Death * cultivator.Way.Death / 100;
+        if (roll < death)
         {
             Story.Kill(figure, "event.tribulation_death", 50, details: details, causes: [cultivator.LastEvent]);
             Die(cultivator);
         }
-        else if (roll < stage.Death + stage.Madness)
+        else if (roll < death + stage.Madness * cultivator.Way.Madness / 100)
         {
             cultivator.State = CultivatorState.Mad;
             figure.Goal = null;
@@ -305,23 +327,34 @@ internal sealed class Ascension : Chapter
         }
     }
 
-    /// <summary>One at a time.</summary>
     private void TakeDisciple(Cultivator master)
     {
+        const int MostDisciples = 3;
         Site home = master.Figure.Home!;
-        if (IsFull || Walking.Any(c => c.Master == master) || !IsLive(home.Owner))
+        if (IsFull || Walking.Count(c => c.Master == master) >= MostDisciples || !IsLive(home.Owner))
         {
             return;
         }
         Realm realm = home.Owner;
         int maturity = realm.Race.MaturityAge;
         Figure figure = Story.AddPerson(realm, master.Dice.Range(maturity, maturity + 10), home);
-        Motive motive = _ties.FindMotive(figure);
+        Teach(master, figure, _ties.FindMotive(figure));
+    }
+
+    /// <summary>A disciple goes the way of the master. With the first one, the master has a school.</summary>
+    private void Teach(Cultivator master, Figure figure, Motive motive)
+    {
         Cultivator disciple = Begin(figure, 0, master, motive);
         State.Links.Add(new FigureLink(master.Figure, figure, "link.disciple", Year));
         State.Links.Add(new FigureLink(figure, master.Figure, "link.master", Year));
-        disciple.LastEvent = Tell("event.disciple_taken", 30, [("figure", figure), ("master", master.Figure), ("site", home), .. LostOf(motive)],
-            [("variant", "why"), ("motive_key", motive.Key)], [master.LastEvent, motive.Why], home);
+        (string, Subject)[] who = [("figure", figure), ("master", master.Figure), ("site", figure.Home!), .. LostOf(motive)];
+        disciple.LastEvent = Tell("event.disciple_taken", 30, master.School is { } known ? [.. who, ("school", known)] : who,
+            [("variant", master.School is null ? "why" : "school"), ("motive_key", motive.Key)], [master.LastEvent, motive.Why], figure.Home);
+        if (master.School is null)
+        {
+            _schools.Found(master, disciple.LastEvent);
+        }
+        disciple.School = master.School;
     }
 
     /// <summary>A strong hermit clears out monsters that live too near.</summary>
@@ -341,10 +374,15 @@ internal sealed class Ascension : Chapter
         Story.Wild.End(band, victory);
     }
 
-    private int PowerOf(Cultivator cultivator)
+    /// <summary>The strength in a fight of anyone, on the path or not.</summary>
+    public int StrengthOf(Figure figure) => _cultivators.GetValueOrDefault(figure) is { } cultivator
+        ? PowerOf(cultivator)
+        : figure.Traits["skill_war"] / 2 + figure.Traits["bravery"] / 4;
+
+    public int PowerOf(Cultivator cultivator)
     {
         Dictionary<string, int> traits = cultivator.Figure.Traits;
-        return StageOf(cultivator).Power + cultivator.Talent / 4
+        return StageOf(cultivator).Power + cultivator.Talent / 4 + cultivator.Way.Power + cultivator.Flock / 4
             + (traits["skill_war"] + traits["skill_lore"] + traits["bravery"]) / 6;
     }
 
@@ -368,8 +406,21 @@ internal sealed class Ascension : Chapter
         Chronicle.AddPeople(town, -dead);
         HistoryEvent rampage = Tell("event.cultivator_rampage", 50, [("figure", figure), ("site", town), ("civ", realm)],
             [("dead", dead)], [cultivator.LastEvent], town);
+        if (cultivator.School is { } school)
+        {
+            _schools.Ban(realm, school, rampage);
+        }
+        Hunt(cultivator, realm, rampage, town);
+    }
+
+    /// <summary>The realm sends its champion or marshal after a cultivator who killed its people.</summary>
+    public void Hunt(Cultivator cultivator, Realm realm, HistoryEvent crime, Site town)
+    {
+        Figure figure = cultivator.Figure;
+        Pcg32 dice = cultivator.Dice;
+        bool isMad = cultivator.State == CultivatorState.Mad;
         Figure? hunter = Offices.HolderOf(realm, Offices.Champion) ?? Offices.HolderOf(realm, Offices.Marshal);
-        if (hunter is null || hunter.IsBusy || !dice.ChancePermille(600))
+        if (hunter is null || hunter == figure || hunter.IsBusy || !dice.ChancePermille(600))
         {
             return;
         }
@@ -377,13 +428,15 @@ internal sealed class Ascension : Chapter
         int attack = Story.ArmyOf(realm) / 3 + hunter.Traits["skill_war"] / 2 + hunter.Traits["bravery"] / 4 + dice.Range(0, 60);
         if (attack > PowerOf(cultivator) + dice.Range(0, 40))
         {
-            Story.Kill(figure, "event.mad_cultivator_slain", 60, [("slayer", hunter), ("civ", realm)], causes: [rampage], site: town);
+            Story.Kill(figure, isMad ? "event.mad_cultivator_slain" : "event.blood_cultivator_slain", 60,
+                [("slayer", hunter), ("civ", realm)], causes: [crime], site: town);
             hunter.Renown += 30;
             cultivator.State = CultivatorState.Dead;
         }
         else if (dice.ChancePermille(400))
         {
-            Story.Kill(hunter, "event.slain_by_mad_cultivator", 50, [("slayer", figure), ("civ", realm)], causes: [rampage], site: town);
+            Story.Kill(hunter, isMad ? "event.slain_by_mad_cultivator" : "event.slain_by_blood_cultivator", 50,
+                [("slayer", figure), ("civ", realm)], causes: [crime], site: town);
         }
     }
 

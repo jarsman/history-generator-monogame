@@ -17,6 +17,8 @@ public enum TaleKind
     Ascended,
     Challenger,
     Mad,
+    Outcast,
+    Blood,
     Usurper,
     Rebel,
     Murderer,
@@ -29,6 +31,7 @@ public enum TaleKind
     Exile,
     Hunter,
     Seeker,
+    Master,
     Duellist,
     Other,
 }

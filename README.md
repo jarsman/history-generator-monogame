@@ -46,6 +46,12 @@ the memory of someone dear. On the throne of heaven they still remember who they
 bless a child or a disciple, or come for a killer, sometimes too late. `Chronicles/MortalTies.cs` holds
 the reasons, the prices and the memories.
 
+There are four ways to ascend, each with its own strength, price and danger (`Chronicles/Ways.cs`, with the numbers in
+`data/defs/ascension.json`): stillness is slow and safe for the mind, the sword grows by duels, blood is
+fast but every realm hunts it, and incense lives on the prayers of a flock. Masters found schools, which
+pass from head to head, split when someone is passed over, feud, are outlawed and destroyed, or die out
+(`Chronicles/Schools.cs`).
+
 The others are the command line tool.
 
 It also runs in a web browser, on a phone too:

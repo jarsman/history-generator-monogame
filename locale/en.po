@@ -2277,7 +2277,7 @@ msgid "event.path_taken"
 msgstr "{date}, {figure} left {site} for the wilds to walk the path of ascension."
 
 msgid "event.hermit_found"
-msgstr "{date}, travellers near {site} came upon {figure}, a hermit {age} years old who had long since reached the stage of {stage}."
+msgstr "{date}, travellers near {site} came upon {figure}, a hermit {age} years old who had long since reached the stage of {stage} by {way}."
 
 msgid "event.breakthrough"
 msgstr "{date}, in a hermitage near {site}, {figure} broke through to the stage of {stage}."
@@ -3441,7 +3441,7 @@ msgid "tale.on_throne"
 msgstr "On the throne of heaven"
 
 msgid "event.path_taken.why"
-msgstr "{date}, {figure} left {site} for the wilds to walk the path of ascension. {motive}"
+msgstr "{date}, {figure} left {site} for the wilds, to become a god by {way}. {motive}"
 
 msgid "event.disciple_taken.why"
 msgstr "{date}, {master} took {figure} of {site} as a disciple. {motive}"
@@ -3544,3 +3544,144 @@ msgstr "{date}, {god} came down to avenge {lost}, and found only the grave of {k
 
 msgid "event.embezzlement_discovered.in_time"
 msgstr "{date}, {ruler} caught {figure}, {position} of {civ}, about to rob the treasury."
+
+msgid "way.stillness"
+msgstr "the way of stillness"
+
+msgid "way.sword"
+msgstr "the way of the sword"
+
+msgid "way.blood"
+msgstr "the way of blood"
+
+msgid "way.incense"
+msgstr "the way of incense"
+
+msgid "way.stillness_about"
+msgstr "They sit in the wild and listen to it, for years on end. It is slow, and the mind stays whole more often than on other ways."
+
+msgid "way.sword_about"
+msgstr "Every duel won is a step to heaven. Many of those who walk this way die on it."
+
+msgid "way.blood_about"
+msgstr "Strength is taken from the living. No way is faster, none drives so many mad, and every realm hunts them."
+
+msgid "way.incense_about"
+msgstr "Prayer makes gods, so they gather people who pray to them. The priests of the true gods watch with fear."
+
+msgid "schoolform.stillness"
+msgstr "the {name} Cloister"
+
+msgid "schoolform.sword"
+msgstr "the {name} Sword Hall"
+
+msgid "schoolform.blood"
+msgstr "the {name} Blood Cult"
+
+msgid "schoolform.incense"
+msgstr "the {name} Incense House"
+
+msgid "event.disciple_taken.school"
+msgstr "{date}, {master} took {figure} of {site} into {school}. {motive}"
+
+msgid "event.blood_harvest"
+msgstr "{date}, {figure} came to {site} in {civ} for blood, and left {dead} dead."
+
+msgid "event.blood_cultivator_slain"
+msgstr "{date}, {slayer} of {civ} hunted down {figure} at {site} for the blood that was taken."
+
+msgid "event.slain_by_blood_cultivator"
+msgstr "{date}, {figure} of {civ} hunted {slayer} to {site}, and was slain there."
+
+msgid "event.flock_gathered.first"
+msgstr "{date}, the first people came to {figure} near {site} with incense and prayers."
+
+msgid "event.flock_gathered.crowd"
+msgstr "{date}, crowds from all over {civ} prayed to {figure} near {site} as if to a god."
+
+msgid "event.flock_scattered"
+msgstr "{date}, the priests of {faith} drove away the people who prayed to {figure} near {site}."
+
+msgid "event.school_founded"
+msgstr "{date}, {figure} founded {school} near {site}, to teach {way}."
+
+msgid "event.school_passed.died"
+msgstr "{date}, {old_head} was gone, and {figure} became the head of {school}."
+
+msgid "event.school_passed.ascended"
+msgstr "{date}, {figure} became the head of {school}, whose last head, {old_head}, now sat on a throne in heaven."
+
+msgid "event.school_passed.mad"
+msgstr "{date}, {old_head} had gone mad, and {figure} became the head of {school}."
+
+msgid "event.school_split"
+msgstr "{date}, {figure} would not bow to {rival}, left {old_school} and founded {school}."
+
+msgid "event.school_ended.empty"
+msgstr "{date}, nobody was left to teach at {school} after {figure}, and its doors stayed shut."
+
+msgid "event.school_ended.purged"
+msgstr "{date}, the soldiers of {civ} burned {school} to the ground, and its disciples scattered."
+
+msgid "event.school_banned"
+msgstr "{date}, {civ} outlawed {school}."
+
+msgid "event.purge_repelled"
+msgstr "{date}, the soldiers of {civ} came for {school}, and {figure} sent them home beaten."
+
+msgid "event.slain_in_purge"
+msgstr "{date}, {figure} died at the gate of {school}, facing the soldiers of {civ}."
+
+msgid "event.school_feud"
+msgstr "{date}, {school} and {other} became enemies {reason}."
+
+msgid "feud.blood"
+msgstr "over the blood that one of them spills"
+
+msgid "feud.disciples"
+msgstr "over who may teach in the land"
+
+msgid "feud.killing"
+msgstr "over a death"
+
+msgid "event.school_clash"
+msgstr "{date}, {figure} of {school} fought {loser} of {other}, and won."
+
+msgid "event.slain_in_feud"
+msgstr "{date}, {slayer} of {school} killed {figure} of {other}."
+
+msgid "tale.kind_outcast"
+msgstr "{name}, Who Would Not Bow"
+
+msgid "tale.kind_blood"
+msgstr "{name} and the Way of Blood"
+
+msgid "tale.kind_master"
+msgstr "The School of {name}"
+
+msgid "legends.schools"
+msgstr "Schools of ascension"
+
+msgid "legends.schools_hint"
+msgstr "Masters, disciples and their feuds"
+
+msgid "legends.head"
+msgstr "Head"
+
+msgid "legends.last_head"
+msgstr "Last head"
+
+msgid "legends.broke_from"
+msgstr "Broke away from"
+
+msgid "legends.branches"
+msgstr "Schools that broke away"
+
+msgid "legends.members"
+msgstr "Members"
+
+msgid "legends.way"
+msgstr "Path of ascension"
+
+msgid "legends.school"
+msgstr "School"
