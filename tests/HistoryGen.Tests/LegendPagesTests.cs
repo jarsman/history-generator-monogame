@@ -74,10 +74,10 @@ public class LegendPagesTests
         Assert.Equal(facts["figure"].Count(f => !Facts.IsBeast(f) && !f.Has("death_year")), Rows(Chapter.People, new(FilterKind.Living)));
         Assert.Equal(facts["event"].Count, Rows(Chapter.Timeline, new(FilterKind.All)));
         Assert.Equal(facts["event"].Count,
-            Rows(Chapter.Timeline, new(FilterKind.Chronicle)) + Rows(Chapter.Timeline, new(FilterKind.Backstory)));
+            pages.FiltersOf(Chapter.Timeline).Where(f => f.Kind == FilterKind.Age).Sum(f => Rows(Chapter.Timeline, f)));
         foreach (LegendFilter filter in pages.FiltersOf(Chapter.Timeline).Where(f => f.Kind == FilterKind.Realm))
         {
-            Assert.Equal(facts.Events(realm: filter.Realm).Count(), Rows(Chapter.Timeline, filter));
+            Assert.Equal(facts.Events(realm: filter.Id).Count(), Rows(Chapter.Timeline, filter));
         }
 
         // The words of a search may stand anywhere, in any order and in any case.
@@ -85,6 +85,26 @@ public class LegendPagesTests
         string[] words = first.Text.Text.ToUpperInvariant().Split([' ', '\n']);
         Assert.Contains(first.Target, pages.List(Chapter.People, new(FilterKind.All), $"{words[^1]} {words[0]}").Lines.Select(l => l.Target));
         Assert.Equal(0, Rows(Chapter.People, new(FilterKind.All), "no such person"));
+    }
+
+    /// <summary>From the first pair until today there is one line of time, and each event is in one age of it.</summary>
+    [Fact]
+    public void The_ages_follow_each_other_from_the_first_pair_until_today()
+    {
+        Assert.All(Worlds, world =>
+        {
+            var facts = new Facts(world.Tables);
+            Assert.Equal(Enum.GetValues<AgeKey>(), facts.Ages.Select(a => a.Key));
+            Assert.Equal(facts.Get("event", facts["species"][0].Number("emerged_event_id")).Number("year"), facts.Ages[0].Start);
+            Assert.Equal(facts.EndYear, facts.Ages[^1].End);
+            Assert.All(facts.Ages, a => Assert.True(a.Years > 0));
+            Assert.All(facts.Ages.Skip(1).Zip(facts.Ages), pair => Assert.Equal(pair.Second.End, pair.First.Start));
+            Assert.Equal(facts.EndYear, facts.Ages[^1].Years);
+            Assert.Equal(facts.YearsSinceFirstPair(facts.EndYear), facts.Ages.Sum(a => a.Years));
+            Assert.All(facts.ChronicleEvents, e => Assert.Equal(AgeKey.Chronicles, facts.AgeOf(e).Key));
+            Assert.All(facts["event"].Where(e => e.Number("era") == 0), e => Assert.Equal(AgeKey.Realms, facts.AgeOf(e).Key));
+            Assert.All(facts.OriginEvents, e => Assert.True(facts.AgeOf(e).Key <= AgeKey.Peoples));
+        });
     }
 
     [Fact]

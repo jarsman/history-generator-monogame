@@ -99,15 +99,15 @@ public sealed partial class LegendBook
     // Events.
 
     /// <summary>"Year 12, month 3" in the chronicle, and "about 250 years ago" before it.</summary>
-    public string DateOf(Fact e)
+    public string DateOf(Fact e) => e.Number("year") >= 1
+        ? Phrases.Fill("date.exact", ("year", e.Number("year")), ("month", e.Number("month")))
+        : AgoOf(e.Number("year"), (DatePrecision)e.Number("date_precision"));
+
+    /// <summary>How long ago a year before the chronicle was.</summary>
+    public string AgoOf(int year, DatePrecision precision)
     {
-        int year = e.Number("year");
-        if (year >= 1)
-        {
-            return Phrases.Fill("date.exact", ("year", year), ("month", e.Number("month")));
-        }
         int ago = Facts.EndYear - year;
-        switch ((DatePrecision)e.Number("date_precision"))
+        switch (precision)
         {
             case DatePrecision.Decade:
                 return Phrases.Fill("date.about_ago", ("years", Math.Max(10, (ago + 5) / 10 * 10)));

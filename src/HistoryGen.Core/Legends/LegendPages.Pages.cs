@@ -1,4 +1,5 @@
 using System.Text.Json;
+using HistoryGen.Core.History;
 
 namespace HistoryGen.Core.Legends;
 
@@ -16,6 +17,13 @@ public sealed partial class LegendPages
         var page = new Page(Phrases, null);
         (string, Word) year = ("year", Facts.EndYear);
         page.Add(LineKind.Title, Phrases.Fill("legends.world_title", year));
+        page.Add(LineKind.Heading, Phrases["ages.title"]);
+        page.Add(LineKind.Body, _book.TellAges().First());
+        foreach (Age age in Facts.Ages)
+        {
+            page.Add(LineKind.Row, $"{_plain.NameOf(age.Key)}\n{LegendBook.Capitalize(_plain.SpanOf(age))}", new LegendRef("age", (int)age.Key));
+        }
+        page.Add(LineKind.Heading, Phrases["legends.contents"]);
         foreach (Chapter chapter in Enum.GetValues<Chapter>().Where(c => c != Chapter.World))
         {
             string name = Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", EntriesOf(chapter).Length));
@@ -25,6 +33,20 @@ public sealed partial class LegendPages
         page.Add(LineKind.Body, _book.TellChronicle());
         page.AddItems("ui.realms", _book.TellRealms());
         page.AddItems("ui.story_seeds", _book.TellOpenSeeds());
+        return page.Finish();
+    }
+
+    /// <summary>What an age was, how long it lasted, and its major events.</summary>
+    private LegendPage TellAge(LegendRef self)
+    {
+        Age age = Facts.Ages.First(a => (int)a.Key == self.Id);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Timeline, NameOf(Chapter.Timeline), _plain.NameOf(age.Key));
+        page.Add(LineKind.Body, Phrases[$"age.{age.Key.ToString().ToLowerInvariant()}_about"]);
+        page.AddField("legends.time", _plain.SpanOf(age));
+        page.AddField("ages.at_end", Phrases.Number(Facts.YearsSinceFirstPair(age.End)));
+        page.Add(LineKind.Heading, Phrases["legends.filter_major"]);
+        page.Lines.AddRange(Facts["event"].Where(e => e.Number("importance") >= Major && Facts.AgeOf(e) == age).Select(e => LineOf(e, self)));
         return page.Finish();
     }
 
@@ -247,6 +269,11 @@ public sealed partial class LegendPages
         var page = new Page(Phrases, self);
         page.Begin(Chapter.Timeline, NameOf(Chapter.Timeline), LegendBook.Capitalize(_plain.DateOf(e)));
         page.Add(LineKind.Body, _book.Tell(e));
+        Age age = Facts.AgeOf(e);
+        page.AddField("ages.age", LinkedText.Mark(_plain.NameOf(age.Key), new LegendRef("age", (int)age.Key)));
+        // Only a year that is known exactly can be counted.
+        page.AddField("ages.since_first_pair",
+            HistoryEvent.PrecisionOf(e.Number("year")) == DatePrecision.Exact ? Phrases.Number(Facts.YearsSinceFirstPair(e.Number("year"))) : "");
         page.AddField("legends.part_of", e.NumberOrNull("collection_id") is { } war ? _book.Display("collection", war) : "");
         AddChain(page, "legends.why", e, Facts.CausesOf, self);
         AddChain(page, "legends.effects", e, Facts.EffectsOf, self);

@@ -2807,20 +2807,11 @@ msgstr "Everything"
 msgid "legends.filter_major"
 msgstr "Major events"
 
-msgid "legends.filter_chronicle"
-msgstr "Years 1 and after"
-
-msgid "legends.filter_backstory"
-msgstr "Before year 1"
-
 msgid "legends.filter_living"
 msgstr "Alive today"
 
 msgid "legends.filter_rulers"
 msgstr "Rulers"
-
-msgid "legends.before"
-msgstr "Before year 1"
 
 msgid "legends.year"
 msgstr "year {year}"
@@ -3256,3 +3247,48 @@ msgstr "People"
 
 msgid "legends.sex"
 msgstr "Sex"
+
+msgid "number.separator"
+msgstr ","
+
+msgid "ages.title"
+msgstr "The ages of the world"
+
+msgid "ages.total"
+msgstr "{years} years have passed since the first pair."
+
+msgid "ages.length"
+msgstr "{years} years"
+
+msgid "ages.age"
+msgstr "Age"
+
+msgid "ages.since_first_pair"
+msgstr "Years since the first pair"
+
+msgid "ages.at_end"
+msgstr "Years since the first pair, at its end"
+
+msgid "age.firstpair"
+msgstr "Age of the First Pair"
+
+msgid "age.peoples"
+msgstr "Age of the Peoples"
+
+msgid "age.realms"
+msgstr "Age of Realms"
+
+msgid "age.chronicles"
+msgstr "Age of Chronicles"
+
+msgid "age.firstpair_about"
+msgstr "From the first pair of creatures until the first of the peoples of today arose. The gods shaped their children again and again."
+
+msgid "age.peoples_about"
+msgstr "The peoples of today arose one after another and spread over the world. Almost nothing from this time is remembered."
+
+msgid "age.realms_about"
+msgstr "From the first deeds that are remembered until year 1. Faiths and realms arose, and some of them fell."
+
+msgid "age.chronicles_about"
+msgstr "From year 1 until today. Every month is written down, and this age goes on."

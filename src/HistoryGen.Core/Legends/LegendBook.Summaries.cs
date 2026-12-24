@@ -1,6 +1,7 @@
 using System.Text.Json;
 using HistoryGen.Core.Chronicles;
 using HistoryGen.Core.Definitions;
+using HistoryGen.Core.History;
 
 namespace HistoryGen.Core.Legends;
 
@@ -11,6 +12,25 @@ public sealed record Life(string Title, IReadOnlyList<string> Lines, IReadOnlyLi
 /// <summary>How the world stands at the end, a line for each thing.</summary>
 public sealed partial class LegendBook
 {
+    /// <summary>How many years the world has seen since the first pair, and how many of them are in each age.</summary>
+    public IEnumerable<string> TellAges() =>
+    [
+        Phrases.Fill("ages.total", ("years", Phrases.Number(Facts.YearsSinceFirstPair(Facts.EndYear)))),
+        .. Facts.Ages.Select(a => Phrases.Fill("legends.field", ("label", NameOf(a.Key)), ("value", SpanOf(a)))),
+    ];
+
+    public string NameOf(AgeKey age) => Phrases["age." + age.ToString().ToLowerInvariant()];
+
+    /// <summary>"347 years, about 350 years ago to 50 years ago".</summary>
+    public string SpanOf(Age age)
+    {
+        string from = age.Key == AgeKey.Chronicles
+            ? Phrases.Fill("legends.year", ("year", 1))
+            : AgoOf(age.Start, HistoryEvent.PrecisionOf(age.Start));
+        string to = age.End == Facts.EndYear ? Phrases["legends.now"] : AgoOf(age.End, HistoryEvent.PrecisionOf(age.End));
+        return Phrases.Join([Phrases.Fill("ages.length", ("years", Phrases.Number(age.Years))), Phrases.Fill("legends.term", ("from", from), ("to", to))]);
+    }
+
     private string Nobody => Phrases["ui.vacant"];
 
     /// <summary>Of a living realm its seat, ruler, house and size. Of a fallen one, when it fell.</summary>

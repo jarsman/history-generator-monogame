@@ -4,14 +4,15 @@ namespace HistoryGen.Core.Legends;
 public sealed partial class LegendPages
 {
     /// <summary>One line of a list, with what the filters need.</summary>
-    private sealed record Entry(LegendLine Line, IReadOnlySet<int> Realms, FilterKind[] Kinds);
+    private sealed record Entry(LegendLine Line, IReadOnlySet<int> Realms, FilterKind[] Kinds, int Age = 0);
 
     private static readonly IReadOnlySet<int> NoRealms = new HashSet<int>();
 
     private static bool IsIn(Entry entry, LegendFilter filter) => filter.Kind switch
     {
         FilterKind.All => true,
-        FilterKind.Realm => entry.Realms.Contains(filter.Realm),
+        FilterKind.Realm => entry.Realms.Contains(filter.Id),
+        FilterKind.Age => entry.Age == filter.Id,
         _ => entry.Kinds.Contains(filter.Kind),
     };
 
@@ -80,8 +81,7 @@ public sealed partial class LegendPages
         return Facts["event"].Select(e =>
         {
             int id = e.Number("event_id");
-            FilterKind era = e.Number("era") == 1 ? FilterKind.Chronicle : FilterKind.Backstory;
-            return new Entry(LineOf(e), realms.GetValueOrDefault(id) ?? NoRealms, e.Number("importance") >= Major ? [era, FilterKind.Major] : [era]);
+            return new Entry(LineOf(e), realms.GetValueOrDefault(id) ?? NoRealms, e.Number("importance") >= Major ? [FilterKind.Major] : [], (int)Facts.AgeOf(e).Key);
         });
     }
 

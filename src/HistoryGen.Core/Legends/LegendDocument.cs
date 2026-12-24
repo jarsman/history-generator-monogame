@@ -22,6 +22,7 @@ public static class LegendDocument
             lines.AddRange(items.Select(i => "- " + i));
         }
 
+        AddSection("ages.title", book.TellAges());
         AddSection("ui.realms_end", book.TellRealms());
         AddSection("ui.courts", book.TellCourts());
         AddSection("ui.economy", book.TellTreasuries());

@@ -28,11 +28,8 @@ public enum FilterKind
     /// <summary>Only events that shaped the world.</summary>
     Major,
 
-    /// <summary>Only events after year 0.</summary>
-    Chronicle,
-
-    /// <summary>Only events before year 1.</summary>
-    Backstory,
+    /// <summary>Only events of one age.</summary>
+    Age,
 
     /// <summary>Only people who are alive.</summary>
     Living,
@@ -44,8 +41,8 @@ public enum FilterKind
     Realm,
 }
 
-/// <param name="Realm">Which one, if the kind is Realm.</param>
-public readonly record struct LegendFilter(FilterKind Kind, int Realm = 0);
+/// <param name="Id">Which realm or age, if the kind is one of these.</param>
+public readonly record struct LegendFilter(FilterKind Kind, int Id = 0);
 
 public enum LineKind
 {
@@ -97,7 +94,7 @@ public sealed partial class LegendPages
     {
         FilterKind[] kinds = chapter switch
         {
-            Chapter.Timeline => [FilterKind.Major, FilterKind.All, FilterKind.Chronicle, FilterKind.Backstory],
+            Chapter.Timeline => [FilterKind.Major, FilterKind.All],
             Chapter.People => [FilterKind.All, FilterKind.Living, FilterKind.Rulers],
             _ => [FilterKind.All],
         };
@@ -105,13 +102,17 @@ public sealed partial class LegendPages
         return
         [
             .. kinds.Select(k => new LegendFilter(k)),
+            .. chapter == Chapter.Timeline ? Facts.Ages.Select(a => new LegendFilter(FilterKind.Age, (int)a.Key)) : [],
             .. hasRealms ? Facts.Realms.Select(r => new LegendFilter(FilterKind.Realm, r.Number("entity_id"))) : [],
         ];
     }
 
-    public string NameOf(LegendFilter filter) => filter.Kind == FilterKind.Realm
-        ? LegendBook.Capitalize(_plain.Display("entity", filter.Realm))
-        : Phrases["legends.filter_" + filter.Kind.ToString().ToLowerInvariant()];
+    public string NameOf(LegendFilter filter) => filter.Kind switch
+    {
+        FilterKind.Realm => LegendBook.Capitalize(_plain.Display("entity", filter.Id)),
+        FilterKind.Age => _plain.NameOf((AgeKey)filter.Id),
+        _ => Phrases["legends.filter_" + filter.Kind.ToString().ToLowerInvariant()],
+    };
 
     public string NameOf(Chapter chapter) => Phrases["legends." + chapter.ToString().ToLowerInvariant()];
 
@@ -137,15 +138,19 @@ public sealed partial class LegendPages
         }
         if (chapter == Chapter.Timeline)
         {
-            foreach (IGrouping<int, Entry> year in found.GroupBy(e => HeadingYearOf(Facts.Get("event", e.Line.Target!.Value.Id))))
+            foreach (IGrouping<int, Entry> age in found.GroupBy(e => e.Age))
             {
-                page.Add(LineKind.Heading, year.Key switch
+                page.Add(LineKind.Heading, LinkedText.Mark(_plain.NameOf((AgeKey)age.Key), new LegendRef("age", age.Key)));
+                if (age.Key != (int)AgeKey.Chronicles)
                 {
-                    < 0 => Phrases["legends.origins"],
-                    0 => Phrases["legends.before"],
-                    _ => LegendBook.Capitalize(YearOf(year.Key)),
-                });
-                page.Lines.AddRange(year.Select(e => e.Line));
+                    page.Lines.AddRange(age.Select(e => e.Line));
+                    continue;
+                }
+                foreach (IGrouping<int, Entry> year in age.GroupBy(e => Facts.Get("event", e.Line.Target!.Value.Id).Number("year")))
+                {
+                    page.Add(LineKind.Heading, LegendBook.Capitalize(YearOf(year.Key)));
+                    page.Lines.AddRange(year.Select(e => e.Line));
+                }
             }
         }
         else
@@ -165,6 +170,7 @@ public sealed partial class LegendPages
         "artifact" => TellRelic(target),
         "collection" => TellWar(target),
         "event" => TellEvent(target),
+        "age" => TellAge(target),
         "species" => TellSpecies(target),
         "forebear" => TellForebear(target),
         "entity" => Facts.Get("entity", target.Id).Text("type") switch
@@ -176,9 +182,6 @@ public sealed partial class LegendPages
         },
         _ => throw new ArgumentException($"There is no page of a {target.Kind}.", nameof(target)),
     };
-
-    /// <summary>The year of an event, 0 for all of the backstory, and -1 for the origins.</summary>
-    private static int HeadingYearOf(Fact e) => e.Number("era") == (int)Era.Origins ? -1 : Math.Max(0, e.Number("year"));
 
     /// <summary>"Year 12", or "97 years ago" before the chronicle.</summary>
     private string YearOf(int year) => year > 0
