@@ -42,6 +42,7 @@ public sealed class Chronicle
         Court = new Court(this);
         War = new Warfare(this);
         Downfall = new Downfall(this);
+        Uprisings = new Uprisings(this);
         Quests = new Quests(this);
         Relics = new RelicKeeper(this);
         Towns = new Towns(this);
@@ -85,6 +86,8 @@ public sealed class Chronicle
     internal Warfare War { get; }
 
     internal Downfall Downfall { get; }
+
+    internal Uprisings Uprisings { get; }
 
     internal Quests Quests { get; }
 
@@ -228,7 +231,7 @@ public sealed class Chronicle
     internal static int BonusOf(Realm realm, string effect) =>
         realm.TechEffects.GetValueOrDefault(effect) + Religion.BonusOf(realm, effect) + (effect == "war" ? realm.HostBlessing : 0);
 
-    /// <summary>Null unless both are realms that lived when the chronicle began.</summary>
+    /// <summary>Null unless both are realms that lived at the same time in the chronicle.</summary>
     internal Relation? RelationOf(Realm? a, Realm? b) =>
         a is null || b is null ? null : _relations.GetValueOrDefault(a.Id < b.Id ? (a, b) : (b, a));
 
@@ -256,6 +259,17 @@ public sealed class Chronicle
         }
     }
 
+    /// <summary>What a realm founded in the chronicle and every other think of each other.</summary>
+    internal void MeetOthers(Realm realm)
+    {
+        foreach (Realm other in LivingRealms.Where(o => o != realm))
+        {
+            Relation relation = Tensions.RelationBetween(State, other, realm, AreNeighbours(other, realm));
+            State.Relations.Add(relation);
+            _relations[(other, realm)] = relation;
+        }
+    }
+
     internal bool AreNeighbours(Realm a, Realm b)
     {
         _borders ??= RealmPlacement.SharedBorders(State);
@@ -268,8 +282,10 @@ public sealed class Chronicle
     internal int PeopleOf(Realm realm) => SitesOf(realm).Sum(s => s.TotalPopulation);
 
     /// <summary>The strength of an army grows with the square root of the people behind it.</summary>
-    internal int ArmyOf(Realm realm) =>
-        RealmPlacement.SquareRoot(PeopleOf(realm)) * (60 + realm.Race.Values["war"]) / 100;
+    internal int ArmyOf(Realm realm) => ArmyOf(realm.Race, PeopleOf(realm));
+
+    internal static int ArmyOf(Race race, int people) =>
+        RealmPlacement.SquareRoot(people) * (60 + race.Values["war"]) / 100;
 
     /// <summary>The nearest of some sites. If two are as near, the first.</summary>
     internal static Site? Nearest(IEnumerable<Site> sites, Site to) => sites.MinBy(s => s.SquaredDistanceTo(to));
@@ -316,6 +332,7 @@ public sealed class Chronicle
         int size = State.Map.Size;
         if (site.Owner is { } from)
         {
+            site.Kin ??= from;
             Site[] others = [.. SitesOf(from).Where(s => s != site)];
             foreach (int cell in CellsAround(site, size / 8))
             {
@@ -534,6 +551,7 @@ public sealed class Chronicle
         Court.EndYear();
         Bonds.Fade();
         Ambitions.EndYear();
+        Uprisings.EndYear(); // before the books are written, so that a new realm has its own
         Economy.EndYear();
         Tech.EndYear();
         Disasters.EndYear();

@@ -38,6 +38,24 @@ public class ChronicleTests
         Assert.True(unexplained * 20 < wars.Length, $"{unexplained} of {wars.Length} wars have no cause");
     }
 
+    /// <summary>Conquered towns rise when their realm is gone, and found it again or a new one.</summary>
+    [Fact]
+    public void Conquered_towns_found_realms()
+    {
+        HistoryState[] worlds = [.. Enumerable.Range(1, 16).AsParallel().AsOrdered().Select(seed => Write($"{seed}_129_40_0_300"))];
+        (HistoryState World, Realm Realm)[] founded =
+            [.. worlds.SelectMany(w => w.AllRealms.Where(r => r.FoundedEvent!.Era == Era.Chronicle).Select(r => (w, r)))];
+        Assert.Contains(founded, f => f.Realm.Name == ((Realm)f.Realm.Parent!).Name);
+        Assert.Contains(founded, f => f.Realm.Name != ((Realm)f.Realm.Parent!).Name);
+        Assert.All(founded, f =>
+        {
+            Assert.True(((Realm)f.Realm.Parent!).Fell < f.Realm.Founded);
+            Assert.Equal("event.uprising", Assert.Single(f.Realm.FoundedEvent!.Causes).Type);
+            Assert.All(f.World.LivingRealms.Where(o => o != f.Realm && !f.Realm.IsFallen), o =>
+                Assert.Single(f.World.Relations, r => (r.A == o && r.B == f.Realm) || (r.A == f.Realm && r.B == o)));
+        });
+    }
+
     /// <summary>A game plays the months one by one, for longer than a generated world has.</summary>
     [Fact]
     public void A_game_can_play_on_after_fifty_years()

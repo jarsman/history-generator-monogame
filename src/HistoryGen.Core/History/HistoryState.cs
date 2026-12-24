@@ -145,9 +145,10 @@ public sealed class HistoryState
         return collection;
     }
 
-    internal Dynasty AddHouse(Pcg32 rng, Realm realm, int founded)
+    /// <param name="name">Null for a new name.</param>
+    internal Dynasty AddHouse(Pcg32 rng, Realm realm, int founded, Name? name = null)
     {
-        Name name = Names.Pick("dynasty", rng, "house", realm.Race.Language);
+        name ??= Names.Pick("dynasty", rng, "house", realm.Race.Language);
         var house = new Dynasty(Dynasties.Count + 1, realm, name) { FoundedYear = founded };
         Dynasties.Add(house);
         return house;

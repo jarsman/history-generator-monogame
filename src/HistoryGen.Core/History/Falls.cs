@@ -124,6 +124,7 @@ internal static class Falls
         site.Owner = realm;
         site.ChangedYear = year;
         site.CapturedEvent = why;
+        site.Kin = null;
         site.State = "state.thriving";
         site.RaceKey = realm.RaceKey;
         site.ThemeKey = Site.ThemeOf(site.Type);

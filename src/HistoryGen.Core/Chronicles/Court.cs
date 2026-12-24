@@ -160,6 +160,42 @@ internal sealed class Court(Chronicle story) : Chapter(story)
         figure.IsExiled = false;
     }
 
+    /// <summary>The oldest who could lead the people of a fallen realm in the name of its house, or null.</summary>
+    public Figure? HeirOfFallen(Realm realm) => OldestFirst(Story.Living.Where(f =>
+        f is { IsAlive: true, IsBusy: false, IsRecluse: false, Office: null } && f.House?.Realm == realm
+        && !IsLive(f.Realm) && Story.IsAdult(f))).FirstOrDefault();
+
+    /// <summary>The first ruler of a realm that broke away from another.</summary>
+    /// <param name="isHeir">Of the house that ruled the realm of old, which returns with them.</param>
+    public void EnthroneFounder(Realm realm, Figure founder, bool isHeir, HistoryEvent cause)
+    {
+        Dynasty house = State.AddHouse(realm.Dice, realm, Year, isHeir ? founder.House!.Name : null);
+        foreach (Figure child in ChildrenOf(founder).Where(c => c.House == founder.House && !IsLive(c.Realm)))
+        {
+            child.House = house;
+            child.Realm = realm;
+            child.Home = realm.Capital;
+        }
+        if (founder.Spouse is { } spouse && !IsLive(spouse.Realm))
+        {
+            spouse.Realm = realm;
+            spouse.Home = realm.Capital;
+        }
+        house.Founder = founder;
+        founder.House = house;
+        founder.Home = realm.Capital;
+        founder.IsExiled = false;
+        if (founder.Goal?.Key != "goal.avenge")
+        {
+            founder.Goal = null;
+        }
+        realm.House = house;
+        house.FoundedEvent = Tell("event.dynasty_founded", 65, [("figure", founder), ("dynasty", house), ("civ", realm)],
+            [("how_key", isHeir ? "how.restored" : "how.with_realm")], [cause], realm.Capital);
+        TakeThrone(realm, founder, house.FoundedEvent);
+        founder.CrownedEvent = house.FoundedEvent;
+    }
+
     public void Exile(Realm realm, Figure figure, HistoryEvent cause)
     {
         Story.Offices.Vacate(figure);

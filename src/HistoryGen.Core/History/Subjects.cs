@@ -23,7 +23,10 @@ public class Entity(int id, string type, string raceKey, Name name) : Subject(id
 
     public Name Name { get; } = name;
 
-    /// <summary>For a sect the faith it broke away from, and for a god the faith that prays to it.</summary>
+    /// <summary>
+    /// For a sect the faith it broke away from, for a god the faith that prays to it, and
+    /// for a realm founded in an uprising the fallen realm of its people.
+    /// </summary>
     public Entity? Parent { get; init; }
 
     /// <summary>What it holds dear, 0 to 100 each.</summary>
@@ -225,6 +228,7 @@ public sealed partial class Site(int id, int x, int y, string type, Name name) :
         RuinedYear = year;
         RuinedEvent = why;
         Owner = null;
+        Kin = null;
         Population = [];
         ThemeKey = "theme.ruin_" + WithoutPrefix(RaceKey);
     }
