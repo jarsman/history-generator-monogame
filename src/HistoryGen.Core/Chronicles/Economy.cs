@@ -151,7 +151,13 @@ internal sealed class Economy : Chapter
 
     // Markets.
 
-    /// <summary>What the land within reach of a site holds of each good. For food it is the fertility.</summary>
+    /// <summary>A site lives off its land in another way now.</summary>
+    public void ForgetLand(Site site) => _land.Remove(site);
+
+    /// <summary>
+    /// What the land within reach of a site holds of each good. For food it is the fertility, or what
+    /// its people win from it in their own way.
+    /// </summary>
     private int[] LandOf(Site site)
     {
         if (_land.TryGetValue(site, out int[]? land))
@@ -176,6 +182,11 @@ internal sealed class Economy : Chapter
             {
                 land[good] += abundance;
             }
+        }
+        if (site.Livelihood is { } way)
+        {
+            int cells = Story.CellsAround(site, reach).Count(c => site.SquaredDistanceTo(c % map.Size, c / map.Size) <= reach * reach);
+            land[food] = Math.Max(land[food], cells * Story.Livelihoods.YieldOf(site, way) / 2);
         }
         return _land[site] = land;
     }
@@ -206,7 +217,7 @@ internal sealed class Economy : Chapter
     private static int DemandFor(Realm realm, Good good, int people)
     {
         int demand = people * good.Demand / 1000;
-        return good.Taste == "none" ? demand : demand * (50 + realm.Race.Values.GetValueOrDefault(good.Taste, 50)) / 100;
+        return good.Taste == "none" ? demand : demand * (50 + realm.ValueOf(good.Taste)) / 100;
     }
 
     /// <summary>Supply, demand and price of every good in a realm.</summary>

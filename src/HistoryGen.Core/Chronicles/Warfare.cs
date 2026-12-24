@@ -207,7 +207,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
     /// <summary>Warlike peoples raid neighbours they dislike without a full war.</summary>
     private void RaidNeighbour(Realm realm)
     {
-        if (realm.Race.Aggression < Warlike || InWar(realm))
+        if (realm.Aggression < Warlike || InWar(realm))
         {
             return;
         }
@@ -216,7 +216,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
         {
             if (other == realm || AreAtWar(realm, other) || realm.SwornAllies.Contains(other)
                 || Story.StandingOf(realm, other) >= -5 || !Story.AreNeighbours(realm, other)
-                || !Story.Stirs(realm, dice, 6 + realm.Race.Aggression / 10)
+                || !Story.Stirs(realm, dice, 6 + realm.Aggression / 10)
                 || Chronicle.Nearest(Story.SitesOf(other), realm.Capital) is not { IsCapital: false } target)
             {
                 continue;
@@ -251,7 +251,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
                 continue;
             }
             bool isNear = Story.AreNeighbours(realm, other);
-            int will = -Story.StandingOf(realm, other) + realm.Race.Aggression / 2 + (isNear ? 15 : 0);
+            int will = -Story.StandingOf(realm, other) + realm.Aggression / 2 + (isNear ? 15 : 0);
             string cause = "cause.border";
             HistoryEvent? why = null;
             Site? prize = null;
@@ -303,7 +303,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
         {
             return;
         }
-        if (bestCause == "cause.border" && realm.Race.Aggression >= Warlike && dice.ChancePermille(400))
+        if (bestCause == "cause.border" && realm.Aggression >= Warlike && dice.ChancePermille(400))
         {
             bestCause = "cause.plunder";
         }
@@ -542,7 +542,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
     {
         Site[] others = [.. Story.SitesOf(loser).Where(s => s != site)];
         Site? refuge = Chronicle.Nearest(others, site);
-        if (State.Definitions.SiteType(site.Type).Rank <= 2 && !site.IsCapital && victor.Race.Aggression >= Warlike
+        if (State.Definitions.SiteType(site.Type).Rank <= 2 && !site.IsCapital && victor.Aggression >= Warlike
             && dice.ChancePermille(350))
         {
             HistoryEvent sack = Tell("event.site_sacked", 55, [("site", site), ("attacker", victor)],
@@ -670,7 +670,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
         Site[] sites = Story.SitesOf(realm);
         Site site = sites.Length > 0 ? dice.Pick(sites) : realm.Capital;
         int strength = rebel.Traits["skill_war"] + rebel.Traits["ambition"] / 3 + dice.Range(0, 120);
-        int resistance = realm.Ruler.Traits["skill_rule"] / 2 + realm.Race.Cohesion / 2 + dice.Range(0, 120);
+        int resistance = realm.Ruler.Traits["skill_rule"] / 2 + realm.Cohesion / 2 + dice.Range(0, 120);
         int casualties = dice.Range(20, 300);
         bool won = strength > resistance;
         HistoryEvent battle = Tell(won ? "event.rebel_victory" : "event.rebel_defeat", 50,

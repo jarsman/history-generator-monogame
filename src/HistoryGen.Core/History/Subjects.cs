@@ -278,6 +278,7 @@ public sealed partial class Site(int id, int x, int y, string type, Name name) :
         Owner = null;
         Kin = null;
         Population = [];
+        Livelihood = null;
         ThemeKey = "theme.ruin_" + WithoutPrefix(RaceKey);
     }
 }

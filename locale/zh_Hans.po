@@ -1037,9 +1037,6 @@ msgstr "{date}，{faith}赢得了{civ}境内{old_faith}最后的信众。"
 msgid "event.conversion"
 msgstr "{date}，{civ}由{old_faith}改信{faith}。"
 
-msgid "event.famine"
-msgstr "{date}，饥荒袭击了{civ}，{deaths}人死亡。"
-
 msgid "event.site_grew"
 msgstr "{date}，{site}从{old_type}发展成了{new_type}。"
 
@@ -3754,3 +3751,249 @@ msgstr "已失传"
 
 msgid "legends.lost_near"
 msgstr "遗落于"
+
+msgid "livelihood.farming"
+msgstr "农耕"
+
+msgid "livelihood.herding"
+msgstr "放牧"
+
+msgid "livelihood.fishing"
+msgstr "捕鱼"
+
+msgid "livelihood.hunting"
+msgstr "打猎"
+
+msgid "livelihood.gathering"
+msgstr "采集"
+
+msgid "livelihood.deep_farming"
+msgstr "在地下种蘑菇"
+
+msgid "upbringing.farming"
+msgstr "农夫"
+
+msgid "upbringing.herding"
+msgstr "牧民"
+
+msgid "upbringing.fishing"
+msgstr "渔民"
+
+msgid "upbringing.hunting"
+msgstr "猎人"
+
+msgid "upbringing.gathering"
+msgstr "林中采集者"
+
+msgid "upbringing.deep_farming"
+msgstr "地下的蘑菇农"
+
+msgid "legends.livelihood"
+msgstr "生计"
+
+msgid "legends.raised_among"
+msgstr "成长于"
+
+msgid "legends.customs"
+msgstr "习俗"
+
+msgid "facet.feast"
+msgstr "节庆"
+
+msgid "facet.burial"
+msgstr "葬礼"
+
+msgid "facet.law"
+msgstr "规矩"
+
+msgid "custom.feast_last_sheaf"
+msgstr "割下最后一捆麦子的人，当一夜的宴会之王"
+
+msgid "custom.feast_first_furrow"
+msgstr "犁第一道沟之前，最年长的农夫把酒洒在田里"
+
+msgid "custom.feast_shearing"
+msgstr "剪完羊毛后，旧日的争吵用角力来了结"
+
+msgid "custom.feast_races"
+msgstr "仲夏时赛跑三天，胜者可以向任何一家求婚"
+
+msgid "custom.feast_first_catch"
+msgstr "每年的第一网鱼都放回水中"
+
+msgid "custom.feast_boats"
+msgstr "船之夜，为每个被水带走的人漂一盏灯"
+
+msgid "custom.feast_great_hunt"
+msgstr "秋天全族参加大围猎，最年轻的猎人先吃"
+
+msgid "custom.feast_long_night"
+msgstr "最长的夜里，他们披上兽皮，谁也不说出名字"
+
+msgid "custom.feast_blossom"
+msgstr "树木开花时，谁也不许高声说话"
+
+msgid "custom.feast_honey"
+msgstr "取蜜时，要告诉蜜蜂这一年谁出生、谁去世"
+
+msgid "custom.feast_lamps"
+msgstr "每年一次熄灭所有的灯，再用同一团火点燃"
+
+msgid "custom.feast_deep_ale"
+msgstr "第一桶蘑菇酒要与最大的仇人同饮"
+
+msgid "custom.burial_field"
+msgstr "死者葬在自家田边，守护地界"
+
+msgid "custom.burial_seed"
+msgstr "死者下葬时，双手各握一把种子"
+
+msgid "custom.burial_sky"
+msgstr "死者留在山丘上，交给飞鸟"
+
+msgid "custom.burial_horse"
+msgstr "死者最好的牲畜被放走，再也不捉回"
+
+msgid "custom.burial_boat"
+msgstr "死者乘着燃烧的船离去"
+
+msgid "custom.burial_tide"
+msgstr "死者归于水中，名字留给下一个孩子"
+
+msgid "custom.burial_forest"
+msgstr "死者被抬进荒野，一年内无人在那里打猎"
+
+msgid "custom.burial_mound"
+msgstr "猎人葬在土丘下，身旁是折成两段的武器"
+
+msgid "custom.burial_tree"
+msgstr "每座坟上种一棵树，没有人吃它的果子"
+
+msgid "custom.burial_leaves"
+msgstr "死者躺在落叶下，不立标记，好让森林忘记他们"
+
+msgid "custom.burial_stone"
+msgstr "死者封入岩壁，面朝深处"
+
+msgid "custom.burial_spores"
+msgstr "死者滋养蘑菇田，这是一种荣誉"
+
+msgid "custom.law_granary"
+msgstr "粮仓属于所有人，偷粮者被逐出"
+
+msgid "custom.law_boundary"
+msgstr "移动界石的人要失去一只手"
+
+msgid "custom.law_stolen_herd"
+msgstr "被偷的牲畜要用血来偿还"
+
+msgid "custom.law_guest"
+msgstr "客人三天内是安全的，哪怕是敌人"
+
+msgid "custom.law_castaway"
+msgstr "从水中救起的人就是家人"
+
+msgid "custom.law_wreck"
+msgstr "被水冲上岸的东西归发现者，连同上面的人"
+
+msgid "custom.law_share"
+msgstr "猎物先分给众人，猎人才吃"
+
+msgid "custom.law_trespass"
+msgstr "不问一声就在别人地盘打猎的人，会成为猎物"
+
+msgid "custom.law_axe"
+msgstr "砍倒结果的树，要用一年的劳役偿还"
+
+msgid "custom.law_third_fruit"
+msgstr "每三个果子留一个给森林"
+
+msgid "custom.law_sealed_store"
+msgstr "粮库封存，三把钥匙合在一起才能打开"
+
+msgid "custom.law_debt"
+msgstr "人死债不消"
+
+msgid "event.famine.farming"
+msgstr "{date}，{civ}庄稼歉收，饥荒随之而来，{deaths}人死去。"
+
+msgid "event.famine.herding"
+msgstr "{date}，{civ}的牲畜大批死去，饥荒随之而来，{deaths}人死去。"
+
+msgid "event.famine.fishing"
+msgstr "{date}，{civ}的渔网空空如也，饥荒随之而来，{deaths}人死去。"
+
+msgid "event.famine.hunting"
+msgstr "{date}，{civ}的土地上猎物绝迹，饥荒随之而来，{deaths}人死去。"
+
+msgid "event.famine.gathering"
+msgstr "{date}，{civ}的树林没有结果，饥荒随之而来，{deaths}人死去。"
+
+msgid "event.famine.deep_farming"
+msgstr "{date}，病害毁掉了{civ}的蘑菇田，饥荒随之而来，{deaths}人死去。"
+
+msgid "event.granary_opened"
+msgstr "{date}，{figure}为饥民打开{civ}的粮仓，并买粮救济，几乎耗尽国库。"
+
+msgid "event.granary_shut"
+msgstr "{date}，{figure}关闭{civ}的粮仓，把粮食留给宫廷，又有{deaths}人饿死。"
+
+msgid "event.hunger_oath"
+msgstr "{date}，{site}的{figure}埋葬了饿死的孩子，发誓要推翻{ruler}。"
+
+msgid "event.grain_given"
+msgstr "{date}，{to}的{asker}向{civ}求粮，{figure}送来了粮食。"
+
+msgid "event.grain_refused"
+msgstr "{date}，{to}的{asker}向{civ}求粮，{figure}却让使者空手而归。"
+
+msgid "event.food_raid"
+msgstr "{date}，{figure}率领{civ}的饥民攻打{victim}的{site}，抢走了粮食，{deaths}人丧生。"
+
+msgid "event.livelihood_changed"
+msgstr "{date}，{site}的人放弃{old}，改以{new}为生。"
+
+msgid "event.way_of_life_changed"
+msgstr "{date}，{civ}的多数人不再以{old}为生，而是以{new}为生。"
+
+msgid "event.livelihood_quarrel.fields"
+msgstr "{date}，{civ}的牲畜在{site}附近践踏了{victim}的田地。"
+
+msgid "event.livelihood_quarrel.woods"
+msgstr "{date}，{civ}的农夫在{site}附近砍掉了{victim}的猎场。"
+
+msgid "event.livelihood_quarrel.groves"
+msgstr "{date}，{civ}的农夫在{site}附近烧掉{victim}的果林，开垦田地。"
+
+msgid "event.livelihood_quarrel.pasture"
+msgstr "{date}，{civ}的农夫在{site}附近犁掉了{victim}的牧场。"
+
+msgid "event.livelihood_quarrel.waters"
+msgstr "{date}，{civ}的船在{site}附近割断了{victim}的渔网。"
+
+msgid "cause.fields"
+msgstr "被践踏的田地"
+
+msgid "cause.woods"
+msgstr "失去的猎场"
+
+msgid "cause.groves"
+msgstr "被烧毁的果林"
+
+msgid "cause.pasture"
+msgstr "被犁掉的牧场"
+
+msgid "cause.waters"
+msgstr "被割断的渔网"
+
+msgid "cause.refused_grain"
+msgstr "饥荒之年遭拒的粮食"
+
+msgid "cause.food_raid"
+msgstr "饥荒之年被抢的粮食"
+
+msgid "tale.kind_hunger"
+msgstr "{name}与饥荒之年"
+
+msgid "tale.kind_accuser"
+msgstr "{name}的誓言"

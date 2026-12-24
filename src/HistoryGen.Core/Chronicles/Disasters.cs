@@ -185,6 +185,7 @@ internal sealed class Disasters(Chronicle story) : Chapter(story)
         Religion.Inspire(realm, -3 - 2 * severity);
         if (isDrought)
         {
+            realm.DroughtEvent = disaster;
             realm.DroughtUntil = Year + kind.Years![severity];
             return;
         }

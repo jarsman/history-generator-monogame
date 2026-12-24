@@ -64,7 +64,7 @@ internal sealed class Uprisings(Chronicle story) : Chapter(story)
         HistoryEvent uprising = Tell("event.uprising", 60,
             [("figure", leader), ("site", seat), ("civ", master), ("old_civ", kin)], causes: [kin.EndedEvent], site: seat);
 
-        int rebels = Chronicle.ArmyOf(kin.Race, towns.Sum(s => s.TotalPopulation)) * 3 + leader.Traits["skill_war"] / 4;
+        int rebels = Chronicle.ArmyOf(kin.ValueOf("war"), towns.Sum(s => s.TotalPopulation)) * 3 + leader.Traits["skill_war"] / 4;
         int army = Story.ArmyOf(master) / (Story.War.InWar(master) ? 2 : 1);
         if (dice.ChancePermille(1000 * rebels / Math.Max(1, rebels + army)))
         {

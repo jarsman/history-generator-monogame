@@ -1037,9 +1037,6 @@ msgstr "{date}, {faith} memenangkan pengikut terakhir {old_faith} di {civ}."
 msgid "event.conversion"
 msgstr "{date}, {civ} beralih dari {old_faith} ke {faith}."
 
-msgid "event.famine"
-msgstr "{date}, kelaparan melanda {civ}; {deaths} orang meninggal."
-
 msgid "event.site_grew"
 msgstr "{date}, {site} berkembang dari {old_type} menjadi {new_type}."
 
@@ -3754,3 +3751,249 @@ msgstr "hilang"
 
 msgid "legends.lost_near"
 msgstr "Hilang di dekat"
+
+msgid "livelihood.farming"
+msgstr "bertani"
+
+msgid "livelihood.herding"
+msgstr "menggembala"
+
+msgid "livelihood.fishing"
+msgstr "menangkap ikan"
+
+msgid "livelihood.hunting"
+msgstr "berburu"
+
+msgid "livelihood.gathering"
+msgstr "meramu hasil hutan"
+
+msgid "livelihood.deep_farming"
+msgstr "bertani jamur di bawah tanah"
+
+msgid "upbringing.farming"
+msgstr "petani"
+
+msgid "upbringing.herding"
+msgstr "penggembala"
+
+msgid "upbringing.fishing"
+msgstr "nelayan"
+
+msgid "upbringing.hunting"
+msgstr "pemburu"
+
+msgid "upbringing.gathering"
+msgstr "peramu hutan"
+
+msgid "upbringing.deep_farming"
+msgstr "petani jamur bawah tanah"
+
+msgid "legends.livelihood"
+msgstr "Mata pencaharian"
+
+msgid "legends.raised_among"
+msgstr "Tumbuh besar di antara"
+
+msgid "legends.customs"
+msgstr "Adat"
+
+msgid "facet.feast"
+msgstr "Pesta"
+
+msgid "facet.burial"
+msgstr "Pemakaman"
+
+msgid "facet.law"
+msgstr "Hukum"
+
+msgid "custom.feast_last_sheaf"
+msgstr "siapa yang memotong ikatan gandum terakhir menjadi raja atau ratu pesta selama satu malam"
+
+msgid "custom.feast_first_furrow"
+msgstr "sebelum alur pertama dibajak, petani tertua menuang bir ke ladang"
+
+msgid "custom.feast_shearing"
+msgstr "setelah bulu domba dicukur, pertengkaran lama diselesaikan dengan gulat"
+
+msgid "custom.feast_races"
+msgstr "pada pertengahan musim panas mereka berpacu tiga hari, dan pemenangnya boleh melamar ke keluarga mana pun"
+
+msgid "custom.feast_first_catch"
+msgstr "tangkapan pertama setiap tahun dikembalikan ke air"
+
+msgid "custom.feast_boats"
+msgstr "pada malam perahu, satu pelita dihanyutkan untuk setiap orang yang diambil air"
+
+msgid "custom.feast_great_hunt"
+msgstr "seluruh rakyat ikut perburuan besar di musim gugur, dan pemburu termuda makan lebih dulu"
+
+msgid "custom.feast_long_night"
+msgstr "pada malam terpanjang mereka memakai kulit binatang dan tidak ada yang menyebut nama"
+
+msgid "custom.feast_blossom"
+msgstr "selama pohon berbunga tidak ada yang boleh meninggikan suara"
+
+msgid "custom.feast_honey"
+msgstr "saat madu diambil, lebah diberi tahu siapa yang lahir dan siapa yang meninggal tahun itu"
+
+msgid "custom.feast_lamps"
+msgstr "setahun sekali semua pelita dipadamkan, lalu dinyalakan lagi dari satu api"
+
+msgid "custom.feast_deep_ale"
+msgstr "tong pertama bir jamur diminum bersama musuh terburuk"
+
+msgid "custom.burial_field"
+msgstr "orang mati dibaringkan di tepi ladangnya sendiri untuk menjaga batasnya"
+
+msgid "custom.burial_seed"
+msgstr "orang mati dikubur dengan segenggam benih di tiap tangan"
+
+msgid "custom.burial_sky"
+msgstr "orang mati diletakkan di atas bukit untuk burung-burung"
+
+msgid "custom.burial_horse"
+msgstr "hewan terbaik milik orang mati dilepaskan dan tidak pernah ditangkap lagi"
+
+msgid "custom.burial_boat"
+msgstr "orang mati dilepas dengan perahu yang menyala"
+
+msgid "custom.burial_tide"
+msgstr "orang mati diserahkan kepada air, dan namanya diberikan kepada anak yang lahir berikutnya"
+
+msgid "custom.burial_forest"
+msgstr "orang mati dibawa ke alam liar, dan selama setahun tidak ada yang berburu di sana"
+
+msgid "custom.burial_mound"
+msgstr "pemburu dibaringkan di bawah gundukan bersama senjatanya yang dipatahkan dua"
+
+msgid "custom.burial_tree"
+msgstr "sebatang pohon ditanam di setiap makam, dan tidak ada yang memakan buahnya"
+
+msgid "custom.burial_leaves"
+msgstr "orang mati dibaringkan di bawah daun tanpa tanda, supaya hutan melupakan mereka"
+
+msgid "custom.burial_stone"
+msgstr "orang mati ditembok di dalam batu, menghadap ke kedalaman"
+
+msgid "custom.burial_spores"
+msgstr "orang mati menyuburkan ladang jamur, dan itu sebuah kehormatan"
+
+msgid "custom.law_granary"
+msgstr "lumbung milik bersama, dan siapa yang mencuri darinya diusir"
+
+msgid "custom.law_boundary"
+msgstr "siapa yang memindahkan batu batas ladang kehilangan satu tangan"
+
+msgid "custom.law_stolen_herd"
+msgstr "ternak yang dicuri dibayar dengan darah"
+
+msgid "custom.law_guest"
+msgstr "seorang tamu aman selama tiga hari, sekalipun ia musuh"
+
+msgid "custom.law_castaway"
+msgstr "siapa yang diselamatkan dari air menjadi keluarga"
+
+msgid "custom.law_wreck"
+msgstr "apa yang dihanyutkan air ke tepian milik penemunya, termasuk orang yang ikut terbawa"
+
+msgid "custom.law_share"
+msgstr "hasil buruan dibagi sebelum pemburunya makan"
+
+msgid "custom.law_trespass"
+msgstr "siapa yang berburu di tanah orang tanpa izin akan diburu"
+
+msgid "custom.law_axe"
+msgstr "siapa yang menebang pohon yang berbuah membayar dengan kerja setahun"
+
+msgid "custom.law_third_fruit"
+msgstr "setiap buah ketiga dibiarkan untuk hutan"
+
+msgid "custom.law_sealed_store"
+msgstr "gudang makanan disegel, dan hanya tiga kunci bersama yang bisa membukanya"
+
+msgid "custom.law_debt"
+msgstr "utang tidak hilang bersama kematian orang yang berutang"
+
+msgid "event.famine.farming"
+msgstr "{date}, panen {civ} gagal, lalu datang kelaparan; {deaths} orang meninggal."
+
+msgid "event.famine.herding"
+msgstr "{date}, ternak {civ} mati, lalu datang kelaparan; {deaths} orang meninggal."
+
+msgid "event.famine.fishing"
+msgstr "{date}, jala {civ} terangkat kosong, lalu datang kelaparan; {deaths} orang meninggal."
+
+msgid "event.famine.hunting"
+msgstr "{date}, hewan buruan menghilang dari tanah {civ}, lalu datang kelaparan; {deaths} orang meninggal."
+
+msgid "event.famine.gathering"
+msgstr "{date}, hutan {civ} tidak berbuah, lalu datang kelaparan; {deaths} orang meninggal."
+
+msgid "event.famine.deep_farming"
+msgstr "{date}, penyakit memusnahkan ladang jamur {civ}, lalu datang kelaparan; {deaths} orang meninggal."
+
+msgid "event.granary_opened"
+msgstr "{date}, {figure} membuka lumbung {civ} bagi yang lapar, dan membeli gandum sampai kas negeri hampir habis."
+
+msgid "event.granary_shut"
+msgstr "{date}, {figure} menutup lumbung {civ} dan menyimpan makanan untuk istana; {deaths} orang lagi mati kelaparan."
+
+msgid "event.hunger_oath"
+msgstr "{date}, {figure} dari {site} menguburkan anaknya yang mati kelaparan, lalu bersumpah menjatuhkan {ruler}."
+
+msgid "event.grain_given"
+msgstr "{date}, {asker} dari {to} meminta makanan kepada {civ}, dan {figure} mengirimkannya."
+
+msgid "event.grain_refused"
+msgstr "{date}, {asker} dari {to} meminta makanan kepada {civ}, tetapi {figure} menyuruh para utusan pulang dengan tangan kosong."
+
+msgid "event.food_raid"
+msgstr "{date}, {figure} memimpin rakyat {civ} yang lapar menyerbu {site} milik {victim} dan membawa lari makanannya; {deaths} orang tewas."
+
+msgid "event.livelihood_changed"
+msgstr "{date}, penduduk {site} berhenti {old} dan beralih {new}."
+
+msgid "event.way_of_life_changed"
+msgstr "{date}, sebagian besar rakyat {civ} tidak lagi hidup dari {old}, melainkan dari {new}."
+
+msgid "event.livelihood_quarrel.fields"
+msgstr "{date}, ternak {civ} menginjak-injak ladang {victim} di dekat {site}."
+
+msgid "event.livelihood_quarrel.woods"
+msgstr "{date}, petani {civ} membabat hutan buruan {victim} di dekat {site}."
+
+msgid "event.livelihood_quarrel.groves"
+msgstr "{date}, petani {civ} membakar kebun hutan {victim} di dekat {site} untuk membuka ladang."
+
+msgid "event.livelihood_quarrel.pasture"
+msgstr "{date}, petani {civ} membajak padang gembala {victim} di dekat {site}."
+
+msgid "event.livelihood_quarrel.waters"
+msgstr "{date}, perahu {civ} memotong jala {victim} di dekat {site}."
+
+msgid "cause.fields"
+msgstr "ladang yang diinjak-injak"
+
+msgid "cause.woods"
+msgstr "hutan buruan yang hilang"
+
+msgid "cause.groves"
+msgstr "kebun hutan yang dibakar"
+
+msgid "cause.pasture"
+msgstr "padang gembala yang dibajak"
+
+msgid "cause.waters"
+msgstr "jala yang dipotong"
+
+msgid "cause.refused_grain"
+msgstr "makanan yang ditolak pada tahun kelaparan"
+
+msgid "cause.food_raid"
+msgstr "makanan yang dirampas pada tahun kelaparan"
+
+msgid "tale.kind_hunger"
+msgstr "{name} dan Tahun Kelaparan"
+
+msgid "tale.kind_accuser"
+msgstr "Sumpah {name}"

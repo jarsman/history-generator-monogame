@@ -80,7 +80,7 @@ internal sealed class Downfall(Chronicle story) : Chapter(story)
         if (ruler.IsAlive)
         {
             Story.Court.LeaveThrone(loser, ruler);
-            if (victor.Race.Aggression >= 50 && victor.Dice.ChancePermille(500))
+            if (victor.Aggression >= 50 && victor.Dice.ChancePermille(500))
             {
                 Story.Kill(ruler, "event.executed", 70, [("civ", victor)], [("cause_key", "cause.conquest")], [conquest], loser.Capital);
             }

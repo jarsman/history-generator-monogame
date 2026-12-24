@@ -9,7 +9,8 @@ public sealed class ChronicleDefinitions
     private readonly Dictionary<string, Domain> _domains;
 
     private ChronicleDefinitions(
-        EconomyRules economy, TechRules tech, FaithRules faith, DisasterRules disasters, WildRules wild, AscensionRules ascension)
+        EconomyRules economy, TechRules tech, FaithRules faith, DisasterRules disasters, WildRules wild, AscensionRules ascension,
+        LivelihoodRules livelihoods)
     {
         Economy = economy;
         Tech = tech;
@@ -17,6 +18,7 @@ public sealed class ChronicleDefinitions
         Disasters = disasters;
         Wild = wild;
         Ascension = ascension;
+        Livelihoods = livelihoods;
 
         foreach (Technology technology in tech.Techs)
         {
@@ -43,6 +45,15 @@ public sealed class ChronicleDefinitions
         {
             throw new DefinitionException("ascension.json needs five stages.");
         }
+        if (Array.Find(livelihoods.Livelihoods, l => l.Feasts.Length == 0 || l.Burials.Length == 0 || l.Laws.Length == 0) is { } bare)
+        {
+            throw new DefinitionException($"{bare.Key} needs a feast, a burial and a law.");
+        }
+        if (livelihoods.Quarrels.SelectMany(q => (string[])[q.Doer, q.Victim]).FirstOrDefault(
+            k => !Array.Exists(livelihoods.Livelihoods, l => l.Key == k)) is { } unknown)
+        {
+            throw new DefinitionException($"There is no livelihood {unknown}.");
+        }
     }
 
     public EconomyRules Economy { get; }
@@ -56,6 +67,8 @@ public sealed class ChronicleDefinitions
     public WildRules Wild { get; }
 
     public AscensionRules Ascension { get; }
+
+    public LivelihoodRules Livelihoods { get; }
 
     public Technology Technology(string key) =>
         _technologies.GetValueOrDefault(key) ?? throw new DefinitionException($"There is no technology {key}.");
@@ -72,7 +85,8 @@ public sealed class ChronicleDefinitions
             DefinitionFile.Parse(files, "faith", json.FaithRules),
             DefinitionFile.Parse(files, "disasters", json.DisasterRules),
             DefinitionFile.Parse(files, "wild", json.WildRules),
-            DefinitionFile.Parse(files, "ascension", json.AscensionRules));
+            DefinitionFile.Parse(files, "ascension", json.AscensionRules),
+            DefinitionFile.Parse(files, "livelihoods", json.LivelihoodRules));
     }
 }
 
@@ -189,3 +203,25 @@ public sealed record SchoolRules(int JoinPermille, int SplitPermille, int FeudPe
 /// <param name="Death">Of those who fail, how many permille die.</param>
 /// <param name="Madness">Of those who fail, how many permille lose their mind.</param>
 public sealed record Stage(string Key, int Need, int Life, int Power, int Odds = 0, int Death = 0, int Madness = 0);
+
+public sealed record LivelihoodRules(Livelihood[] Livelihoods, LivelihoodQuarrel[] Quarrels);
+
+/// <summary>A way to find food.</summary>
+/// <param name="Land">Points for a cell of each biome.</param>
+/// <param name="River">Points if a river is near.</param>
+/// <param name="Races">How well a race takes to it, in percent. 100 if it is not listed.</param>
+/// <param name="Shifts">Added to the values and the temper of a realm that lives this way.</param>
+/// <param name="Traits">Added to the traits of those who grow up with it.</param>
+/// <param name="Hunger">Permille of a lean year.</param>
+/// <param name="Drought">That chance in percent during a drought.</param>
+public sealed record Livelihood(
+    string Key, Dictionary<string, int> Land, int River, Dictionary<string, int> Races, Dictionary<string, int> Shifts,
+    Dictionary<string, int> Traits, int Hunger, int Drought, string[] Feasts, string[] Burials, Law[] Laws);
+
+/// <summary>What everyone of a people holds to, such as sharing the kill.</summary>
+public sealed record Law(string Key, Dictionary<string, int> Shifts);
+
+/// <summary>Neighbours whose ways of life clash.</summary>
+/// <param name="Doer">Who does the harm.</param>
+/// <param name="Permille">The odds in a year for each pair of realms.</param>
+public sealed record LivelihoodQuarrel(string Doer, string Victim, int Permille, string Variant);

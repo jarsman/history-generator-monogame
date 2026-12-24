@@ -66,8 +66,14 @@ internal sealed class TaleFinder
         ["event.fled_to"] = [("figure", 4)],
         ["event.flock_gathered"] = [("figure", 3)],
         ["event.flock_scattered"] = [("figure", 5)],
+        ["event.food_raid"] = [("figure", 6)],
         ["event.god_remembers"] = [("figure", 6)],
+        ["event.grain_given"] = [("figure", 4), ("asker", 4)],
+        ["event.grain_refused"] = [("figure", 6), ("asker", 5)],
+        ["event.granary_opened"] = [("figure", 5)],
+        ["event.granary_shut"] = [("figure", 6)],
         ["event.heaven_challenged"] = [("figure", 8)],
+        ["event.hunger_oath"] = [("figure", 7), ("ruler", 5)],
         ["event.mad_cultivator_slain"] = [("figure", 6), ("slayer", 6)],
         ["event.married"] = [("figure", 2), ("spouse", 2)],
         ["event.martyred"] = [("figure", 6), ("ruler", 2)],
@@ -134,6 +140,7 @@ internal sealed class TaleFinder
         (TaleKind.Author, "figure", ["event.canon_written"]),
         (TaleKind.Outcast, "figure", ["event.school_split"]),
         (TaleKind.Blood, "figure", ["event.blood_harvest"]),
+        (TaleKind.Accuser, "figure", ["event.hunger_oath"]),
         (TaleKind.Usurper, "usurper", ["event.usurpation", "event.deposed"]),
         (TaleKind.Rebel, "figure", ["event.rebellion", "event.uprising", "event.civ_seceded"]),
         (TaleKind.Murderer, "murderer", ["event.murdered"]),
@@ -145,6 +152,8 @@ internal sealed class TaleFinder
         (TaleKind.Slayer, "hero", ["event.beast_slain"]),
         (TaleKind.Slayer, "slayer", ["event.mad_cultivator_slain", "event.blood_cultivator_slain"]),
         (TaleKind.Martyr, "figure", ["event.martyred"]),
+        (TaleKind.Hunger, "figure", ["event.granary_shut", "event.granary_opened", "event.grain_refused", "event.food_raid"]),
+        (TaleKind.Hunger, "asker", ["event.grain_refused", "event.grain_given"]),
         (TaleKind.Exile, "figure", ["event.exiled"]),
         (TaleKind.Hunter, "figure", ["event.figure_slain", "event.figure_slain_by_band"]),
         (TaleKind.Seeker, "figure", ["event.artifact_recovered", "event.artifact_found", "event.canon_found"]),
@@ -162,6 +171,7 @@ internal sealed class TaleFinder
         ["event.dismissed"] = ("ruler", "figure"),
         ["event.duel_fought"] = ("figure", "loser"),
         ["event.embezzlement_discovered"] = ("figure", "ruler"),
+        ["event.grain_refused"] = ("figure", "asker"),
         ["event.mad_cultivator_slain"] = ("slayer", "figure"),
         ["event.martyred"] = ("ruler", "figure"),
         ["event.murder_failed"] = ("figure", "target"),
@@ -184,6 +194,11 @@ internal sealed class TaleFinder
 
     private static readonly HashSet<string> Rises =
         ["event.ascended", "event.beast_slain", "event.civ_seceded", "event.dynasty_founded", "event.seized_throne", "event.succeeded"];
+
+    private static readonly HashSet<string> HungerChoices =
+    [
+        "event.food_raid", "event.grain_given", "event.grain_refused", "event.granary_opened", "event.granary_shut", "event.hunger_oath",
+    ];
 
     private static readonly HashSet<string> RelicMoves =
         ["event.artifact_found", "event.artifact_lost_battle", "event.artifact_recovered", "event.artifact_stolen"];
@@ -249,6 +264,12 @@ internal sealed class TaleFinder
         if (death is { } last && last.Number("era") == 1)
         {
             weights.TryAdd(last, Grave);
+        }
+        // The hunger that forced the hero to choose.
+        foreach (Fact famine in own.Where(e => HungerChoices.Contains(e.Text("type"))).SelectMany(e => _facts.CausesOf(e).SelectMany(c => _facts.CausesOf(c).Prepend(c)))
+            .Where(e => e.Text("type") is "event.famine" or "event.granary_shut"))
+        {
+            weights.TryAdd(famine, Grave + 1);
         }
         // Why the hero took the path is where the tale begins, and as a god they are still in it.
         foreach (Fact reason in own.Where(e => e.Text("type") is "event.path_taken" or "event.disciple_taken" && PersonIn(e, "figure") == hero)

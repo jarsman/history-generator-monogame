@@ -29,6 +29,8 @@ public enum TaleKind
     Schemer,
     Slayer,
     Martyr,
+    Accuser,
+    Hunger,
     Exile,
     Hunter,
     Seeker,

@@ -12,7 +12,7 @@ public sealed record Table(string Name, IReadOnlyList<Column> Columns, IReadOnly
 /// </summary>
 public static class WorldSchema
 {
-    public const string FormatVersion = "0.13.0";
+    public const string FormatVersion = "0.14.0";
 
     /// <summary>Every table, sorted by name. This is the order they are hashed and written in.</summary>
     public static IReadOnlyList<Table> Tables { get; } =
@@ -45,7 +45,7 @@ public static class WorldSchema
         Define("figure", "figure_id",
             "figure_id race_id:text sex:text birth_year death_year death_event_id name_slots:text " +
             "traits_json:text home_site_id dynasty_id entity_id goal_key:text goal_ref_kind:text " +
-            "goal_ref_id"),
+            "goal_ref_id upbringing_key:text"),
         Define("figure_link", "figure_id other_id link_type",
             "figure_id other_id link_type:text start_year end_year strength cause_event_id"),
         Define("forebear", "forebear_id",
@@ -58,6 +58,8 @@ public static class WorldSchema
             "entity_id good_key:text supply demand price"),
         Define("position_held", "figure_id entity_id position_key start_year",
             "figure_id entity_id position_key:text start_year end_year"),
+        Define("realm_custom", "entity_id facet",
+            "entity_id facet:text custom_key:text"),
         Define("realm_economy", "entity_id year",
             "entity_id year treasury income expenses population"),
         Define("realm_faith", "entity_id year",
@@ -68,7 +70,7 @@ public static class WorldSchema
             "region_id name_slots:text biome_id cell_count bbox:text"),
         Define("site", "site_id",
             "site_id owner_entity_id cell_x cell_y type:text state:text population_json:text " +
-            "founded_event_id ruined_event_id layout_seed theme_key:text name_slots:text"),
+            "founded_event_id ruined_event_id layout_seed theme_key:text name_slots:text livelihood_key:text"),
         Define("site_output", "site_id good_key",
             "site_id good_key:text amount"),
         Define("site_snapshot", "site_id year",

@@ -231,14 +231,17 @@ internal sealed class Religion(Chronicle story) : Chapter(story)
         return true;
     }
 
-    public void OnFamine(Realm realm, int deaths, HistoryEvent famine)
+    /// <summary>False if the people have to help themselves.</summary>
+    public bool EndsFamine(Realm realm, int deaths, HistoryEvent famine)
     {
         Inspire(realm, -5);
-        if (Pray(realm, "miracle.famine_ended", realm.Dice) is { } god)
+        if (Pray(realm, "miracle.famine_ended", realm.Dice) is not { } god)
         {
-            WorkMiracle(realm, god, "famine_ended", realm.Capital, famine);
-            Chronicle.AddPeople(realm.Capital, deaths / 2);
+            return false;
         }
+        WorkMiracle(realm, god, "famine_ended", realm.Capital, famine);
+        Chronicle.AddPeople(realm.Capital, deaths / 2);
+        return true;
     }
 
     public bool HealsRuler(Realm realm, Figure ruler)

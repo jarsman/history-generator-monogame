@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "comment": "How people find their food, and what that makes of them. A site lives by what suits the land within its reach: land = points for a cell of each biome (ocean and lake cells too), river = points if a river is near, races = how well a race takes to it in percent (missing = 100). shifts: added to what the race is like, for a realm that mostly lives this way: craft, honor, trade, tradition, nature, war, aggression, expansion, cohesion. traits: added to those of everyone who grows up at such a site. hunger: permille of a lean year; drought: that chance in percent during a drought. A realm takes one feast, one burial and one law from its first way of life and keeps them, even if it later lives in another way. quarrels: neighbours whose ways of life clash; the first does the harm.",
+  "livelihoods": [
+    {
+      "key": "livelihood.farming", "river": 15,
+      "land": {"biome.grassland": 100, "biome.temperate_forest": 75, "biome.savanna": 55, "biome.temperate_rainforest": 50, "biome.jungle": 40, "biome.shrubland": 35, "biome.swamp": 40, "biome.taiga": 15},
+      "races": {"race.human": 120, "race.dwarf": 60, "race.elf": 60, "race.orc": 60},
+      "shifts": {"aggression": -6, "expansion": 15, "cohesion": 8, "tradition": 10, "war": -5},
+      "traits": {"piety": 10, "bravery": -5},
+      "hunger": 12, "drought": 500,
+      "feasts": ["custom.feast_last_sheaf", "custom.feast_first_furrow"],
+      "burials": ["custom.burial_field", "custom.burial_seed"],
+      "laws": [
+        {"key": "custom.law_granary", "shifts": {"cohesion": 10}},
+        {"key": "custom.law_boundary", "shifts": {"honor": 10, "aggression": 6}}
+      ]
+    },
+    {
+      "key": "livelihood.herding", "river": 5,
+      "land": {"biome.savanna": 85, "biome.shrubland": 90, "biome.grassland": 80, "biome.tundra": 80, "biome.desert": 75, "biome.mountain": 60, "biome.taiga": 20},
+      "races": {"race.orc": 120, "race.elf": 40},
+      "shifts": {"aggression": 16, "expansion": 10, "cohesion": -8, "honor": 12, "war": 12, "craft": -8},
+      "traits": {"bravery": 12, "ambition": 5},
+      "hunger": 14, "drought": 350,
+      "feasts": ["custom.feast_shearing", "custom.feast_races"],
+      "burials": ["custom.burial_sky", "custom.burial_horse"],
+      "laws": [
+        {"key": "custom.law_stolen_herd", "shifts": {"aggression": 8, "honor": 5}},
+        {"key": "custom.law_guest", "shifts": {"trade": 12, "aggression": -6}}
+      ]
+    },
+    {
+      "key": "livelihood.fishing", "river": 25,
+      "land": {"biome.ocean": 165, "biome.lake": 165, "biome.swamp": 25},
+      "races": {"race.orc": 70, "race.elf": 80, "race.dwarf": 70},
+      "shifts": {"aggression": -5, "trade": 15, "nature": 5, "cohesion": 4, "tradition": -8},
+      "traits": {"bravery": 8, "piety": 5, "greed": -5},
+      "hunger": 7, "drought": 100,
+      "feasts": ["custom.feast_first_catch", "custom.feast_boats"],
+      "burials": ["custom.burial_boat", "custom.burial_tide"],
+      "laws": [
+        {"key": "custom.law_castaway", "shifts": {"trade": 8, "aggression": -5}},
+        {"key": "custom.law_wreck", "shifts": {"trade": -5, "aggression": 8}}
+      ]
+    },
+    {
+      "key": "livelihood.hunting", "river": 5,
+      "land": {"biome.taiga": 90, "biome.glacier": 80, "biome.tundra": 65, "biome.swamp": 65, "biome.temperate_rainforest": 55, "biome.jungle": 60, "biome.temperate_forest": 50, "biome.savanna": 55, "biome.mountain": 40},
+      "races": {"race.orc": 115, "race.elf": 80, "race.dwarf": 75},
+      "shifts": {"aggression": 8, "expansion": -10, "nature": 12, "war": 10, "trade": -10},
+      "traits": {"bravery": 12, "skill_war": 8, "greed": -5},
+      "hunger": 14, "drought": 200,
+      "feasts": ["custom.feast_great_hunt", "custom.feast_long_night"],
+      "burials": ["custom.burial_forest", "custom.burial_mound"],
+      "laws": [
+        {"key": "custom.law_share", "shifts": {"cohesion": 12}},
+        {"key": "custom.law_trespass", "shifts": {"aggression": 10}}
+      ]
+    },
+    {
+      "key": "livelihood.gathering", "river": 5,
+      "land": {"biome.jungle": 90, "biome.temperate_rainforest": 90, "biome.temperate_forest": 80, "biome.taiga": 50, "biome.swamp": 45},
+      "races": {"race.elf": 130, "race.human": 50, "race.orc": 45, "race.dwarf": 40},
+      "shifts": {"aggression": -8, "expansion": -10, "nature": 12, "tradition": 8, "war": -5},
+      "traits": {"piety": 8, "skill_lore": 8, "cruelty": -8},
+      "hunger": 9, "drought": 250,
+      "feasts": ["custom.feast_blossom", "custom.feast_honey"],
+      "burials": ["custom.burial_tree", "custom.burial_leaves"],
+      "laws": [
+        {"key": "custom.law_axe", "shifts": {"nature": 10, "aggression": 8}},
+        {"key": "custom.law_third_fruit", "shifts": {"tradition": 10}}
+      ]
+    },
+    {
+      "key": "livelihood.deep_farming", "river": 0,
+      "land": {"biome.mountain": 100, "biome.glacier": 60, "biome.tundra": 60, "biome.taiga": 60, "biome.shrubland": 45, "biome.temperate_forest": 45, "biome.grassland": 40, "biome.desert": 45},
+      "races": {"race.dwarf": 130, "race.human": 0, "race.elf": 0, "race.orc": 30},
+      "shifts": {"aggression": -5, "expansion": -10, "craft": 8, "cohesion": 10, "trade": -5},
+      "traits": {"greed": 8, "skill_craft": 8},
+      "hunger": 8, "drought": 100,
+      "feasts": ["custom.feast_lamps", "custom.feast_deep_ale"],
+      "burials": ["custom.burial_stone", "custom.burial_spores"],
+      "laws": [
+        {"key": "custom.law_sealed_store", "shifts": {"cohesion": 8}},
+        {"key": "custom.law_debt", "shifts": {"honor": 8, "aggression": 5}}
+      ]
+    }
+  ],
+  "quarrels": [
+    {"doer": "livelihood.herding", "victim": "livelihood.farming", "permille": 45, "variant": "fields"},
+    {"doer": "livelihood.farming", "victim": "livelihood.hunting", "permille": 35, "variant": "woods"},
+    {"doer": "livelihood.farming", "victim": "livelihood.gathering", "permille": 35, "variant": "groves"},
+    {"doer": "livelihood.farming", "victim": "livelihood.herding", "permille": 25, "variant": "pasture"},
+    {"doer": "livelihood.fishing", "victim": "livelihood.fishing", "permille": 25, "variant": "waters"}
+  ]
+}
