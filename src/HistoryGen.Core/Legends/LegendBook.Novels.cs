@@ -237,6 +237,12 @@ public sealed partial class LegendBook
             {
                 end = Phrases.Fill("tale.two_sentences", ("a", end), ("b", Sentence("tale.by_order", ("name", Display("figure", harm.By)))));
             }
+            // Some friendships only fade, long before the end.
+            if (Facts["figure_link"].FirstOrDefault(l => l.Text("link_type") == "link.friend" && l.Number("figure_id") == bond.A && l.Number("other_id") == bond.B)
+                ?.NumberOrNull("end_year") is { } faded && faded < bond.End.Number("year"))
+            {
+                end = Phrases.Fill("tale.two_sentences", ("a", end), ("b", Sentence("novel.faded", ("year", faded))));
+            }
             yield return (Sentence("novel.bond", ("a", Display("figure", bond.A)), ("b", Display("figure", bond.B)), ("number", bond.Chapter + 1), ("event", end)), null);
         }
         if (chapter.Return is { } later)

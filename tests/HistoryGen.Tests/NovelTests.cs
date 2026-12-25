@@ -154,6 +154,15 @@ public class NovelTests
         Assert.True(p.Heading == n.Book.Phrases["novel.ties"] || events.SequenceEqual(events.Order()), p.Heading);
     }));
 
+    /// <summary>A feud that lasts for twenty years does not begin for nothing.</summary>
+    [Fact]
+    public void Most_quarrels_have_a_reason()
+    {
+        string[] quarrels = [.. All.SelectMany(n => n.Book.Tell(n.Novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text)).Where(l => l.Contains("quarrelled at the court"))];
+        Assert.NotEmpty(quarrels);
+        Assert.True(quarrels.Count(q => q.Contains("stood in the way") || q.Contains("feared the gods") || q.Contains("had no patience") || q.Contains("closest to the throne")) >= quarrels.Length * 3 / 4);
+    }
+
     /// <summary>A monster is more than a name when someone comes for it.</summary>
     [Fact]
     public void A_slain_monster_has_a_past()

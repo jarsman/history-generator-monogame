@@ -178,6 +178,10 @@ public sealed partial class LegendBook
             {
                 sentences.AddRange(TellPeace(scene));
             }
+            else if (scene.Text("type") == "event.quarrel")
+            {
+                sentences.AddRange(ExplainQuarrel(scene));
+            }
             else if (scene.Text("type") == "event.beast_slain")
             {
                 sentences.AddRange(TellTerror(scene));
@@ -197,6 +201,38 @@ public sealed partial class LegendBook
             texts[i] = sentences.Aggregate((a, b) => Phrases.Fill("tale.two_sentences", ("a", a), ("b", b)));
         }
         return texts;
+    }
+
+    /// <summary>
+    /// What set two people of a court against each other. It is in their characters, because those are what makes
+    /// them fall out.
+    /// </summary>
+    private IEnumerable<string> ExplainQuarrel(Fact scene)
+    {
+        const int Apart = 55;
+        const int Ambitious = 60;
+        if (WhoIs(scene, "figure") is not { } one || WhoIs(scene, "other") is not { } two)
+        {
+            yield break;
+        }
+        int TraitOf(int figure, string trait) => Facts.Get("figure", figure).Json("traits_json").GetProperty(trait).GetInt32();
+        (int High, int Low, int Gap) Compare(string trait)
+        {
+            int gap = TraitOf(one, trait) - TraitOf(two, trait);
+            return gap >= 0 ? (one, two, gap) : (two, one, -gap);
+        }
+        (int High, int Low, int Gap) faith = Compare("piety");
+        (int High, int Low, int Gap) courage = Compare("bravery");
+        (int High, int Low, int Gap) hunger = Compare("ambition");
+        (string Why, int High, int Low)? reason = faith.Gap >= Apart && faith.Gap >= courage.Gap ? ("faith", faith.High, faith.Low)
+            : courage.Gap >= Apart ? ("courage", courage.High, courage.Low)
+            : TraitOf(hunger.Low, "ambition") >= Ambitious ? ("both", hunger.High, hunger.Low)
+            : TraitOf(hunger.High, "ambition") >= Ambitious ? ("ambition", hunger.High, hunger.Low)
+            : null;
+        if (reason is var (why, high, low))
+        {
+            yield return Sentence("tale.quarrel_" + why, ("a", Display("figure", high)), ("b", Display("figure", low)));
+        }
     }
 
     /// <summary>What a monster had done before someone came for it.</summary>

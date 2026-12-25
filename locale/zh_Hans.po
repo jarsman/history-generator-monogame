@@ -5332,3 +5332,18 @@ msgstr "学识渊博"
 
 msgid "novel.master_skill_craft"
 msgstr "能工巧匠"
+
+msgid "tale.quarrel_faith"
+msgstr "{a}敬畏神明，{b}却不。"
+
+msgid "tale.quarrel_courage"
+msgstr "{a}为人勇敢，受不了并不勇敢的{b}。"
+
+msgid "tale.quarrel_both"
+msgstr "{a}与{b}都想站在离王座最近的地方。"
+
+msgid "tale.quarrel_ambition"
+msgstr "{a}野心勃勃，而{b}挡了路。"
+
+msgid "novel.faded"
+msgstr "这段友谊早在{year}年便已淡去。"

@@ -5332,3 +5332,18 @@ msgstr "sangat berilmu"
 
 msgid "novel.master_skill_craft"
 msgstr "ahli kerajinan tangan"
+
+msgid "tale.quarrel_faith"
+msgstr "{a} takut kepada para dewa, sedangkan {b} tidak."
+
+msgid "tale.quarrel_courage"
+msgstr "{a} pemberani, dan tidak sabar menghadapi {b} yang bukan pemberani."
+
+msgid "tale.quarrel_both"
+msgstr "{a} dan {b} sama-sama ingin berdiri paling dekat dengan takhta."
+
+msgid "tale.quarrel_ambition"
+msgstr "{a} berambisi, dan {b} menghalangi jalannya."
+
+msgid "novel.faded"
+msgstr "Persahabatan mereka sendiri sudah memudar pada tahun {year}."

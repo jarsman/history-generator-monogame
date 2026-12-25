@@ -5332,3 +5332,18 @@ msgstr "very learned"
 
 msgid "novel.master_skill_craft"
 msgstr "a master of a craft"
+
+msgid "tale.quarrel_faith"
+msgstr "{a} feared the gods, and {b} did not."
+
+msgid "tale.quarrel_courage"
+msgstr "{a} was brave, and had no patience with {b}, who was not."
+
+msgid "tale.quarrel_both"
+msgstr "Both {a} and {b} wanted to stand closest to the throne."
+
+msgid "tale.quarrel_ambition"
+msgstr "{a} was ambitious, and {b} stood in the way."
+
+msgid "novel.faded"
+msgstr "The friendship itself had faded by year {year}."
