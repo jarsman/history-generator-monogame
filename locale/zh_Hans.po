@@ -4603,3 +4603,105 @@ msgstr "{date}，{civ}的大门从里面打开了，{figure}一言不发地走�
 
 msgid "event.vow_left.settled_proud"
 msgstr "{date}，{civ}有人向{figure}问起{from}，{figure}说，那不过是个寻常地方。"
+
+msgid "event.secret_learned.murder"
+msgstr "{date}，{figure}找到了杀害{victim}的那把刀，并认出它是{other}的。"
+
+msgid "event.secret_learned.murder_close"
+msgstr "{date}，{other}在梦中吐露真言，{figure}由此得知{victim}是怎么死的。"
+
+msgid "event.secret_learned.theft"
+msgstr "{date}，{figure}把{victim}的国库清点了两遍，两次的线索都指向{other}。"
+
+msgid "event.secret_learned.theft_close"
+msgstr "{date}，{figure}在{other}家的地板下发现了多得不像任何官员该有的黄金。"
+
+msgid "event.secret_learned.lie"
+msgstr "{date}，{figure}遇见了当年被{other}收买来指证{victim}的证人。"
+
+msgid "event.secret_learned.lie_close"
+msgstr "{date}，{other}酒后失言，向{figure}夸耀当年扳倒{victim}的那个谎言。"
+
+msgid "event.secret_kept.kin"
+msgstr "{date}，{figure}没有问{other}什么，也没有告诉任何人。毕竟是一家人。"
+
+msgid "event.secret_kept.friend"
+msgstr "{date}，{figure}向{other}保证绝不提起此事，从此也背负起其中一半的重量。"
+
+msgid "event.secret_kept.afraid"
+msgstr "{date}，{figure}知道{other}做得出什么事，于是保持沉默。"
+
+msgid "event.secret_passed.deathbed"
+msgstr "{date}，{old}临终前已把{other}的一切都告诉了{figure}。"
+
+msgid "event.secret_passed.letter"
+msgstr "{date}，{figure}拆开了{old}留下的信，信上写明只有在其死于非命时才可阅读。信中说的是{other}。"
+
+msgid "event.blackmail.silver"
+msgstr "{date}，{figure}为沉默开出了价码，{target}付了钱，此后便一直付下去。"
+
+msgid "event.blackmail.office"
+msgstr "{date}，{figure}告诉{target}沉默的代价。次日清晨，{target}便辞去了{civ}的{position}之职。"
+
+msgid "event.blackmail.seat"
+msgstr "{date}，{figure}告诉{target}沉默的代价：{civ}的{position}之职。"
+
+msgid "event.secret_told.murder"
+msgstr "{date}，{figure}当着{civ}众人的面站起来，指认{target}谋杀了{victim}。"
+
+msgid "event.secret_told.murder_late"
+msgstr "{date}，{figure}再也无法独自承受，向{civ}说出了{target}谋杀{victim}的真相。"
+
+msgid "event.secret_told.theft"
+msgstr "{date}，{figure}把国库的真账摆到{civ}的朝堂上，每一页都在指控{target}。"
+
+msgid "event.secret_told.theft_late"
+msgstr "{date}，{figure}再也无法独自承受，向{civ}说出了黄金的去向：都进了{target}手里。"
+
+msgid "event.secret_told.lie"
+msgstr "{date}，{figure}把那个被收买的证人带到{civ}的朝堂上，众人都听到了{target}是如何诬陷{victim}的。"
+
+msgid "event.secret_told.lie_late"
+msgstr "{date}，{figure}再也无法独自承受，向{civ}说出{victim}是被{target}的谎言扳倒的。"
+
+msgid "event.confessed.murder"
+msgstr "{date}，{figure}不再付钱，而是来到{civ}的朝堂，承认谋杀了{victim}。"
+
+msgid "event.confessed.theft"
+msgstr "{date}，{figure}不再付钱，而是来到{civ}的朝堂，承认自己盗取了国库。"
+
+msgid "event.confessed.lie"
+msgstr "{date}，{figure}不再付钱，而是来到{civ}的朝堂，承认自己诬陷了{victim}。"
+
+msgid "event.truth_told.murder"
+msgstr "{date}，{culprit}死后，{figure}终于说出了是谁谋杀了{victim}。"
+
+msgid "event.truth_told.theft"
+msgstr "{date}，{culprit}死后，{figure}终于说出了是谁盗取了{victim}的国库。"
+
+msgid "event.truth_told.lie"
+msgstr "{date}，{culprit}死后，{figure}终于说出{victim}当年是清白的。"
+
+msgid "tale.kind_confessor"
+msgstr "{name}的自白"
+
+msgid "tale.kind_blackmailer"
+msgstr "出卖沉默的{name}"
+
+msgid "tale.kind_keeper"
+msgstr "{name}所知道的秘密"
+
+msgid "tale.secret_known"
+msgstr "只有{knower}知道是谁谋杀了{name}。"
+
+msgid "tale.secret_grave"
+msgstr "{knower}知道是谁谋杀了{name}，却把秘密带进了坟墓。"
+
+msgid "event.secret_learned.lie_own"
+msgstr "{date}，一个陌生人向{figure}请求原谅，并说出{other}曾花钱买下一句伪证。"
+
+msgid "event.secret_told.lie_own"
+msgstr "{date}，{figure}把那个被收买的证人带到{civ}的朝堂上，众人终于知道这些年是谁在说谎：{target}。"
+
+msgid "event.truth_told.lie_own"
+msgstr "{date}，{culprit}死后，{figure}终于说出了那个谎言，却再也没有人能为此负责。"

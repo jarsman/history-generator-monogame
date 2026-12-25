@@ -69,14 +69,15 @@ public class TaleTests
         Assert.Contains(Books.SelectMany(b => b.FindTales(12).SelectMany(t => b.Tell(t).Parts)).SelectMany(p => p.Lines), l => l.Text.Contains(mark, StringComparison.Ordinal));
     }
 
-    /// <summary>A murder is a secret only if nobody found out.</summary>
+    /// <summary>Nobody is said to know of a murder only if nobody ever found out.</summary>
     [Fact]
     public void Secrets_are_secret()
     {
         int secrets = 0;
         foreach (LegendBook book in Books)
         {
-            HashSet<string> known = [.. book.Facts.ChronicleEvents.Where(e => e.Text("type") == "event.murder_discovered")
+            HashSet<string> known = [.. book.Facts.ChronicleEvents.Where(e => e.Text("type") is "event.murder_discovered" or "event.secret_learned"
+                    && book.Facts.CausesOf(e).Any(c => c.Text("type") == "event.murdered"))
                 .Select(e => NameIn(book, e, "victim"))];
             HashSet<string> murdered = [.. book.Facts.ChronicleEvents.Where(e => e.Text("type") == "event.murdered").Select(e => NameIn(book, e, "figure"))];
             foreach (string name in murdered)

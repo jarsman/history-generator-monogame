@@ -251,6 +251,10 @@ public sealed partial class LegendBook
             yield break;
         }
         Fact cause = Facts.Get("event", id);
+        if (cause.Number("year") == scene.Number("year") && cause.Number("month") == scene.Number("month"))
+        {
+            yield break; // part of the same quarrel, and no old story
+        }
         if (cause.Text("type") == "event.appointed")
         {
             // Someone else had hoped for the office.
@@ -297,10 +301,18 @@ public sealed partial class LegendBook
     /// <summary>Secrets, lost relics, living enemies and tensions: where a new story can begin.</summary>
     private IEnumerable<string> OpenEndsOf(Tale tale)
     {
-        foreach (Fact murder in tale.Scenes.Where(s => s.Text("type") == "event.murdered"
-            && !Facts.EffectsOf(s).Any(e => e.Text("type") == "event.murder_discovered")))
+        foreach (Fact murder in tale.Scenes.Where(s => s.Text("type") == "event.murdered"))
         {
-            yield return Sentence("tale.secret_murder", ("name", Display(Facts.ParticipantsOf(murder).First(p => p.Text("role") == "figure"))));
+            // The death of someone who knew a secret also leads to news about that older secret, so the deed has to be the first cause.
+            Fact[] later = [.. Facts.EffectsOf(murder).Where(e => Facts.CausesOf(e).Min(c => c.Number("event_id")) == murder.Number("event_id"))];
+            if (later.Any(e => e.Text("type") is "event.murder_discovered" or "event.secret_told" or "event.confessed" or "event.truth_told"))
+            {
+                continue;
+            }
+            (string, Word) victim = ("name", Display("figure", WhoIs(murder, "figure")!.Value));
+            int? knower = later.LastOrDefault(e => e.Text("type") is "event.secret_learned" or "event.secret_passed") is { } learned ? WhoIs(learned, "figure") : null;
+            yield return knower is null ? Sentence("tale.secret_murder", victim)
+                : Sentence(Facts.Get("figure", knower.Value).Has("death_year") ? "tale.secret_grave" : "tale.secret_known", victim, ("knower", Display("figure", knower.Value)));
         }
         foreach (int sworn in tale.Cast.Prepend(tale.Hero).Where(c => !Facts.Get("figure", c).Has("death_year") && Finder.VowOf(c) is not null))
         {

@@ -56,6 +56,7 @@ public sealed class Chronicle
         Ambitions = new Ambitions(this);
         Bonds = new Bonds(this);
         Vows = new Vows(this);
+        Secrets = new Secrets(this);
         Economy = new Economy(this);
         Tech = new Scholars(this);
         Faith = new Religion(this);
@@ -121,6 +122,8 @@ public sealed class Chronicle
     internal Bonds Bonds { get; }
 
     internal Vows Vows { get; }
+
+    internal Secrets Secrets { get; }
 
     internal Economy Economy { get; }
 
@@ -483,8 +486,9 @@ public sealed class Chronicle
         Traditions.OnDeath(figure, death);
         Offices.OnDeath(figure);
         Regents.OnDeath(figure);
-        // While the dead still have a spouse.
+        // While the dead still have a spouse and friends.
         Vows.OnDeath(figure, death);
+        Secrets.OnDeath(figure, death);
         Bonds.OnDeath(figure, death);
         Court.OnDeath(figure, death);
         Faith.OnDeath(figure, death);
@@ -589,6 +593,7 @@ public sealed class Chronicle
         Bonds.Fade();
         Ambitions.EndYear();
         Vows.EndYear();
+        Secrets.EndYear();
         // Before the books are written, so that a new realm has its own.
         Uprisings.EndYear();
         NewRealms.EndYear();

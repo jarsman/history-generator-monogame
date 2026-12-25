@@ -54,7 +54,7 @@ internal sealed class Vows(Chronicle story) : Chapter(story)
     }
 
     /// <summary>A murder is answered only when people know whose it was.</summary>
-    public void OnMurderKnown(Figure dead, Figure murderer, HistoryEvent discovery) => SwearRevenge(dead, murderer, discovery);
+    public void OnMurderKnown(Figure dead, Figure murderer, HistoryEvent discovery) => SwearRevenge(dead, murderer, dead.DeathEvent!, discovery);
 
     /// <summary>Someone cast out may want nothing more than to come home.</summary>
     public void OnExile(Realm realm, Figure figure, HistoryEvent exile)
@@ -69,7 +69,7 @@ internal sealed class Vows(Chronicle story) : Chapter(story)
         figure.Vow = new Vow(Wish.Return, realm, oath) { Realm = realm, Judge = Regents.VoiceOf(realm), IsProud = figure.Traits["cruelty"] >= 50 };
     }
 
-    private void SwearRevenge(Figure dead, Figure killer, HistoryEvent death)
+    private void SwearRevenge(Figure dead, Figure killer, HistoryEvent death, HistoryEvent? discovery = null)
     {
         if (!killer.IsAlive || Story.RaceOf(killer) is null)
         {
@@ -81,7 +81,7 @@ internal sealed class Vows(Chronicle story) : Chapter(story)
             return;
         }
         HistoryEvent oath = Tell("event.vow", 45, [("figure", avenger), ("slain", dead), ("target", killer)],
-            [("variant", Story.IsAdult(avenger) ? "avenge" : "avenge_child"), ("goal_key", "goal.avenge")], [death], avenger.Home);
+            [("variant", Story.IsAdult(avenger) ? "avenge" : "avenge_child"), ("goal_key", "goal.avenge")], discovery is null ? [death] : [death, discovery], avenger.Home);
         avenger.Vow = new Vow(Wish.Avenge, killer, oath) { Realm = avenger.Realm };
         Story.Bonds.Strengthen(avenger, killer, Bonds.Rival, 80, oath);
     }
@@ -199,6 +199,7 @@ internal sealed class Vows(Chronicle story) : Chapter(story)
         if (figure.Traits["cruelty"] >= Cruel && dice.ChancePermille(500))
         {
             HistoryEvent murder = Story.Kill(enemy, "event.murdered", importance, [("murderer", figure)], causes: [vow.Oath]);
+            Story.Secrets.OnMurder(figure, enemy, murder);
             End(figure, vow, "event.vow_kept", "avenge", [("target", enemy)], murder);
             return;
         }

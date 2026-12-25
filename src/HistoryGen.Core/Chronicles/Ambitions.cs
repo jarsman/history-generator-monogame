@@ -183,6 +183,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
             Story.Bonds.Strengthen(holder, figure, Bonds.Rival, 45, slander);
             HistoryEvent? dismissal = Story.Offices.Dismiss(realm, holder, slander);
             Story.Offices.Appoint(realm, office, dismissal, figure);
+            Story.Secrets.OnLie(figure, holder, office, slander);
             return;
         }
         HistoryEvent exposure = Tell("event.slander_exposed", 40, who, site: realm.Capital);
@@ -313,6 +314,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
         {
             HistoryEvent discovery = Tell("event.embezzlement_discovered", 45, [("figure", figure), ("ruler", ruler), ("civ", realm)],
                 [("position_key", office), ("amount", figure.Theft.Amount)], site: realm.Capital);
+            Story.Secrets.OnThiefCaught(figure);
             HistoryEvent? dismissal = Story.Offices.Dismiss(realm, figure, discovery);
             figure.Goal = null;
             Punish(realm, figure, dismissal ?? discovery, "cause.theft", dice);
@@ -322,7 +324,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
         figure.Theft = (figure.Theft.Times + 1, figure.Theft.Amount + taken);
         if (figure.Theft.Times == 1)
         {
-            Tell("event.embezzled", 15, [("figure", figure), ("civ", realm)], [("position_key", office)], site: realm.Capital);
+            Story.Secrets.OnTheft(figure, Tell("event.embezzled", 15, [("figure", figure), ("civ", realm)], [("position_key", office)], site: realm.Capital));
         }
         if (figure.Theft.Times >= 4)
         {
@@ -331,7 +333,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
     }
 
     /// <summary>A cruel ruler may put the guilty to death. Otherwise they are sent into exile.</summary>
-    private void Punish(Realm realm, Figure figure, HistoryEvent crime, string causeKey, Pcg32 dice)
+    public void Punish(Realm realm, Figure figure, HistoryEvent crime, string causeKey, Pcg32 dice)
     {
         Figure ruler = realm.Ruler;
         if (figure == ruler)
@@ -502,6 +504,10 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
                     [("figure", figure), ("victim", victim), ("civ", realm)], causes: [murder], site: realm.Capital);
                 Story.Vows.OnMurderKnown(victim, figure, discovery);
                 Punish(realm, figure, discovery, "cause.murder", dice);
+            }
+            else
+            {
+                Story.Secrets.OnMurder(figure, victim, murder);
             }
         }
     }

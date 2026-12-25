@@ -100,6 +100,8 @@ public static class WorldCheck
             FROM named n JOIN ending x USING (kind, ref_id) JOIN event e ON e.event_id = x.event_id
             WHERE (n.year, n.month) > (e.year, e.month)
                 AND NOT EXISTS (SELECT 1 FROM event_cause k WHERE k.event_id = n.event_id AND k.cause_event_id = e.event_id)
+                -- The victim of an old secret is spoken of, and does not act.
+                AND NOT (n.role = 'victim' AND n.type IN ('event.secret_learned', 'event.secret_told', 'event.confessed', 'event.truth_told'))
             """),
         ("Something is there before it began", """
             SELECT n.kind || ' ' || n.ref_id || ' in ' || n.type || ' as ' || n.role || ' in ' || n.year
