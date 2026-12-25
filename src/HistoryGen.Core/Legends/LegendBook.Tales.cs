@@ -38,6 +38,9 @@ public sealed partial class LegendBook
         public HashSet<(int, int, Known)> Known { get; } = [];
     }
 
+    /// <summary>Events whose own words say that two people became friends.</summary>
+    private static readonly string[] TellsFriendship = ["event.befriended", "event.blackmail_ended", "event.feast"];
+
     private Ties? _ties;
     private TaleFinder? _finder;
 
@@ -175,6 +178,10 @@ public sealed partial class LegendBook
             {
                 sentences.AddRange(TellPeace(scene));
             }
+            else if (scene.Text("type") == "event.beast_slain")
+            {
+                sentences.AddRange(TellTerror(scene));
+            }
             if (Finder.EchoIn(tale.Scenes, i) is var (first, year))
             {
                 int years = scene.Number("year") - year;
@@ -186,9 +193,37 @@ public sealed partial class LegendBook
             {
                 sentences.AddRange(TellTie(scene, tale.Cast[index], tale.Hero, known));
             }
+            sentences.AddRange(TellNewFriend(scene, tale.Hero));
             texts[i] = sentences.Aggregate((a, b) => Phrases.Fill("tale.two_sentences", ("a", a), ("b", b)));
         }
         return texts;
+    }
+
+    /// <summary>What a monster had done before someone came for it.</summary>
+    private IEnumerable<string> TellTerror(Fact scene)
+    {
+        if (WhoIs(scene, "figure") is not { } beast)
+        {
+            yield break;
+        }
+        Fact[] before = [.. Facts.EventsOf("figure", beast).Where(e => e.Number("event_id") < scene.Number("event_id"))];
+        int deaths = before.Where(e => e.Text("type") == "event.beast_attack").Sum(e => e.Json("params_json").GetProperty("deaths").GetInt32());
+        if (before.FirstOrDefault(e => e.Text("type") is "event.beast_arrived" or "event.beast_awakened") is { } arrival
+            && scene.Number("year") - arrival.Number("year") is >= 2 and var years)
+        {
+            yield return deaths > 0 ? Sentence("tale.beast_terror", ("name", Display("figure", beast)), ("years", years), ("deaths", deaths))
+                : Sentence("tale.beast_quiet", ("name", Display("figure", beast)), ("years", years));
+        }
+    }
+
+    /// <summary>A friendship of the hero that began with a scene, if the scene does not say so itself.</summary>
+    private IEnumerable<string> TellNewFriend(Fact scene, int hero)
+    {
+        if (!TellsFriendship.Contains(scene.Text("type")) && Facts["figure_link"].FirstOrDefault(l => l.Text("link_type") == "link.friend" && l.Number("figure_id") == hero
+            && l.NumberOrNull("cause_event_id") == scene.Number("event_id")) is { } link)
+        {
+            yield return Sentence("tale.friends_since", ("a", Display("figure", hero)), ("b", Display("figure", link.Number("other_id"))));
+        }
     }
 
     /// <summary>The same person has broken the same law against the same victim before, for the same reason.</summary>

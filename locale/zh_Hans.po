@@ -5308,3 +5308,12 @@ msgstr "一缕包在布里的头发"
 
 msgid "keepsake.any_8"
 msgstr "一把来自某场婚礼的勺子"
+
+msgid "tale.beast_terror"
+msgstr "{name}在那里盘踞了{years}年，杀死了{deaths}人。"
+
+msgid "tale.beast_quiet"
+msgstr "{name}在那里栖身了{years}年，没有伤过任何人。"
+
+msgid "tale.friends_since"
+msgstr "从那以后，{a}与{b}成了朋友。"

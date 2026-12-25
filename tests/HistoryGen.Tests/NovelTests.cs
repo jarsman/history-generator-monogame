@@ -133,6 +133,23 @@ public class NovelTests
         Assert.Contains(first.Lines, l => l.Text.Contains("put Idris to death", StringComparison.Ordinal));
     }
 
+    /// <summary>Scenes and other news stand in one order, by their events.</summary>
+    [Fact]
+    public void A_chapter_runs_in_the_order_of_time() => Assert.All(All, n => Assert.All(n.Book.Tell(n.Novel).Parts, p =>
+    {
+        int[] events = [.. p.Lines.Where(l => l.Event is not null).Select(l => l.Event!.Value)];
+        Assert.True(p.Heading == n.Book.Phrases["novel.ties"] || events.SequenceEqual(events.Order()), p.Heading);
+    }));
+
+    /// <summary>A monster is more than a name when someone comes for it.</summary>
+    [Fact]
+    public void A_slain_monster_has_a_past()
+    {
+        string[] hunts = [.. All.SelectMany(n => n.Book.Tell(n.Novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text)).Where(l => l.Contains(" slew "))];
+        Assert.NotEmpty(hunts);
+        Assert.Contains(hunts, h => h.Contains("had lain there for"));
+    }
+
     [Fact]
     public void Parts_stand_above_their_chapters() => Assert.All(All, n =>
     {

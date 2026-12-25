@@ -5308,3 +5308,12 @@ msgstr "a lock of hair in a twist of cloth"
 
 msgid "keepsake.any_8"
 msgstr "a spoon from somebody's wedding"
+
+msgid "tale.beast_terror"
+msgstr "{name} had lain there for {years} years and had killed {deaths}."
+
+msgid "tale.beast_quiet"
+msgstr "{name} had lain there for {years} years and had harmed nobody."
+
+msgid "tale.friends_since"
+msgstr "From then on, {a} and {b} were friends."

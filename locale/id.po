@@ -5308,3 +5308,12 @@ msgstr "sejumput rambut dalam gulungan kain"
 
 msgid "keepsake.any_8"
 msgstr "sendok dari pernikahan seseorang"
+
+msgid "tale.beast_terror"
+msgstr "{name} sudah bersarang di sana selama {years} tahun dan membunuh {deaths} orang."
+
+msgid "tale.beast_quiet"
+msgstr "{name} sudah bersarang di sana selama {years} tahun tanpa mencelakai siapa pun."
+
+msgid "tale.friends_since"
+msgstr "Sejak itu, {a} dan {b} bersahabat."
