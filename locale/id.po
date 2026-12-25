@@ -4603,3 +4603,105 @@ msgstr "{date}, gerbang {civ} dibuka dari dalam, dan {figure} masuk tanpa sepata
 
 msgid "event.vow_left.settled_proud"
 msgstr "{date}, seseorang di {civ} bertanya kepada {figure} tentang {from}, dan {figure} menjawab bahwa itu tempat biasa saja."
+
+msgid "event.secret_learned.murder"
+msgstr "{date}, {figure} menemukan pisau yang dipakai membunuh {victim}, dan mengenali pemiliknya: {other}."
+
+msgid "event.secret_learned.murder_close"
+msgstr "{date}, {other} mengigau dalam tidur, dan {figure} akhirnya tahu bagaimana {victim} mati."
+
+msgid "event.secret_learned.theft"
+msgstr "{date}, {figure} menghitung kas {victim} dua kali, dan dua kali pula jejaknya mengarah ke {other}."
+
+msgid "event.secret_learned.theft_close"
+msgstr "{date}, {figure} menemukan emas di bawah lantai rumah {other}, jauh lebih banyak daripada upah pejabat mana pun."
+
+msgid "event.secret_learned.lie"
+msgstr "{date}, {figure} bertemu dengan saksi yang dulu dibayar {other} untuk menjatuhkan {victim}."
+
+msgid "event.secret_learned.lie_close"
+msgstr "{date}, {other} mabuk dan menyombongkan kepada {figure} kebohongan yang dulu menjatuhkan {victim}."
+
+msgid "event.secret_kept.kin"
+msgstr "{date}, {figure} tidak bertanya apa pun kepada {other} dan tidak memberi tahu siapa pun. Mereka keluarga."
+
+msgid "event.secret_kept.friend"
+msgstr "{date}, {figure} berjanji kepada {other} tidak akan pernah membicarakannya, dan sejak itu ikut memikul bebannya."
+
+msgid "event.secret_kept.afraid"
+msgstr "{date}, {figure} tahu apa yang sanggup dilakukan {other}, dan memilih diam."
+
+msgid "event.secret_passed.deathbed"
+msgstr "{date}, menjelang ajalnya {old} telah menceritakan segalanya tentang {other} kepada {figure}."
+
+msgid "event.secret_passed.letter"
+msgstr "{date}, {figure} membuka surat peninggalan {old}, yang hanya boleh dibaca jika ia mati terbunuh. Isinya tentang {other}."
+
+msgid "event.blackmail.silver"
+msgstr "{date}, {figure} menyebutkan harga untuk tutup mulut, dan {target} membayarnya, lalu terus membayar."
+
+msgid "event.blackmail.office"
+msgstr "{date}, {figure} memberi tahu {target} harga untuk tutup mulut. Esok paginya {target} melepaskan jabatan {position} {civ}."
+
+msgid "event.blackmail.seat"
+msgstr "{date}, {figure} memberi tahu {target} harga untuk tutup mulut: jabatan {position} {civ}."
+
+msgid "event.secret_told.murder"
+msgstr "{date}, {figure} berdiri di hadapan seluruh {civ} dan berkata bahwa {target} telah membunuh {victim}."
+
+msgid "event.secret_told.murder_late"
+msgstr "{date}, {figure} tidak sanggup lagi memikulnya, dan mengatakan kepada {civ} bahwa {target} telah membunuh {victim}."
+
+msgid "event.secret_told.theft"
+msgstr "{date}, {figure} membentangkan catatan kas yang asli di istana {civ}, dan setiap halamannya memberatkan {target}."
+
+msgid "event.secret_told.theft_late"
+msgstr "{date}, {figure} tidak sanggup lagi memikulnya, dan mengatakan kepada {civ} ke mana emasnya pergi: ke tangan {target}."
+
+msgid "event.secret_told.lie"
+msgstr "{date}, {figure} membawa saksi bayaran itu ke istana {civ}, dan semua orang mendengar bagaimana {target} memfitnah {victim}."
+
+msgid "event.secret_told.lie_late"
+msgstr "{date}, {figure} tidak sanggup lagi memikulnya, dan mengatakan kepada {civ} bahwa {victim} jatuh karena kebohongan {target}."
+
+msgid "event.confessed.murder"
+msgstr "{date}, {figure} berhenti membayar, datang ke istana {civ}, dan mengaku telah membunuh {victim}."
+
+msgid "event.confessed.theft"
+msgstr "{date}, {figure} berhenti membayar, datang ke istana {civ}, dan mengaku telah merampok kasnya."
+
+msgid "event.confessed.lie"
+msgstr "{date}, {figure} berhenti membayar, datang ke istana {civ}, dan mengakui kebohongannya tentang {victim}."
+
+msgid "event.truth_told.murder"
+msgstr "{date}, setelah {culprit} mati, {figure} akhirnya mengungkapkan siapa pembunuh {victim}."
+
+msgid "event.truth_told.theft"
+msgstr "{date}, setelah {culprit} mati, {figure} akhirnya mengungkapkan siapa yang merampok {victim}."
+
+msgid "event.truth_told.lie"
+msgstr "{date}, setelah {culprit} mati, {figure} akhirnya mengungkapkan bahwa {victim} tidak bersalah."
+
+msgid "tale.kind_confessor"
+msgstr "Pengakuan {name}"
+
+msgid "tale.kind_blackmailer"
+msgstr "{name} Sang Pemeras"
+
+msgid "tale.kind_keeper"
+msgstr "Rahasia yang Diketahui {name}"
+
+msgid "tale.secret_known"
+msgstr "Hanya {knower} yang tahu siapa pembunuh {name}."
+
+msgid "tale.secret_grave"
+msgstr "{knower} tahu siapa pembunuh {name}, dan membawanya sampai mati."
+
+msgid "event.secret_learned.lie_own"
+msgstr "{date}, seorang asing meminta maaf kepada {figure}, dan bercerita tentang uang yang dibayarkan {other} untuk sebuah kesaksian palsu."
+
+msgid "event.secret_told.lie_own"
+msgstr "{date}, {figure} membawa saksi bayaran itu ke istana {civ}, dan semua orang mendengar siapa yang selama ini berbohong: {target}."
+
+msgid "event.truth_told.lie_own"
+msgstr "{date}, setelah {culprit} mati, {figure} akhirnya menceritakan kebohongan itu, tetapi tidak ada lagi yang bisa dimintai jawaban."

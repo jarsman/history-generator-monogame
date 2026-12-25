@@ -52,7 +52,7 @@ public class SagaTests
             Assert.True(shadow.Rulers.Distinct().Count() >= 2);
             Fact[] life = [.. s.Book.Facts.ChronicleOf(shadow.Figure)];
             Assert.All(shadow.Rulers, r => Assert.Contains(life, e => s.Book.Facts.ParticipantsOf(e).Any(p => p.Text("kind") == "figure" && p.Number("ref_id") == r)));
-            Assert.All(shadow.Scenes, e => Assert.Contains(e, life));
+            Assert.All(shadow.Scenes, e => Assert.True(life.Contains(e) || life.Any(l => s.Book.Facts.CausesOf(l).Contains(e)))); // or what led to it
             Assert.Empty(shadow.Scenes.Intersect(s.Saga.Reigns.SelectMany(r => r.Scenes)));
             int[] order = [.. shadow.Scenes.Select(e => e.Number("event_id"))];
             Assert.Equal(order.Distinct().Order(), order);

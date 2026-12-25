@@ -4603,3 +4603,105 @@ msgstr "{date}, the gate of {civ} was opened from the inside, and {figure} walke
 
 msgid "event.vow_left.settled_proud"
 msgstr "{date}, someone in {civ} asked {figure} about {from}, and {figure} said that it was a place like any other."
+
+msgid "event.secret_learned.murder"
+msgstr "{date}, {figure} found the knife that had killed {victim}, and knew whose it was. It belonged to {other}."
+
+msgid "event.secret_learned.murder_close"
+msgstr "{date}, {other} talked in their sleep, and {figure} learned how {victim} had died."
+
+msgid "event.secret_learned.theft"
+msgstr "{date}, {figure} counted the treasury of {victim} twice, and both times the trail led to {other}."
+
+msgid "event.secret_learned.theft_close"
+msgstr "{date}, {figure} found more gold under the floor of {other} than anyone in office is ever paid."
+
+msgid "event.secret_learned.lie"
+msgstr "{date}, {figure} met the witness whom {other} had paid to speak against {victim}."
+
+msgid "event.secret_learned.lie_close"
+msgstr "{date}, {other} had drunk too much, and boasted to {figure} of the lie that had brought down {victim}."
+
+msgid "event.secret_kept.kin"
+msgstr "{date}, {figure} asked {other} nothing and told nobody. It was family."
+
+msgid "event.secret_kept.friend"
+msgstr "{date}, {figure} swore to {other} never to speak of it, and from then on carried half of it."
+
+msgid "event.secret_kept.afraid"
+msgstr "{date}, {figure} knew what {other} was able to do, and said nothing."
+
+msgid "event.secret_passed.deathbed"
+msgstr "{date}, {figure} was the only one who had heard the last words of {old}, and they were all about {other}."
+
+msgid "event.secret_passed.letter"
+msgstr "{date}, {figure} opened a letter that {old} had left, to be read only in case of a violent death. It was about {other}."
+
+msgid "event.blackmail.silver"
+msgstr "{date}, {figure} named a price for silence, and {target} paid it, and went on paying."
+
+msgid "event.blackmail.office"
+msgstr "{date}, {figure} told {target} what silence would cost. The next morning {target} gave up the office of {position} of {civ}."
+
+msgid "event.blackmail.seat"
+msgstr "{date}, {figure} told {target} what silence would cost: the office of {position} of {civ}."
+
+msgid "event.secret_told.murder"
+msgstr "{date}, {figure} stood up before all of {civ} and said that {target} had murdered {victim}."
+
+msgid "event.secret_told.murder_late"
+msgstr "{date}, {figure} could not carry it any longer, and told {civ} that {target} had murdered {victim}."
+
+msgid "event.secret_told.theft"
+msgstr "{date}, {figure} laid the true books of the treasury before the court of {civ}, and every page spoke against {target}."
+
+msgid "event.secret_told.theft_late"
+msgstr "{date}, {figure} could not carry it any longer, and told {civ} where its gold had gone: to {target}."
+
+msgid "event.secret_told.lie"
+msgstr "{date}, {figure} brought the paid witness before the court of {civ}, and everyone heard how {target} had lied about {victim}."
+
+msgid "event.secret_told.lie_late"
+msgstr "{date}, {figure} could not carry it any longer, and told {civ} that {victim} had been brought down by a lie of {target}."
+
+msgid "event.confessed.murder"
+msgstr "{date}, {figure} paid no more, went to the court of {civ}, and confessed to the murder of {victim}."
+
+msgid "event.confessed.theft"
+msgstr "{date}, {figure} paid no more, went to the court of {civ}, and confessed to having robbed it."
+
+msgid "event.confessed.lie"
+msgstr "{date}, {figure} paid no more, went to the court of {civ}, and confessed to the lie about {victim}."
+
+msgid "event.truth_told.murder"
+msgstr "{date}, with {culprit} dead, {figure} told at last who had murdered {victim}."
+
+msgid "event.truth_told.theft"
+msgstr "{date}, with {culprit} dead, {figure} told at last who had robbed {victim}."
+
+msgid "event.truth_told.lie"
+msgstr "{date}, with {culprit} dead, {figure} told at last that {victim} had been innocent."
+
+msgid "tale.kind_confessor"
+msgstr "The Confession of {name}"
+
+msgid "tale.kind_blackmailer"
+msgstr "{name}, Who Sold Silence"
+
+msgid "tale.kind_keeper"
+msgstr "What {name} Knew"
+
+msgid "tale.secret_known"
+msgstr "Only {knower} knows who murdered {name}."
+
+msgid "tale.secret_grave"
+msgstr "{knower} knew who murdered {name}, and took it to the grave."
+
+msgid "event.secret_learned.lie_own"
+msgstr "{date}, a stranger asked {figure} for forgiveness, and told of the money that {other} had paid for a false word."
+
+msgid "event.secret_told.lie_own"
+msgstr "{date}, {figure} brought the paid witness before the court of {civ}, and everyone heard who had been lying all those years: {target}."
+
+msgid "event.truth_told.lie_own"
+msgstr "{date}, with {culprit} dead, {figure} told at last of the lie, and nobody was left to answer for it."
