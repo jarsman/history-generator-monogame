@@ -5437,3 +5437,9 @@ msgstr "在那之前，赢的一直是{b}。"
 
 msgid "tale.fought_both"
 msgstr "他们以前交手{fights}次，{a}赢了{won}次。"
+
+msgid "novel.newcomer"
+msgstr "新人物"
+
+msgid "novel.maker"
+msgstr "{who}；曾制作{artifact}"

@@ -5437,3 +5437,9 @@ msgstr "Sebelum itu, selalu {b} yang menang."
 
 msgid "tale.fought_both"
 msgstr "Dari {fights} duel mereka sebelumnya, {a} memenangkan {won}."
+
+msgid "novel.newcomer"
+msgstr "Tokoh baru"
+
+msgid "novel.maker"
+msgstr "{who}; pernah membuat {artifact}"

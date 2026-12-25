@@ -181,6 +181,19 @@ public class NovelTests
         Assert.DoesNotContain(fights, f => f.Contains("had won 0"));
     }
 
+    /// <summary>A writer has to know who a voice has to do with. In world 5 the smith Branwen was only a name.</summary>
+    [Fact]
+    public void Newcomers_are_introduced_once()
+    {
+        Assert.All(All, n =>
+        {
+            string[] names = [.. n.Book.Tell(n.Novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text).Where(l => l.StartsWith("New here: ", StringComparison.Ordinal))];
+            Assert.Equal(names.Length, names.Distinct().Count());
+        });
+        (LegendBook book, Novel novel) = All.First(n => n.Book == LazyBooks.Value[4]);
+        Assert.Contains(book.Tell(novel).Parts.SelectMany(p => p.Lines), l => l.Text.StartsWith("New here: Branwen (", StringComparison.Ordinal) && l.Text.EndsWith("; once made Sunshadow", StringComparison.Ordinal));
+    }
+
     /// <summary>What someone does is not news to them.</summary>
     [Fact]
     public void News_is_about_others() => Assert.All(All, n =>

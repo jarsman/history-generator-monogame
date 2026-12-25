@@ -5437,3 +5437,9 @@ msgstr "Until then it had always been {b} who won."
 
 msgid "tale.fought_both"
 msgstr "Of their {fights} fights before, {a} had won {won}."
+
+msgid "novel.newcomer"
+msgstr "New here"
+
+msgid "novel.maker"
+msgstr "{who}; once made {artifact}"

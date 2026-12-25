@@ -10,6 +10,9 @@ public sealed partial class LegendBook
     /// <summary>People beside the voices who are introduced.</summary>
     private const int MostOthers = 5;
 
+    /// <summary>People who are introduced in the chapter where they first matter, at most.</summary>
+    private const int MostNewcomers = 2;
+
     /// <summary>What a chapter says about families, and about what else happened, at most.</summary>
     private const int MostKin = 4;
     private const int MostMeanwhile = 4;
@@ -110,6 +113,7 @@ public sealed partial class LegendBook
         // Nothing that a chapter tells is news beside another one.
         HashSet<int> told = [.. chapters.SelectMany(c => c.Scenes).Select(s => s.Number("event_id"))];
         var seenRealms = new HashSet<int>();
+        HashSet<int> met = [.. novel.Voices, .. FindOthers(novel)];
         int number = 0;
         foreach (NovelPart part in novel.Parts)
         {
@@ -117,7 +121,7 @@ public sealed partial class LegendBook
             parts.Add(new(Phrases["novel." + name], [(Phrases[$"novel.{name}_about"], null)]) { HoldsParts = true });
             foreach (NovelChapter chapter in part.Chapters)
             {
-                parts.Add(new(HeadingOf(chapter, ++number), [.. TellChapter(novel, chapter, chapters, reader, wanted, told, seenRealms)]));
+                parts.Add(new(HeadingOf(chapter, ++number), [.. TellChapter(novel, chapter, chapters, reader, wanted, told, seenRealms, met)]));
             }
         }
         string[] open = [.. novel.Strands.SelectMany(s => OpenEndsOf(s).Take(MostOpenEnds)).Distinct().Take(MostLooseEnds)];
@@ -193,8 +197,9 @@ public sealed partial class LegendBook
     /// <param name="wanted">What each voice was last said to want.</param>
     /// <param name="told">Events that have their place in the novel, or were news in it.</param>
     /// <param name="seenRealms">Realms that the reader has been to.</param>
+    /// <param name="met">People who were introduced.</param>
     private IEnumerable<(string, int?)> TellChapter(
-        Novel novel, NovelChapter chapter, NovelChapter[] chapters, Reader reader, Dictionary<int, string> wanted, HashSet<int> told, HashSet<int> seenRealms)
+        Novel novel, NovelChapter chapter, NovelChapter[] chapters, Reader reader, Dictionary<int, string> wanted, HashSet<int> told, HashSet<int> seenRealms, HashSet<int> met)
     {
         int? realm = RealmOf(chapter);
         foreach (string setting in realm is { } place && seenRealms.Add(place) ? DescribeSetting(place) : [])
@@ -219,6 +224,16 @@ public sealed partial class LegendBook
         for (int i = 0; i < all.Length; i++)
         {
             yield return (news.Contains(all[i]) && !Finder.PeopleIn(all[i]).Contains(chapter.Voice!.Value) ? Phrases.Fill("legends.field", ("label", Phrases["novel.meanwhile"]), ("value", texts[i])) : texts[i], all[i].Number("event_id"));
+        }
+        foreach (int newcomer in FindNewcomers(chapter, met))
+        {
+            met.Add(newcomer);
+            string who = IntroduceOther(Facts.Get("figure", newcomer));
+            // A maker is known for what they had made by then.
+            Fact? work = Facts["artifact"].Where(a => a.NumberOrNull("creator_figure_id") == newcomer && a.NumberOrNull("created_event_id") is { } made
+                && Facts.Get("event", made).Number("event_id") < chapter.Scenes[^1].Number("event_id")).MaxBy(a => a.Number("quality"));
+            yield return (Phrases.Fill("legends.field", ("label", Phrases["novel.newcomer"]), ("value", work is null ? who
+                : Phrases.Fill("novel.maker", ("who", who), ("artifact", Display("artifact", work.Number("artifact_id")))))), null);
         }
         string kin = string.Join(' ', TellKin(novel, chapter, realm, reader));
         if (kin != "")
@@ -250,6 +265,14 @@ public sealed partial class LegendBook
             yield return (Sentence("novel.return", ("number", later + 1), ("name", Display("figure", chapters[later].Voice!.Value))), null);
         }
     }
+
+    /// <summary>
+    /// Those a voice has to do with for the first time and who are not introduced yet. Whoever writes the chapter has
+    /// to know who they are.
+    /// </summary>
+    private int[] FindNewcomers(NovelChapter chapter, HashSet<int> met) => chapter.Voice is not { } voice ? [] :
+        [.. chapter.Scenes.Where(s => IsIn(s, voice)).SelectMany(s => Finder.PeopleIn(s).Select(p => (Id: p, Weight: Finder.WeightOf(s, p))))
+            .Where(p => !met.Contains(p.Id)).GroupBy(p => p.Id).OrderByDescending(g => g.Max(p => p.Weight)).ThenBy(g => g.Key).Take(MostNewcomers).Select(g => g.Key)];
 
     /// <summary>The realm in which a chapter happens: the one most of its scenes are about, or else that of its voice.</summary>
     private int? RealmOf(NovelChapter chapter) => chapter.Scenes.Where(s => s.Number("era") == 1).SelectMany(Facts.ParticipantsOf)
