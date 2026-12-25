@@ -82,11 +82,11 @@ public sealed partial class LegendBook
         return _novel;
     }
 
-    /// <summary>Named after what it runs towards, and after the realm where most of its voices live.</summary>
+    /// <summary>Named after what it runs towards, and after the realm where most of its chapters happen.</summary>
     public string TitleOf(Novel novel)
     {
         string what = TitlesOfNovels.GetValueOrDefault(novel.Climax.Text("type"), "people");
-        int? realm = novel.Voices.Select(v => Facts.Get("figure", v).NumberOrNull("entity_id")).OfType<int>().GroupBy(r => r).MaxBy(g => g.Count())?.Key;
+        int? realm = novel.Chapters.Select(RealmOf).OfType<int>().GroupBy(r => r).MaxBy(g => g.Count())?.Key;
         return realm is null ? Phrases["novel.title"] : Sentence("novel.title_" + what, ("civ", Display("entity", realm.Value)));
     }
 
@@ -213,7 +213,7 @@ public sealed partial class LegendBook
         int hero = chapter.Voice ?? novel.Strands[0].Hero;
         int[] cast = chapter.Voice is null ? [] : [.. novel.Voices.Where(v => v != hero)];
         // What else happened stands among the scenes, in the order of time.
-        HashSet<Fact> news = chapter.Voice is { } eyes ? [.. NewsDuring(chapter, eyes, realm, told)] : [];
+        HashSet<Fact> news = chapter.Voice is { } eyes ? [.. NewsDuring(chapter, chapters, eyes, realm, told)] : [];
         Fact[] all = [.. chapter.Scenes.Concat(news).OrderBy(e => e.Number("event_id"))];
         string[] texts = TellScenes(new Tale(hero, TaleKind.Other, all, 0, all.Length - 1, all.Length, cast, 0), reader);
         for (int i = 0; i < all.Length; i++)
@@ -299,7 +299,7 @@ public sealed partial class LegendBook
     /// What else happened in the years of a chapter, in its realm or to its people. More fits into a chapter
     /// that takes years.
     /// </summary>
-    private Fact[] NewsDuring(NovelChapter chapter, int voice, int? realm, HashSet<int> told)
+    private Fact[] NewsDuring(NovelChapter chapter, NovelChapter[] chapters, int voice, int? realm, HashSet<int> told)
     {
         (int from, int to) = (chapter.Scenes[0].Number("year"), chapter.Scenes[^1].Number("year"));
         HashSet<int> people = [.. chapter.Scenes.SelectMany(Finder.PeopleIn), voice];
@@ -308,13 +308,16 @@ public sealed partial class LegendBook
             + (months.Contains((e.Number("year"), e.Number("month"))) ? SameMonth : 0);
         bool IsNear(Fact e) => Finder.PeopleIn(e).Any(people.Contains)
             || (e.Number("importance") >= LeastNews && Facts.ParticipantsOf(e).Any(p => p.Text("kind") == "entity" && p.Number("ref_id") == realm));
-        // What follows from a scene that is still to come would give it away.
         int last = chapter.Scenes[^1].Number("event_id");
+        // What follows from a scene that is still to come would give it away. Chapters can overlap in time.
+        Fact[] ahead = [.. chapters.SkipWhile(c => c != chapter).Skip(1).SelectMany(c => c.Scenes)];
+        bool GivesAway(Fact e) => Facts.CausesOf(e).Any(c => c.Number("event_id") > last || ahead.Contains(c))
+            || (Finder.PeopleIn(e).ToArray() is var who && ahead.Any(s => s.Number("event_id") < e.Number("event_id") && Finder.PeopleIn(s).Any(who.Contains)));
         Fact[] news =
         [
             .. Facts.ChronicleEvents.Where(e => e.Number("year") >= from && e.Number("year") <= to && !NoNews.Contains(e.Text("type"))
                     && !told.Contains(e.Number("event_id")) && IsNear(e)
-                    && !Facts.CausesOf(e).Any(c => c.Number("event_id") > last))
+                    && !GivesAway(e))
                 .OrderByDescending(WorthOf).ThenBy(e => e.Number("event_id")).DistinctBy(e => e.Text("type"))
                 .Take(Math.Min(MostMeanwhile, 1 + ((to - from) / 2))).OrderBy(e => e.Number("event_id")),
         ];

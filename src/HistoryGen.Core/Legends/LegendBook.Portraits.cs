@@ -13,6 +13,11 @@ public sealed partial class LegendBook
 {
     private const int LooksOfAnyone = 20;
     private const int LooksOfRace = 4;
+
+    /// <summary>For those who come after the first cards are dealt.</summary>
+    private const int MoreLooks = 10;
+    private const int MoreKeepsakes = 16;
+
     private const int HabitsOfTrait = 3;
     private const int HabitsOfSkill = 2;
     private const int SpeechesOfTrait = 2;
@@ -24,13 +29,10 @@ public sealed partial class LegendBook
 
     private static readonly string[] Skills = ["skill_craft", "skill_lore", "skill_rule", "skill_war"];
 
-    private Dictionary<int, int>? _places;
+    /// <summary>Whoever is dead by then leaves their card to someone else.</summary>
+    private const int CardsReturn = 25;
 
-    /// <summary>
-    /// The place of everyone among their own people in their realm, those who held an office first. Looks and
-    /// keepsakes are dealt out like cards by it, so that people who meet are seldom alike.
-    /// </summary>
-    private Dictionary<int, int> Places => _places ??= FindPlaces();
+    private readonly Dictionary<(int First, int More), Dictionary<int, int>> _cards = [];
 
     /// <summary>"one eye lighter than the other; counts the ways out of every room; ...".</summary>
     public string PortraitOf(Fact figure) => FillPortrait("portrait.short", figure);
@@ -44,7 +46,8 @@ public sealed partial class LegendBook
         Pcg32 dice = DiceFor(figure);
         string Pick(string group, int count) => Phrases[$"{group}_{dice.Range(1, count)}"];
 
-        string look = Deal(figure, [.. KeysOf("look." + race, LooksOfRace), .. KeysOf("look.any", LooksOfAnyone)]);
+        string look = Deal(figure, [.. KeysOf("look." + race, LooksOfRace), .. KeysOf("look.any", LooksOfAnyone)],
+            [.. KeysOf("look.any", LooksOfAnyone + MoreLooks).Skip(LooksOfAnyone)]);
         (string Name, string Pole)[] traits = MarkedTraits(figure);
         JsonElement values = figure.Json("traits_json");
         string? skill = Skills.Where(s => values.GetProperty(s).GetInt32() >= Master).MaxBy(s => values.GetProperty(s).GetInt32());
@@ -55,7 +58,7 @@ public sealed partial class LegendBook
         [
             .. figure.TextOrNull("upbringing_key") is { } way ? KeysOf("keepsake." + Site.WithoutPrefix(way), KeepsakesOfUpbringing) : [],
             .. KeysOf("keepsake.any", KeepsakesOfAnyone),
-        ]);
+        ], [.. KeysOf("keepsake.any", KeepsakesOfAnyone + MoreKeepsakes).Skip(KeepsakesOfAnyone)]);
         return Phrases.Fill(key,
             ("name", Display("figure", figure.Number("figure_id"))),
             ("look", Phrases[look]),
@@ -66,24 +69,51 @@ public sealed partial class LegendBook
 
     private static IEnumerable<string> KeysOf(string group, int count) => Enumerable.Range(1, count).Select(i => $"{group}_{i}");
 
-    /// <summary>One of some cards that are shuffled for each people of a realm.</summary>
-    private string Deal(Fact figure, string[] cards)
+    /// <summary>One of some cards that are shuffled for each people of a realm. When the first ones are gone, there are more.</summary>
+    private string Deal(Fact figure, string[] cards, string[] more)
     {
         var dice = new Pcg32((ulong)(figure.NumberOrNull("entity_id") ?? 0), (ulong)cards.Length);
-        for (int i = cards.Length - 1; i > 0; i--)
+        void Shuffle(string[] some)
         {
-            int other = dice.Range(0, i);
-            (cards[i], cards[other]) = (cards[other], cards[i]);
+            for (int i = some.Length - 1; i > 0; i--)
+            {
+                int other = dice.Range(0, i);
+                (some[i], some[other]) = (some[other], some[i]);
+            }
         }
-        return cards[Places[figure.Number("figure_id")] % cards.Length];
+        Shuffle(cards);
+        Shuffle(more);
+        if (!_cards.TryGetValue((cards.Length, more.Length), out Dictionary<int, int>? places))
+        {
+            _cards[(cards.Length, more.Length)] = places = FindPlaces(cards.Length, more.Length);
+        }
+        return ((string[])[.. cards, .. more])[places[figure.Number("figure_id")]];
     }
 
-    private Dictionary<int, int> FindPlaces()
+    /// <summary>
+    /// Which card everyone gets among their own people in their realm. Those who held an office come first, so that
+    /// people who meet at a court are seldom alike.
+    /// </summary>
+    private Dictionary<int, int> FindPlaces(int first, int more)
     {
         HashSet<int> known = [.. Facts["position_held"].Select(p => p.Number("figure_id"))];
-        return Facts["figure"].Where(f => !Facts.IsBeast(f)).GroupBy(f => (f.NumberOrNull("entity_id"), f.Text("race_id")))
-            .SelectMany(g => g.Select(f => f.Number("figure_id")).OrderBy(f => !known.Contains(f)).ThenBy(f => f).Select((f, i) => (Id: f, Place: i)))
-            .ToDictionary(f => f.Id, f => f.Place);
+        var places = new Dictionary<int, int>();
+        foreach (IGrouping<(int?, string), Fact> people in Facts["figure"].Where(f => !Facts.IsBeast(f)).GroupBy(f => (f.NumberOrNull("entity_id"), f.Text("race_id"))))
+        {
+            var holders = new Fact[first];
+            (int dealt, int extra) = (0, 0);
+            foreach (Fact figure in people.OrderBy(f => !known.Contains(f.Number("figure_id"))).ThenBy(f => f.Number("figure_id")))
+            {
+                int card = dealt++ % first;
+                bool isFree = holders[card] is null || holders[card].NumberOrNull("death_year") < CardsReturn;
+                if (isFree)
+                {
+                    holders[card] = figure;
+                }
+                places[figure.Number("figure_id")] = isFree ? card : first + (extra++ % more);
+            }
+        }
+        return places;
     }
 
     /// <summary>The traits of someone, the one that is furthest from the middle first.</summary>

@@ -154,6 +154,14 @@ public class NovelTests
         Assert.True(p.Heading == n.Book.Phrases["novel.ties"] || events.SequenceEqual(events.Order()), p.Heading);
     }));
 
+    /// <summary>Everything runs towards the climax, so most of the novel lies before it.</summary>
+    [Fact]
+    public void The_climax_comes_late() => Assert.All(All, n =>
+    {
+        Fact[] scenes = [.. n.Novel.Chapters.SelectMany(c => c.Scenes)];
+        Assert.True(scenes.Count(s => IdOf(s) < IdOf(n.Novel.Climax)) >= scenes.Length / 2);
+    });
+
     /// <summary>A feud that lasts for twenty years does not begin for nothing.</summary>
     [Fact]
     public void Most_quarrels_have_a_reason()

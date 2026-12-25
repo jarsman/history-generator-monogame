@@ -3462,7 +3462,7 @@ msgid "motive.vision"
 msgstr "What {figure} had seen in a vision would not let go."
 
 msgid "motive.misfortune"
-msgstr "{site} had suffered, and no god had answered."
+msgstr "Misfortune had come to {site}, and no god had answered."
 
 msgid "motive.power"
 msgstr "No throne on earth was high enough for {figure}."
@@ -5347,3 +5347,81 @@ msgstr "{a} was ambitious, and {b} stood in the way."
 
 msgid "novel.faded"
 msgstr "The friendship itself had faded by year {year}."
+
+msgid "look.any_21"
+msgstr "hands that are always warm"
+
+msgid "look.any_22"
+msgstr "a front tooth of gold"
+
+msgid "look.any_23"
+msgstr "a walk that makes no sound"
+
+msgid "look.any_24"
+msgstr "hair that has never lain flat"
+
+msgid "look.any_25"
+msgstr "ink on the fingers, even on feast days"
+
+msgid "look.any_26"
+msgstr "eyes red as if from smoke"
+
+msgid "look.any_27"
+msgstr "very small ears"
+
+msgid "look.any_28"
+msgstr "a hand with four fingers"
+
+msgid "look.any_29"
+msgstr "freckles up to the hairline"
+
+msgid "look.any_30"
+msgstr "a laugh much bigger than its owner"
+
+msgid "keepsake.any_9"
+msgstr "a key that fits no door at home"
+
+msgid "keepsake.any_10"
+msgstr "a whistle that only dogs can hear"
+
+msgid "keepsake.any_11"
+msgstr "a list of names, some of them crossed out"
+
+msgid "keepsake.any_12"
+msgstr "a bell without a clapper"
+
+msgid "keepsake.any_13"
+msgstr "a coin from a realm that has fallen"
+
+msgid "keepsake.any_14"
+msgstr "a candle end from a temple"
+
+msgid "keepsake.any_15"
+msgstr "a comb with three teeth left"
+
+msgid "keepsake.any_16"
+msgstr "a button from someone else's coat"
+
+msgid "keepsake.any_17"
+msgstr "a small mirror, always wrapped"
+
+msgid "keepsake.any_18"
+msgstr "a splinter from a ship, or so they say"
+
+msgid "keepsake.any_19"
+msgstr "a glove without its pair"
+
+msgid "keepsake.any_20"
+msgstr "a feather that is black on one side"
+
+msgid "keepsake.any_21"
+msgstr "a map with one road scratched out"
+
+msgid "keepsake.any_22"
+msgstr "a bottle with a very little left in it"
+
+msgid "keepsake.any_23"
+msgstr "a tooth of their own, in a box"
+
+msgid "keepsake.any_24"
+msgstr "a doll's arm"

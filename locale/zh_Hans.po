@@ -5347,3 +5347,81 @@ msgstr "{a}野心勃勃，而{b}挡了路。"
 
 msgid "novel.faded"
 msgstr "这段友谊早在{year}年便已淡去。"
+
+msgid "look.any_21"
+msgstr "一双总是温热的手"
+
+msgid "look.any_22"
+msgstr "一颗金门牙"
+
+msgid "look.any_23"
+msgstr "走路没有声音"
+
+msgid "look.any_24"
+msgstr "从来梳不平的头发"
+
+msgid "look.any_25"
+msgstr "手指上总有墨迹，节日里也一样"
+
+msgid "look.any_26"
+msgstr "眼睛发红，像被烟熏过"
+
+msgid "look.any_27"
+msgstr "一对很小的耳朵"
+
+msgid "look.any_28"
+msgstr "一只只有四根手指的手"
+
+msgid "look.any_29"
+msgstr "雀斑一直长到发际"
+
+msgid "look.any_30"
+msgstr "笑声比人大得多"
+
+msgid "keepsake.any_9"
+msgstr "一把打不开家中任何门的钥匙"
+
+msgid "keepsake.any_10"
+msgstr "一只只有狗听得见的哨子"
+
+msgid "keepsake.any_11"
+msgstr "一张名单，有些名字已被划去"
+
+msgid "keepsake.any_12"
+msgstr "一只没有铃舌的铃"
+
+msgid "keepsake.any_13"
+msgstr "一枚亡国的钱币"
+
+msgid "keepsake.any_14"
+msgstr "一截庙里的蜡烛头"
+
+msgid "keepsake.any_15"
+msgstr "一把只剩三根齿的梳子"
+
+msgid "keepsake.any_16"
+msgstr "一枚别人外衣上的扣子"
+
+msgid "keepsake.any_17"
+msgstr "一面总是包着的小镜子"
+
+msgid "keepsake.any_18"
+msgstr "一片据说来自船上的木片"
+
+msgid "keepsake.any_19"
+msgstr "一只不成对的手套"
+
+msgid "keepsake.any_20"
+msgstr "一根半边漆黑的羽毛"
+
+msgid "keepsake.any_21"
+msgstr "一张刮掉了一条路的地图"
+
+msgid "keepsake.any_22"
+msgstr "一只还剩一点点的瓶子"
+
+msgid "keepsake.any_23"
+msgstr "装在盒子里的一颗自己的牙"
+
+msgid "keepsake.any_24"
+msgstr "一只娃娃的手臂"

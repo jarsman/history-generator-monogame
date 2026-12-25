@@ -174,6 +174,10 @@ public sealed partial class LegendBook
                 int[] pair = [.. Facts.ParticipantsOf(scene).Where(p => p.Text("kind") == "figure").Select(p => p.Number("ref_id"))];
                 known.Add((pair.Min(), pair.Max(), Known.Tie));
             }
+            else if (scene.Text("type") == "event.figure_born" && WhoIs(scene, "figure") is { } child)
+            {
+                known.UnionWith(Finder.PeopleIn(scene).Where(p => p != child).Select(p => (Math.Min(p, child), Math.Max(p, child), Known.Tie)));
+            }
             else if (scene.Text("type") == "event.feast")
             {
                 sentences.AddRange(TellPeace(scene));

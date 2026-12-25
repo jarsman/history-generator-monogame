@@ -5347,3 +5347,81 @@ msgstr "{a} berambisi, dan {b} menghalangi jalannya."
 
 msgid "novel.faded"
 msgstr "Persahabatan mereka sendiri sudah memudar pada tahun {year}."
+
+msgid "look.any_21"
+msgstr "tangan yang selalu hangat"
+
+msgid "look.any_22"
+msgstr "gigi depan dari emas"
+
+msgid "look.any_23"
+msgstr "langkah yang tidak bersuara"
+
+msgid "look.any_24"
+msgstr "rambut yang tidak pernah mau rapi"
+
+msgid "look.any_25"
+msgstr "tinta di jari-jari, bahkan pada hari pesta"
+
+msgid "look.any_26"
+msgstr "mata merah seperti terkena asap"
+
+msgid "look.any_27"
+msgstr "telinga yang sangat kecil"
+
+msgid "look.any_28"
+msgstr "tangan dengan empat jari"
+
+msgid "look.any_29"
+msgstr "bintik-bintik sampai ke batas rambut"
+
+msgid "look.any_30"
+msgstr "tawa yang jauh lebih besar daripada orangnya"
+
+msgid "keepsake.any_9"
+msgstr "kunci yang tidak cocok dengan pintu mana pun di rumah"
+
+msgid "keepsake.any_10"
+msgstr "peluit yang hanya terdengar oleh anjing"
+
+msgid "keepsake.any_11"
+msgstr "daftar nama, sebagian sudah dicoret"
+
+msgid "keepsake.any_12"
+msgstr "lonceng tanpa anak lonceng"
+
+msgid "keepsake.any_13"
+msgstr "keping uang dari negeri yang sudah runtuh"
+
+msgid "keepsake.any_14"
+msgstr "sisa lilin dari sebuah kuil"
+
+msgid "keepsake.any_15"
+msgstr "sisir yang giginya tinggal tiga"
+
+msgid "keepsake.any_16"
+msgstr "kancing dari mantel orang lain"
+
+msgid "keepsake.any_17"
+msgstr "cermin kecil yang selalu dibungkus"
+
+msgid "keepsake.any_18"
+msgstr "serpihan kapal, begitu katanya"
+
+msgid "keepsake.any_19"
+msgstr "sebelah sarung tangan tanpa pasangannya"
+
+msgid "keepsake.any_20"
+msgstr "bulu burung yang hitam di satu sisi"
+
+msgid "keepsake.any_21"
+msgstr "peta dengan satu jalan yang dihapus"
+
+msgid "keepsake.any_22"
+msgstr "botol yang isinya tinggal sedikit sekali"
+
+msgid "keepsake.any_23"
+msgstr "gigi sendiri di dalam kotak"
+
+msgid "keepsake.any_24"
+msgstr "lengan boneka"

@@ -47,6 +47,13 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     /// <summary>What only says that something else is about to happen.</summary>
     private static readonly string[] TooSmall = ["event.challenged"];
 
+    /// <summary>What begins something can hurt a lot, but nothing runs towards it.</summary>
+    private static readonly string[] Openings =
+    [
+        "event.ambition", "event.artifact_inherited", "event.befriended", "event.blackmail", "event.married", "event.path_taken", "event.plot_formed",
+        "event.quarrel", "event.quest_begun", "event.fled_to", "event.secret_learned", "event.secret_passed", "event.vow", "event.vow_left",
+    ];
+
     private static readonly string[] Truths = ["event.murder_discovered", "event.secret_told", "event.confessed", "event.truth_told"];
     private static readonly string[] Knowing = ["event.secret_learned", "event.secret_passed", "event.vow"];
 
@@ -173,13 +180,14 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
         return [.. tales.WithoutRepeats(kept.OrderBy(IdOf))];
     }
 
-    /// <summary>The scene past the middle, and not at the very end, in which the most is at stake for the most voices.</summary>
+    /// <summary>The scene well past the middle, and not at the very end, in which the most is at stake for the most voices.</summary>
     private int FindClimax(Fact[] plot, Tale[] strands, int[] voices)
     {
         int StakesOf(Fact e) => voices.Sum(v => tales.WeightOf(e, v)) + (strands.Any(s => s.Scenes[s.Turn] == e) ? Heavy : 0)
             + (Meeting * (voices.Count(v => tales.WeightOf(e, v) >= Shared) - 1));
-        return Enumerable.Range(plot.Length / 2, plot.Length - (plot.Length / 2) - 2)
-            .OrderByDescending(i => voices.Max(v => tales.WeightOf(plot[i], v)) >= Grave).ThenByDescending(i => StakesOf(plot[i])).First();
+        int from = plot.Length * 3 / 5;
+        return Enumerable.Range(from, plot.Length - from - 2).OrderBy(i => Openings.Contains(plot[i].Text("type")))
+            .ThenByDescending(i => voices.Max(v => tales.WeightOf(plot[i], v)) >= Grave).ThenByDescending(i => StakesOf(plot[i])).First();
     }
 
     /// <summary>The first heavy blow after the opening. From there on nobody can go back.</summary>
