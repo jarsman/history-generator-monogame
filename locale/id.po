@@ -5320,3 +5320,15 @@ msgstr "Sejak itu, {a} dan {b} bersahabat."
 
 msgid "novel.bond"
 msgstr "Yang bermula di sini antara {a} dan {b} berakhir di bab {number}. {event}"
+
+msgid "novel.master_skill_war"
+msgstr "ahli pedang"
+
+msgid "novel.master_skill_rule"
+msgstr "pandai memerintah"
+
+msgid "novel.master_skill_lore"
+msgstr "sangat berilmu"
+
+msgid "novel.master_skill_craft"
+msgstr "ahli kerajinan tangan"

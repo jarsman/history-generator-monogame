@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace HistoryGen.Core.Legends;
 
 /// <summary>The outline of a novel: tales that run into each other, chapter by chapter.</summary>
@@ -130,7 +132,7 @@ public sealed partial class LegendBook
     private string IntroduceVoice(Tale strand)
     {
         Fact figure = Facts.Get("figure", strand.Hero);
-        string note = string.Join(Phrases["tale.note_sep"], ((string[])[OfficeOf(strand.Hero), CharacterOf(figure), LifeOf(figure)]).Where(n => n != ""));
+        string note = string.Join(Phrases["tale.note_sep"], ((string[])[OfficeOf(strand.Hero), CharacterOf(figure), MasteryOf(figure), LifeOf(figure)]).Where(n => n != ""));
         string who = Phrases.Fill("legends.with_note", ("name", Display("figure", strand.Hero)), ("note", note));
         string wants = WantsOf(strand);
         return Capitalize(wants == "" ? who : Phrases.Fill("novel.voice", ("who", who),
@@ -144,9 +146,16 @@ public sealed partial class LegendBook
 
     private string IntroduceOther(Fact figure)
     {
-        string note = string.Join(Phrases["tale.note_sep"], ((string[])[OfficeOf(figure.Number("figure_id")), CharacterOf(figure), LifeOf(figure)]).Where(n => n != ""));
+        string note = string.Join(Phrases["tale.note_sep"], ((string[])[OfficeOf(figure.Number("figure_id")), CharacterOf(figure), MasteryOf(figure), LifeOf(figure)]).Where(n => n != ""));
         return Capitalize(Phrases.Fill("novel.other",
             ("who", Phrases.Fill("legends.with_note", ("name", Display("figure", figure.Number("figure_id"))), ("note", note))), ("portrait", Capitalize(PortraitOf(figure)))));
+    }
+
+    /// <summary>What someone does better than nearly everyone, or "".</summary>
+    private string MasteryOf(Fact figure)
+    {
+        JsonElement values = figure.Json("traits_json");
+        return Phrases.Join(Skills.Where(s => values.GetProperty(s).GetInt32() >= Master).Select(s => Phrases["novel.master_" + s]));
     }
 
     /// <summary>How often each two voices meet, and what weighed the most between them.</summary>

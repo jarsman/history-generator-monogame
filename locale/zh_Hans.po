@@ -5320,3 +5320,15 @@ msgstr "从那以后，{a}与{b}成了朋友。"
 
 msgid "novel.bond"
 msgstr "{a}与{b}之间由此开始的一切，将在第{number}章结束。{event}"
+
+msgid "novel.master_skill_war"
+msgstr "刀剑高手"
+
+msgid "novel.master_skill_rule"
+msgstr "善于治理"
+
+msgid "novel.master_skill_lore"
+msgstr "学识渊博"
+
+msgid "novel.master_skill_craft"
+msgstr "能工巧匠"
