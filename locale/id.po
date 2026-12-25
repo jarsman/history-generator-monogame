@@ -5443,3 +5443,12 @@ msgstr "Tokoh baru"
 
 msgid "novel.maker"
 msgstr "{who}; pernah membuat {artifact}"
+
+msgid "tale.same_month"
+msgstr "di bulan yang sama"
+
+msgid "portrait.carries"
+msgstr "selalu membawa {keepsake}"
+
+msgid "tale.office_went_to"
+msgstr "Jabatan itu jatuh ke tangan {name}."

@@ -5443,3 +5443,12 @@ msgstr "New here"
 
 msgid "novel.maker"
 msgstr "{who}; once made {artifact}"
+
+msgid "tale.same_month"
+msgstr "in the same month"
+
+msgid "portrait.carries"
+msgstr "always carries {keepsake}"
+
+msgid "tale.office_went_to"
+msgstr "The office went to {name}."

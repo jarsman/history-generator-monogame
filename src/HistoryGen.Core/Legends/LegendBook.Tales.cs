@@ -36,6 +36,9 @@ public sealed partial class LegendBook
 
         /// <summary>Ties and enmities, each pair with the lower id first.</summary>
         public HashSet<(int, int, Known)> Known { get; } = [];
+
+        /// <summary>Looks, habits and the like that were told of someone.</summary>
+        public HashSet<string> Traits { get; } = [];
     }
 
     /// <summary>Events whose own words say that two people became friends.</summary>
@@ -140,7 +143,8 @@ public sealed partial class LegendBook
 
     /// <summary>Each scene with the time since the one before, and with what the people in it were to each other.</summary>
     /// <param name="reader">Someone who has read other parts of the same story before.</param>
-    private string[] TellScenes(Tale tale, Reader? reader = null)
+    /// <param name="news">Scenes that are not part of the story but happen beside it.</param>
+    private string[] TellScenes(Tale tale, Reader? reader = null, HashSet<Fact>? news = null)
     {
         reader ??= new Reader();
         var texts = new string[tale.Scenes.Count];
@@ -151,6 +155,10 @@ public sealed partial class LegendBook
             bool isFirst = i == 0 || i == tale.Turn || i == tale.End + 1 || i == tale.Epilogue;
             told.Add(scene.Number("event_id"));
             string date = isFirst ? DateOf(scene) : TimeSince(tale.Scenes[i - 1], scene);
+            if (news?.Contains(scene) == true && date == Phrases["tale.then"])
+            {
+                date = Phrases["tale.same_month"]; // it does not follow from the scene before
+            }
             List<string> sentences = [IsAgain(tale.Scenes, i) ? TellAgain(scene, date) : Tell(scene, date)];
             sentences.AddRange(TellVow(scene));
             if (Finder.HarmIn(scene) is var (by, to))
@@ -168,6 +176,12 @@ public sealed partial class LegendBook
             if (scene.Text("type") is "event.slain_in_duel" or "event.duel_fought" && OneHandedIn(scene) is { } maimed)
             {
                 sentences.Add(Sentence("tale.one_hand", ("name", Display("figure", maimed))));
+            }
+            // Who got what someone lost, if that is not a scene of its own.
+            if (scene.Text("type") == "event.dismissed" && Facts.EffectsOf(scene).FirstOrDefault(e => e.Text("type") == "event.appointed") is { } successor
+                && !tale.Scenes.Contains(successor) && told.Add(successor.Number("event_id")))
+            {
+                sentences.Add(Sentence("tale.office_went_to", ("name", Display("figure", WhoIs(successor, "figure")!.Value))));
             }
             if (!IsAgain(tale.Scenes, i))
             {
@@ -367,9 +381,9 @@ public sealed partial class LegendBook
         {
             yield return tie;
         }
-        // Why they were enemies, unless the reader has just seen it.
+        // Why they were enemies, unless the reader has just seen it. An office that someone got does not say who had hoped for it.
         if (Ties.RivalryOf(by, to, scene.Number("year"))?.NumberOrNull("cause_event_id") is not { } id
-            || id >= scene.Number("event_id") || !told.Add(id) || !known.Add((Math.Min(by, to), Math.Max(by, to), Known.Enmity)))
+            || id >= scene.Number("event_id") || (!told.Add(id) && Facts.Get("event", id).Text("type") != "event.appointed") || !known.Add((Math.Min(by, to), Math.Max(by, to), Known.Enmity)))
         {
             yield break;
         }
