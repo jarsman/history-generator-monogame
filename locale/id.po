@@ -5425,3 +5425,15 @@ msgstr "gigi sendiri di dalam kotak"
 
 msgid "keepsake.any_24"
 msgstr "lengan boneka"
+
+msgid "tale.fought_once"
+msgstr "{a} sudah pernah mengalahkan {b} sekali."
+
+msgid "tale.fought_always"
+msgstr "{a} sudah {won} kali mengalahkan {b}, dan tidak pernah kalah."
+
+msgid "tale.fought_turned"
+msgstr "Sebelum itu, selalu {b} yang menang."
+
+msgid "tale.fought_both"
+msgstr "Dari {fights} duel mereka sebelumnya, {a} memenangkan {won}."

@@ -212,13 +212,13 @@ public sealed partial class LegendBook
         // A chapter is told as a tale of its voice, with the other voices around it.
         int hero = chapter.Voice ?? novel.Strands[0].Hero;
         int[] cast = chapter.Voice is null ? [] : [.. novel.Voices.Where(v => v != hero)];
-        // What else happened stands among the scenes, in the order of time.
+        // What else happened stands among the scenes, in the order of time. It is news only if the voice had no part in it.
         HashSet<Fact> news = chapter.Voice is { } eyes ? [.. NewsDuring(chapter, chapters, eyes, realm, told)] : [];
         Fact[] all = [.. chapter.Scenes.Concat(news).OrderBy(e => e.Number("event_id"))];
         string[] texts = TellScenes(new Tale(hero, TaleKind.Other, all, 0, all.Length - 1, all.Length, cast, 0), reader);
         for (int i = 0; i < all.Length; i++)
         {
-            yield return (news.Contains(all[i]) ? Phrases.Fill("legends.field", ("label", Phrases["novel.meanwhile"]), ("value", texts[i])) : texts[i], all[i].Number("event_id"));
+            yield return (news.Contains(all[i]) && !Finder.PeopleIn(all[i]).Contains(chapter.Voice!.Value) ? Phrases.Fill("legends.field", ("label", Phrases["novel.meanwhile"]), ("value", texts[i])) : texts[i], all[i].Number("event_id"));
         }
         string kin = string.Join(' ', TellKin(novel, chapter, realm, reader));
         if (kin != "")

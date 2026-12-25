@@ -5425,3 +5425,15 @@ msgstr "a tooth of their own, in a box"
 
 msgid "keepsake.any_24"
 msgstr "a doll's arm"
+
+msgid "tale.fought_once"
+msgstr "{a} had beaten {b} once before."
+
+msgid "tale.fought_always"
+msgstr "{a} had beaten {b} {won} times before, and never lost."
+
+msgid "tale.fought_turned"
+msgstr "Until then it had always been {b} who won."
+
+msgid "tale.fought_both"
+msgstr "Of their {fights} fights before, {a} had won {won}."

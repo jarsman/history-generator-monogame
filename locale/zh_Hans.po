@@ -5425,3 +5425,15 @@ msgstr "装在盒子里的一颗自己的牙"
 
 msgid "keepsake.any_24"
 msgstr "一只娃娃的手臂"
+
+msgid "tale.fought_once"
+msgstr "{a}以前曾击败过{b}一次。"
+
+msgid "tale.fought_always"
+msgstr "{a}以前曾{won}次击败{b}，从未输过。"
+
+msgid "tale.fought_turned"
+msgstr "在那之前，赢的一直是{b}。"
+
+msgid "tale.fought_both"
+msgstr "他们以前交手{fights}次，{a}赢了{won}次。"

@@ -169,6 +169,10 @@ public sealed partial class LegendBook
             {
                 sentences.Add(Sentence("tale.one_hand", ("name", Display("figure", maimed))));
             }
+            if (!IsAgain(tale.Scenes, i))
+            {
+                sentences.AddRange(TellRivalry(scene));
+            }
             if (scene.Text("type") is "event.married" or "event.befriended")
             {
                 int[] pair = [.. Facts.ParticipantsOf(scene).Where(p => p.Text("kind") == "figure").Select(p => p.Number("ref_id"))];
@@ -206,6 +210,31 @@ public sealed partial class LegendBook
         }
         return texts;
     }
+
+    /// <summary>How the earlier fights of the two in a duel went, so that a fight is a step in a story and not just one more.</summary>
+    private IEnumerable<string> TellRivalry(Fact scene)
+    {
+        if (FightersIn(scene) is not var (winner, loser))
+        {
+            yield break;
+        }
+        (int Winner, int Loser)[] before = [.. Facts.ChronicleOf(winner).Where(e => e.Number("event_id") < scene.Number("event_id")).Select(FightersIn).OfType<(int, int)>()];
+        int won = before.Count(f => f.Loser == loser);
+        int lost = before.Count(f => f.Winner == loser);
+        if (won + lost > 0)
+        {
+            string how = lost == 0 ? won == 1 ? "once" : "always" : won == 0 ? "turned" : "both";
+            yield return Sentence("tale.fought_" + how, ("a", Display("figure", winner)), ("b", Display("figure", loser)), ("won", won), ("fights", won + lost));
+        }
+    }
+
+    /// <summary>Who won and who lost a single combat. Null if a scene is something else.</summary>
+    private (int Winner, int Loser)? FightersIn(Fact scene) => scene.Text("type") switch
+    {
+        "event.duel_fought" when WhoIs(scene, "figure") is { } winner && WhoIs(scene, "loser") is { } loser => (winner, loser),
+        "event.slain_in_duel" when WhoIs(scene, "slayer") is { } winner && WhoIs(scene, "figure") is { } loser => (winner, loser),
+        _ => null,
+    };
 
     /// <summary>
     /// What set two people of a court against each other. It is in their characters, because those are what makes
@@ -424,16 +453,19 @@ public sealed partial class LegendBook
         int[] relics = [.. tale.Scenes.SelectMany(Facts.ParticipantsOf).Where(p => p.Text("kind") == "artifact").Select(p => p.Number("ref_id")).Distinct()];
         subjects.UnionWith(relics.Select(r => ("artifact", r)));
         var toldRelics = new HashSet<int>();
+        List<int[]> toldPeople = [];
         foreach (Fact seed in Facts["story_seed"].Where(s => !IsResolved(s)
             && Facts.PartiesOf(s).Any(p => subjects.Contains((p.Text("kind"), p.Number("ref_id"))))))
         {
             toldRelics.UnionWith(Facts.PartiesOf(seed).Where(p => p.Text("kind") == "artifact").Select(p => p.Number("ref_id")));
+            toldPeople.Add([.. Facts.PartiesOf(seed).Where(p => p.Text("kind") == "figure").Select(p => p.Number("ref_id"))]);
             yield return TellSeed(seed);
         }
         int[] living = [.. tale.Cast.Prepend(tale.Hero).Where(c => !Facts.Get("figure", c).Has("death_year"))];
         for (int i = 0; i < living.Length; i++)
         {
-            foreach (int other in living.Skip(i + 1).Where(o => Ties.RivalryOf(living[i], o, Facts.EndYear) is { } r && !r.Has("end_year")))
+            foreach (int other in living.Skip(i + 1).Where(o => Ties.RivalryOf(living[i], o, Facts.EndYear) is { } r && !r.Has("end_year")
+                && !toldPeople.Any(p => p.Contains(living[i]) && p.Contains(o))))
             {
                 yield return Sentence("tale.still_enemies", ("a", Display("figure", Math.Min(living[i], other))), ("b", Display("figure", Math.Max(living[i], other))));
             }

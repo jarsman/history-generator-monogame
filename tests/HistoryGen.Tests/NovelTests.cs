@@ -171,6 +171,26 @@ public class NovelTests
         Assert.True(quarrels.Count(q => q.Contains("stood in the way") || q.Contains("feared the gods") || q.Contains("had no patience") || q.Contains("closest to the throne")) >= quarrels.Length * 3 / 4);
     }
 
+    /// <summary>Rivals remember their earlier fights.</summary>
+    [Fact]
+    public void A_fight_after_other_fights_says_how_those_went()
+    {
+        string[] fights = [.. All.SelectMany(n => n.Book.Tell(n.Novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text)).Where(l => l.Contains(" in single combat"))];
+        Assert.All((string[])["once before.", "times before, and never lost.", "Until then it had always been", "fights before, "],
+            how => Assert.Contains(fights, f => f.Contains(how)));
+        Assert.DoesNotContain(fights, f => f.Contains("had won 0"));
+    }
+
+    /// <summary>What someone does is not news to them.</summary>
+    [Fact]
+    public void News_is_about_others() => Assert.All(All, n =>
+    {
+        TalePart[] parts = [.. n.Book.Tell(n.Novel).Parts.Where(p => p.Heading.StartsWith("Chapter ", StringComparison.Ordinal))];
+        Assert.All(n.Novel.Chapters.Zip(parts), c => Assert.All(c.Second.Lines.Where(l => l.Text.StartsWith("Meanwhile", StringComparison.Ordinal)),
+            l => Assert.DoesNotContain(n.Book.Facts.ParticipantsOf(n.Book.Facts.Get("event", l.Event!.Value)),
+                p => p.Text("kind") == "figure" && p.Number("ref_id") == c.First.Voice)));
+    });
+
     /// <summary>A monster is more than a name when someone comes for it.</summary>
     [Fact]
     public void A_slain_monster_has_a_past()
