@@ -4465,3 +4465,36 @@ msgstr "{name} had a part in more than one reign: {rulers}."
 
 msgid "saga.feud_gone"
 msgstr "When {name} came to the throne, {enemy} was no more."
+
+msgid "why.grave"
+msgstr "On the other side of it, at the edge of the field, lay {grave}, whom {figure} had married and buried."
+
+msgid "event.law_enforced.last_hand"
+msgstr "{date}, {ruler} held to the law, and {figure} lost the hand that was left."
+
+msgid "event.fled_to.exile"
+msgstr "{date}, {figure}, an exile from {from}, found refuge in {civ}."
+
+msgid "tale.inlaw"
+msgstr "in-law"
+
+msgid "tale.inlaw_sibling"
+msgstr "{a} had married {kin}, the sibling of {b}."
+
+msgid "tale.inlaw_child"
+msgstr "{a} had married {kin}, the child of {b}."
+
+msgid "tale.inlaw_parent"
+msgstr "{a} had married {kin}, the parent of {b}."
+
+msgid "tale.office_spouse"
+msgstr "It had once been the office of {kin}, whom {a} had married."
+
+msgid "tale.office_parent"
+msgstr "It had once been the office of {kin}, the parent of {a}."
+
+msgid "tale.office_sibling"
+msgstr "It had once been the office of {kin}, the sibling of {a}."
+
+msgid "tale.one_hand"
+msgstr "{name} fought with one hand."

@@ -78,7 +78,8 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
     {
         Story.Offices.Vacate(figure);
         HistoryEvent? flight = tell
-            ? Tell("event.fled_to", 40, [("figure", figure), ("from", from), ("civ", to)], causes: [cause], site: to.Capital)
+            ? Tell("event.fled_to", 40, [("figure", figure), ("from", from), ("civ", to)],
+                figure.IsExiled ? [("variant", "exile")] : null, [cause], to.Capital)
             : null;
         figure.Realm = to;
         figure.Home = to.Capital;
@@ -115,7 +116,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
         {
             case null:
             case "goal.office" when figure.Office is not null || figure.DisgracedYear > Year - 15:
-            case "goal.masterwork" when realm.ValueOf("craft") < 40 || figure.Traits["skill_craft"] < 75:
+            case "goal.masterwork" when realm.ValueOf("craft") < 40 || figure.IsHandless || figure.Traits["skill_craft"] < 75:
             case "goal.wealth" when isRoyal:
             case "goal.glory" when isRoyal && dice.ChancePermille(500):
                 return;
@@ -199,6 +200,10 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
 
     private void SeekGlory(Realm realm, Figure figure, Pcg32 dice)
     {
+        if (figure.IsHandless)
+        {
+            return;
+        }
         if (Array.Find(Bonds.Of(figure, Bonds.Rival), r => Story.IsAdult(r) && !r.IsBusy && !IsRuler(r)) is { } rival)
         {
             HistoryEvent challenge = Tell("event.challenged", 25, [("figure", figure), ("target", rival)], site: realm.Capital);
@@ -470,7 +475,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
     {
         foreach (Figure figure in Story.Living.ToArray())
         {
-            if (!figure.IsAlive || figure.IsBusy || figure.IsExiled || figure.Traits["cruelty"] < 60 || !IsLive(figure.Realm))
+            if (!figure.IsAlive || figure.IsBusy || figure.IsExiled || figure.IsHandless || figure.Traits["cruelty"] < 60 || !IsLive(figure.Realm))
             {
                 continue;
             }

@@ -172,11 +172,13 @@ public class FateTests
     [InlineData(Destiny.LongSilence)]
     public void Aiming_for_a_destiny_makes_it_more_likely(Destiny aim)
     {
-        int Count(PlayStyle style) => Enumerable.Range(1, 30).AsParallel()
+        // Enough worlds that another history of the same balance does not fail by chance.
+        const int Worlds = 60;
+        int Count(PlayStyle style) => Enumerable.Range(1, Worlds).AsParallel()
             .Count(seed => SimulatedPlayer.Play(NewGame(seed, aim), style).Destiny == aim);
         int watched = Count(PlayStyle.Watch);
         int aimed = Count(PlayStyle.Aim);
-        Assert.True(aimed >= watched + 6, $"{aimed} of 30 with a player, {watched} without");
+        Assert.True(aimed >= watched + (Worlds / 5), $"{aimed} of {Worlds} with a player, {watched} without");
     }
 
     [Fact]

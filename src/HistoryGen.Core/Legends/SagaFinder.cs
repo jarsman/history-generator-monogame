@@ -255,7 +255,7 @@ internal sealed class SagaFinder(Facts facts, Ties ties, TaleFinder tales)
             int score = life.Sum(e => e.Weight) + (own.Count(IsShared) * Grave) + (known.Count * 8);
             if (life.Length >= LeastOfLife && score > (best?.Score ?? 0))
             {
-                best = (new Shadow(figure, [.. rulers.Where(known.Contains).Distinct()], [.. life.Select(e => e.Event).OrderBy(IdOf)]), score);
+                best = (new Shadow(figure, [.. rulers.Where(known.Contains).Distinct()], [.. WithPremises(life.Select(e => e.Event)).Where(e => !told.Contains(IdOf(e))).OrderBy(IdOf)]), score);
             }
         }
         return best?.Shadow;
@@ -281,8 +281,14 @@ internal sealed class SagaFinder(Facts facts, Ties ties, TaleFinder tales)
         {
             weights[facts.Get("event", death)] = OfBurden + Death;
         }
-        return [.. weights.Where(w => w.Value > 2).OrderByDescending(w => w.Value).ThenBy(w => IdOf(w.Key)).Take(MostScenes).Select(w => w.Key).OrderBy(IdOf)];
+        return
+        [
+            .. WithPremises(weights.Where(w => w.Value > 2).OrderByDescending(w => w.Value).ThenBy(w => IdOf(w.Key)).Take(MostScenes).Select(w => w.Key))
+                .Where(e => IdOf(e) >= term.From).OrderBy(IdOf),
+        ];
     }
+
+    private IEnumerable<Fact> WithPremises(IEnumerable<Fact> scenes) => scenes.SelectMany(e => tales.PremiseOf(e) is { } premise ? [premise, e] : (Fact[])[e]).Distinct();
 
     private int? EntityIn(Fact e, string role) => facts.ParticipantsOf(e).FirstOrDefault(p => p.Text("role") == role && p.Text("kind") == "entity")?.Number("ref_id");
 

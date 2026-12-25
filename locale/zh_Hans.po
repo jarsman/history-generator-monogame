@@ -4465,3 +4465,36 @@ msgstr "{name}牵涉了不止一位君主的在位时期：{rulers}。"
 
 msgid "saga.feud_gone"
 msgstr "{name}登上王位时，{enemy}已不复存在。"
+
+msgid "why.grave"
+msgstr "石头那一边的田埂上，躺着{figure}亡故的伴侣{grave}。"
+
+msgid "event.law_enforced.last_hand"
+msgstr "{date}，{ruler}依照规矩行事，{figure}失去了仅剩的那只手。"
+
+msgid "event.fled_to.exile"
+msgstr "{date}，被{from}放逐的{figure}在{civ}得到了庇护。"
+
+msgid "tale.inlaw"
+msgstr "姻亲"
+
+msgid "tale.inlaw_sibling"
+msgstr "{a}曾与{b}的同胞手足{kin}成婚。"
+
+msgid "tale.inlaw_child"
+msgstr "{a}曾与{b}的孩子{kin}成婚。"
+
+msgid "tale.inlaw_parent"
+msgstr "{a}曾与{b}的父母{kin}成婚。"
+
+msgid "tale.office_spouse"
+msgstr "这个职位从前属于{a}的伴侣{kin}。"
+
+msgid "tale.office_parent"
+msgstr "这个职位从前属于{a}的父母{kin}。"
+
+msgid "tale.office_sibling"
+msgstr "这个职位从前属于{a}的同胞手足{kin}。"
+
+msgid "tale.one_hand"
+msgstr "{name}是单手应战的。"

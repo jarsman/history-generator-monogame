@@ -28,11 +28,15 @@ internal sealed class Ties
     private readonly ILookup<(int, int), Fact> _links;
     private readonly ILookup<int, int> _parents;
     private readonly ILookup<int, Fact> _reigns;
+    private readonly ILookup<int, Fact> _spouses;
+    private readonly ILookup<(int, string), Fact> _offices;
 
     public Ties(Facts facts)
     {
         _links = facts["figure_link"].ToLookup(l => (l.Number("figure_id"), l.Number("other_id")));
         _parents = facts["figure_link"].Where(l => l.Text("link_type") == "link.parent").ToLookup(l => l.Number("figure_id"), l => l.Number("other_id"));
+        _spouses = facts["figure_link"].Where(l => l.Text("link_type") == "link.spouse").ToLookup(l => l.Number("figure_id"));
+        _offices = facts["position_held"].ToLookup(p => (p.Number("entity_id"), p.Text("position_key")));
         _reigns = facts["position_held"].Where(p => !Offices.IsBelowThrone(p.Text("position_key"))).ToLookup(p => p.Number("entity_id"));
     }
 
@@ -62,6 +66,40 @@ internal sealed class Ties
             : RivalryOf(a, b, year) is not null ? Tie.Rival
             : Tie.None;
     }
+
+    /// <summary>
+    /// How marriage tied two people whom blood did not: who of the two married, whom they married, and what that
+    /// one was to the other: a sibling, a child or a parent. It holds after a death too.
+    /// </summary>
+    public (int Married, int Kin, Tie Blood, int Other)? InLawsBetween(int a, int b, int year)
+    {
+        if (Between(a, b, year) is Tie.Spouse or Tie.Parent or Tie.Child or Tie.Sibling)
+        {
+            return null;
+        }
+        foreach ((int married, int other) in ((int, int)[])[(a, b), (b, a)])
+        {
+            foreach (int kin in SpousesOf(married, year))
+            {
+                Tie blood = Between(kin, other, year);
+                if (blood is Tie.Parent or Tie.Child or Tie.Sibling)
+                {
+                    return (married, kin, blood, other);
+                }
+            }
+        }
+        return null;
+    }
+
+    /// <summary>Whom someone married up to a year, whether they still live or not.</summary>
+    public IEnumerable<int> SpousesOf(int figure, int year) => _spouses[figure].Where(l => l.Number("start_year") <= year).Select(l => l.Number("other_id"));
+
+    /// <summary>A parent, spouse or sibling who held an office of a realm before a year, and what they were to this one.</summary>
+    public (int Kin, Tie Tie)? HeldBefore(int figure, string position, int realm, int year) => _offices[(realm, position)]
+        .Where(p => p.NumberOrNull("end_year") is { } end && end <= year && p.Number("figure_id") != figure)
+        .OrderByDescending(p => p.Number("start_year")).Select(p => p.Number("figure_id"))
+        .Select(k => (Kin: k, Tie: SpousesOf(figure, year).Contains(k) ? Tie.Spouse : Between(k, figure, year)))
+        .Where(k => k.Tie is Tie.Spouse or Tie.Parent or Tie.Sibling).Select(k => ((int, Tie)?)k).FirstOrDefault();
 
     /// <summary>The row that says why and since when two people were enemies.</summary>
     public Fact? RivalryOf(int a, int b, int year) =>
