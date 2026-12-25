@@ -43,11 +43,11 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
         };
     }
 
-    /// <summary>The grown members of a realm who could serve: not the ruler, not in exile, not withdrawn from the world.</summary>
+    /// <summary>The grown members of a realm who could serve: not the ruler, not in exile, not withdrawn from the world, not in arms against it.</summary>
     public Figure[] MembersOf(Realm realm) =>
     [
         .. Story.Living.Where(f =>
-            f.IsAlive && f.Realm == realm && !f.IsExiled && !f.IsRecluse && f != realm.Ruler && Story.IsAdult(f)),
+            f.IsAlive && f.Realm == realm && !f.IsExiled && !f.IsRecluse && f != realm.Ruler && Story.IsAdult(f) && !Story.War.IsRebel(f)),
     ];
 
     /// <summary>Each month some of the empty offices are filled.</summary>

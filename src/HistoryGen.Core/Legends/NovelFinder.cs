@@ -173,7 +173,7 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
         HashSet<Fact> kept = [.. all.Where(e => WeightFor(e) > 1).OrderByDescending(WeightFor).ThenByDescending(e => voices.Count(v => tales.WeightOf(e, v) > 0))
             .ThenBy(IdOf).Take(MostScenes)];
         kept.UnionWith(kept.SelectMany(facts.CausesOf).Where(all.Contains).ToArray());
-        kept.UnionWith(kept.SelectMany(tales.PremisesOf).ToArray());
+        tales.AddPremises(kept);
         kept.UnionWith(all.Where(e => e.Number("era") != 1));
         // What nobody who still lives has a part in, and what leads to nothing, is no scene for them.
         kept.RemoveWhere(e => VoicesAt(e, voices) is { Length: > 0 } there && there.All(v => tales.WeightOf(e, v) == 0) && !facts.EffectsOf(e).Any(kept.Contains));

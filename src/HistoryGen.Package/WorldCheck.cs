@@ -177,6 +177,16 @@ public static class WorldCheck
             WHERE f.death_year IS NULL AND r.ended_event_id IS NULL AND s.state = 'state.ruined'
             """),
 
+        ("A rebel gets an office from the ruler they fight", """
+            SELECT 'figure ' || n.ref_id || ' in ' || n.year FROM named n
+                JOIN event_participant c ON c.event_id = n.event_id AND c.role = 'civ'
+                JOIN named r ON r.type = 'event.rebellion' AND r.role = 'figure' AND r.kind = 'figure' AND r.ref_id = n.ref_id AND r.event_id < n.event_id
+                JOIN event_participant o ON o.event_id = r.event_id AND o.role = 'civ' AND o.ref_id = c.ref_id
+            WHERE n.type = 'event.appointed' AND n.role = 'figure' AND n.kind = 'figure'
+                AND NOT EXISTS (SELECT 1 FROM named z WHERE z.role = 'civ' AND z.ref_id = c.ref_id AND z.event_id > r.event_id AND z.event_id < n.event_id
+                    AND z.type IN ('event.rebellion_crushed', 'event.deposed', 'event.usurpation'))
+            """),
+
         // Realms.
         ("A living realm has no seat of its own", """
             SELECT 'entity ' || r.entity_id FROM realm r JOIN site s ON s.site_id = r.capital_site_id

@@ -38,6 +38,9 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
 
     public bool HasRebellion(Realm realm) => _conflicts.OfType<Rebellion>().Any(r => r.Involves(realm));
 
+    /// <summary>Leads a rebellion that goes on.</summary>
+    public bool IsRebel(Figure figure) => _conflicts.OfType<Rebellion>().Any(r => r.Rebel == figure);
+
     // Politics.
 
     /// <summary>Every third month: relations, alliances, raids and declarations of war.</summary>
