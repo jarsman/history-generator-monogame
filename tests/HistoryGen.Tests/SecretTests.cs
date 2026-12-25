@@ -65,4 +65,58 @@ public class SecretTests
         Assert.All(tales, t => Assert.All(t.Tale.Scenes.Take(t.Tale.Epilogue).Where(e => Uses.Contains(e.Text("type"))),
             use => Assert.Contains(t.Book.Facts.CausesOf(use).First(c => Deeds.Contains(c.Text("type"))), t.Tale.Scenes)));
     }
+
+    /// <summary>What was found goes from hand to hand: whoever had it before had known, and is dead.</summary>
+    [Fact]
+    public void Proof_is_found_where_the_last_one_who_knew_left_it()
+    {
+        (LegendBook Book, Fact Event)[] found = [.. All("event.secret_learned").Where(e => e.Book.Facts.ParticipantsOf(e.Event).Any(p => p.Text("role") == "old"))];
+        Assert.NotEmpty(found);
+        Assert.All(found, e =>
+        {
+            Facts facts = e.Book.Facts;
+            int old = Who(e.Book, e.Event, "old");
+            Assert.True(facts.Get("figure", old).Number("death_event_id") < e.Event.Number("event_id"));
+            Fact deed = facts.CausesOf(e.Event).MinBy(c => c.Number("event_id"))!;
+            Assert.Contains(facts.EffectsOf(deed), l => l.Text("type") is "event.secret_learned" or "event.secret_passed" && Who(e.Book, l, "figure") == old);
+        });
+    }
+
+    [Fact]
+    public void Whoever_is_blamed_for_a_murder_did_not_do_it()
+    {
+        (LegendBook Book, Fact Event)[] blamed = [.. All("event.wrongly_blamed")];
+        Assert.NotEmpty(blamed);
+        Assert.All(blamed, e =>
+        {
+            Fact murder = Assert.Single(e.Book.Facts.CausesOf(e.Event));
+            Assert.Equal("event.murdered", murder.Text("type"));
+            Assert.NotEqual(Who(e.Book, murder, "murderer"), Who(e.Book, e.Event, "figure"));
+            Assert.Contains(e.Book.Facts.EffectsOf(e.Event), x => x.Text("type") == "event.exiled" && Who(e.Book, x, "figure") == Who(e.Book, e.Event, "figure"));
+        });
+    }
+
+    [Fact]
+    public void Only_the_truth_clears_a_name()
+    {
+        Assert.NotEmpty(All("event.name_cleared"));
+        Assert.All(All("event.name_cleared"), e =>
+        {
+            Assert.Contains(e.Book.Facts.CausesOf(e.Event), c => c.Text("type") == "event.wrongly_blamed" && Who(e.Book, c, "figure") == Who(e.Book, e.Event, "figure"));
+            Assert.Contains(e.Book.Facts.CausesOf(e.Event), c => Truths.Contains(c.Text("type")));
+        });
+    }
+
+    [Fact]
+    public void Those_who_became_friends_ask_for_no_more_silver()
+    {
+        Assert.NotEmpty(All("event.blackmail_ended"));
+        Assert.All(All("event.blackmail_ended"), e => Assert.Contains(e.Book.Facts.CausesOf(e.Event),
+            c => c.Text("type") == "event.blackmail" && Who(e.Book, c, "figure") == Who(e.Book, e.Event, "figure") && Who(e.Book, c, "target") == Who(e.Book, e.Event, "target")));
+    }
+
+    [Fact]
+    public void A_confession_is_the_turning_point_of_its_tale() => Assert.All(
+        Books.SelectMany(b => b.FindTales(12)).Where(t => t.Kind == TaleKind.Confessor && t.Scenes.Take(t.End + 1).Any(s => s.Text("type") == "event.confessed")),
+        t => Assert.Equal("event.confessed", t.Scenes[t.Turn].Text("type")));
 }

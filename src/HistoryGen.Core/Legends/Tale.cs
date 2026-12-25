@@ -33,6 +33,7 @@ public enum TaleKind
     VowLost,
     Murderer,
     Blackmailer,
+    Blamed,
     Traitor,
     Avenger,
     Thief,

@@ -48,7 +48,8 @@ later with those who remained. Some people swear to do one thing
 with their life: to answer a killing, to come home from exile, or to make peace between two peoples. A vow lasts
 for years and costs them something, and it is kept, lost or let go (`Chronicles/Vows.cs`).
 Murders, thefts from the treasury and lies that nobody saw through are secrets. Someone may learn of one years later, and
-keep it, live on it, hand it down or tell it (`Chronicles/Secrets.cs`). A tale also says when two rivals are family by marriage,
+keep it, live on it, hand it down or tell it (`Chronicles/Secrets.cs`). Proof goes from hand to hand, and silence costs others:
+a realm may cast out the wrong one for a murder, and whoever knew better may be sorry one day, and speak. A tale also says when two rivals are family by marriage,
 and when someone wants the office that a dead husband, wife or parent once held. `Legends/TaleFinder.cs` holds what makes one life a better tale than another.
 
 Some stories are longer than a life. A saga follows a ruling house through its reigns and the burden that goes

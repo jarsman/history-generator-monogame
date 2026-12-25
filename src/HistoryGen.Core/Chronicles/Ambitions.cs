@@ -397,7 +397,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
         if (figure.Realm is { } realm)
         {
             Religion.Please(realm, 3);
-            if (IsLive(realm) && Offices.HolderOf(realm, Offices.HighPriest) is { } priest)
+            if (IsLive(realm) && Offices.HolderOf(realm, Offices.HighPriest) is { } priest && Bonds.RivalryOf(priest, figure) == 0)
             {
                 Story.Bonds.Strengthen(priest, figure, Bonds.Friend, 20, pilgrimage);
             }
@@ -503,6 +503,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
                 HistoryEvent discovery = Tell("event.murder_discovered", 45,
                     [("figure", figure), ("victim", victim), ("civ", realm)], causes: [murder], site: realm.Capital);
                 Story.Vows.OnMurderKnown(victim, figure, discovery);
+                Story.Secrets.OnKilled(figure, victim, murder);
                 Punish(realm, figure, discovery, "cause.murder", dice);
             }
             else

@@ -4705,3 +4705,66 @@ msgstr "{date}，{figure}把那个被收买的证人带到{civ}的朝堂上，�
 
 msgid "event.truth_told.lie_own"
 msgstr "{date}，{culprit}死后，{figure}终于说出了那个谎言，却再也没有人能为此负责。"
+
+msgid "event.secret_learned.murder_again"
+msgstr "{date}，{figure}翻看{old}的遗物，发现了杀死{victim}的那把刀。如今{figure}也知道了{old}生前知道的事：刀是{other}的。"
+
+msgid "event.secret_learned.murder_papers"
+msgstr "{date}，{figure}在{old}的文书中发现一页纸，上面写着{victim}是怎么死的，也写着凶手是{other}。"
+
+msgid "event.secret_learned.theft_papers"
+msgstr "{date}，{figure}在{old}的文书中发现一张清单，列着{other}从{victim}拿走的一切。"
+
+msgid "event.secret_learned.lie_papers"
+msgstr "{date}，{figure}在{old}的文书中发现了一个证人的名字，此人曾被{other}收买，作证指控{victim}。"
+
+msgid "event.secret_told.murder_sorry"
+msgstr "{date}，{figure}当着{civ}所有人的面，说出了早该说出的话：{target}杀害了{victim}。"
+
+msgid "event.secret_told.theft_sorry"
+msgstr "{date}，{figure}当着{civ}所有人的面，说出了早该说出的话：{target}盗取了国库。"
+
+msgid "event.secret_told.lie_sorry"
+msgstr "{date}，{figure}当着{civ}所有人的面，说出了早该说出的话：{target}说了关于{victim}的谎话。"
+
+msgid "event.blackmail_ended"
+msgstr "{date}，{figure}不再向{target}要银子。那时世上再没有人比他们更了解彼此，两人成了朋友。"
+
+msgid "event.silence_weighed.death"
+msgstr "{date}，{figure}站在{victim}的墓前，心里明白：关于{other}的一句话，若是早些说出口，就足够了。"
+
+msgid "event.silence_weighed.blame"
+msgstr "{date}，{figure}看着{victim}因{other}做的事被押向城门，一句话也没有说。"
+
+msgid "event.proof_sought.found"
+msgstr "{date}，{figure}在{old}的房间里搜寻那把刀，找到后把它扔到了没人会去找的地方。"
+
+msgid "event.proof_sought.missed"
+msgstr "{date}，{figure}在{old}的房间里搜寻那把刀，一直找到天亮也没有找到。"
+
+msgid "event.wrongly_blamed.enemy"
+msgstr "{date}，{civ}需要一个凶手，便把{victim}的死归罪于{figure}。两人曾是仇敌，这就算是足够的证据了。"
+
+msgid "event.name_cleared.home"
+msgstr "{date}，{civ}得知{figure}是无辜的，打开了城门。没有人找得到合适的话。"
+
+msgid "event.name_cleared.away"
+msgstr "{date}，{civ}得知{figure}是无辜的，派去了信使。那时{figure}已经有了另一个家。"
+
+msgid "tale.kind_blamed"
+msgstr "蒙冤的{name}"
+
+msgid "tale.knew_too_much"
+msgstr "{name}知道得太多了。"
+
+msgid "tale.still_blamed"
+msgstr "{name}始终没有洗清杀害{victim}的罪名。"
+
+msgid "event.wrongly_blamed.ruler"
+msgstr "{date}，{civ}需要一个凶手，便把{victim}的死归罪于{figure}。没有任何证据，但{ruler}一直在找一个理由。"
+
+msgid "event.silence_weighed.exile"
+msgstr "{date}，{figure}想起因{other}做的事而被驱逐的{victim}，无法入睡。"
+
+msgid "event.silence_weighed.lie"
+msgstr "{date}，{figure}遇见了因{other}的谎言而失去官职的{victim}，不敢看对方的眼睛。"

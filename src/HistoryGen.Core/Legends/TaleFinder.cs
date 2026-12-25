@@ -46,6 +46,7 @@ internal sealed class TaleFinder
         ["event.tech_discovered"] = Passing,
         ["event.usurpation"] = 5,
         ["event.confessed"] = 6,
+        ["event.name_cleared"] = 6,
         ["event.secret_told"] = 6,
         ["event.truth_told"] = 6,
         ["event.vow"] = 4,
@@ -176,7 +177,12 @@ internal sealed class TaleFinder
         ["event.usurpation"] = [("usurper", 8), ("figure", 7)],
         ["event.vision"] = [("figure", 2)],
         ["event.blackmail"] = [("figure", 8), ("target", 7)],
+        ["event.blackmail_ended"] = [("figure", 6), ("target", 6)],
         ["event.confessed"] = [("figure", 8)],
+        ["event.name_cleared"] = [("figure", 7)],
+        ["event.proof_sought"] = [("figure", 5)],
+        ["event.silence_weighed"] = [("figure", 7)],
+        ["event.wrongly_blamed"] = [("figure", 8)],
         ["event.secret_kept"] = [("figure", 7), ("other", 4)],
         ["event.secret_learned"] = [("figure", 5), ("other", 4)],
         ["event.secret_passed"] = [("figure", 6), ("other", 3)],
@@ -222,6 +228,7 @@ internal sealed class TaleFinder
         (TaleKind.Usurper, "usurper", ["event.usurpation", "event.deposed"]),
         (TaleKind.Rebel, "figure", ["event.rebellion", "event.uprising", "event.civ_seceded"]),
         (TaleKind.Confessor, "figure", ["event.confessed"]),
+        (TaleKind.Blamed, "figure", ["event.wrongly_blamed"]),
         (TaleKind.VowKept, "figure", ["event.vow_kept"]),
         (TaleKind.VowLeft, "figure", ["event.vow_left"]),
         (TaleKind.VowLost, "figure", ["event.vow_lost"]),
@@ -294,12 +301,17 @@ internal sealed class TaleFinder
 
     /// <summary>What was done in secret, and how someone came to know.</summary>
     private static readonly string[] SecretPast =
-        ["event.murdered", "event.embezzled", "event.slandered", "event.secret_learned", "event.secret_passed", "event.blackmail"];
+        ["event.murdered", "event.embezzled", "event.slandered", "event.secret_learned", "event.secret_passed", "event.blackmail", "event.blackmail_ended", "event.wrongly_blamed", "event.silence_weighed"];
 
     private static readonly Dictionary<string, string[]> Premises = new()
     {
         ["event.blackmail"] = SecretPast,
+        ["event.blackmail_ended"] = SecretPast,
         ["event.confessed"] = SecretPast,
+        ["event.name_cleared"] = ["event.wrongly_blamed", "event.secret_told", "event.confessed", "event.truth_told"],
+        ["event.proof_sought"] = SecretPast,
+        ["event.silence_weighed"] = SecretPast,
+        ["event.wrongly_blamed"] = SecretPast,
         ["event.secret_kept"] = SecretPast,
         ["event.secret_learned"] = SecretPast,
         ["event.secret_passed"] = SecretPast,
@@ -311,9 +323,9 @@ internal sealed class TaleFinder
         ["event.law_pardoned"] = ["event.law_broken", "event.guest_slain"],
         ["event.regency_ended"] = ["event.regent_named", "event.regency_kept"],
         ["event.regency_kept"] = ["event.regent_named", "event.regency_kept"],
-        ["event.murdered"] = ["event.vow", "event.blackmail"],
+        ["event.murdered"] = ["event.vow", "event.blackmail", "event.blackmail_ended", "event.secret_kept", "event.silence_weighed"],
         ["event.slain_in_duel"] = ["event.vow"],
-        ["event.vow"] = ["event.exiled", "event.executed", "event.murder_discovered", "event.secret_told", "event.confessed"],
+        ["event.vow"] = ["event.exiled", "event.executed", "event.wrongly_blamed", "event.murder_discovered", "event.secret_told", "event.confessed"],
         ["event.vow_kept"] = ["event.vow", "event.executed", "event.murdered", "event.slain_in_duel"],
         ["event.vow_left"] = ["event.vow"],
         ["event.vow_lost"] = ["event.vow"],
@@ -489,15 +501,18 @@ internal sealed class TaleFinder
         kept.UnionWith(kept.SelectMany(PremisesOf).ToArray());
         Fact[] scenes = [.. WithoutRepeats(kept.OrderBy(IdOf))];
         int end = death is not null && Array.IndexOf(scenes, death) is >= 0 and var place ? place : Array.FindLastIndex(scenes, e => PartOf(e, hero));
+        TaleKind kind = KindOf(hero, own);
         int turn = Enumerable.Range(0, end + 1).Where(i => WeightOf(scenes[i], hero) > 0 && scenes[i] != death)
-            .OrderByDescending(i => WeightOf(scenes[i], hero)).ThenBy(i => i).FirstOrDefault();
+            // The title promises a confession.
+            .OrderByDescending(i => kind == TaleKind.Confessor && scenes[i].Text("type") == "event.confessed")
+            .ThenByDescending(i => WeightOf(scenes[i], hero)).ThenBy(i => i).FirstOrDefault();
         if (WeightOf(scenes[turn], hero) <= Grave)
         {
             return null; // a life without a turning point
         }
         int[] seen = [.. cast.Where(c => scenes.Any(s => PartOf(s, c)))];
         int score = ScoreOf(hero, scenes, death, seen) + (divine.Count > 0 ? NewGod : 0);
-        return new Tale(hero, KindOf(hero, own), [.. scenes, .. EpilogueOf(scenes, [hero, .. seen])], turn, end, scenes.Length, seen, score);
+        return new Tale(hero, kind, [.. WithoutRepeats([.. scenes, .. EpilogueOf(scenes, [hero, .. seen])])], turn, end, scenes.Length, seen, score);
     }
 
     /// <summary>What became of the people in the scenes after the last of them, so that a tale does not stop with a death.</summary>

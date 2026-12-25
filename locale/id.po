@@ -4705,3 +4705,66 @@ msgstr "{date}, {figure} membawa saksi bayaran itu ke istana {civ}, dan semua or
 
 msgid "event.truth_told.lie_own"
 msgstr "{date}, setelah {culprit} mati, {figure} akhirnya menceritakan kebohongan itu, tetapi tidak ada lagi yang bisa dimintai jawaban."
+
+msgid "event.secret_learned.murder_again"
+msgstr "{date}, {figure} memeriksa barang peninggalan {old} dan menemukan pisau yang dipakai membunuh {victim}. Kini {figure} tahu apa yang dulu diketahui {old}: pisau itu milik {other}."
+
+msgid "event.secret_learned.murder_papers"
+msgstr "{date}, di antara surat-surat {old}, {figure} menemukan selembar catatan tentang cara {victim} mati, dan bahwa pelakunya {other}."
+
+msgid "event.secret_learned.theft_papers"
+msgstr "{date}, di antara surat-surat {old}, {figure} menemukan daftar semua yang telah diambil {other} dari {victim}."
+
+msgid "event.secret_learned.lie_papers"
+msgstr "{date}, di antara surat-surat {old}, {figure} menemukan nama saksi yang dibayar {other} untuk memberatkan {victim}."
+
+msgid "event.secret_told.murder_sorry"
+msgstr "{date}, {figure} mengatakan di hadapan seluruh {civ} apa yang seharusnya dikatakan sejak dulu: {target} telah membunuh {victim}."
+
+msgid "event.secret_told.theft_sorry"
+msgstr "{date}, {figure} mengatakan di hadapan seluruh {civ} apa yang seharusnya dikatakan sejak dulu: {target} telah merampok kas kerajaan."
+
+msgid "event.secret_told.lie_sorry"
+msgstr "{date}, {figure} mengatakan di hadapan seluruh {civ} apa yang seharusnya dikatakan sejak dulu: {target} telah berbohong tentang {victim}."
+
+msgid "event.blackmail_ended"
+msgstr "{date}, {figure} tidak lagi meminta perak dari {target}. Saat itu tidak ada yang mengenal mereka sebaik mereka mengenal satu sama lain, dan mereka telah menjadi sahabat."
+
+msgid "event.silence_weighed.death"
+msgstr "{date}, {figure} berdiri di makam {victim}, dan tahu bahwa satu kata tentang {other}, jika diucapkan pada waktunya, sudah cukup untuk mencegahnya."
+
+msgid "event.silence_weighed.blame"
+msgstr "{date}, {figure} melihat {victim} digiring ke gerbang karena perbuatan {other}, dan tidak berkata apa-apa."
+
+msgid "event.proof_sought.found"
+msgstr "{date}, {figure} menggeledah kamar {old} untuk mencari pisau itu, menemukannya, dan membuangnya ke tempat yang tidak akan dicari orang."
+
+msgid "event.proof_sought.missed"
+msgstr "{date}, {figure} menggeledah kamar {old} sampai pagi untuk mencari pisau itu, dan tidak menemukannya."
+
+msgid "event.wrongly_blamed.enemy"
+msgstr "{date}, {civ} menginginkan seorang pembunuh, dan menyalahkan {figure} atas kematian {victim}. Keduanya pernah bermusuhan, dan itu sudah dianggap cukup sebagai bukti."
+
+msgid "event.name_cleared.home"
+msgstr "{date}, {civ} mengetahui bahwa {figure} tidak bersalah, dan membuka gerbang. Tidak ada yang menemukan kata yang tepat."
+
+msgid "event.name_cleared.away"
+msgstr "{date}, {civ} mengetahui bahwa {figure} tidak bersalah, dan mengirim utusan. Saat itu {figure} sudah punya rumah lain."
+
+msgid "tale.kind_blamed"
+msgstr "{name} yang Dituduh"
+
+msgid "tale.knew_too_much"
+msgstr "{name} tahu terlalu banyak."
+
+msgid "tale.still_blamed"
+msgstr "Nama {name} tidak pernah dibersihkan dari tuduhan membunuh {victim}."
+
+msgid "event.wrongly_blamed.ruler"
+msgstr "{date}, {civ} menginginkan seorang pembunuh, dan menyalahkan {figure} atas kematian {victim}. Tidak ada bukti, tetapi {ruler} memang sedang mencari alasan."
+
+msgid "event.silence_weighed.exile"
+msgstr "{date}, {figure} teringat pada {victim}, yang diusir karena perbuatan {other}, dan tidak bisa tidur."
+
+msgid "event.silence_weighed.lie"
+msgstr "{date}, {figure} berpapasan dengan {victim}, yang kehilangan jabatan karena kebohongan {other}, dan tidak sanggup menatap matanya."
