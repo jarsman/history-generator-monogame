@@ -94,6 +94,9 @@ internal sealed class Ties
     /// <summary>Whom someone married up to a year, whether they still live or not.</summary>
     public IEnumerable<int> SpousesOf(int figure, int year) => _spouses[figure].Where(l => l.Number("start_year") <= year).Select(l => l.Number("other_id"));
 
+    /// <summary>Those who have a parent in common with someone.</summary>
+    public IEnumerable<int> SiblingsOf(int figure) => _parents.Where(p => p.Key != figure && p.Intersect(_parents[figure]).Any()).Select(p => p.Key);
+
     /// <summary>A parent, spouse or sibling who held an office of a realm before a year, and what they were to this one.</summary>
     public (int Kin, Tie Tie)? HeldBefore(int figure, string position, int realm, int year) => _offices[(realm, position)]
         .Where(p => p.NumberOrNull("end_year") is { } end && end <= year && p.Number("figure_id") != figure)
