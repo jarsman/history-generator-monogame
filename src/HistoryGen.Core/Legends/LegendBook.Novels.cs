@@ -221,6 +221,15 @@ public sealed partial class LegendBook
             yield return (Sentence("novel.hidden", ("name", Display("figure", unaware)), ("murderer", Display("figure", WhoIs(murder, "murderer")!.Value)),
                 ("victim", Display("figure", WhoIs(murder, "figure")!.Value))), null);
         }
+        if (chapter.Bond is { } bond)
+        {
+            string end = Tell(bond.End);
+            if (bond.End.Text("type") is "event.executed" or "event.exiled" && Finder.HarmIn(bond.End) is { } harm)
+            {
+                end = Phrases.Fill("tale.two_sentences", ("a", end), ("b", Sentence("tale.by_order", ("name", Display("figure", harm.By)))));
+            }
+            yield return (Sentence("novel.bond", ("a", Display("figure", bond.A)), ("b", Display("figure", bond.B)), ("number", bond.Chapter + 1), ("event", end)), null);
+        }
         if (chapter.Return is { } later)
         {
             yield return (Sentence("novel.return", ("number", later + 1), ("name", Display("figure", chapters[later].Voice!.Value))), null);

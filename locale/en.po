@@ -5317,3 +5317,6 @@ msgstr "{name} had lain there for {years} years and had harmed nobody."
 
 msgid "tale.friends_since"
 msgstr "From then on, {a} and {b} were friends."
+
+msgid "novel.bond"
+msgstr "What begins here between {a} and {b} ends in chapter {number}. {event}"

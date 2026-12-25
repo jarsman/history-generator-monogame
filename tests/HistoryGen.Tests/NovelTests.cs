@@ -133,6 +133,19 @@ public class NovelTests
         Assert.Contains(first.Lines, l => l.Text.Contains("put Idris to death", StringComparison.Ordinal));
     }
 
+    /// <summary>A writer who marries two people has to know what one of them will do to the other.</summary>
+    [Fact]
+    public void A_bond_that_ends_badly_is_announced_where_it_begins()
+    {
+        var bonds = All.SelectMany(n => n.Novel.Chapters.Select((c, i) => (n.Novel, Chapter: c, Index: i))).Where(c => c.Chapter.Bond is not null).ToArray();
+        Assert.NotEmpty(bonds);
+        Assert.All(bonds, c =>
+        {
+            Assert.True(c.Chapter.Bond!.Chapter > c.Index);
+            Assert.Contains(c.Chapter.Bond.End, c.Novel.Chapters.ElementAt(c.Chapter.Bond.Chapter).Scenes);
+        });
+    }
+
     /// <summary>Scenes and other news stand in one order, by their events.</summary>
     [Fact]
     public void A_chapter_runs_in_the_order_of_time() => Assert.All(All, n => Assert.All(n.Book.Tell(n.Novel).Parts, p =>

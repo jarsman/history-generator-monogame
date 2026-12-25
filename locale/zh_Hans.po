@@ -5317,3 +5317,6 @@ msgstr "{name}在那里栖身了{years}年，没有伤过任何人。"
 
 msgid "tale.friends_since"
 msgstr "从那以后，{a}与{b}成了朋友。"
+
+msgid "novel.bond"
+msgstr "{a}与{b}之间由此开始的一切，将在第{number}章结束。{event}"

@@ -5317,3 +5317,6 @@ msgstr "{name} sudah bersarang di sana selama {years} tahun tanpa mencelakai sia
 
 msgid "tale.friends_since"
 msgstr "Sejak itu, {a} dan {b} bersahabat."
+
+msgid "novel.bond"
+msgstr "Yang bermula di sini antara {a} dan {b} berakhir di bab {number}. {event}"

@@ -21,7 +21,12 @@ public sealed record NovelPart(NovelPartKind Kind, IReadOnlyList<NovelChapter> C
 /// <param name="Scenes">What happens in it, in the order of reading.</param>
 /// <param name="Hidden">A murder that the reader has seen and that matters to the voice, who does not know who did it.</param>
 /// <param name="Return">A later chapter in which something from this one has its consequence, as its place among all chapters.</param>
-public sealed record NovelChapter(int? Voice, IReadOnlyList<Fact> Scenes, Fact? Hidden, int? Return);
+/// <param name="Bond">A bond that begins in it and ends badly.</param>
+public sealed record NovelChapter(int? Voice, IReadOnlyList<Fact> Scenes, Fact? Hidden, int? Return, NovelBond? Bond = null);
+
+/// <summary>Two people who marry or become friends in one chapter, and what one does to the other in a later one.</summary>
+/// <param name="Chapter">The later chapter, as its place among all chapters.</param>
+public sealed record NovelBond(int A, int B, int Chapter, Fact End);
 
 /// <summary>The parts of a novel, in the order of reading. It may be without the first and the last.</summary>
 public enum NovelPartKind
