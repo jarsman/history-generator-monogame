@@ -101,6 +101,7 @@ public sealed class LegendBrowser
     private static TextBlock BlockOf(LegendLine line) => new(line.Kind switch
     {
         LineKind.Title => TextStyle.Title,
+        LineKind.PartHeading => TextStyle.PartHeading,
         LineKind.Heading => TextStyle.Heading,
         LineKind.Item => TextStyle.Item,
         LineKind.Row => TextStyle.Row,

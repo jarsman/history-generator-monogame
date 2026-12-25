@@ -81,10 +81,10 @@ public sealed partial class LegendPages
         }
         foreach (TalePart part in text.Parts)
         {
-            page.Add(LineKind.Heading, part.Heading);
+            page.Add(part.HoldsParts ? LineKind.PartHeading : LineKind.Heading, part.Heading);
             foreach ((string line, int? id) in part.Lines)
             {
-                page.Add(LineKind.Item, line, id is { } scene ? new LegendRef("event", scene) : null);
+                page.Add(part.HoldsParts ? LineKind.Body : LineKind.Item, line, id is { } scene ? new LegendRef("event", scene) : null);
             }
         }
         page.Cell = site is { } home ? CellOf(Facts.Get("site", home)) : null;

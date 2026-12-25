@@ -134,6 +134,14 @@ public class NovelTests
     }
 
     [Fact]
+    public void Parts_stand_above_their_chapters() => Assert.All(All, n =>
+    {
+        LegendLine[] lines = [.. new LegendPages(n.Book).Open(new LegendRef("novel", n.Novel.Strands[0].Hero)).Lines];
+        Assert.Equal(n.Novel.Parts.Count(), lines.Count(l => l.Kind == LineKind.PartHeading));
+        Assert.All(lines.Index().Where(l => l.Item.Kind == LineKind.PartHeading), l => Assert.Equal(LineKind.Heading, lines[l.Index + 2].Kind));
+    });
+
+    [Fact]
     public void Every_novel_can_be_told_in_every_language()
     {
         foreach (Phrasebook phrases in Phrasebook.Languages.Select(l => Phrasebook.Parse(Reference.ReadLocale(l))))

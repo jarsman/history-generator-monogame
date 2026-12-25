@@ -53,6 +53,9 @@ public readonly record struct LegendFilter(FilterKind Kind, int Id = 0);
 public enum LineKind
 {
     Title,
+
+    /// <summary>Stands above several headings.</summary>
+    PartHeading,
     Heading,
     Body,
 

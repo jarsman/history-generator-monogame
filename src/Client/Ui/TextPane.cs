@@ -9,6 +9,9 @@ namespace Client.Ui;
 public enum TextStyle
 {
     Title,
+
+    /// <summary>Stands above several headings: larger, with a line over it.</summary>
+    PartHeading,
     Heading,
     Body,
 
@@ -57,6 +60,7 @@ public sealed class TextPane : Widget
 
     private readonly SpriteFontBase _body = Theme.Font(16);
     private readonly SpriteFontBase _heading = Theme.Font(18);
+    private readonly SpriteFontBase _partHeading = Theme.Font(21);
     private readonly SpriteFontBase _title = Theme.Font(23);
     private readonly List<Line> _lines = [];
     private IReadOnlyList<TextBlock> _blocks = [];
@@ -201,6 +205,7 @@ public sealed class TextPane : Widget
     private SpriteFontBase FontOf(TextStyle style) => style switch
     {
         TextStyle.Title => _title,
+        TextStyle.PartHeading => _partHeading,
         TextStyle.Heading => _heading,
         _ => _body,
     };
@@ -235,6 +240,10 @@ public sealed class TextPane : Widget
         {
             context.FillRectangle(left, y + line.Height - 1, width, 1, Theme.Field);
         }
+        if (block.Style == TextStyle.PartHeading && line.IsFirst)
+        {
+            context.FillRectangle(left, y - RowPadding, width, 1, Theme.Line);
+        }
         if (block.Style == TextStyle.Item && line.IsFirst)
         {
             context.DrawString(_body, "•", new Vector2(left + IndentOf(block) - Indent + 2, y), Theme.Gold, 0f);
@@ -245,7 +254,7 @@ public sealed class TextPane : Widget
         }
         Color color = block.Style switch
         {
-            TextStyle.Title or TextStyle.Heading => Theme.Gold,
+            TextStyle.Title or TextStyle.PartHeading or TextStyle.Heading => Theme.Gold,
             TextStyle.Row => line.IsName ? Theme.Link : Theme.Faded,
             _ => Theme.Paper,
         };
@@ -307,7 +316,7 @@ public sealed class TextPane : Widget
             SpriteFontBase font = FontOf(block.Style);
             int lineHeight = font.LineHeight + 2;
             int indent = IndentOf(block);
-            if (block.Style == TextStyle.Heading && _lines.Count > 0)
+            if (block.Style is TextStyle.PartHeading or TextStyle.Heading && _lines.Count > 0)
             {
                 _height += lineHeight;
             }
