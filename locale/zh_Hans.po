@@ -4768,3 +4768,105 @@ msgstr "{date}，{figure}想起因{other}做的事而被驱逐的{victim}，无�
 
 msgid "event.silence_weighed.lie"
 msgstr "{date}，{figure}遇见了因{other}的谎言而失去官职的{victim}，不敢看对方的眼睛。"
+
+msgid "event.vow.avenge_late"
+msgstr "{date}，{figure}站在{slain}的墓前立誓：无论多久，必让{target}偿还。"
+
+msgid "novel.title"
+msgstr "小说大纲"
+
+msgid "novel.title_throne"
+msgstr "{civ}的王座"
+
+msgid "novel.title_secret"
+msgstr "{civ}所不知道的事"
+
+msgid "novel.title_blood"
+msgstr "{civ}之血"
+
+msgid "novel.title_oath"
+msgstr "{civ}的誓言"
+
+msgid "novel.title_law"
+msgstr "{civ}的律法"
+
+msgid "novel.title_curse"
+msgstr "{civ}的诅咒"
+
+msgid "novel.title_heaven"
+msgstr "{civ}与天门"
+
+msgid "novel.title_relic"
+msgstr "{civ}的圣物"
+
+msgid "novel.title_people"
+msgstr "{civ}的人们"
+
+msgid "novel.about"
+msgstr "一部{count}章的小说大纲，由{names}讲述，{term}"
+
+msgid "novel.climax"
+msgstr "一切都通向第{number}章：{event}"
+
+msgid "novel.voices"
+msgstr "视角人物"
+
+msgid "novel.voice"
+msgstr "{who}。{wants}"
+
+msgid "novel.ties"
+msgstr "他们的交集"
+
+msgid "novel.meet"
+msgstr "{a}与{b}在{count}个场景中相遇。最沉重的一幕：{event}"
+
+msgid "novel.meet_once"
+msgstr "{a}与{b}只相遇一次：{event}"
+
+msgid "novel.prologue"
+msgstr "序幕"
+
+msgid "novel.prologue_about"
+msgstr "在他们任何人能改变之前就已发生的事。"
+
+msgid "novel.beginning"
+msgstr "第一部：开端"
+
+msgid "novel.beginning_about"
+msgstr "在命运交缠之前，他们是谁，想要什么。"
+
+msgid "novel.knot"
+msgstr "第二部：纠葛"
+
+msgid "novel.knot_about"
+msgstr "第一次重击之后，谁也无法回头。"
+
+msgid "novel.reckoning"
+msgstr "第三部：清算"
+
+msgid "novel.reckoning_about"
+msgstr "所做的一切都到了偿还的时候。"
+
+msgid "novel.after"
+msgstr "第四部：余下的"
+
+msgid "novel.after_about"
+msgstr "留下的人要带着这一切活下去。"
+
+msgid "novel.nobody"
+msgstr "无人在场"
+
+msgid "novel.chapter"
+msgstr "第{number}章：{name}，{term}"
+
+msgid "novel.old_chapter"
+msgstr "第{number}章：很久以前"
+
+msgid "novel.wants"
+msgstr "{name}现在想要：{goal}。"
+
+msgid "novel.hidden"
+msgstr "读者知道而{name}不知道的是：杀害{victim}的正是{murderer}。"
+
+msgid "novel.return"
+msgstr "此事将在第{number}章随{name}再度归来。"

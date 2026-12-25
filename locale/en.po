@@ -4768,3 +4768,105 @@ msgstr "{date}, {figure} thought of {victim}, cast out for what {other} had done
 
 msgid "event.silence_weighed.lie"
 msgstr "{date}, {figure} met {victim}, who had lost an office to the lie of {other}, and could not look them in the eye."
+
+msgid "event.vow.avenge_late"
+msgstr "{date}, {figure} stood at the grave of {slain} and swore that {target} would answer for it, however long it took."
+
+msgid "novel.title"
+msgstr "The outline of a novel"
+
+msgid "novel.title_throne"
+msgstr "The throne of {civ}"
+
+msgid "novel.title_secret"
+msgstr "What {civ} did not know"
+
+msgid "novel.title_blood"
+msgstr "Blood in {civ}"
+
+msgid "novel.title_oath"
+msgstr "What was sworn in {civ}"
+
+msgid "novel.title_law"
+msgstr "The laws of {civ}"
+
+msgid "novel.title_curse"
+msgstr "The curse on {civ}"
+
+msgid "novel.title_heaven"
+msgstr "{civ} and the gate of heaven"
+
+msgid "novel.title_relic"
+msgstr "The relic of {civ}"
+
+msgid "novel.title_people"
+msgstr "The people of {civ}"
+
+msgid "novel.about"
+msgstr "The outline of a novel in {count} chapters, told by {names}, {term}"
+
+msgid "novel.climax"
+msgstr "It all runs towards chapter {number}: {event}"
+
+msgid "novel.voices"
+msgstr "Points of view"
+
+msgid "novel.voice"
+msgstr "{who}. {wants}"
+
+msgid "novel.ties"
+msgstr "How their paths cross"
+
+msgid "novel.meet"
+msgstr "{a} and {b} meet in {count} scenes. What weighs the most: {event}"
+
+msgid "novel.meet_once"
+msgstr "{a} and {b} meet once: {event}"
+
+msgid "novel.prologue"
+msgstr "Prologue"
+
+msgid "novel.prologue_about"
+msgstr "What was done before any of them could change it."
+
+msgid "novel.beginning"
+msgstr "Part one: the beginning"
+
+msgid "novel.beginning_about"
+msgstr "Who they are and what they want, before their paths tangle."
+
+msgid "novel.knot"
+msgstr "Part two: the knot"
+
+msgid "novel.knot_about"
+msgstr "After the first heavy blow, nobody can go back."
+
+msgid "novel.reckoning"
+msgstr "Part three: the reckoning"
+
+msgid "novel.reckoning_about"
+msgstr "What was done comes due."
+
+msgid "novel.after"
+msgstr "Part four: what remained"
+
+msgid "novel.after_about"
+msgstr "Those who are left live with it."
+
+msgid "novel.nobody"
+msgstr "without any of them"
+
+msgid "novel.chapter"
+msgstr "Chapter {number}: {name}, {term}"
+
+msgid "novel.old_chapter"
+msgstr "Chapter {number}: long ago"
+
+msgid "novel.wants"
+msgstr "What {name} wants now: {goal}."
+
+msgid "novel.hidden"
+msgstr "The reader knows what {name} does not: it was {murderer} who murdered {victim}."
+
+msgid "novel.return"
+msgstr "This comes back in chapter {number}, with {name}."

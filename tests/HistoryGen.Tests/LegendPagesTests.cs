@@ -35,7 +35,7 @@ public class LegendPagesTests
                 Assert.NotEmpty(page.Lines);
                 foreach (LegendLine line in page.Lines)
                 {
-                    Assert.DoesNotMatch(@"\{\w+\}|[\uE000-\uE002]|\b(ui|legends|tale|saga|event|name|seed|race|cause|state|goal|biome|change|wish|fade|sex)\.\w|^\W*$", line.Text.Text);
+                    Assert.DoesNotMatch(@"\{\w+\}|[\uE000-\uE002]|\b(ui|legends|tale|saga|novel|event|name|seed|race|cause|state|goal|biome|change|wish|fade|sex)\.\w|^\W*$", line.Text.Text);
                     Assert.All(line.Text.Links, l =>
                     {
                         Assert.InRange(l.End, l.Start + 1, line.Text.Text.Length);

@@ -64,6 +64,13 @@ public sealed partial class LegendPages
         return TellStory(self, _plain.TitleOf(saga), _book.Tell(saga), Facts.Get("entity", realm).NumberOrNull("capital_site_id"));
     }
 
+    /// <param name="self">The id is that of the main voice.</param>
+    private LegendPage TellNovel(LegendRef self)
+    {
+        Novel novel = _plain.FindNovel()!;
+        return TellStory(self, _plain.TitleOf(novel), _book.Tell(novel), Facts.Get("figure", novel.Strands[0].Hero).NumberOrNull("home_site_id"));
+    }
+
     private LegendPage TellStory(LegendRef self, string title, TaleText text, int? site)
     {
         var page = new Page(Phrases, self);

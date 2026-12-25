@@ -58,6 +58,12 @@ it says who they were to the one before, what happened, and whether they suffere
 worse, ended it or brought it back (`Legends/SagaFinder.cs`). It also
 follows one person who never ruled in it, but whose life ran through more than one reign. Not every world has one.
 
+The longest form is the outline of a novel. It takes three or four tales whose heroes stand in each other's way, and
+weaves them into one plot: a beginning, a knot, a reckoning and what remained. Each chapter is seen through the eyes of
+one of them, and says what they want by then, what the reader knows and they do not, and in which later chapter it
+comes back. The outline is the first entry of the chapter "Tales", and nothing in it is invented
+(`Legends/NovelFinder.cs`).
+
 Everything begins with food. The land around a site decides how its people live: they farm, herd, fish, hunt,
 gather in the woods or grow mushrooms in the deep. That shapes the temper of a realm, the character of those
 who grow up there, and customs such as how it buries its dead, which stay even when a people comes to live in

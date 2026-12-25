@@ -347,6 +347,7 @@ internal sealed class TaleFinder
     private readonly Facts _facts;
     private readonly Ties _ties;
     private readonly Dictionary<int, int> _godOf;
+    private Tale[]? _all;
 
     public TaleFinder(Facts facts, Ties ties)
     {
@@ -357,12 +358,18 @@ internal sealed class TaleFinder
             .ToDictionary(g => g.Values.GetProperty("mortal").GetInt32(), g => g.God);
     }
 
+    /// <summary>The tale of everyone who has one, the best first. Some of them tell much the same.</summary>
+    public IReadOnlyList<Tale> All => _all ??=
+    [
+        .. _facts["figure"].Where(f => !Facts.IsBeast(f)).Select(f => Write(f.Number("figure_id"))).OfType<Tale>()
+            .Where(t => t.Score >= LeastScore).OrderByDescending(t => t.Score).ThenBy(t => t.Hero),
+    ];
+
     /// <summary>The best tales first. Two tales do not share most of their scenes.</summary>
     public List<Tale> Find(int count)
     {
         var tales = new List<Tale>();
-        foreach (Tale tale in _facts["figure"].Where(f => !Facts.IsBeast(f)).Select(f => Write(f.Number("figure_id"))).OfType<Tale>()
-            .Where(t => t.Score >= LeastScore).OrderByDescending(t => t.Score).ThenBy(t => t.Hero))
+        foreach (Tale tale in All)
         {
             if (tales.Count == count)
             {
@@ -499,6 +506,9 @@ internal sealed class TaleFinder
         // The start of it stays, however small it was.
         kept.Add(own[0]);
         kept.UnionWith(kept.SelectMany(PremisesOf).ToArray());
+        // Who is blamed for the deed of another is cast out, and may be cleared one day.
+        kept.UnionWith(kept.Where(e => e.Text("type") == "event.wrongly_blamed").SelectMany(_facts.EffectsOf)
+            .Where(e => e.Text("type") is "event.exiled" or "event.name_cleared").ToArray());
         Fact[] scenes = [.. WithoutRepeats(kept.OrderBy(IdOf))];
         int end = death is not null && Array.IndexOf(scenes, death) is >= 0 and var place ? place : Array.FindLastIndex(scenes, e => PartOf(e, hero));
         TaleKind kind = KindOf(hero, own);
@@ -563,7 +573,7 @@ internal sealed class TaleFinder
     private int? RealmIn(Fact e) => _facts.ParticipantsOf(e).FirstOrDefault(p => p.Text("role") == "civ")?.Number("ref_id");
 
     /// <summary>The same thing between the same people, twice in a row, is told once.</summary>
-    private IEnumerable<Fact> WithoutRepeats(IEnumerable<Fact> scenes)
+    public IEnumerable<Fact> WithoutRepeats(IEnumerable<Fact> scenes)
     {
         string before = "";
         foreach (Fact scene in scenes)
