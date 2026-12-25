@@ -1,0 +1,121 @@
+using HistoryGen.Core.Definitions;
+using HistoryGen.Core.Legends;
+using HistoryGen.Core.World;
+using HistoryGen.Package;
+
+namespace HistoryGen.Tests;
+
+/// <summary>The outline of a novel is one plot with several voices, and says nothing that is not in the history.</summary>
+public class NovelTests
+{
+    private const int Worlds = 40;
+
+    /// <summary>Lazy, because the threads that build the worlds need this class to be initialised already.</summary>
+    private static readonly Lazy<LegendBook[]> LazyBooks = new(() =>
+    [
+        .. Enumerable.Range(1, Worlds).AsParallel().AsOrdered().Select(seed => Open(WorldBuilder.Build(new WorldSettings(seed), Reference.ReadDefinitions()))),
+    ]);
+
+    private static IEnumerable<(LegendBook Book, Novel Novel)> All => LazyBooks.Value.Where(b => b.FindNovel() is not null).Select(b => (b, b.FindNovel()!));
+
+    private static int IdOf(Fact e) => e.Number("event_id");
+
+    private static bool IsIn(LegendBook book, Fact e, int figure) => book.Facts.ParticipantsOf(e).Any(p => p.Text("kind") == "figure" && p.Number("ref_id") == figure);
+
+    [Fact]
+    public void Most_worlds_have_a_novel_with_several_voices()
+    {
+        Assert.True(All.Count() >= Worlds * 3 / 4);
+        Assert.All(All, n =>
+        {
+            int[] voices = [.. n.Novel.Voices];
+            Assert.InRange(voices.Distinct().Count(), 3, 4);
+            Assert.All(voices, v => Assert.Contains(n.Novel.Chapters, c => c.Voice == v));
+            Assert.Equal(n.Novel.Parts.Select(p => p.Kind).Distinct().Order(), n.Novel.Parts.Select(p => p.Kind));
+        });
+    }
+
+    /// <summary>Every voice has met another before the end, so that it is one story and not three.</summary>
+    [Fact]
+    public void Every_voice_meets_another() => Assert.All(All, n =>
+        Assert.All(n.Novel.Voices, v => Assert.Contains(n.Novel.Chapters.SelectMany(c => c.Scenes),
+            s => IsIn(n.Book, s, v) && n.Novel.Voices.Any(o => o != v && IsIn(n.Book, s, o)))));
+
+    [Fact]
+    public void Each_scene_is_told_once_and_after_what_led_to_it() => Assert.All(All, n =>
+    {
+        Fact[] scenes = [.. n.Novel.Chapters.SelectMany(c => c.Scenes)];
+        Assert.Equal(scenes.Length, scenes.Distinct().Count());
+        Assert.Contains(n.Novel.Climax, scenes);
+        for (int i = 0; i < scenes.Length; i++)
+        {
+            Assert.Empty(n.Book.Facts.CausesOf(scenes[i]).Intersect(scenes.Skip(i + 1)));
+        }
+        Assert.All(n.Novel.Chapters, c =>
+        {
+            Assert.NotEmpty(c.Scenes);
+            Assert.Equal(c.Scenes.Select(IdOf).Order(), c.Scenes.Select(IdOf));
+        });
+    });
+
+    [Fact]
+    public void A_voice_is_alive_in_its_chapters() => Assert.All(All, n => Assert.All(n.Novel.Chapters.Where(c => c.Voice is not null), c =>
+    {
+        Fact figure = n.Book.Facts.Get("figure", c.Voice!.Value);
+        Assert.True(c.Scenes[0].Number("year") > figure.Number("birth_year"));
+        if (figure.NumberOrNull("death_event_id") is { } death && n.Book.Facts.Get("event", death).Text("type") != "event.ascended")
+        {
+            Assert.True(IdOf(c.Scenes[^1]) <= death);
+        }
+    }));
+
+    /// <summary>The reader has seen the murder by then, and the voice has neither done it nor been told of it.</summary>
+    [Fact]
+    public void What_a_voice_does_not_know_is_hidden_from_them()
+    {
+        (LegendBook Book, Novel Novel, NovelChapter Chapter)[] hidden = [.. All.SelectMany(n => n.Novel.Chapters.Where(c => c.Hidden is not null).Select(c => (n.Book, n.Novel, c)))];
+        Assert.NotEmpty(hidden);
+        Assert.All(hidden, h =>
+        {
+            Fact murder = h.Chapter.Hidden!;
+            Assert.Contains(murder, h.Novel.Chapters.TakeWhile(c => c != h.Chapter).Append(h.Chapter).SelectMany(c => c.Scenes));
+            Assert.False(IsIn(h.Book, murder, h.Chapter.Voice!.Value));
+            Assert.DoesNotContain(h.Book.Facts.EffectsOf(murder).Where(e => IdOf(e) <= IdOf(h.Chapter.Scenes[^1])),
+                e => e.Text("type") is "event.murder_discovered" or "event.secret_told" or "event.confessed" or "event.truth_told"
+                    || (e.Text("type") is "event.secret_learned" or "event.secret_passed" && IsIn(h.Book, e, h.Chapter.Voice.Value)));
+        });
+    }
+
+    [Fact]
+    public void What_comes_back_does_so_in_a_later_chapter_of_someone_else() => Assert.All(All, n =>
+    {
+        NovelChapter[] chapters = [.. n.Novel.Chapters];
+        Assert.Contains(All.SelectMany(a => a.Novel.Chapters), c => c.Return is not null);
+        for (int i = 0; i < chapters.Length; i++)
+        {
+            if (chapters[i].Return is { } later)
+            {
+                Assert.True(later > i);
+                Assert.NotEqual(chapters[i].Voice, chapters[later].Voice);
+                Assert.NotEmpty(chapters[i].Scenes.SelectMany(n.Book.Facts.EffectsOf).Intersect(chapters[later].Scenes));
+            }
+        }
+    });
+
+    [Fact]
+    public void Every_novel_can_be_told_in_every_language()
+    {
+        foreach (Phrasebook phrases in Phrasebook.Languages.Select(l => Phrasebook.Parse(Reference.ReadLocale(l))))
+        {
+            Assert.All(All, n =>
+            {
+                TaleText text = new LegendBook(n.Book.Facts, HistoryDefinitions.Parse(Reference.ReadDefinitions()), phrases).Tell(n.Novel);
+                Assert.All(text.Parts.SelectMany(p => p.Lines).Select(l => l.Text).Append(text.Title).Concat(text.About).Concat(text.Parts.Select(p => p.Heading)),
+                    t => Assert.DoesNotMatch(@"\{\w+\}|\b(novel|saga|tale|legends|event|goal)\.\w", t));
+            });
+        }
+    }
+
+    private static LegendBook Open(WorldPackage world) =>
+        new(new Facts(world.Tables), HistoryDefinitions.Parse(world.Definitions), Phrasebook.Parse(Reference.ReadLocale("en")));
+}

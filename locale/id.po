@@ -4768,3 +4768,105 @@ msgstr "{date}, {figure} teringat pada {victim}, yang diusir karena perbuatan {o
 
 msgid "event.silence_weighed.lie"
 msgstr "{date}, {figure} berpapasan dengan {victim}, yang kehilangan jabatan karena kebohongan {other}, dan tidak sanggup menatap matanya."
+
+msgid "event.vow.avenge_late"
+msgstr "{date}, {figure} berdiri di makam {slain} dan bersumpah bahwa {target} akan menebusnya, berapa lama pun itu."
+
+msgid "novel.title"
+msgstr "Kerangka novel"
+
+msgid "novel.title_throne"
+msgstr "Takhta {civ}"
+
+msgid "novel.title_secret"
+msgstr "Yang tidak diketahui {civ}"
+
+msgid "novel.title_blood"
+msgstr "Darah di {civ}"
+
+msgid "novel.title_oath"
+msgstr "Sumpah di {civ}"
+
+msgid "novel.title_law"
+msgstr "Hukum {civ}"
+
+msgid "novel.title_curse"
+msgstr "Kutukan atas {civ}"
+
+msgid "novel.title_heaven"
+msgstr "{civ} dan gerbang langit"
+
+msgid "novel.title_relic"
+msgstr "Pusaka {civ}"
+
+msgid "novel.title_people"
+msgstr "Orang-orang {civ}"
+
+msgid "novel.about"
+msgstr "Kerangka novel dalam {count} bab, dituturkan lewat {names}, {term}"
+
+msgid "novel.climax"
+msgstr "Semuanya menuju bab {number}: {event}"
+
+msgid "novel.voices"
+msgstr "Sudut pandang"
+
+msgid "novel.voice"
+msgstr "{who}. {wants}"
+
+msgid "novel.ties"
+msgstr "Bagaimana jalan mereka bertemu"
+
+msgid "novel.meet"
+msgstr "{a} dan {b} bertemu dalam {count} adegan. Yang paling berat: {event}"
+
+msgid "novel.meet_once"
+msgstr "{a} dan {b} bertemu sekali: {event}"
+
+msgid "novel.prologue"
+msgstr "Prolog"
+
+msgid "novel.prologue_about"
+msgstr "Yang terjadi sebelum seorang pun dari mereka bisa mengubahnya."
+
+msgid "novel.beginning"
+msgstr "Bagian satu: awal"
+
+msgid "novel.beginning_about"
+msgstr "Siapa mereka dan apa yang mereka inginkan, sebelum jalan mereka kusut."
+
+msgid "novel.knot"
+msgstr "Bagian dua: simpul"
+
+msgid "novel.knot_about"
+msgstr "Setelah pukulan berat yang pertama, tidak ada yang bisa kembali."
+
+msgid "novel.reckoning"
+msgstr "Bagian tiga: perhitungan"
+
+msgid "novel.reckoning_about"
+msgstr "Semua perbuatan menuntut balasannya."
+
+msgid "novel.after"
+msgstr "Bagian empat: yang tersisa"
+
+msgid "novel.after_about"
+msgstr "Mereka yang tersisa hidup dengan akibatnya."
+
+msgid "novel.nobody"
+msgstr "tanpa seorang pun dari mereka"
+
+msgid "novel.chapter"
+msgstr "Bab {number}: {name}, {term}"
+
+msgid "novel.old_chapter"
+msgstr "Bab {number}: dahulu kala"
+
+msgid "novel.wants"
+msgstr "Yang diinginkan {name} sekarang: {goal}."
+
+msgid "novel.hidden"
+msgstr "Pembaca tahu apa yang tidak diketahui {name}: {murderer} yang membunuh {victim}."
+
+msgid "novel.return"
+msgstr "Ini kembali di bab {number}, bersama {name}."

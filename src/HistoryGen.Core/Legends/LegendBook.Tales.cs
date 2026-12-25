@@ -24,6 +24,16 @@ public sealed partial class LegendBook
         Office,
     }
 
+    /// <summary>What the reader knows by now.</summary>
+    private sealed class Reader
+    {
+        /// <summary>Events that were told.</summary>
+        public HashSet<int> Told { get; } = [];
+
+        /// <summary>Ties and enmities, each pair with the lower id first.</summary>
+        public HashSet<(int, int, Known)> Known { get; } = [];
+    }
+
     private Ties? _ties;
     private TaleFinder? _finder;
 
@@ -82,20 +92,20 @@ public sealed partial class LegendBook
     /// <summary>What the hero set out for, in the order it came.</summary>
     private string WantsOf(Tale tale)
     {
-        // In a plot or an ambition the figure is the one who has it.
-        bool IsHero(Fact e) => Facts.ParticipantsOf(e).Any(p => p.Text("role") == "figure" && p.Text("kind") == "figure" && p.Number("ref_id") == tale.Hero);
-        IEnumerable<string> wants = Facts.ChronicleOf(tale.Hero).Where(IsHero).Select(e => e.Text("type") switch
-        {
-            "event.ambition" => e.Json("params_json").GetProperty("goal_key").GetString()!,
-            "event.plot_formed" or "event.rebellion" => "goal.rule",
-            "event.oath_of_vengeance" => "goal.avenge",
-            "event.path_taken" => "goal.ascend",
-            "event.vow" => e.Json("params_json").GetProperty("goal_key").GetString()!,
-            _ => "",
-        });
+        IEnumerable<string> wants = Facts.ChronicleOf(tale.Hero).Select(e => GoalIn(e, tale.Hero));
         string? last = Facts.Get("figure", tale.Hero).TextOrNull("goal_key");
         return Phrases.Join(wants.Append(last ?? "").Where(w => w != "").Distinct().Select(w => Phrases[w]));
     }
+
+    /// <summary>What someone sets out for in an event, or "".</summary>
+    private string GoalIn(Fact e, int figure) => WhoIs(e, "figure") != figure ? "" : e.Text("type") switch
+    {
+        "event.ambition" or "event.vow" => e.Json("params_json").GetProperty("goal_key").GetString()!,
+        "event.plot_formed" or "event.rebellion" => "goal.rule",
+        "event.oath_of_vengeance" => "goal.avenge",
+        "event.path_taken" => "goal.ascend",
+        _ => "",
+    };
 
     /// <summary>"Starwind (spouse, rival; ambitious; died aged 40, year 5)".</summary>
     private string IntroduceTo(Tale tale, int other)
@@ -121,12 +131,12 @@ public sealed partial class LegendBook
             : "";
 
     /// <summary>Each scene with the time since the one before, and with what the people in it were to each other.</summary>
-    private string[] TellScenes(Tale tale)
+    /// <param name="reader">Someone who has read other parts of the same story before.</param>
+    private string[] TellScenes(Tale tale, Reader? reader = null)
     {
+        reader ??= new Reader();
         var texts = new string[tale.Scenes.Count];
-        var told = new HashSet<int>();
-        // Ties and enmities the reader knows of, each pair with the lower id first.
-        var known = new HashSet<(int, int, Known)>();
+        (HashSet<int> told, HashSet<(int, int, Known)> known) = (reader.Told, reader.Known);
         for (int i = 0; i < texts.Length; i++)
         {
             Fact scene = tale.Scenes[i];
@@ -265,11 +275,15 @@ public sealed partial class LegendBook
             int chosen = Facts.ParticipantsOf(cause).First(p => p.Text("role") == "figure").Number("ref_id");
             if (chosen == by || chosen == to)
             {
+                int realm = Facts.ParticipantsOf(cause).First(p => p.Text("role") == "civ").Number("ref_id");
+                if (Ties.RulerOf(realm, scene.Number("year")) == chosen)
+                {
+                    yield break; // Nobody grudges a ruler the office they had before.
+                }
                 int passedOver = chosen == by ? to : by;
                 string position = cause.Json("params_json").GetProperty("position_key").GetString()!;
                 yield return Sentence("tale.envy",
                     ("a", Display("figure", passedOver)), ("b", Display("figure", chosen)), ("position", Phrases[position]));
-                int realm = Facts.ParticipantsOf(cause).First(p => p.Text("role") == "civ").Number("ref_id");
                 if (Ties.HeldBefore(passedOver, position, realm, cause.Number("year")) is var (kin, tie) && kin != chosen
                     && known.Add((passedOver, kin, Known.Office)))
                 {
@@ -341,7 +355,7 @@ public sealed partial class LegendBook
         {
             foreach (int other in living.Skip(i + 1).Where(o => Ties.RivalryOf(living[i], o, Facts.EndYear) is { } r && !r.Has("end_year")))
             {
-                yield return Sentence("tale.still_enemies", ("a", Display("figure", living[i])), ("b", Display("figure", other)));
+                yield return Sentence("tale.still_enemies", ("a", Display("figure", Math.Min(living[i], other))), ("b", Display("figure", Math.Max(living[i], other))));
             }
         }
         foreach (Fact relic in relics.Except(toldRelics).Select(r => Facts.Get("artifact", r)))

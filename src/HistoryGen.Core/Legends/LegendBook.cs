@@ -167,7 +167,10 @@ public sealed partial class LegendBook
         {
             values[detail.Name[..^"_key".Length]] = Phrases.Fill(detail.Value.GetString()!, values);
         }
-        return Capitalize(Phrases.Fill(TemplateOf(e, details, roles), values));
+        string template = TemplateOf(e, details, roles);
+        // The one who was slain may long be buried.
+        bool isLate = template == "event.vow.avenge" && Facts.CausesOf(e).Select(c => c.Number("year")).DefaultIfEmpty(e.Number("year")).Min() < e.Number("year");
+        return Capitalize(Phrases.Fill(isLate ? template + "_late" : template, values));
     }
 
     // Story seeds.

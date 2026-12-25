@@ -1,0 +1,262 @@
+namespace HistoryGen.Core.Legends;
+
+/// <summary>
+/// Weaves the outline of a novel from tales that share people and events. One tale leads, and others join it
+/// as long as their heroes stand in each other's way.
+/// </summary>
+internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
+{
+    private const int LeastVoices = 3;
+    private const int MostVoices = 4;
+
+    /// <summary>So many of the best tales are tried as the one that leads.</summary>
+    private const int Leads = 25;
+
+    /// <summary>A voice brings at least so many scenes that nobody else has told.</summary>
+    private const int LeastOwn = 4;
+
+    private const int LeastScenes = 14;
+    private const int MostScenes = 44;
+    private const int MostInChapter = 4;
+
+    /// <summary>Scenes further apart than this do not share a chapter.</summary>
+    private const int ChapterYears = 3;
+
+    /// <summary>A scene that means as much as this to someone is a heavy one.</summary>
+    private const int Heavy = 4;
+
+    /// <summary>What everything runs towards has to mean this much to someone, if there is such a scene.</summary>
+    private const int Grave = 6;
+
+    /// <summary>Someone younger cannot carry a chapter.</summary>
+    private const int LeastAge = 6;
+
+    /// <summary>What two voices do to each other makes a novel of tales that would only lie side by side.</summary>
+    private const int Harm = 12;
+    private const int Meeting = 6;
+
+    /// <summary>A scene that two people both care about is a meeting.</summary>
+    private const int Shared = 3;
+
+    /// <summary>What a voice brings alone counts up to this.</summary>
+    private const int MostOwn = 40;
+
+    private static readonly string[] Truths = ["event.murder_discovered", "event.secret_told", "event.confessed", "event.truth_told"];
+    private static readonly string[] Knowing = ["event.secret_learned", "event.secret_passed", "event.vow"];
+
+    /// <summary>The best novel of the history, or null if no tales are tied closely enough.</summary>
+    public Novel? Find()
+    {
+        IReadOnlyList<Tale> all = tales.All;
+        Tale[]? best = null;
+        int most = 0;
+        foreach (Tale lead in all.Take(Leads))
+        {
+            (Tale[] strands, int score) = Gather(lead, all);
+            if (strands.Length >= LeastVoices && score > most)
+            {
+                (best, most) = (strands, score);
+            }
+        }
+        return best is null ? null : Weave(best);
+    }
+
+    /// <summary>Adds the tale that brings the most to those that are there, until none brings enough.</summary>
+    private (Tale[] Strands, int Score) Gather(Tale lead, IReadOnlyList<Tale> all)
+    {
+        List<Tale> strands = [lead];
+        HashSet<Fact> told = [.. lead.Scenes];
+        int score = Math.Min(MostOwn, lead.Score);
+        while (strands.Count < MostVoices)
+        {
+            (Tale Tale, int Gain) next = all.Where(t => strands.TrueForAll(s => s.Hero != t.Hero)).Select(t => (t, GainOf(t, strands, told)))
+                .OrderByDescending(t => t.Item2).ThenBy(t => t.t.Hero).FirstOrDefault();
+            if (next.Gain <= 0)
+            {
+                break;
+            }
+            strands.Add(next.Tale);
+            told.UnionWith(next.Tale.Scenes);
+            score += next.Gain;
+        }
+        return ([.. strands], score);
+    }
+
+    /// <summary>What a tale adds: scenes of its own, and what its hero has to do with the voices. 0 if it does not belong.</summary>
+    private int GainOf(Tale tale, List<Tale> strands, HashSet<Fact> told)
+    {
+        Fact[] meetings = [.. facts.ChronicleOf(tale.Hero).Where(e => tales.WeightOf(e, tale.Hero) >= Shared
+            && strands.Exists(s => tales.WeightOf(e, s.Hero) >= Shared))];
+        int[] own = [.. tale.Scenes.Where(s => !told.Contains(s)).Select(s => tales.WeightOf(s, tale.Hero)).Where(w => w > 0)];
+        if (own.Length < LeastOwn)
+        {
+            return 0;
+        }
+        int harms = meetings.Count(e => tales.HarmIn(e) is { } harm && (harm.By == tale.Hero || harm.To == tale.Hero)
+            && strands.Exists(s => s.Hero == harm.By || s.Hero == harm.To));
+        // To meet once in passing is not enough.
+        return meetings.Length + harms < 2 ? 0 : Math.Min(MostOwn, own.Sum()) + (Meeting * meetings.Length) + (Harm * harms);
+    }
+
+    private Novel? Weave(Tale[] strands)
+    {
+        int[] voices = [.. strands.Select(s => s.Hero)];
+        Fact[] scenes = ChooseScenes(strands, voices);
+        Fact[] old = [.. scenes.Where(s => s.Number("era") != 1 || voices.All(v => BornIn(v) > s.Number("year") - LeastAge))];
+        Fact[] plot = [.. scenes.Except(old)];
+        if (plot.Length < LeastScenes)
+        {
+            return null;
+        }
+        int climax = FindClimax(plot, strands, voices);
+        int knot = FindKnot(plot, strands, voices, climax);
+        int year = plot[climax].Number("year");
+        int after = Array.FindIndex(plot, climax, s => s.Number("year") > year + 1) is >= 0 and var i ? i : plot.Length;
+        (int? Voice, Fact Scene)[] seen = [.. ChooseVoices(plot, strands, voices)];
+
+        (NovelPartKind Kind, List<(int? Voice, List<Fact> Scenes)> Chapters)[] parts =
+        [
+            (NovelPartKind.Prologue, old.Length == 0 ? [] : [(null, [.. old])]),
+            (NovelPartKind.Beginning, Divide(seen[..knot])),
+            (NovelPartKind.Knot, Divide(seen[knot..climax])),
+            (NovelPartKind.Reckoning, Divide(seen[climax..after])),
+            (NovelPartKind.After, Divide(seen[after..])),
+        ];
+        (int? Voice, List<Fact> Scenes)[] order = [.. parts.SelectMany(p => p.Chapters)];
+        var chapterOf = new Dictionary<Fact, int>();
+        for (int c = 0; c < order.Length; c++)
+        {
+            order[c].Scenes.ForEach(s => chapterOf[s] = c);
+        }
+        var warned = new HashSet<(int?, Fact)>();
+        var chapters = new List<NovelChapter>();
+        foreach ((int? voice, List<Fact> own) in order)
+        {
+            Fact? hidden = voice is { } v ? order.Take(chapters.Count + 1).SelectMany(c => c.Scenes).FirstOrDefault(s => IsHidden(s, v, own[^1]) && !warned.Contains((v, s))) : null;
+            if (hidden is not null)
+            {
+                warned.Add((voice, hidden));
+            }
+            chapters.Add(new(voice, own, hidden, ReturnOf(own, chapters.Count, chapterOf, order)));
+        }
+        int first = 0;
+        var told = new List<NovelPart>();
+        foreach ((NovelPartKind kind, List<(int?, List<Fact>)> some) in parts.Where(p => p.Chapters.Count > 0))
+        {
+            told.Add(new(kind, chapters.GetRange(first, some.Count)));
+            first += some.Count;
+        }
+        return new Novel(strands, told, plot[climax]);
+    }
+
+    /// <summary>What the voices do and suffer, and what it follows from. The fates of others are left to their own tales.</summary>
+    private Fact[] ChooseScenes(Tale[] strands, int[] voices)
+    {
+        int WeightFor(Fact e) => voices.Max(v => tales.WeightOf(e, v));
+        HashSet<Fact> all = [.. strands.SelectMany(s => s.Scenes)];
+        // Where two voices meet is told, even if it was too small for their own tales.
+        all.UnionWith(voices.SelectMany(facts.ChronicleOf).Where(e => voices.Count(v => tales.WeightOf(e, v) >= Shared) > 1));
+        HashSet<Fact> kept = [.. all.Where(e => WeightFor(e) > 1).OrderByDescending(WeightFor).ThenByDescending(e => voices.Count(v => tales.WeightOf(e, v) > 0))
+            .ThenBy(IdOf).Take(MostScenes)];
+        kept.UnionWith(kept.SelectMany(facts.CausesOf).Where(all.Contains).ToArray());
+        kept.UnionWith(kept.SelectMany(tales.PremisesOf).ToArray());
+        kept.UnionWith(all.Where(e => e.Number("era") != 1));
+        return [.. tales.WithoutRepeats(kept.OrderBy(IdOf))];
+    }
+
+    /// <summary>The scene past the middle in which the most is at stake for the most voices.</summary>
+    private int FindClimax(Fact[] plot, Tale[] strands, int[] voices)
+    {
+        int StakesOf(Fact e) => voices.Sum(v => tales.WeightOf(e, v)) + (strands.Any(s => s.Scenes[s.Turn] == e) ? Heavy : 0)
+            + (Meeting * (voices.Count(v => tales.WeightOf(e, v) >= Shared) - 1));
+        return Enumerable.Range(plot.Length / 2, Math.Max(1, plot.Length * 2 / 5))
+            .OrderByDescending(i => voices.Max(v => tales.WeightOf(plot[i], v)) >= Grave).ThenByDescending(i => StakesOf(plot[i])).First();
+    }
+
+    /// <summary>The first heavy blow after the opening. From there on nobody can go back.</summary>
+    private int FindKnot(Fact[] plot, Tale[] strands, int[] voices, int climax)
+    {
+        int from = plot.Length / 5;
+        int found = Array.FindIndex(plot, from, climax - from, e => strands.Any(s => s.Scenes[s.Turn] == e)
+            || (tales.HarmIn(e) is { } harm && voices.Contains(harm.By) && voices.Contains(harm.To)));
+        return found >= 0 ? found : (from + climax) / 2;
+    }
+
+    /// <summary>
+    /// Each scene goes to the one it means the most to. If it means as good as the same to two, the one who
+    /// had less of the novel so far gets it.
+    /// </summary>
+    private IEnumerable<(int? Voice, Fact Scene)> ChooseVoices(Fact[] plot, Tale[] strands, int[] voices)
+    {
+        Dictionary<int, int> shares = voices.ToDictionary(v => v, _ => 0);
+        foreach (Fact scene in plot)
+        {
+            (int Voice, int Weight)[] there = [.. VoicesAt(scene, voices).Select(v => (v, tales.WeightOf(scene, v)))];
+            int most = there.Select(t => t.Weight).DefaultIfEmpty().Max();
+            // Someone who is not there hears of it. The first whom it touches later, or else the one to whose tale it belongs.
+            Fact[] later = most > 0 ? [] : [.. facts.EffectsOf(scene).Where(plot.Contains).Reverse()];
+            int[] able = most > 0 ? [.. there.Where(t => t.Weight >= Math.Max(1, most - 1)).Select(t => t.Voice)]
+                : [.. there.Select(t => t.Voice).OrderByDescending(v => Array.FindLastIndex(later, e => tales.WeightOf(e, v) > 0)).ThenByDescending(v => strands.First(s => s.Hero == v).Scenes.Contains(scene)).Take(1)];
+            int? voice = able.Length == 0 ? null : able.MinBy(v => shares[v]);
+            if (voice is { } chosen)
+            {
+                shares[chosen]++;
+            }
+            yield return (voice, scene);
+        }
+    }
+
+    /// <summary>
+    /// Chapters of a few scenes with one voice. Two voices may take turns, but nothing is told before what led
+    /// to it, and nobody is met later than they already were.
+    /// </summary>
+    private List<(int? Voice, List<Fact> Scenes)> Divide(ReadOnlySpan<(int? Voice, Fact Scene)> seen)
+    {
+        var chapters = new List<(int? Voice, List<Fact> Scenes)>();
+        foreach ((int? voice, Fact scene) in seen)
+        {
+            int open = chapters.FindLastIndex(c => c.Voice == voice);
+            HashSet<int> people = [.. tales.PeopleIn(scene)];
+            HashSet<Fact> causes = [.. facts.CausesOf(scene)];
+            if (open >= 0 && chapters[open].Scenes.Count < MostInChapter && scene.Number("year") - chapters[open].Scenes[^1].Number("year") <= ChapterYears
+                && chapters.Skip(open + 1).SelectMany(c => c.Scenes).All(s => !causes.Contains(s) && !tales.PeopleIn(s).Any(people.Contains)))
+            {
+                chapters[open].Scenes.Add(scene);
+            }
+            else
+            {
+                chapters.Add((voice, [scene]));
+            }
+        }
+        return chapters;
+    }
+
+    /// <summary>A murder that touches the voice, while they do not know whose deed it was at the time of a scene.</summary>
+    private bool IsHidden(Fact murder, int voice, Fact now)
+    {
+        if (murder.Text("type") != "event.murdered" || IdOf(murder) > IdOf(now) || tales.PeopleIn(murder).Contains(voice))
+        {
+            return false;
+        }
+        Fact[] since = [.. facts.EffectsOf(murder).Where(e => IdOf(e) <= IdOf(now))];
+        if (since.Any(e => Truths.Contains(e.Text("type")) || (Knowing.Contains(e.Text("type")) && tales.PeopleIn(e).Contains(voice))))
+        {
+            return false;
+        }
+        return since.Any(e => e.Text("type") == "event.wrongly_blamed" && tales.WeightOf(e, voice) > 0)
+            || tales.PeopleIn(murder).Any(p => ties.Between(p, voice, murder.Number("year")) is not (Tie.None or Tie.Rival));
+    }
+
+    /// <summary>The later chapter with the heaviest consequence of this one, seen through other eyes.</summary>
+    private int? ReturnOf(List<Fact> scenes, int self, Dictionary<Fact, int> chapterOf, (int? Voice, List<Fact> Scenes)[] order) => scenes.SelectMany(facts.EffectsOf)
+        .Where(e => chapterOf.TryGetValue(e, out int c) && c > self + 1 && order[c].Voice is { } other && other != order[self].Voice && tales.WeightOf(e, other) >= Heavy)
+        .OrderByDescending(e => tales.WeightOf(e, order[chapterOf[e]].Voice!.Value)).ThenBy(IdOf).Select(e => (int?)chapterOf[e]).FirstOrDefault();
+
+    /// <summary>Those old enough and still in the world when a scene happens.</summary>
+    private int[] VoicesAt(Fact scene, int[] voices) => [.. voices.Where(v => BornIn(v) + LeastAge <= scene.Number("year")
+        && (facts.Get("figure", v).NumberOrNull("death_event_id") is not { } death || IdOf(scene) <= death || facts.Get("event", death).Text("type") == "event.ascended"))];
+
+    private int BornIn(int figure) => facts.Get("figure", figure).Number("birth_year");
+
+    private static int IdOf(Fact e) => e.Number("event_id");
+}

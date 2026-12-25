@@ -25,6 +25,7 @@ public sealed partial class LegendPages
             {
                 Chapter.Tales =>
                 [
+                    .. _plain.FindNovel() is { } novel ? [TaleRow(new LegendRef("novel", novel.Strands[0].Hero), _plain.TitleOf(novel), _plain.Summarize(novel))] : (Entry[])[],
                     .. _sagas.Value.Select(s => TaleRow(new LegendRef("saga", s.House), _plain.TitleOf(s), _plain.Summarize(s))),
                     .. _tales.Value.Select(t => TaleRow(new LegendRef("tale", t.Hero), _plain.TitleOf(t), _plain.Summarize(t))),
                 ],

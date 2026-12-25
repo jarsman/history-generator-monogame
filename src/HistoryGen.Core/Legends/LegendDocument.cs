@@ -69,10 +69,12 @@ public static class LegendDocument
         return string.Join('\n', lines) + "\n";
     }
 
-    /// <summary>Only the tales of a world, but more of them.</summary>
+    /// <summary>Only the tales of a world, but more of them, and the outline of a novel first.</summary>
     /// <param name="seed">For the title.</param>
     public static string WriteTales(LegendBook book, long seed) =>
-        $"# {book.Phrases["legends.tales"]} {seed}\n\n{string.Join("\n\n", book.FindSagas(AllSagas).Select(book.Tell).Concat(book.FindTales(AllTales).Select(book.Tell)).Select(Write))}\n";
+        $"# {book.Phrases["legends.tales"]} {seed}\n\n{string.Join("\n\n", TellNovel(book).Concat(book.FindSagas(AllSagas).Select(book.Tell)).Concat(book.FindTales(AllTales).Select(book.Tell)).Select(Write))}\n";
+
+    private static IEnumerable<TaleText> TellNovel(LegendBook book) => book.FindNovel() is { } novel ? [book.Tell(novel)] : [];
 
     private static string Write(TaleText tale)
     {

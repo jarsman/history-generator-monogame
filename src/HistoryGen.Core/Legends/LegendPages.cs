@@ -186,6 +186,7 @@ public sealed partial class LegendPages
         "age" => TellAge(target),
         "tale" => TellTale(target),
         "saga" => TellSaga(target),
+        "novel" => TellNovel(target),
         "species" => TellSpecies(target),
         "forebear" => TellForebear(target),
         "entity" => Facts.Get("entity", target.Id).Text("type") switch
