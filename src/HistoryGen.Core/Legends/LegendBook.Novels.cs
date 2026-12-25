@@ -83,7 +83,7 @@ public sealed partial class LegendBook
         foreach (NovelPart part in novel.Parts)
         {
             string name = part.Kind.ToString().ToLowerInvariant();
-            parts.Add(new(Phrases["novel." + name], [(Phrases[$"novel.{name}_about"], null)]));
+            parts.Add(new(Phrases["novel." + name], [(Phrases[$"novel.{name}_about"], null)]) { HoldsParts = true });
             foreach (NovelChapter chapter in part.Chapters)
             {
                 parts.Add(new(HeadingOf(chapter, ++number), [.. TellChapter(novel, chapter, chapters, reader, wanted)]));
