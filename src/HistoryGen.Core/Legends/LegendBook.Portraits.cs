@@ -37,10 +37,36 @@ public sealed partial class LegendBook
     /// <summary>"one eye lighter than the other; counts the ways out of every room; ...".</summary>
     public string PortraitOf(Fact figure) => FillPortrait("portrait.short", figure);
 
+    /// <summary>
+    /// A look and at most two more things, without what a reader was already told of someone else. For a list of many people.
+    /// </summary>
+    /// <param name="told">What the reader was told of others. What is told now is added.</param>
+    private string PortrayBriefly(Fact figure, HashSet<string> told)
+    {
+        const int MostParts = 3;
+        (string look, string habit, string speech, string keepsake) = DrawPortrait(figure);
+        string[] parts = [.. ((string[])[look, habit, Phrases.Fill("portrait.carries", ("keepsake", keepsake)), speech]).Where(p => !told.Contains(p)).Take(MostParts)];
+        told.UnionWith(parts);
+        return string.Join(Phrases["tale.note_sep"], parts);
+    }
+
+    /// <summary>Everything that a whole portrait says.</summary>
+    private IEnumerable<string> PartsOf(Fact figure)
+    {
+        (string look, string habit, string speech, string keepsake) = DrawPortrait(figure);
+        return [look, habit, speech, Phrases.Fill("portrait.carries", ("keepsake", keepsake))];
+    }
+
     /// <summary>The portrait in sentences, with the name.</summary>
     internal string Portray(Fact figure) => Capitalize(FillPortrait("portrait.line", figure));
 
     private string FillPortrait(string key, Fact figure)
+    {
+        (string look, string habit, string speech, string keepsake) = DrawPortrait(figure);
+        return Phrases.Fill(key, ("name", Display("figure", figure.Number("figure_id"))), ("look", look), ("habit", habit), ("speech", speech), ("keepsake", keepsake));
+    }
+
+    private (string Look, string Habit, string Speech, string Keepsake) DrawPortrait(Fact figure)
     {
         string race = Site.WithoutPrefix(figure.Text("race_id"));
         Pcg32 dice = DiceFor(figure);
@@ -59,12 +85,8 @@ public sealed partial class LegendBook
             .. figure.TextOrNull("upbringing_key") is { } way ? KeysOf("keepsake." + Site.WithoutPrefix(way), KeepsakesOfUpbringing) : [],
             .. KeysOf("keepsake.any", KeepsakesOfAnyone),
         ], [.. KeysOf("keepsake.any", KeepsakesOfAnyone + MoreKeepsakes).Skip(KeepsakesOfAnyone)]);
-        return Phrases.Fill(key,
-            ("name", Display("figure", figure.Number("figure_id"))),
-            ("look", Phrases[look]),
-            ("habit", showsSkill ? Pick("habit." + skill, HabitsOfSkill) : Pick($"habit.{traits[0].Name}_{traits[0].Pole}", HabitsOfTrait)),
-            ("speech", Pick($"speech.{spoken}_{pole}", SpeechesOfTrait)),
-            ("keepsake", Phrases[keepsake]));
+        string habit = showsSkill ? Pick("habit." + skill, HabitsOfSkill) : Pick($"habit.{traits[0].Name}_{traits[0].Pole}", HabitsOfTrait);
+        return (Phrases[look], habit, Pick($"speech.{spoken}_{pole}", SpeechesOfTrait), Phrases[keepsake]);
     }
 
     private static IEnumerable<string> KeysOf(string group, int count) => Enumerable.Range(1, count).Select(i => $"{group}_{i}");

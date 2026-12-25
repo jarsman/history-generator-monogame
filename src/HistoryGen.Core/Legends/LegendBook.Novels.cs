@@ -101,14 +101,15 @@ public sealed partial class LegendBook
     {
         NovelChapter[] chapters = [.. novel.Chapters];
         int climax = Array.FindIndex(chapters, c => c.Scenes.Contains(novel.Climax));
+        var reader = new Reader();
+        reader.Traits.UnionWith(novel.Voices.SelectMany(v => PartsOf(Facts.Get("figure", v))));
         List<TalePart> parts =
         [
             new(Phrases["novel.voices"], [.. novel.Strands.SelectMany(s => (string[])[IntroduceVoice(s), Portray(Facts.Get("figure", s.Hero))]).Select(t => (t, (int?)null))]),
-            new(Phrases["novel.others"], [.. FindOthers(novel).Select(o => (IntroduceOther(Facts.Get("figure", o)), (int?)null))]),
+            new(Phrases["novel.others"], [.. FindOthers(novel).Select(o => (IntroduceOther(Facts.Get("figure", o), reader), (int?)null))]),
             new(Phrases["novel.ties"], [.. TellMeetings(novel)]),
         ];
         parts.RemoveAll(p => p.Lines.Count == 0);
-        var reader = new Reader();
         var wanted = new Dictionary<int, string>();
         // Nothing that a chapter tells is news beside another one.
         HashSet<int> told = [.. chapters.SelectMany(c => c.Scenes).Select(s => s.Number("event_id"))];
@@ -148,11 +149,20 @@ public sealed partial class LegendBook
         .Except(novel.Voices).Distinct().Select(p => (Id: p, Scenes: novel.Chapters.SelectMany(c => c.Scenes).Count(s => IsIn(s, p))))
         .Where(p => p.Scenes > 1).OrderByDescending(p => p.Scenes).ThenBy(p => p.Id).Take(MostOthers).Select(p => p.Id)];
 
-    private string IntroduceOther(Fact figure)
+    /// <summary>Someone who enters with a scene. A maker is known for the best thing they had made by then.</summary>
+    private string IntroduceNewcomer(int newcomer, Fact scene, Reader reader)
+    {
+        string who = IntroduceOther(Facts.Get("figure", newcomer), reader);
+        Fact? work = Facts["artifact"].Where(a => a.NumberOrNull("creator_figure_id") == newcomer && a.NumberOrNull("created_event_id") is { } made
+            && made < scene.Number("event_id")).MaxBy(a => a.Number("quality"));
+        return work is null ? who : Phrases.Fill("novel.maker", ("who", who), ("artifact", Display("artifact", work.Number("artifact_id"))));
+    }
+
+    private string IntroduceOther(Fact figure, Reader reader)
     {
         string note = string.Join(Phrases["tale.note_sep"], ((string[])[OfficeOf(figure.Number("figure_id")), CharacterOf(figure), MasteryOf(figure), LifeOf(figure)]).Where(n => n != ""));
         return Capitalize(Phrases.Fill("novel.other",
-            ("who", Phrases.Fill("legends.with_note", ("name", Display("figure", figure.Number("figure_id"))), ("note", note))), ("portrait", Capitalize(PortraitOf(figure)))));
+            ("who", Phrases.Fill("legends.with_note", ("name", Display("figure", figure.Number("figure_id"))), ("note", note))), ("portrait", Capitalize(PortrayBriefly(figure, reader.Traits)))));
     }
 
     /// <summary>What someone does better than nearly everyone, or "".</summary>
@@ -220,20 +230,15 @@ public sealed partial class LegendBook
         // What else happened stands among the scenes, in the order of time. It is news only if the voice had no part in it.
         HashSet<Fact> news = chapter.Voice is { } eyes ? [.. NewsDuring(chapter, chapters, eyes, realm, told)] : [];
         Fact[] all = [.. chapter.Scenes.Concat(news).OrderBy(e => e.Number("event_id"))];
-        string[] texts = TellScenes(new Tale(hero, TaleKind.Other, all, 0, all.Length - 1, all.Length, cast, 0), reader);
+        string[] texts = TellScenes(new Tale(hero, TaleKind.Other, all, 0, all.Length - 1, all.Length, cast, 0), reader, news);
+        int[] newcomers = FindNewcomers(chapter, met);
         for (int i = 0; i < all.Length; i++)
         {
+            foreach (int newcomer in newcomers.Where(n => IsIn(all[i], n) && met.Add(n)))
+            {
+                yield return (Phrases.Fill("legends.field", ("label", Phrases["novel.newcomer"]), ("value", IntroduceNewcomer(newcomer, all[i], reader))), null);
+            }
             yield return (news.Contains(all[i]) && !Finder.PeopleIn(all[i]).Contains(chapter.Voice!.Value) ? Phrases.Fill("legends.field", ("label", Phrases["novel.meanwhile"]), ("value", texts[i])) : texts[i], all[i].Number("event_id"));
-        }
-        foreach (int newcomer in FindNewcomers(chapter, met))
-        {
-            met.Add(newcomer);
-            string who = IntroduceOther(Facts.Get("figure", newcomer));
-            // A maker is known for what they had made by then.
-            Fact? work = Facts["artifact"].Where(a => a.NumberOrNull("creator_figure_id") == newcomer && a.NumberOrNull("created_event_id") is { } made
-                && Facts.Get("event", made).Number("event_id") < chapter.Scenes[^1].Number("event_id")).MaxBy(a => a.Number("quality"));
-            yield return (Phrases.Fill("legends.field", ("label", Phrases["novel.newcomer"]), ("value", work is null ? who
-                : Phrases.Fill("novel.maker", ("who", who), ("artifact", Display("artifact", work.Number("artifact_id")))))), null);
         }
         string kin = string.Join(' ', TellKin(novel, chapter, realm, reader));
         if (kin != "")

@@ -194,6 +194,31 @@ public class NovelTests
         Assert.Contains(book.Tell(novel).Parts.SelectMany(p => p.Lines), l => l.Text.StartsWith("New here: Branwen (", StringComparison.Ordinal) && l.Text.EndsWith("; once made Sunshadow", StringComparison.Ordinal));
     }
 
+    /// <summary>A newcomer comes before the scene they enter with, and shares no look, habit or keepsake with someone who was introduced.</summary>
+    [Fact]
+    public void Newcomers_enter_before_their_scene()
+    {
+        (LegendBook book, Novel novel) = All.First(n => n.Book == LazyBooks.Value[4]);
+        TalePart[] parts = [.. book.Tell(novel).Parts];
+        string[] first = [.. parts.First(p => p.Heading.StartsWith("Chapter 1:", StringComparison.Ordinal)).Lines.Select(l => l.Text)];
+        int entrance = Array.FindIndex(first, l => l.StartsWith("New here: Idris (", StringComparison.Ordinal));
+        Assert.True(entrance >= 0);
+        Assert.Equal(entrance + 1, Array.FindIndex(first, l => l.Contains("Idris counted the treasury", StringComparison.Ordinal)));
+        // Nesta, who matters more, has the acorns.
+        Assert.DoesNotContain("acorns", first[entrance]);
+        Assert.DoesNotContain(parts.SelectMany(p => p.Lines), l => l.Text.StartsWith("Meanwhile: Then,", StringComparison.Ordinal));
+    }
+
+    /// <summary>In world 5 Madoc talks Euran out of his office and gets it himself.</summary>
+    [Fact]
+    public void A_lost_office_goes_to_someone()
+    {
+        (LegendBook book, Novel novel) = All.First(n => n.Book == LazyBooks.Value[4]);
+        string[] lines = [.. book.Tell(novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text)];
+        Assert.Contains(lines, l => l.Contains("stripped Euran of the office", StringComparison.Ordinal) && l.Contains("The office went to Madoc.", StringComparison.Ordinal));
+        Assert.Contains(lines, l => l.Contains("Madoc had hoped to be champion, but Euran was chosen.", StringComparison.Ordinal));
+    }
+
     /// <summary>What someone does is not news to them.</summary>
     [Fact]
     public void News_is_about_others() => Assert.All(All, n =>

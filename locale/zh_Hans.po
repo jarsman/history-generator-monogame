@@ -5443,3 +5443,12 @@ msgstr "新人物"
 
 msgid "novel.maker"
 msgstr "{who}；曾制作{artifact}"
+
+msgid "tale.same_month"
+msgstr "同月"
+
+msgid "portrait.carries"
+msgstr "随身带着{keepsake}"
+
+msgid "tale.office_went_to"
+msgstr "这个职位归了{name}。"
