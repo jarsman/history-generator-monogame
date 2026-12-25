@@ -106,8 +106,10 @@ internal static class Myths
     /// <summary>The first of a people whose name is remembered, for the way of life they gave it.</summary>
     private static Forebear AddHero(HistoryState state, Pcg32 rng, Species people, int year)
     {
-        Name name = state.Names.Pick("forebear", rng, "person", state.Definitions.FindRace(people.RaceKey!)!.Language);
-        var hero = new Forebear(state.Forebears.Count + 1, people, rng.ChancePermille(500) ? "sex.female" : "sex.male", name);
+        Language language = state.Definitions.FindRace(people.RaceKey!)!.Language;
+        Name meaning = state.Names.Pick("forebear", rng, "person", language);
+        string sex = rng.ChancePermille(500) ? "sex.female" : "sex.male";
+        var hero = new Forebear(state.Forebears.Count + 1, people, sex, state.Names.WithWord(meaning, "forebear", Site.WithoutPrefix(sex)));
         state.Forebears.Add(hero);
         string gift = state.LivingRealms.Where(r => r.RaceKey == people.RaceKey && r.Livelihood is not null).MinBy(r => r.Founded)?.Livelihood!.Key is { } way
             ? Site.WithoutPrefix(way) : "fire";

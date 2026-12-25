@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "comment": "Meaning slots for generated names. A name is [first, second]: first comes from a pool's 'first' list, second from its 'second' list, never the same slot twice. Adjectives (black, old, ...) only go first. Every slot is a localization key (slot.*), and every race's language gets its own native word for it. A race can replace the person, place and house pools with its own (name_pools in races.json).",
+  "comment": "Meaning slots for generated names. A name is [first, second]: first comes from a pool's 'first' list, second from its 'second' list, never the same slot twice. Adjectives (black, old, ...) only go first. Every slot is a localization key (slot.*), and every race's language gets its own native word for it. A race can replace the person, place and house pools with its own (name_pools in races.json). Things that people name in earnest (people, places, realms, houses, faiths, gods) also get a natural name such as Edmund or Ashford: one of the 'first' parts and one of the 'last' parts of that language, or sometimes a 'whole' name. Those names read the same in every language.",
   "slots": [
     "slot.stone", "slot.crown", "slot.river", "slot.blood", "slot.oak", "slot.storm", "slot.wolf", "slot.ash",
     "slot.sun", "slot.moon", "slot.iron", "slot.raven", "slot.mist", "slot.thorn", "slot.gold", "slot.bone",
@@ -41,6 +41,53 @@
     "war": {
       "first": ["slot.blood", "slot.ash", "slot.iron", "slot.broken", "slot.red", "slot.black", "slot.grey", "slot.frost", "slot.silent", "slot.storm", "slot.raven", "slot.wolf", "slot.bone", "slot.fire"],
       "second": ["slot.crown", "slot.river", "slot.field", "slot.gate", "slot.shield", "slot.spear", "slot.sword", "slot.vale", "slot.hill", "slot.thorn", "slot.storm", "slot.moon"]
+    }
+  },
+  "natural": {
+    "lang.human": {
+      "male": {"first": ["Ald", "Ed", "Os", "Wil", "God", "Har", "Her", "Rand", "Wal", "Wy", "Ber", "Gar", "Ger", "Rod", "Sig", "Al", "Ray", "Leof", "Hum", "Ans", "Thur", "Wolf"], "last": ["ric", "win", "mund", "bert", "ward", "red", "fred", "wald", "ulf", "stan", "helm", "mar"], "whole": ["Hugh", "Adam", "Martin", "Thomas", "Simon", "Piers", "Giles", "Robin", "Walter", "Roland", "Tobias", "Jasper", "Ambrose", "Lucan", "Corwin", "Alan", "Miles", "Rafe", "Owen", "Duncan", "Magnus", "Silas", "Nicholas", "Laurence", "Basil", "Felix", "Conrad", "Emeric", "Gareth", "Tristan", "Bennet", "Matthias"]},
+      "female": {"first": ["Ald", "Ed", "Ethel", "Os", "Win", "Rosa", "Mel", "Ermin", "Al", "Her", "Ber", "Wil", "Sig", "Ada", "Bel", "Ger", "Ros", "Mar", "Eli", "Gwen"], "last": ["gyth", "hild", "burga", "wen", "lind", "trud", "wyn", "gard", "ith", "isa", "eva", "ina"], "whole": ["Alice", "Maud", "Joan", "Agnes", "Edith", "Cecily", "Isolde", "Rowena", "Beatrice", "Margery", "Eleanor", "Clemence", "Avice", "Sibyl", "Matilda", "Emma", "Helena", "Marian", "Lettice", "Philippa", "Johanna", "Constance", "Amice", "Petronel", "Thea", "Linnet", "Brigid", "Anna", "Lucy", "Ysabel", "Elspeth", "Miriam"]},
+      "house": {"first": ["Ash", "Black", "Whit", "Har", "Thorn", "Wynd", "Fair", "Hol", "Lang", "Mar", "Pem", "Red", "Strath", "Wake", "Hart", "Raven", "Bram", "Cald", "El", "Fen"], "last": ["well", "worth", "bourne", "ley", "more", "field", "ridge", "brook", "combe", "croft", "den", "wood"]},
+      "realm": {"first": ["Ald", "Mer", "Vest", "Cor", "Bran", "Ost", "Hal", "Esk", "Tar", "Lor", "Dun", "Car", "Gal", "Ard", "Bel", "Sar", "Riv", "Wend"], "last": ["mark", "land", "ia", "wald", "onia", "reth", "enna", "avia", "oria"]},
+      "place": {"first": ["Ash", "Har", "Win", "Thorn", "Mil", "Stan", "Brad", "Nor", "Whit", "Elm", "Cold", "Wether", "El", "Lang", "Sel", "Hart", "Oak", "Red", "Wil", "Fen", "Bar", "King", "Hazel", "Sil", "Cor", "Wood", "Dun", "Ald", "Bex", "Lin", "Stock", "Mar"], "last": ["ford", "wick", "ham", "ton", "bury", "by", "stead", "mere", "worth", "ley", "dale", "combe", "holt", "bridge", "well", "hurst", "minster"]},
+      "faith": {"first": ["Os", "Cyr", "Mal", "Ver", "Aur", "Ans", "Dom", "Hel", "Luc", "Tib", "Val", "Sev", "Mar", "Ben", "Cor"], "last": ["ian", "ine", "erine", "enic", "ovian", "alian"]},
+      "god": {"first": ["Tar", "Nod", "Sul", "Ner", "Vel", "Lug", "Cer", "Bel", "Es", "Dan", "Mor", "And", "Ep", "Ar", "Sab"], "last": ["anis", "ens", "is", "thus", "una", "os", "ona", "andra", "aris", "eth"]}
+    },
+    "lang.dwarf": {
+      "male": {"first": ["Thor", "Grim", "Stein", "Bal", "Dag", "Ket", "Bor", "Dur", "Hal", "Haf", "Ing", "Orm", "Rag", "Skar", "Ulf", "Vig", "Brok", "Ein", "Arn"], "last": ["ar", "grim", "bard", "vald", "rik", "mar", "gest", "stein", "olf", "eld", "ulf"], "whole": ["Bersi", "Egil", "Kari", "Odd", "Skeggi", "Toki", "Brokk", "Hrani", "Ivar", "Snorri", "Hjalti", "Steinn", "Orri", "Kolbein"]},
+      "female": {"first": ["Hild", "Sig", "Thor", "Grun", "Dag", "Rag", "Bryn", "Ast", "Ing", "Gud", "Hal", "Svan", "Al", "Frey", "Stein", "Arn"], "last": ["dis", "run", "hild", "ny", "unn", "vor", "rid", "gerd", "veig", "borg"], "whole": ["Embla", "Yrsa", "Tove", "Signy", "Gro", "Helka", "Asa", "Tyra", "Runa", "Solveig", "Groa", "Alva"]},
+      "house": {"first": ["Grim", "Ketil", "Thorm", "Stein", "Hald", "Born", "Skarn", "Orm", "Vold", "Brokk", "Hring", "Jarn", "Dverg"], "last": ["ung", "ing", "ulfing", "engard", "ar"]},
+      "realm": {"first": ["Stein", "Nid", "Hram", "Kald", "Gund", "Thrond", "Jarn", "Vest", "Sund", "Bar", "Dof", "Hall"], "last": ["heim", "mark", "gard", "land", "vang", "rike"]},
+      "place": {"first": ["Stein", "Jarn", "Grim", "Kald", "Berg", "Dverg", "Skar", "Hrim", "Malm", "Gull", "Thrang", "Dyr", "Holm", "Svart", "Hvit", "Grun", "Orm", "Brod"], "last": ["heim", "gard", "berg", "hall", "dal", "fell", "grund", "hamar", "borg", "stad", "vik"]},
+      "faith": {"first": ["Grim", "Vald", "Orm", "Thrud", "Bryn", "Stein", "Hamr", "Skald", "Runn"], "last": ["isk", "ian", "ar"]},
+      "god": {"first": ["Vol", "Hym", "Brag", "Njal", "Thrud", "Mim", "Vid", "Reg", "Skad", "Gef", "Ull", "Fors"], "last": ["ir", "und", "nar", "ar", "gerd", "eti", "ur"]}
+    },
+    "lang.elf": {
+      "male": {"first": ["Aer", "Cael", "Elid", "Ith", "Mer", "Tal", "Cyn", "Gwyd", "Ilar", "Lew", "Nel", "Peren", "Rhyd", "Syl", "Idr", "Ceir", "Eur", "Arw"], "last": ["on", "an", "or", "ion", "ir", "wyn", "eth", "ys", "ael"], "whole": ["Emrys", "Idris", "Madoc", "Pryder", "Taliesin", "Cadell", "Ifan", "Gwion", "Iolo", "Macsen"]},
+      "female": {"first": ["Aer", "Bron", "Cer", "Elen", "Gwen", "Haf", "Ilar", "Mair", "Nia", "Olw", "Rhian", "Sian", "Eir", "Mor", "Syl", "Ang", "Luned"], "last": ["wen", "eth", "a", "iel", "ydd", "an", "ana", "ora", "ia", "lys", "ira"], "whole": ["Olwen", "Rhiannon", "Branwen", "Eluned", "Tegan", "Seren", "Carys", "Nesta", "Anwen", "Mabli", "Efa", "Heledd"]},
+      "house": {"first": ["Aed", "Cad", "Lyw", "Mered", "Ior", "Madr", "Bleid", "Elf", "Rhod", "Mael", "Gwern"], "last": ["wyn", "ydd", "an", "arch", "og", "ell", "eryn"]},
+      "realm": {"first": ["Gwyl", "Cered", "Ard", "Elm", "Rheg", "Dyf", "Eryr", "Mael", "Celyd", "Arw", "Pow", "Breich"], "last": ["on", "eth", "iog", "wyn", "ia", "or", "an"]},
+      "place": {"first": ["Caer", "Aber", "Lan", "Tal", "Pen", "Glan", "Nant", "Car", "Din", "Tre", "Mael", "Bryn", "Coed"], "last": ["wen", "arth", "elyn", "alun", "aeron", "ogwen", "ellen", "teg", "mawr", "aled", "eirin", "haf", "gwyn", "onnen", "adar"]},
+      "faith": {"first": ["Aer", "Cyf", "Syl", "Mael", "Elid", "Rhian", "Nem", "Cer"], "last": ["ian", "eth", "an", "ine", "og"]},
+      "god": {"first": ["Arian", "Blod", "Cer", "Don", "Gwyd", "Man", "Mab", "Nud", "Rhi", "Taf", "Bran", "Leu"], "last": ["eth", "wen", "annon", "on", "awydd", "ydan", "orin"]}
+    },
+    "lang.orc": {
+      "male": {"first": ["Gor", "Ur", "Dra", "Kar", "Mog", "Rok", "Bru", "Tar", "Yag", "Hag", "Zur", "Grom", "Shar", "Baz", "Dur", "Kro", "Ogr", "Thar"], "last": ["ak", "gar", "uk", "dul", "rok", "gan", "mar", "nak", "bar", "ush", "dan"]},
+      "female": {"first": ["Ur", "Shar", "Mor", "Kar", "Zur", "Yag", "Ash", "Gar", "Rog", "Bru", "Shak", "Dur", "Hur", "Mag", "Iz", "Ogh", "Dra"], "last": ["a", "ka", "zha", "ra", "ga", "una", "osh", "gra", "dra", "eth"]},
+      "house": {"first": ["Gor", "Ur", "Drakh", "Karz", "Mog", "Ruk", "Thar", "Yag", "Zur", "Grom", "Baz", "Dur", "Krogh"], "last": ["gor", "dar", "rak", "mash", "uz", "zhar", "ol"]},
+      "realm": {"first": ["Gor", "Karg", "Drag", "Mogr", "Shar", "Yurg", "Hark", "Zurg", "Barg", "Orm", "Thurg", "Rog"], "last": ["ai", "an", "ash", "uk", "ar", "oz", "ish"]},
+      "place": {"first": ["Gor", "Ur", "Kar", "Dro", "Maz", "Hag", "Ruk", "Shar", "Thok", "Bal", "Zar", "Grun", "Kol", "Yar", "Mug"], "last": ["gash", "nak", "mok", "rakh", "zan", "dush", "kar", "tol", "gurt", "esh"]},
+      "faith": {"first": ["Mogr", "Ur", "Zhar", "Kol", "Bag", "Urt", "Dhor", "Yarg"], "last": ["ai", "ic", "ash", "uk", "ite"]},
+      "god": {"first": ["Gru", "Mog", "Zha", "Ur", "Kru", "Thru", "Ogh", "Yar", "Dom", "Skar"], "last": ["mash", "gath", "ruk", "goth", "un", "dai", "mur"]}
+    },
+    "lang.creature": {
+      "male": {"first": ["Ad", "Em", "Yl", "On", "Ur", "Im", "Ask", "Om", "Un", "El", "Ev", "Ta", "Mu", "No", "Se", "Il"], "last": ["an", "or", "um", "mur", "eth", "ok", "ar"]},
+      "female": {"first": ["Ad", "Em", "Yl", "On", "Ur", "Im", "Ask", "Om", "Un", "El", "Ev", "Ta", "Mu", "No", "Se", "Il"], "last": ["a", "la", "eth", "iri", "ana", "una", "ma"]},
+      "beast": {"first": ["Faf", "Gren", "Nid", "Skol", "Vrit", "Yrm", "Ang", "Drau", "Gar", "Hraes", "Mor", "Typh", "Kol", "Lind", "Sarg", "Orth", "Vas", "Zer"], "last": ["nir", "del", "hogg", "oth", "ra", "mir", "ax", "eon", "ulk", "rend", "oss", "wyr", "velg"]},
+      "place": {"first": ["Grim", "Crook", "Hag", "Worm", "Dun", "Rav", "Skel", "Mirk", "Black", "Dread", "Gal", "Wyrm", "Fell"], "last": ["moor", "fen", "hollow", "scar", "delve", "tarn", "cleft", "maw", "crag", "barrow"]}
+    },
+    "lang.wild": {
+      "region": {"first": ["Ard", "Mor", "Wyr", "Har", "Cal", "Ander", "Ben", "Lor", "Esk", "Gal", "Thorn", "Strath", "Win", "Sel", "Rav", "Tam", "Dar", "Ox", "Ever", "Ken", "Nar", "Tol", "Bren", "Hol", "Wen"], "last": ["en", "wold", "ness", "iden", "ow", "ell", "dun", "hame", "reth", "era", "mond", "arrow", "essa"]}
     }
   }
 }

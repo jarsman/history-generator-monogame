@@ -118,6 +118,7 @@ internal static class RegionBuilder
     {
         var idOfRoot = new Dictionary<int, int>();
         var regions = new List<Region>();
+        var words = new HashSet<string>();
         for (int i = 0; i < label.Length; i++)
         {
             int root = Root(parent, label[i]);
@@ -127,7 +128,7 @@ internal static class RegionBuilder
             {
                 id = regions.Count + 1;
                 idOfRoot[root] = id;
-                regions.Add(new Region(id, map.Biome[patches[root][0]], 0, x, y, x, y, NameOf(map.Settings.Seed, id)));
+                regions.Add(new Region(id, map.Biome[patches[root][0]], 0, x, y, x, y, NameOf(map.Settings.Seed, id), WordOf(map, id, words)));
             }
             map.Region[i] = id;
             Region r = regions[id - 1];
@@ -150,6 +151,22 @@ internal static class RegionBuilder
         uint first = rng.NextBounded(count);
         uint second = (first + 1 + rng.NextBounded(count - 1)) % count;
         return [NameSlots[first], NameSlots[second]];
+    }
+
+    /// <summary>The natural name, such as Arden. Two regions share one only when there are no others left.</summary>
+    private static string? WordOf(WorldMap map, int id, HashSet<string> taken)
+    {
+        if (map.Definitions.RegionNames is not { } names)
+        {
+            return null;
+        }
+        Pcg32 rng = SeedStreams.Stream(map.Settings.Seed, "word:region", id);
+        string word = names.Make(rng);
+        for (int attempt = 0; attempt < 60 && !taken.Add(word); attempt++)
+        {
+            word = names.Make(rng);
+        }
+        return word;
     }
 
     private static int Root(int[] parent, int patch)

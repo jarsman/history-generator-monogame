@@ -122,7 +122,7 @@ internal sealed class Schools : Chapter
         Cultivator head, string type, int importance, School? parent, (string Role, Subject Subject)[] who, HistoryEvent?[] causes, string? variant = null)
     {
         Race race = Story.RaceOf(head.Figure)!;
-        var school = new School(State.Entities.Count + 1, head.Way, State.Names.Pick("entity", _dice, "faith", race.Language), head)
+        var school = new School(State.Entities.Count + 1, head.Way, State.Names.Pick("entity", _dice, "faith", race.Language, "place"), head)
         {
             Parent = parent,
             Canon = head.Canon,

@@ -102,7 +102,7 @@ internal sealed class Uprisings(Chronicle story) : Chapter(story)
     /// <summary>The towns leave their master and found a realm.</summary>
     private void Secede(Realm master, Realm kin, Site[] towns, Site seat, Figure leader, bool isHeir, HistoryEvent uprising)
     {
-        Name name = isHeir ? kin.Name : State.Names.Pick("entity", master.Dice, "place", kin.Race.Language);
+        Name name = isHeir ? kin.Name : State.Names.Pick("entity", master.Dice, "place", kin.Race.Language, "realm");
         Realm realm = Story.NewRealms.Raise(kin, name, Story.CellOf(seat), new(kin.Values));
         realm.Capital = seat;
         HistoryEvent secession = Tell("event.civ_seceded", 80,

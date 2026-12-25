@@ -105,4 +105,14 @@ internal static class Reference
         string[] parts = name.Split('_');
         return new WorldSettings(long.Parse(parts[0]), int.Parse(parts[1]), int.Parse(parts[2]), int.Parse(parts[3]));
     }
+
+    /// <summary>The definitions as they were before people had names like Edmund.</summary>
+    public static Dictionary<string, string> WithoutNaturalNames()
+    {
+        var files = new Dictionary<string, string>(ReadDefinitions());
+        JsonNode names = JsonNode.Parse(files["names"])!;
+        Assert.True(names.AsObject().Remove("natural"));
+        files["names"] = names.ToJsonString();
+        return files;
+    }
 }

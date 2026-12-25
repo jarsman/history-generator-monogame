@@ -302,6 +302,9 @@ msgstr "{civs} realms, {fallen} fallen realms, {sites} sites, {figures} historic
 msgid "ui.name_mode"
 msgstr "Names"
 
+msgid "ui.names_natural"
+msgstr "Natural"
+
 msgid "ui.names_translated"
 msgstr "Translated meaning"
 

@@ -158,7 +158,8 @@ public sealed class WorldMap
 
 /// <summary>A named area of one biome. The bounds are inclusive cell numbers.</summary>
 /// <param name="NameSlots">Two keys of meanings; the player's language turns them into a name.</param>
-public sealed record Region(int Id, int BiomeId, int CellCount, int MinX, int MinY, int MaxX, int MaxY, string[] NameSlots);
+/// <param name="Word">The natural name, the same for every reader.</param>
+public sealed record Region(int Id, int BiomeId, int CellCount, int MinX, int MinY, int MaxX, int MaxY, string[] NameSlots, string? Word = null);
 
 public sealed record Deposit(int X, int Y, string ResourceKey, int Abundance);
 

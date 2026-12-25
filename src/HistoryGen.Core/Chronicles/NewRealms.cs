@@ -123,7 +123,7 @@ internal sealed class NewRealms(Chronicle story) : Chapter(story)
         var values = origin.Values.OrderBy(v => v.Key, StringComparer.Ordinal)
             .ToDictionary(v => v.Key, v => Math.Clamp(v.Value + _dice.Range(-15, 15), 0, 100));
         int cell = place.Y * State.Map.Size + place.X;
-        Realm realm = Raise(origin, State.Names.Pick("entity", _dice, "place", origin.Race.Language), cell, values);
+        Realm realm = Raise(origin, State.Names.Pick("entity", _dice, "place", origin.Race.Language, "realm"), cell, values);
         Site seat = ruin ?? Story.Placement.AddSite(_dice, realm, cell, Towns.ColonyTypeOf(origin.Race));
         (string, Subject)[] who = [("civ", realm), ("from", origin), ("site", seat), ("figure", leader)];
         realm.FoundedEvent = Tell("event.civ_settled", 75, who, [("variant", ruin is null ? "wild" : "ruin")],

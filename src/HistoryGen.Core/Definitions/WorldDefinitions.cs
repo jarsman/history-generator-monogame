@@ -14,8 +14,9 @@ public sealed class WorldDefinitions
     private readonly BiomeRule[] _rules;
     private readonly Dictionary<string, int> _biomeIds;
 
-    private WorldDefinitions(BiomeFile biomes, GeologyFile geology, ResourceFile resources)
+    private WorldDefinitions(BiomeFile biomes, GeologyFile geology, ResourceFile resources, NameFile names)
     {
+        RegionNames = names.Natural?.GetValueOrDefault("lang.wild")?.GetValueOrDefault("region");
         Biomes = InOrder(biomes.Biomes, b => b.Id, b => b.Key);
         Geology = InOrder(geology.Geology, g => g.Id, g => g.Key);
         Resources = InOrder(resources.Resources, r => r.Bit, r => r.Key);
@@ -52,6 +53,9 @@ public sealed class WorldDefinitions
     /// <summary>For each geology id, the resources found in that rock, in order of bit.</summary>
     public IReadOnlyList<ResourceDefinition[]> ResourcesByGeology { get; }
 
+    /// <summary>The natural names of regions. Null for a world of before there were any.</summary>
+    public NaturalNames? RegionNames { get; }
+
     /// <param name="files">File name without ".json" to text, as in a world package's defs/ folder.</param>
     public static WorldDefinitions Parse(IReadOnlyDictionary<string, string> files)
     {
@@ -59,7 +63,8 @@ public sealed class WorldDefinitions
         return new WorldDefinitions(
             DefinitionFile.Parse(files, "biomes", json.BiomeFile),
             DefinitionFile.Parse(files, "geology", json.GeologyFile),
-            DefinitionFile.Parse(files, "resources", json.ResourceFile));
+            DefinitionFile.Parse(files, "resources", json.ResourceFile),
+            DefinitionFile.Parse(files, "names", json.NameFile));
     }
 
     public int BiomeId(string key) =>

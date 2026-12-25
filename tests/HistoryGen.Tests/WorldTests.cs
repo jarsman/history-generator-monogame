@@ -11,6 +11,9 @@ public class WorldTests
 {
     private static readonly WorldDefinitions Definitions = WorldDefinitions.Parse(Reference.ReadDefinitions());
 
+    /// <summary>The Godot version knew no natural names, so its regions are compared without.</summary>
+    private static readonly WorldDefinitions GodotDefinitions = WorldDefinitions.Parse(Reference.WithoutNaturalNames());
+
     /// <summary>The gate of porting step 2: all 13 layers are the same as in the Godot version.</summary>
     [Theory]
     [InlineData(12345, 129)]
@@ -20,7 +23,7 @@ public class WorldTests
     {
         using var golden = JsonDocument.Parse(File.ReadAllText(Reference.GoldenFile));
         JsonElement expected = golden.RootElement.GetProperty("worlds").GetProperty($"{seed}_{size}");
-        WorldMap map = WorldGenerator.Generate(new WorldSettings(seed, size), Definitions);
+        WorldMap map = WorldGenerator.Generate(new WorldSettings(seed, size), GodotDefinitions);
         Assert.Equal(
             expected.GetProperty("layers").EnumerateObject().Select(l => $"{l.Name} {l.Value.GetString()}").Order(StringComparer.Ordinal),
             map.Layers.Select(l => $"{l.Name} {ContentHash.OfLayer(l.Values)}").Order(StringComparer.Ordinal));
@@ -60,7 +63,7 @@ public class WorldTests
 
     private static bool Matches(JsonProperty world)
     {
-        WorldMap map = WorldGenerator.Generate(Reference.SettingsOf(world.Name), Definitions);
+        WorldMap map = WorldGenerator.Generate(Reference.SettingsOf(world.Name), GodotDefinitions);
         string grid = Convert.ToHexStringLower(SHA256.HashData(MemoryMarshal.AsBytes<GridCell>(map.ToCells())))[..16];
         return map.Attempt == world.Value.GetProperty("attempt").GetInt32()
             && grid == world.Value.GetProperty("grid").GetString()

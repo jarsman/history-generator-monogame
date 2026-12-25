@@ -34,6 +34,11 @@ person has their family, offices, friends and rivals, and all they did; that of 
 tree; that of an event what led to it and what came of it. Pick a name to open its page, or the
 rest of a sentence to open the event. The lists can be searched, and narrowed to one realm.
 
+People, places, realms, houses, faiths and gods have names as in life, such as Edmund, Ashford and
+Aldmark, and each people has its own kind of names. A war is named after a place in it. Relics, books and wild
+bands keep names with a meaning, such as Moonfang. The parts of the names are in `data/defs/names.json`, and
+the names are drawn apart from everything else, so they never change what happens.
+
 The chapter "Tales" is for those who look for a story. The generator reads its own history, and
 finds the lives in it with the most drama: usurpers, thieves, schemers, slayers and those who became
 gods. Each is told with the people around the hero and what they were to each other, how it began,

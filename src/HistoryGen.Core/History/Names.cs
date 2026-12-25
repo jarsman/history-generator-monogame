@@ -10,7 +10,8 @@ namespace HistoryGen.Core.History;
 /// A name is two meanings and a language. It can be shown translated
 /// ("Stonecrown"), or in the words of that language ("Durak-Azun").
 /// </summary>
-public sealed record Name(string Language, string First, string Second)
+/// <param name="Word">The natural name ("Edmund"), the same for every reader. Null for what keeps a name with a meaning, such as a sword.</param>
+public sealed record Name(string Language, string First, string Second, string? Word = null)
 {
     /// <summary>As stored in every name_slots column but that of regions.</summary>
     public string ToJson()
@@ -19,6 +20,11 @@ public sealed record Name(string Language, string First, string Second)
         CanonicalJson.AppendString(output, Language);
         output.Append(",\"slots\":");
         CanonicalJson.AppendRow(output, [First, Second]);
+        if (Word is not null)
+        {
+            output.Append(",\"word\":");
+            CanonicalJson.AppendString(output, Word);
+        }
         return output.Append('}').ToString();
     }
 
@@ -29,7 +35,10 @@ public sealed record Name(string Language, string First, string Second)
         JsonElement root = document.RootElement;
         bool hasLanguage = root.ValueKind == JsonValueKind.Object;
         JsonElement slots = hasLanguage ? root.GetProperty("slots") : root;
-        return new Name(hasLanguage ? root.GetProperty("lang").GetString()! : "", slots[0].GetString()!, slots[1].GetString()!);
+        string? word = hasLanguage
+            ? root.TryGetProperty("word", out JsonElement natural) ? natural.GetString() : null
+            : slots.GetArrayLength() > 2 ? slots[2].GetString() : null;
+        return new Name(hasLanguage ? root.GetProperty("lang").GetString()! : "", slots[0].GetString()!, slots[1].GetString()!, word);
     }
 }
 
@@ -40,9 +49,12 @@ public sealed class Names
     private readonly Dictionary<string, Race> _raceByLanguage;
     private readonly Dictionary<string, HashSet<(string, string)>> _taken = [];
     private readonly Dictionary<string, Dictionary<string, string>> _words = [];
+    private readonly HashSet<string> _takenWords = [];
+    private readonly long _worldSeed;
 
     public Names(long worldSeed, HistoryDefinitions definitions)
     {
+        _worldSeed = worldSeed;
         _definitions = definitions;
         _raceByLanguage = definitions.Races.ToDictionary(r => r.Language.Key);
         foreach (Language language in definitions.Races.Select(r => r.Language).Append(definitions.CreatureLanguage))
@@ -59,7 +71,8 @@ public sealed class Names
 
     /// <param name="kind">What gets the name. Two things of one kind do not share a name while there are others left.</param>
     /// <param name="pool">Where the meanings come from: place, person, house, beast, faith, artifact or war.</param>
-    public Name Pick(string kind, Pcg32 rng, string pool, Language language)
+    /// <param name="style">Which natural names to choose from, such as male or place. Null to go by the meaning alone.</param>
+    public Name Pick(string kind, Pcg32 rng, string pool, Language language, string? style = null)
     {
         if (!_taken.TryGetValue(kind, out HashSet<(string, string)>? taken))
         {
@@ -82,7 +95,34 @@ public sealed class Names
                 break;
             }
         }
-        return new Name(language.Key, first, second);
+        var name = new Name(language.Key, first, second);
+        return style is null ? name : WithWord(name, kind, style);
+    }
+
+    /// <summary>The same name with a natural one.</summary>
+    internal Name WithWord(Name name, string kind, string style) =>
+        name with { Word = PickWord($"word:{kind}:{name.First}:{name.Second}", name.Language, style) };
+
+    /// <summary>A natural name that nothing else in the world has.</summary>
+    /// <param name="stream">Its own random stream, so that the names never change what happens.</param>
+    private string? PickWord(string stream, string language, string style)
+    {
+        if (_definitions.NaturalNames.GetValueOrDefault(language)?.GetValueOrDefault(style) is not { } names)
+        {
+            return null;
+        }
+        Pcg32 rng = SeedStreams.Stream(_worldSeed, stream);
+        string word = "";
+        for (int attempt = 0; attempt < 60; attempt++)
+        {
+            word = names.Make(rng);
+            if (_takenWords.Add(word))
+            {
+                return word;
+            }
+        }
+        // All are taken: as in life, someone is named after another.
+        return word;
     }
 
     private static Dictionary<string, string> MakeWords(long worldSeed, Language language, IReadOnlyList<string> slots)

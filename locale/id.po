@@ -302,6 +302,9 @@ msgstr "{civs} negeri, {fallen} negeri yang telah runtuh, {sites} tempat, {figur
 msgid "ui.name_mode"
 msgstr "Nama"
 
+msgid "ui.names_natural"
+msgstr "Alami"
+
 msgid "ui.names_translated"
 msgstr "Arti terjemahan"
 
