@@ -19,6 +19,7 @@ public sealed class HistoryDefinitions
         ArtifactMaterials = races.ArtifactMaterials;
         NameSlots = names.Slots;
         NamePools = names.Pools;
+        NaturalNames = names.Natural ?? [];
         _siteTypes = sites.Sites.ToDictionary(s => s.Key);
 
         var slots = new HashSet<string>(NameSlots);
@@ -53,6 +54,10 @@ public sealed class HistoryDefinitions
     public IReadOnlyList<string> NameSlots { get; }
 
     public IReadOnlyDictionary<string, NamePool> NamePools { get; }
+
+    /// <summary>For each language, the natural names of each style: male, female, house, realm, place, faith, god or beast.</summary>
+    /// <remarks>Empty for a world of before there were any.</remarks>
+    public IReadOnlyDictionary<string, Dictionary<string, NaturalNames>> NaturalNames { get; }
 
     /// <param name="files">File name without ".json" to text, as in a world package's defs/ folder.</param>
     public static HistoryDefinitions Parse(IReadOnlyDictionary<string, string> files)
@@ -131,6 +136,30 @@ public sealed record Language(
 /// <summary>A name is one meaning from each list.</summary>
 public sealed record NamePool(string[] First, string[] Second);
 
+/// <summary>Names as people have them, made of a first and a last part, such as Ed and mund.</summary>
+/// <param name="Whole">Names that are not made of parts, such as Hugh.</param>
+public sealed record NaturalNames(string[] First, string[] Last, string[]? Whole = null)
+{
+    private const int WholePermille = 300;
+
+    /// <summary>One name. It can be one that was made before.</summary>
+    internal string Make(Pcg32 rng)
+    {
+        if (Whole is { Length: > 0 } && rng.ChancePermille(WholePermille))
+        {
+            return rng.Pick(Whole);
+        }
+        string first = rng.Pick(First);
+        string last = rng.Pick(Last);
+        for (int retry = 0; retry < 8 && last.Equals(first, StringComparison.OrdinalIgnoreCase); retry++)
+        {
+            last = rng.Pick(Last);
+        }
+        // Al and lind make Alind.
+        return first + (char.ToLowerInvariant(first[^1]) == last[0] ? last[1..] : last);
+    }
+}
+
 /// <param name="Rank">0 to 6. Bigger places have a higher rank and get the better land.</param>
 /// <param name="Form">The text key for its name with its kind, such as siteform.village.</param>
 /// <param name="Needs">ore, forest, border, remote or nothing.</param>
@@ -139,6 +168,7 @@ public sealed record SiteType(string Key, IntRange Population, string Form, int 
 internal sealed record RaceFile(
     Race[] Races, Language CreatureLanguage, Creature[] Creatures, Dictionary<string, string[]> ArtifactMaterials);
 
-internal sealed record NameFile(string[] Slots, Dictionary<string, NamePool> Pools);
+internal sealed record NameFile(
+    string[] Slots, Dictionary<string, NamePool> Pools, Dictionary<string, Dictionary<string, NaturalNames>>? Natural = null);
 
 internal sealed record SiteFile(SiteType[] Sites);

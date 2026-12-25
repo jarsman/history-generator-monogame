@@ -29,7 +29,7 @@ internal static class Wars
         HistoryState state, Pcg32 rng, Realm attacker, Realm defender, int start, int end, string causeKey,
         HistoryEvent? causedBy = null, Site? lastStand = null)
     {
-        EventCollection collection = state.AddCollection("collection.war", rng, attacker, start, end);
+        EventCollection collection = state.AddCollection("collection.war", rng, attacker, lastStand ?? defender.Capital, start, end);
         HistoryEvent declaration = state.AddEvent("event.war_declared", start, 70, [("attacker", attacker), ("defender", defender)],
             [("cause_key", causeKey)], [causedBy], cell: defender.Capital.Cell, collection: collection, month: HistoryState.Month(rng));
         var war = new War(attacker, defender, collection) { CauseKey = causeKey, Declaration = declaration, LastEvent = declaration };

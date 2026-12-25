@@ -264,6 +264,14 @@ internal sealed class TaleFinder
         ["event.usurpation"] = ("usurper", "figure"),
     };
 
+    private static readonly Dictionary<string, string[]> Premises = new()
+    {
+        ["event.law_enforced"] = ["event.law_broken", "event.guest_slain"],
+        ["event.law_pardoned"] = ["event.law_broken", "event.guest_slain"],
+        ["event.regency_ended"] = ["event.regent_named", "event.regency_kept"],
+        ["event.regency_kept"] = ["event.regent_named", "event.regency_kept"],
+    };
+
     private static readonly HashSet<string> Rises =
         ["event.ascended", "event.beast_slain", "event.civ_seceded", "event.dynasty_founded", "event.seized_throne", "event.succeeded"];
 
@@ -423,6 +431,7 @@ internal sealed class TaleFinder
         HashSet<Fact> kept = [.. weights.OrderByDescending(w => w.Key == death).ThenByDescending(w => w.Value).ThenBy(w => IdOf(w.Key)).Take(MostScenes + (divine.Count > 0 ? 4 : 0)).Select(w => w.Key)];
         // The start of it stays, however small it was.
         kept.Add(own[0]);
+        kept.UnionWith(kept.Select(PremiseOf).OfType<Fact>().ToArray());
         Fact[] scenes = [.. WithoutRepeats(kept.OrderBy(IdOf))];
         int end = death is not null && Array.IndexOf(scenes, death) is >= 0 and var place ? place : Array.FindLastIndex(scenes, e => PartOf(e, hero));
         int turn = Enumerable.Range(0, end + 1).Where(i => WeightOf(scenes[i], hero) > 0 && scenes[i] != death)
@@ -546,6 +555,12 @@ internal sealed class TaleFinder
         }
         return TaleKind.Other;
     }
+
+    /// <summary>
+    /// What a scene cannot be understood without: the crime behind a judgement, and how a regent came
+    /// to rule. Null if it stands by itself.
+    /// </summary>
+    public Fact? PremiseOf(Fact e) => Premises.TryGetValue(e.Text("type"), out string[]? types) ? _facts.CausesOf(e).FirstOrDefault(c => types.Contains(c.Text("type"))) : null;
 
     /// <summary>How much an event means to someone in it. 0 if it is no scene.</summary>
     public int WeightOf(Fact e, int figure)

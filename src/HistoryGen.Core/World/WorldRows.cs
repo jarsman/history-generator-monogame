@@ -11,7 +11,7 @@ public static class WorldRows
         .. map.Regions.Select(r => new DbValue[]
         {
             r.Id,
-            CanonicalJson.Row(r.NameSlots[0], r.NameSlots[1]),
+            r.Word is null ? CanonicalJson.Row(r.NameSlots[0], r.NameSlots[1]) : CanonicalJson.Row(r.NameSlots[0], r.NameSlots[1], r.Word),
             r.BiomeId,
             r.CellCount,
             CanonicalJson.Row(r.MinX, r.MinY, r.MaxX, r.MaxY),

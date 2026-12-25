@@ -28,7 +28,7 @@ internal static class RealmPlacement
             {
                 values[key] = Math.Clamp(value + rng.Range(-15, 15), 0, 100);
             }
-            Name name = state.Names.Pick("entity", rng, "place", seat.Race.Language);
+            Name name = state.Names.Pick("entity", rng, "place", seat.Race.Language, "realm");
             var realm = new Realm(state.Entities.Count + 1, seat.Race, name, seat.Cell)
             {
                 IsFallen = seat.IsFallen,

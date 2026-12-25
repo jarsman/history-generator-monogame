@@ -381,7 +381,7 @@ internal sealed class Religion(Chronicle story) : Chapter(story)
         }
         for (int k = 0; k < count && PickDomain(dice, faith) is { } domain; k++)
         {
-            Name name = State.Names.Pick("deity", dice, "person", State.Definitions.FindRace(faith.RaceKey)!.Language);
+            Name name = State.Names.Pick("deity", dice, "person", State.Definitions.FindRace(faith.RaceKey)!.Language, "god");
             var god = new Deity(State.Entities.Count + 1, faith.RaceKey, name, domain)
             {
                 Parent = faith,

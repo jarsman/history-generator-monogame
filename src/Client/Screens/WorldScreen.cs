@@ -15,7 +15,7 @@ public sealed class WorldScreen : Screen
 {
     private static readonly (string Key, int Cells)[] Sizes = [("ui.size_small", 129), ("ui.size_medium", 257), ("ui.size_large", 513)];
     private static readonly (string Key, int Degrees)[] Climates = [("ui.climate_cold", -8), ("ui.climate_temperate", 0), ("ui.climate_hot", 8)];
-    private static readonly string[] NameStyles = ["ui.names_translated", "ui.names_native", "ui.names_both"];
+    private static readonly string[] NameStyles = ["ui.names_natural", "ui.names_translated", "ui.names_native", "ui.names_both"];
 
     /// <summary>How near to a site a click must be, in cells.</summary>
     private const int Reach = 2;

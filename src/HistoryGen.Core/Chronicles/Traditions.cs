@@ -68,7 +68,8 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
         {
             return;
         }
-        Figure culprit = people.MaxBy(f => f.Traits["greed"] + f.Traits["cruelty"] - f.Traits["piety"] / 2 + (!NotAboutFood.Contains(law.Key) && StarvedChildOf(f) is not null ? 60 : 0) + dice.Range(0, 80))!;
+        bool costsAHand = law.Punishment == Punishment.Hand;
+        Figure culprit = people.MaxBy(f => (costsAHand && f.IsHandless ? -1000 : 0) + f.Traits["greed"] + f.Traits["cruelty"] - f.Traits["piety"] / 2 + (!NotAboutFood.Contains(law.Key) && StarvedChildOf(f) is not null ? 60 : 0) + dice.Range(0, 80))!;
         HistoryEvent crime;
         Figure victim;
         if (law.IsAboutGuests)
@@ -92,7 +93,13 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
             Figure[] others = [.. people.Where(f => f != culprit)];
             victim = others.FirstOrDefault(f => Bonds.RivalryOf(f, culprit) >= OldGrudge) ?? dice.Pick(others);
             (string why, HistoryEvent? past) = ReasonOf(realm, law, culprit, victim);
-            crime = Tell("event.law_broken", 45, [("figure", culprit), ("victim", victim), ("civ", realm)],
+            Figure? grave = law.Key == "custom.law_boundary" && realm.Customs?.Burial == "custom.burial_field" ? GraveBetween(culprit, victim) : null;
+            if (grave is not null)
+            {
+                (why, past) = ("why.grave", grave.DeathEvent);
+            }
+            crime = Tell("event.law_broken", 45,
+                grave is null ? [("figure", culprit), ("victim", victim), ("civ", realm)] : [("figure", culprit), ("victim", victim), ("civ", realm), ("grave", grave)],
                 [("variant", law.Key["custom.law_".Length..]), ("custom_key", law.Key), ("why_key", why)], [past], realm.Capital);
             Story.Bonds.Strengthen(victim, culprit, Bonds.Rival, 50, crime);
         }
@@ -139,6 +146,14 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
             : traits["piety"] <= 35 ? "why.scorn" : "why.unknown", null);
     }
 
+    /// <summary>
+    /// Whom someone lost to marriage and buried in a field that is now their family's. Where the dead guard
+    /// the border of their field, the stone then stands between the two.
+    /// </summary>
+    private Figure? GraveBetween(Figure mourner, Figure owner) => State.Links
+        .Where(l => l.Figure == mourner && l.Type == "link.spouse" && l.Other is { DeathEvent: not null, House: not null } && l.Other.House == owner.House)
+        .Select(l => l.Other).FirstOrDefault();
+
     private Figure? StarvedChildOf(Figure figure) => figure.Children == 0 ? null
         : State.Links.Where(l => l.Figure == figure && l.Type == "link.child" && l.Other.DeathEvent is { Type: "event.starved" }).Select(l => l.Other).FirstOrDefault();
 
@@ -169,11 +184,12 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
                 break;
             default:
                 Tell("event.law_enforced", 40, [("figure", culprit), ("ruler", ruler), ("civ", realm)],
-                    [("variant", law.Punishment == Punishment.Hand ? "hand" : "labour")], [crime], realm.Capital);
+                    [("variant", law.Punishment != Punishment.Hand ? "labour" : culprit.LostHands == 0 ? "hand" : "last_hand")], [crime], realm.Capital);
                 Story.Offices.Vacate(culprit);
                 culprit.DisgracedYear = Year;
                 if (law.Punishment == Punishment.Hand)
                 {
+                    culprit.LostHands++;
                     culprit.Traits["skill_war"] /= 2;
                     culprit.Traits["skill_craft"] /= 2;
                 }

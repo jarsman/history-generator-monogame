@@ -108,7 +108,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
 
     public void Rebel(Realm realm, Figure figure, Goal goal)
     {
-        EventCollection collection = State.AddCollection("collection.civil_war", realm.Dice, realm, Year, Year);
+        EventCollection collection = State.AddCollection("collection.civil_war", realm.Dice, realm, realm.Capital, Year, Year);
         HistoryEvent uprising = Tell("event.rebellion", 75, [("figure", figure), ("ruler", realm.Ruler), ("civ", realm)],
             causes: [goal.PlotEvent], site: realm.Capital, collection: collection);
         figure.IsExiled = false;
@@ -319,7 +319,7 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
     /// <param name="why">What the war is about, or the push of fate. Null if nothing ever happened between the two.</param>
     public void Declare(Realm attacker, Realm defender, string cause, Site? prize, HistoryEvent? why = null)
     {
-        EventCollection collection = State.AddCollection("collection.war", attacker.Dice, attacker, Year, Year);
+        EventCollection collection = State.AddCollection("collection.war", attacker.Dice, attacker, prize ?? defender.Capital, Year, Year);
         HistoryEvent declaration = Tell("event.war_declared", 70, [("attacker", attacker), ("defender", defender)],
             [("cause_key", cause)], [why], cell: defender.Capital.Cell, collection: collection);
         var war = new OpenWar(new Side(attacker), new Side(defender), collection, Story.Tick, declaration, prize);

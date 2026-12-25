@@ -149,9 +149,14 @@ public sealed class HistoryState
     }
 
     /// <summary>A named war, whose events belong together.</summary>
-    internal EventCollection AddCollection(string type, Pcg32 rng, Realm nameGiver, int start, int end)
+    /// <param name="ground">Where it is about to be fought. The war is named after a place there that has no war yet.</param>
+    internal EventCollection AddCollection(string type, Pcg32 rng, Realm nameGiver, Site? ground, int start, int end)
     {
         Name name = Names.Pick("collection", rng, "war", nameGiver.Race.Language);
+        var used = Collections.Select(c => c.Name.Word).ToHashSet();
+        IEnumerable<Site> near = ground is null ? [] : [ground, .. Sites.Where(s => s != ground && s.Owner == ground.Owner).OrderBy(s => s.Id),
+            .. Sites.Where(s => s.Owner == nameGiver).OrderBy(s => s.Id)];
+        name = name with { Word = near.Select(s => s.Name.Word).FirstOrDefault(w => w is not null && !used.Contains(w)) };
         var collection = new EventCollection(Collections.Count + 1, type, name, start, end);
         Collections.Add(collection);
         return collection;
@@ -160,7 +165,7 @@ public sealed class HistoryState
     /// <param name="name">Null for a new name.</param>
     internal Dynasty AddHouse(Pcg32 rng, Realm realm, int founded, Name? name = null)
     {
-        name ??= Names.Pick("dynasty", rng, "house", realm.Race.Language);
+        name ??= Names.Pick("dynasty", rng, "house", realm.Race.Language, "house");
         var house = new Dynasty(Dynasties.Count + 1, realm, name) { FoundedYear = founded };
         Dynasties.Add(house);
         return house;
@@ -229,7 +234,7 @@ public sealed class HistoryState
         {
             traits[key] = rng.Range(0, 100);
         }
-        Name name = Names.Pick("figure", rng, namePool, language);
+        Name name = Names.Pick("figure", rng, namePool, language, sex == "sex.none" ? namePool : Site.WithoutPrefix(sex));
         var figure = new Figure(id, raceKey, sex, birthYear, name) { Traits = traits, Home = home, House = house };
         Figures.Add(figure);
         return figure;

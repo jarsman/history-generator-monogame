@@ -157,7 +157,7 @@ internal static class Origins
 
         private Forebear AddForebear(Species species, string sex)
         {
-            Name name = state.Names.Pick("forebear", _rng, "person", state.Definitions.CreatureLanguage);
+            Name name = state.Names.Pick("forebear", _rng, "person", state.Definitions.CreatureLanguage, Site.WithoutPrefix(sex));
             var forebear = new Forebear(state.Forebears.Count + 1, species, sex, name);
             state.Forebears.Add(forebear);
             return forebear;

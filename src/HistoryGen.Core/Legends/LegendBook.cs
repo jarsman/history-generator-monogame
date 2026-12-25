@@ -7,6 +7,9 @@ namespace HistoryGen.Core.Legends;
 /// <summary>How the names of people and places are shown.</summary>
 public enum NameStyle
 {
+    /// <summary>"Edmund", the same for every reader. What has no such name shows its meaning.</summary>
+    Natural,
+
     /// <summary>"Stonecrown", in the language of the reader.</summary>
     Translated,
 
@@ -46,7 +49,7 @@ public sealed partial class LegendBook
 
     public Phrasebook Phrases { get; }
 
-    public NameStyle NameStyle { get; init; } = NameStyle.Translated;
+    public NameStyle NameStyle { get; init; } = NameStyle.Natural;
 
     /// <summary>Whether each name in a text is marked with what it names, for <see cref="LinkedText"/> to read.</summary>
     public bool MarksNames { get; init; }
@@ -60,10 +63,14 @@ public sealed partial class LegendBook
     public string NameOf(string nameSlots)
     {
         Name name = Name.Parse(nameSlots);
+        if (NameStyle == NameStyle.Natural && name.Word is not null)
+        {
+            return name.Word;
+        }
         string second = Phrases[name.Second];
         string meaning = Phrases.Fill("name.pattern",
             ("a", Phrases[name.First]), ("b", second), ("b_lower", second.ToLowerInvariant()));
-        if (NameStyle == NameStyle.Translated || !_words.TryGetValue(name.Language, out Dictionary<string, string>? words))
+        if (NameStyle is NameStyle.Natural or NameStyle.Translated || !_words.TryGetValue(name.Language, out Dictionary<string, string>? words))
         {
             return meaning;
         }

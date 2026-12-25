@@ -246,7 +246,7 @@ internal sealed class SitePlacement
 
     public Site AddSite(Pcg32 rng, Realm realm, int cell, string type)
     {
-        Name name = _state.Names.Pick("site", rng, "place", realm.Race.Language);
+        Name name = _state.Names.Pick("site", rng, "place", realm.Race.Language, "place");
         var site = new Site(_state.Sites.Count + 1, cell % _map.Size, cell / _map.Size, type, name)
         {
             RaceKey = realm.Race.Key,
@@ -262,7 +262,7 @@ internal sealed class SitePlacement
         // The first version named a lair as a town and then again as a beast.
         // Both draws stay, because the first one uses up a name.
         _state.Names.Pick("site", rng, "place", _state.Definitions.CreatureLanguage);
-        Name name = _state.Names.Pick("site", rng, "beast", _state.Definitions.CreatureLanguage);
+        Name name = _state.Names.Pick("site", rng, "beast", _state.Definitions.CreatureLanguage, "place");
         var site = new Site(_state.Sites.Count + 1, cell % _map.Size, cell / _map.Size, "site.lair", name)
         {
             RaceKey = creature.Key,

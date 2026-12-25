@@ -262,6 +262,12 @@ public sealed partial class Figure
 
     internal int DisgracedYear { get; set; } = Realm.Never;
 
+    /// <summary>Hands lost to the law.</summary>
+    internal int LostHands { get; set; }
+
+    /// <summary>With no hand left nobody fights, forges or kills any more.</summary>
+    internal bool IsHandless => LostHands >= 2;
+
     /// <summary>How often they took from the treasury, and how much.</summary>
     internal (int Times, int Amount) Theft { get; set; }
 

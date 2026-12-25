@@ -115,7 +115,7 @@ internal static class Founding
 
     internal static Faith AddFaith(HistoryState state, Pcg32 rng, Realm realm, Faith? parent, int leastPiety)
     {
-        Name name = state.Names.Pick("entity", rng, "faith", realm.Race.Language);
+        Name name = state.Names.Pick("entity", rng, "faith", realm.Race.Language, "faith");
         var faith = new Faith(state.Entities.Count + 1, realm.RaceKey, name)
         {
             Parent = parent,

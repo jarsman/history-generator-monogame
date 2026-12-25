@@ -15,6 +15,15 @@ public sealed partial class LegendBook
 {
     private const int MostOpenEnds = 5;
 
+    /// <summary>What the reader of a tale can know of two people.</summary>
+    private enum Known
+    {
+        Tie,
+        InLaws,
+        Enmity,
+        Office,
+    }
+
     private Ties? _ties;
     private TaleFinder? _finder;
 
@@ -94,6 +103,10 @@ public sealed partial class LegendBook
         IEnumerable<string> ties = tale.Scenes.Select(s => Ties.Between(other, tale.Hero, s.Number("year")))
             .Where(t => t != Tie.None).Select(t => t == Tie.FormerFriend ? Tie.Rival : t).Distinct()
             .Select(t => Phrases["legends." + t.ToString().ToLowerInvariant()].ToLowerInvariant());
+        if (Ties.InLawsBetween(other, tale.Hero, tale.Scenes[tale.End].Number("year")) is not null)
+        {
+            ties = ties.Prepend(Phrases["tale.inlaw"]);
+        }
         string note = string.Join(Phrases["tale.note_sep"],
             ((string[])[Phrases.Join(ties), OfficeOf(other), CharacterOf(figure), LifeOf(figure)]).Where(n => n != ""));
         return Capitalize(Phrases.Fill("legends.with_note", ("name", Display("figure", other)), ("note", note)));
@@ -112,7 +125,7 @@ public sealed partial class LegendBook
         var texts = new string[tale.Scenes.Count];
         var told = new HashSet<int>();
         // Ties and enmities the reader knows of, each pair with the lower id first.
-        var known = new HashSet<(int, int, bool IsEnmity)>();
+        var known = new HashSet<(int, int, Known)>();
         for (int i = 0; i < texts.Length; i++)
         {
             Fact scene = tale.Scenes[i];
@@ -127,10 +140,14 @@ public sealed partial class LegendBook
                 }
                 sentences.AddRange(ExplainTie(scene, by, to, told, known));
             }
-            else if (scene.Text("type") is "event.married" or "event.befriended")
+            if (scene.Text("type") is "event.slain_in_duel" or "event.duel_fought" && OneHandedIn(scene) is { } maimed)
+            {
+                sentences.Add(Sentence("tale.one_hand", ("name", Display("figure", maimed))));
+            }
+            if (scene.Text("type") is "event.married" or "event.befriended")
             {
                 int[] pair = [.. Facts.ParticipantsOf(scene).Where(p => p.Text("kind") == "figure").Select(p => p.Number("ref_id"))];
-                known.Add((pair.Min(), pair.Max(), false));
+                known.Add((pair.Min(), pair.Max(), Known.Tie));
             }
             else if (scene.Text("type") == "event.feast")
             {
@@ -152,6 +169,16 @@ public sealed partial class LegendBook
         return texts;
     }
 
+    /// <summary>The winner of a duel, if the law had taken a hand of theirs before.</summary>
+    private int? OneHandedIn(Fact duel)
+    {
+        string role = duel.Text("type") == "event.slain_in_duel" ? "slayer" : "figure";
+        int winner = Facts.ParticipantsOf(duel).First(p => p.Text("role") == role).Number("ref_id");
+        return Facts.ChronicleOf(winner).Any(e => e.Text("type") == "event.law_enforced" && e.Number("event_id") < duel.Number("event_id")
+            && Facts.ParticipantsOf(e).Any(p => p.Text("role") == "figure" && p.Number("ref_id") == winner)
+            && e.Json("params_json").GetProperty("variant").GetString() is "hand" or "last_hand") ? winner : null;
+    }
+
     /// <summary>For how long two people were enemies when a feast ended it.</summary>
     private IEnumerable<string> TellPeace(Fact feast)
     {
@@ -164,17 +191,23 @@ public sealed partial class LegendBook
     }
 
     /// <summary>What two people were to each other, unless they were nothing or the reader knows.</summary>
-    private IEnumerable<string> TellTie(Fact scene, int a, int b, HashSet<(int, int, bool IsEnmity)> known)
+    private IEnumerable<string> TellTie(Fact scene, int a, int b, HashSet<(int, int, Known)> known)
     {
         Tie tie = Ties.Between(a, b, scene.Number("year"));
-        if (tie is not (Tie.None or Tie.Rival) && known.Add((Math.Min(a, b), Math.Max(a, b), false)))
+        if (tie is not (Tie.None or Tie.Rival) && known.Add((Math.Min(a, b), Math.Max(a, b), Known.Tie)))
         {
             yield return Sentence("tale.were_" + tie.ToString().ToLowerInvariant(), ("a", Display("figure", a)), ("b", Display("figure", b)));
+        }
+        if (Ties.InLawsBetween(a, b, scene.Number("year")) is var (married, kin, blood, other) && known.Add((Math.Min(a, b), Math.Max(a, b), Known.InLaws)))
+        {
+            known.Add((Math.Min(kin, other), Math.Max(kin, other), Known.Tie));
+            yield return Sentence("tale.inlaw_" + blood.ToString().ToLowerInvariant(),
+                ("a", Display("figure", married)), ("kin", Display("figure", kin)), ("b", Display("figure", other)));
         }
     }
 
     /// <summary>What stood between two people when one did the other harm.</summary>
-    private IEnumerable<string> ExplainTie(Fact scene, int by, int to, HashSet<int> told, HashSet<(int, int, bool IsEnmity)> known)
+    private IEnumerable<string> ExplainTie(Fact scene, int by, int to, HashSet<int> told, HashSet<(int, int, Known)> known)
     {
         foreach (string tie in TellTie(scene, by, to, known))
         {
@@ -182,7 +215,7 @@ public sealed partial class LegendBook
         }
         // Why they were enemies, unless the reader has just seen it.
         if (Ties.RivalryOf(by, to, scene.Number("year"))?.NumberOrNull("cause_event_id") is not { } id
-            || id >= scene.Number("event_id") || !told.Add(id) || !known.Add((Math.Min(by, to), Math.Max(by, to), true)))
+            || id >= scene.Number("event_id") || !told.Add(id) || !known.Add((Math.Min(by, to), Math.Max(by, to), Known.Enmity)))
         {
             yield break;
         }
@@ -193,9 +226,16 @@ public sealed partial class LegendBook
             int chosen = Facts.ParticipantsOf(cause).First(p => p.Text("role") == "figure").Number("ref_id");
             if (chosen == by || chosen == to)
             {
+                int passedOver = chosen == by ? to : by;
+                string position = cause.Json("params_json").GetProperty("position_key").GetString()!;
                 yield return Sentence("tale.envy",
-                    ("a", Display("figure", chosen == by ? to : by)), ("b", Display("figure", chosen)),
-                    ("position", Phrases[cause.Json("params_json").GetProperty("position_key").GetString()!]));
+                    ("a", Display("figure", passedOver)), ("b", Display("figure", chosen)), ("position", Phrases[position]));
+                int realm = Facts.ParticipantsOf(cause).First(p => p.Text("role") == "civ").Number("ref_id");
+                if (Ties.HeldBefore(passedOver, position, realm, cause.Number("year")) is var (kin, tie) && kin != chosen
+                    && known.Add((passedOver, kin, Known.Office)))
+                {
+                    yield return Sentence("tale.office_" + tie.ToString().ToLowerInvariant(), ("a", Display("figure", passedOver)), ("kin", Display("figure", kin)));
+                }
                 yield break;
             }
         }

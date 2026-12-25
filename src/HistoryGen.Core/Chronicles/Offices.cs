@@ -35,6 +35,7 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
         Dictionary<string, int> traits = figure.Traits;
         return office switch
         {
+            Marshal or Champion when figure.IsHandless => 0,
             Marshal => traits["skill_war"] * 2 + traits["bravery"] / 2 + traits["skill_rule"] / 2,
             HighPriest => traits["piety"] * 2 + traits["skill_lore"],
             Steward => traits["skill_rule"] * 2 + traits["skill_lore"] / 2 + traits["greed"] / 4,
