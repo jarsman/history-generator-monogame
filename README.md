@@ -44,7 +44,9 @@ finds the lives in it with the most drama: usurpers, thieves, schemers, slayers 
 gods. Each is told with the people around the hero and what they were to each other, how it began,
 the turning point, what followed, and what is still open for a new story. Everything in a tale did
 happen in that world. A tale says when someone does what another did before them, and may end years
-later with those who remained. It also says when two rivals are family by marriage,
+later with those who remained. Some people swear to do one thing
+with their life: to answer a killing, to come home from exile, or to make peace between two peoples. A vow lasts
+for years and costs them something, and it is kept, lost or let go (`Chronicles/Vows.cs`). A tale also says when two rivals are family by marriage,
 and when someone wants the office that a dead husband, wife or parent once held. `Legends/TaleFinder.cs` holds what makes one life a better tale than another.
 
 Some stories are longer than a life. A saga follows a ruling house through its reigns and the burden that goes

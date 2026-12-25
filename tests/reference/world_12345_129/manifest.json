@@ -7,7 +7,7 @@
     "now_year": 0,
     "simulated_to_year": 50
   },
-  "content_hash": "sha256:00ae57d5c0e6fa94d30c75073291496e81d19e548fd5da8dcb3e894a62110c70",
+  "content_hash": "sha256:444012df39966331d22660fdb55b4ea4688f219c1f19e7aee37b8f2af51f88c6",
   "defs_versions": {
     "ascension": 1,
     "biomes": 1,
@@ -25,7 +25,7 @@
     "wild": 1
   },
   "format_version": "0.14.0",
-  "generator_version": "0.25.0",
+  "generator_version": "0.26.0",
   "grid": {
     "cell_bytes": 24,
     "compression": "zstd",
@@ -286,12 +286,14 @@
         "event.treasury_restored": 2,
         "event.tribulation_death": 4,
         "event.vision": 5,
+        "event.vow": 1,
+        "event.vow_lost": 1,
         "event.war_declared": 4,
         "event.way_of_life_changed": 1,
         "event.won_favour": 3,
         "event.works_built": 7
       },
-      "events": 830,
+      "events": 832,
       "figures": 157,
       "living_figures": 35,
       "living_realms": 4,

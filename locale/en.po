@@ -4498,3 +4498,108 @@ msgstr "It had once been the office of {kin}, the sibling of {a}."
 
 msgid "tale.one_hand"
 msgstr "{name} fought with one hand."
+
+msgid "goal.return"
+msgstr "come home from exile"
+
+msgid "goal.peace"
+msgstr "make peace between two peoples"
+
+msgid "cause.old_blood"
+msgstr "an old killing"
+
+msgid "cause.came_back"
+msgstr "coming back from exile"
+
+msgid "event.vow.avenge"
+msgstr "{date}, {figure} stood over the body of {slain} and swore that {target} would answer for it, however long it took."
+
+msgid "event.vow.avenge_child"
+msgstr "{date}, {figure}, still a child, learned the name of {target}, who had killed {slain}, and swore never to forget it."
+
+msgid "event.vow.return"
+msgstr "{date}, {figure} took a handful of earth at the border of {civ} and swore to bring it back."
+
+msgid "event.vow.peace"
+msgstr "{date}, {figure} buried {slain} and swore that {civ} and {to} would one day have peace."
+
+msgid "event.vow_price.office"
+msgstr "{date}, {figure} gave up the office of {position} in {civ}, because the vow left no room for it."
+
+msgid "event.vow_price.friend"
+msgstr "{date}, {other} begged {figure} to let the vow go. They parted in anger, and the friendship was over."
+
+msgid "event.vow_price.child"
+msgstr "{date}, {figure} came home after months away, and {other}, whose parent had thought only of the vow, would not speak to them."
+
+msgid "event.vow_price.spouse"
+msgstr "{date}, {other} asked {figure} to choose between the vow and their life together. {figure} did not answer, and that was the answer."
+
+msgid "event.vow_refused"
+msgstr "{date}, {figure} came to the gate of {civ} and asked to be let in. {ruler} said no."
+
+msgid "event.vow_kept.avenge"
+msgstr "{date}, with {target} dead, the vow of {figure} was kept."
+
+msgid "event.vow_kept.return"
+msgstr "{date}, {figure} came home to {civ} and put the handful of earth back where it belonged."
+
+msgid "event.vow_kept.return_forgiven"
+msgstr "{date}, {ruler}, who had sent {figure} away, opened the gate of {civ} to them again. {figure} put the handful of earth back where it belonged."
+
+msgid "event.vow_kept.peace"
+msgstr "{date}, {civ} and {to} opened their borders to each other. It was the work of {figure}, who had sworn it at a grave."
+
+msgid "event.vow_left.child"
+msgstr "{date}, {figure} looked at {child} asleep and saw another child who would have to swear one day. {figure} let {target} live."
+
+msgid "event.vow_left.old"
+msgstr "{date}, {figure} noticed that a whole day had passed without a thought of {target}. {figure} was old, and let the vow go."
+
+msgid "event.vow_left.spared"
+msgstr "{date}, {figure} had {target} on the ground and the blade at their throat, and could not do it. {figure} walked away."
+
+msgid "event.vow_left.settled"
+msgstr "{date}, {figure} poured the handful of earth from {from} into a garden in {civ}, and stopped waiting."
+
+msgid "event.vow_left.weary"
+msgstr "{date}, {civ} and {to} were at war again, and {figure} no longer believed that anyone wanted peace."
+
+msgid "event.vow_lost.robbed"
+msgstr "{date}, {figure} heard that {target} was dead, and not by the hand that had sworn it. Nothing was left to do."
+
+msgid "event.vow_lost.fallen"
+msgstr "{date}, {civ} was no more, and {figure} had no home to go back to."
+
+msgid "event.vow_lost.no_peace"
+msgstr "{date}, {civ} was no more, and the peace that {figure} had sworn to make had nobody left to keep it."
+
+msgid "tale.kind_vowkept"
+msgstr "{name}, Who Kept the Vow"
+
+msgid "tale.kind_vowleft"
+msgstr "{name}, Who Let the Vow Go"
+
+msgid "tale.kind_vowlost"
+msgstr "The Unkept Vow of {name}"
+
+msgid "tale.vow_years"
+msgstr "It had taken {years} years."
+
+msgid "tale.vow_unkept"
+msgstr "The vow of {name} was never kept."
+
+msgid "tale.vow_open"
+msgstr "{name} has not yet kept the vow."
+
+msgid "tale.law_again"
+msgstr "{date}, {figure} broke the same law again, and again it was {victim} who was wronged."
+
+msgid "event.vow.return_proud"
+msgstr "{date}, {figure} looked back at {civ} from the road and swore that one day the gate would be opened from the inside."
+
+msgid "event.vow_kept.return_proud"
+msgstr "{date}, the gate of {civ} was opened from the inside, and {figure} walked in without a word."
+
+msgid "event.vow_left.settled_proud"
+msgstr "{date}, someone in {civ} asked {figure} about {from}, and {figure} said that it was a place like any other."

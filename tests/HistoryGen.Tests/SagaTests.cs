@@ -66,7 +66,8 @@ public class SagaTests
         (LegendBook book, Saga saga) = s;
         foreach (Reign reign in saga.Reigns)
         {
-            string[] deeds = [.. book.Facts.ChronicleOf(reign.Ruler).Where(e => book.Facts.ParticipantsOf(e)
+            // Someone who lost the throne and came back has two reigns, each with its own part.
+            string[] deeds = [.. book.Facts.ChronicleOf(reign.Ruler).Where(e => e.Number("year") >= reign.Start && e.Number("year") <= (reign.End ?? int.MaxValue) && book.Facts.ParticipantsOf(e)
                 .Any(p => p.Text("role") == "figure" && p.Number("ref_id") == reign.Ruler)).Select(e => e.Text("type"))];
             Assert.Equal(reign.Part == BurdenPart.Ended, deeds.Contains("event.oath_renewed"));
             Assert.Equal(reign.Part == BurdenPart.Returned, deeds.Contains("event.curse_returned"));

@@ -65,7 +65,7 @@ public class KinTests
         Assert.All(All("event.fled_to"), e =>
         {
             Fact? before = e.Book.Facts.ChronicleOf(Who(e.Book, e.Event, "figure")!.Value).LastOrDefault(b => b.Number("event_id") < e.Event.Number("event_id")
-                && b.Text("type") is "event.exiled" or "event.fled_to" or "event.rebellion" or "event.seized_throne");
+                && b.Text("type") is "event.exiled" or "event.vow_kept" or "event.fled_to" or "event.rebellion" or "event.seized_throne");
             Assert.True(before?.Text("type") != "event.exiled" || VariantOf(e.Event) == "exile");
         });
     }

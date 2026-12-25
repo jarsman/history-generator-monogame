@@ -223,6 +223,12 @@ public sealed partial class Figure
     /// <summary>What they want.</summary>
     public Goal? Goal { get; internal set; }
 
+    /// <summary>What they swore to do with their life, also when it is over.</summary>
+    internal Vow? Vow { get; set; }
+
+    /// <summary>The vow has taken so much of them that they serve nobody.</summary>
+    internal bool IsConsumed => Vow is { IsOpen: true, Price: not null };
+
     public bool IsAlive => DeathYear is null;
 
     /// <summary>The month in which they grow a year older.</summary>
@@ -281,6 +287,44 @@ internal sealed record Grudge(string CauseKey, HistoryEvent? Why);
 
 /// <param name="Strength">1 to 100.</param>
 internal sealed record Bond(string Kind, int Strength);
+
+internal enum Wish
+{
+    Avenge,
+    Return,
+    Peace,
+}
+
+/// <summary>What someone swore to do with their life.</summary>
+/// <param name="target">The enemy, the lost home, or the realm to make peace with.</param>
+internal sealed class Vow(Wish wish, Subject target, HistoryEvent oath)
+{
+    public Wish Wish { get; } = wish;
+
+    public Subject Target { get; } = target;
+
+    public HistoryEvent Oath { get; } = oath;
+
+    /// <summary>Where they belonged when they swore.</summary>
+    public Realm? Realm { get; init; }
+
+    /// <summary>Who ruled when they were cast out.</summary>
+    public Figure? Judge { get; init; }
+
+    /// <summary>What it cost them.</summary>
+    public HistoryEvent? Price { get; set; }
+
+    /// <summary>They mean to come home on their own terms.</summary>
+    public bool IsProud { get; init; }
+
+    /// <summary>The war in which they swore to end it is over.</summary>
+    public bool HasSeenPeace { get; set; }
+
+    /// <summary>How it ended.</summary>
+    public HistoryEvent? End { get; set; }
+
+    public bool IsOpen => End is null;
+}
 
 /// <summary>What a figure wants. It decides what they try to do.</summary>
 /// <param name="key">Such as goal.rule or goal.avenge.</param>

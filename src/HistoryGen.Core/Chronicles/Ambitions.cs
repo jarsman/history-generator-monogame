@@ -115,7 +115,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
         switch (pick)
         {
             case null:
-            case "goal.office" when figure.Office is not null || figure.DisgracedYear > Year - 15:
+            case "goal.office" when figure.Office is not null || figure.IsConsumed || figure.DisgracedYear > Year - 15:
             case "goal.masterwork" when realm.ValueOf("craft") < 40 || figure.IsHandless || figure.Traits["skill_craft"] < 75:
             case "goal.wealth" when isRoyal:
             case "goal.glory" when isRoyal && dice.ChancePermille(500):
@@ -500,6 +500,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
             {
                 HistoryEvent discovery = Tell("event.murder_discovered", 45,
                     [("figure", figure), ("victim", victim), ("civ", realm)], causes: [murder], site: realm.Capital);
+                Story.Vows.OnMurderKnown(victim, figure, discovery);
                 Punish(realm, figure, discovery, "cause.murder", dice);
             }
         }

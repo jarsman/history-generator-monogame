@@ -184,7 +184,7 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
         int secondScore = -1000;
         foreach (Figure figure in MembersOf(realm))
         {
-            if (figure.Office is not null || figure.IsBusy)
+            if (figure.Office is not null || figure.IsBusy || figure.IsConsumed)
             {
                 continue;
             }

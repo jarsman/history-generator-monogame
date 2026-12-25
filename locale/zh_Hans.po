@@ -4498,3 +4498,108 @@ msgstr "这个职位从前属于{a}的同胞手足{kin}。"
 
 msgid "tale.one_hand"
 msgstr "{name}是单手应战的。"
+
+msgid "goal.return"
+msgstr "结束流放，重返故土"
+
+msgid "goal.peace"
+msgstr "让两族重归和平"
+
+msgid "cause.old_blood"
+msgstr "一桩旧日血案"
+
+msgid "cause.came_back"
+msgstr "擅自从流放地返回"
+
+msgid "event.vow.avenge"
+msgstr "{date}，{figure}站在{slain}的遗体旁立誓：无论多久，都要让{target}偿还。"
+
+msgid "event.vow.avenge_child"
+msgstr "{date}，年幼的{figure}得知杀害{slain}的人名叫{target}，发誓永不忘记这个名字。"
+
+msgid "event.vow.return"
+msgstr "{date}，{figure}在{civ}的边界捧起一把土，发誓有朝一日要把它带回去。"
+
+msgid "event.vow.peace"
+msgstr "{date}，{figure}安葬了{slain}，发誓终有一日要让{civ}与{to}和平相处。"
+
+msgid "event.vow_price.office"
+msgstr "{date}，{figure}辞去了{civ}的{position}之职，因为誓言容不下别的事。"
+
+msgid "event.vow_price.friend"
+msgstr "{date}，{other}恳求{figure}放下誓言。两人不欢而散，友谊就此终结。"
+
+msgid "event.vow_price.child"
+msgstr "{date}，{figure}离家数月后归来，孩子{other}却不肯与其说话，因为{figure}心里只有那个誓言。"
+
+msgid "event.vow_price.spouse"
+msgstr "{date}，{other}要{figure}在誓言与两人的生活之间做出选择。{figure}没有回答，而这就是回答。"
+
+msgid "event.vow_refused"
+msgstr "{date}，{figure}来到{civ}的门前请求归乡，{ruler}拒绝了。"
+
+msgid "event.vow_kept.avenge"
+msgstr "{date}，{target}已死，{figure}的誓言实现了。"
+
+msgid "event.vow_kept.return"
+msgstr "{date}，{figure}回到{civ}，把那捧土放回了原处。"
+
+msgid "event.vow_kept.return_forgiven"
+msgstr "{date}，当年放逐{figure}的{ruler}重新打开了{civ}的大门，{figure}把那捧土放回了原处。"
+
+msgid "event.vow_kept.peace"
+msgstr "{date}，{civ}与{to}互开边界。这是{figure}的功劳，当年的誓言正是在一座墓前立下的。"
+
+msgid "event.vow_left.child"
+msgstr "{date}，{figure}望着熟睡的{child}，仿佛看见又一个将来不得不立誓的孩子，于是放过了{target}。"
+
+msgid "event.vow_left.old"
+msgstr "{date}，{figure}发觉自己整整一天都没有想起{target}。{figure}老了，便放下了誓言。"
+
+msgid "event.vow_left.spared"
+msgstr "{date}，{figure}把{target}打倒在地，剑已抵住咽喉，却下不了手，转身离去。"
+
+msgid "event.vow_left.settled"
+msgstr "{date}，{figure}把从{from}带来的那捧土撒进了{civ}的一座园子，不再等待。"
+
+msgid "event.vow_left.weary"
+msgstr "{date}，{civ}与{to}再度开战，{figure}不再相信有人想要和平。"
+
+msgid "event.vow_lost.robbed"
+msgstr "{date}，{figure}听说{target}已死，却不是死在自己手上，从此再无可为之事。"
+
+msgid "event.vow_lost.fallen"
+msgstr "{date}，{civ}已不复存在，{figure}无家可归了。"
+
+msgid "event.vow_lost.no_peace"
+msgstr "{date}，{civ}已不复存在，{figure}誓要缔造的和平失去了其中一方。"
+
+msgid "tale.kind_vowkept"
+msgstr "信守誓言的{name}"
+
+msgid "tale.kind_vowleft"
+msgstr "放下誓言的{name}"
+
+msgid "tale.kind_vowlost"
+msgstr "{name}未竟的誓言"
+
+msgid "tale.vow_years"
+msgstr "前后历经{years}年。"
+
+msgid "tale.vow_unkept"
+msgstr "{name}的誓言终究没有实现。"
+
+msgid "tale.vow_open"
+msgstr "{name}的誓言尚未实现。"
+
+msgid "tale.law_again"
+msgstr "{date}，{figure}又一次触犯同一条规矩，受害的仍是{victim}。"
+
+msgid "event.vow.return_proud"
+msgstr "{date}，{figure}在路上回望{civ}，发誓总有一天那扇门会从里面打开。"
+
+msgid "event.vow_kept.return_proud"
+msgstr "{date}，{civ}的大门从里面打开了，{figure}一言不发地走了进去。"
+
+msgid "event.vow_left.settled_proud"
+msgstr "{date}，{civ}有人向{figure}问起{from}，{figure}说，那不过是个寻常地方。"

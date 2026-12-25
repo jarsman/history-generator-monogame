@@ -73,7 +73,7 @@ internal sealed class Ties
     /// </summary>
     public (int Married, int Kin, Tie Blood, int Other)? InLawsBetween(int a, int b, int year)
     {
-        if (Between(a, b, year) is Tie.Spouse or Tie.Parent or Tie.Child or Tie.Sibling)
+        if (Between(a, b, year) is Tie.Parent or Tie.Child or Tie.Sibling || SpousesOf(a, year).Contains(b))
         {
             return null;
         }

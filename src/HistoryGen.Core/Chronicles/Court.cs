@@ -212,13 +212,14 @@ internal sealed class Court(Chronicle story) : Chapter(story)
     {
         Story.Offices.Vacate(figure);
         figure.IsExiled = true;
-        Tell("event.exiled", 45, [("figure", figure), ("civ", realm)], causes: [cause], site: realm.Capital);
+        HistoryEvent exile = Tell("event.exiled", 45, [("figure", figure), ("civ", realm)], causes: [cause], site: realm.Capital);
+        Story.Vows.OnExile(realm, figure, exile);
     }
 
     /// <summary>A child of someone slain by another realm swears to avenge them.</summary>
     public void SwearVengeance(Figure slain, Realm enemy, HistoryEvent death)
     {
-        if (!IsLive(enemy) || ChildrenOf(slain).FirstOrDefault(c => c.Goal is null && c.Realm != enemy) is not { } child)
+        if (!IsLive(enemy) || ChildrenOf(slain).FirstOrDefault(c => c is { Goal: null, Vow: null } && c.Realm != enemy) is not { } child)
         {
             return;
         }

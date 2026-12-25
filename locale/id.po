@@ -4498,3 +4498,108 @@ msgstr "Jabatan itu dulu dipegang {kin}, saudara kandung {a}."
 
 msgid "tale.one_hand"
 msgstr "{name} bertarung dengan satu tangan."
+
+msgid "goal.return"
+msgstr "pulang dari pengasingan"
+
+msgid "goal.peace"
+msgstr "mendamaikan dua bangsa"
+
+msgid "cause.old_blood"
+msgstr "pembunuhan lama"
+
+msgid "cause.came_back"
+msgstr "pulang dari pengasingan"
+
+msgid "event.vow.avenge"
+msgstr "{date}, {figure} berdiri di sisi jenazah {slain} dan bersumpah bahwa {target} akan membayarnya, berapa lama pun itu."
+
+msgid "event.vow.avenge_child"
+msgstr "{date}, {figure}, yang masih anak-anak, mendengar nama {target}, pembunuh {slain}, dan bersumpah tidak akan melupakannya."
+
+msgid "event.vow.return"
+msgstr "{date}, {figure} mengambil segenggam tanah di perbatasan {civ} dan bersumpah akan membawanya pulang."
+
+msgid "event.vow.peace"
+msgstr "{date}, {figure} memakamkan {slain} dan bersumpah bahwa {civ} dan {to} suatu hari akan berdamai."
+
+msgid "event.vow_price.office"
+msgstr "{date}, {figure} melepaskan jabatan {position} di {civ}, karena sumpahnya tidak menyisakan ruang untuk hal lain."
+
+msgid "event.vow_price.friend"
+msgstr "{date}, {other} memohon agar {figure} melepaskan sumpah itu. Mereka berpisah dengan marah, dan persahabatan mereka berakhir."
+
+msgid "event.vow_price.child"
+msgstr "{date}, {figure} pulang setelah berbulan-bulan pergi, tetapi {other}, anaknya, tidak mau berbicara dengannya. Selama ini hanya sumpah itu yang ia pikirkan."
+
+msgid "event.vow_price.spouse"
+msgstr "{date}, {other} meminta {figure} memilih antara sumpah itu dan hidup mereka berdua. {figure} tidak menjawab, dan itulah jawabannya."
+
+msgid "event.vow_refused"
+msgstr "{date}, {figure} datang ke gerbang {civ} dan meminta izin untuk pulang. {ruler} menolak."
+
+msgid "event.vow_kept.avenge"
+msgstr "{date}, dengan kematian {target}, sumpah {figure} terpenuhi."
+
+msgid "event.vow_kept.return"
+msgstr "{date}, {figure} pulang ke {civ} dan mengembalikan segenggam tanah itu ke tempatnya."
+
+msgid "event.vow_kept.return_forgiven"
+msgstr "{date}, {ruler}, yang dulu mengusir {figure}, membukakan kembali gerbang {civ}. {figure} mengembalikan segenggam tanah itu ke tempatnya."
+
+msgid "event.vow_kept.peace"
+msgstr "{date}, {civ} dan {to} saling membuka perbatasan. Itu hasil kerja {figure}, yang dulu menyumpahkannya di sisi sebuah makam."
+
+msgid "event.vow_left.child"
+msgstr "{date}, {figure} memandang {child} yang sedang tidur, dan melihat seorang anak yang kelak juga harus bersumpah. {figure} membiarkan {target} hidup."
+
+msgid "event.vow_left.old"
+msgstr "{date}, {figure} menyadari bahwa sehari penuh telah lewat tanpa memikirkan {target}. {figure} sudah tua, dan melepaskan sumpahnya."
+
+msgid "event.vow_left.spared"
+msgstr "{date}, {figure} telah menjatuhkan {target} dan menempelkan pedang di lehernya, tetapi tidak sanggup melakukannya. {figure} pergi begitu saja."
+
+msgid "event.vow_left.settled"
+msgstr "{date}, {figure} menaburkan segenggam tanah dari {from} di sebuah kebun di {civ}, dan berhenti menunggu."
+
+msgid "event.vow_left.weary"
+msgstr "{date}, {civ} dan {to} kembali berperang, dan {figure} tidak lagi percaya bahwa ada yang menginginkan perdamaian."
+
+msgid "event.vow_lost.robbed"
+msgstr "{date}, {figure} mendengar bahwa {target} telah mati, tetapi bukan oleh tangannya. Tidak ada lagi yang bisa dilakukan."
+
+msgid "event.vow_lost.fallen"
+msgstr "{date}, {civ} telah tiada, dan {figure} tidak punya lagi tempat untuk pulang."
+
+msgid "event.vow_lost.no_peace"
+msgstr "{date}, {civ} telah tiada, dan perdamaian yang disumpahkan {figure} kehilangan salah satu pihaknya."
+
+msgid "tale.kind_vowkept"
+msgstr "{name}, yang Menepati Sumpah"
+
+msgid "tale.kind_vowleft"
+msgstr "{name}, yang Melepaskan Sumpah"
+
+msgid "tale.kind_vowlost"
+msgstr "Sumpah {name} yang Tak Terpenuhi"
+
+msgid "tale.vow_years"
+msgstr "Semua itu berlangsung {years} tahun."
+
+msgid "tale.vow_unkept"
+msgstr "Sumpah {name} tidak pernah terpenuhi."
+
+msgid "tale.vow_open"
+msgstr "{name} belum memenuhi sumpahnya."
+
+msgid "tale.law_again"
+msgstr "{date}, {figure} sekali lagi melanggar hukum yang sama, dan sekali lagi {victim} yang dirugikan."
+
+msgid "event.vow.return_proud"
+msgstr "{date}, {figure} menoleh ke arah {civ} dari jalan dan bersumpah bahwa suatu hari gerbang itu akan dibuka dari dalam."
+
+msgid "event.vow_kept.return_proud"
+msgstr "{date}, gerbang {civ} dibuka dari dalam, dan {figure} masuk tanpa sepatah kata pun."
+
+msgid "event.vow_left.settled_proud"
+msgstr "{date}, seseorang di {civ} bertanya kepada {figure} tentang {from}, dan {figure} menjawab bahwa itu tempat biasa saja."

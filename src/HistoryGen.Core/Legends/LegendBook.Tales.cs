@@ -90,6 +90,7 @@ public sealed partial class LegendBook
             "event.plot_formed" or "event.rebellion" => "goal.rule",
             "event.oath_of_vengeance" => "goal.avenge",
             "event.path_taken" => "goal.ascend",
+            "event.vow" => e.Json("params_json").GetProperty("goal_key").GetString()!,
             _ => "",
         });
         string? last = Facts.Get("figure", tale.Hero).TextOrNull("goal_key");
@@ -131,7 +132,9 @@ public sealed partial class LegendBook
             Fact scene = tale.Scenes[i];
             bool isFirst = i == 0 || i == tale.Turn || i == tale.End + 1 || i == tale.Epilogue;
             told.Add(scene.Number("event_id"));
-            List<string> sentences = [Tell(scene, isFirst ? DateOf(scene) : TimeSince(tale.Scenes[i - 1], scene))];
+            string date = isFirst ? DateOf(scene) : TimeSince(tale.Scenes[i - 1], scene);
+            List<string> sentences = [IsAgain(tale.Scenes, i) ? TellAgain(scene, date) : Tell(scene, date)];
+            sentences.AddRange(TellVow(scene));
             if (Finder.HarmIn(scene) is var (by, to))
             {
                 if (scene.Text("type") is "event.executed" or "event.exiled")
@@ -167,6 +170,34 @@ public sealed partial class LegendBook
             texts[i] = sentences.Aggregate((a, b) => Phrases.Fill("tale.two_sentences", ("a", a), ("b", b)));
         }
         return texts;
+    }
+
+    /// <summary>The same person has broken the same law against the same victim before, for the same reason.</summary>
+    private bool IsAgain(IReadOnlyList<Fact> scenes, int index)
+    {
+        Fact scene = scenes[index];
+        return scene.Text("type") == "event.law_broken" && scenes.Take(index).Any(s => s.Text("type") == "event.law_broken" && s.Text("params_json") == scene.Text("params_json")
+            && ((string[])["figure", "victim"]).All(r => WhoIs(s, r) == WhoIs(scene, r)));
+    }
+
+    private string TellAgain(Fact scene, string date) => Capitalize(Phrases.Fill("tale.law_again",
+        ("date", date), ("figure", Display("figure", WhoIs(scene, "figure")!.Value)), ("victim", Display("figure", WhoIs(scene, "victim")!.Value))));
+
+    private int? WhoIs(Fact e, string role) =>
+        Facts.ParticipantsOf(e).FirstOrDefault(p => p.Text("role") == role && p.Text("kind") == "figure")?.Number("ref_id");
+
+    /// <summary>How long a vow took, or that someone died with it.</summary>
+    private IEnumerable<string> TellVow(Fact scene)
+    {
+        if (scene.Text("type") is "event.vow_kept" or "event.vow_left" or "event.vow_lost"
+            && Facts.CausesOf(scene).FirstOrDefault(c => c.Text("type") == "event.vow") is { } oath && scene.Number("year") - oath.Number("year") is >= 3 and var years)
+        {
+            yield return Sentence("tale.vow_years", ("years", years));
+        }
+        else if (WhoIs(scene, "figure") is { } figure && Facts.Get("figure", figure).NumberOrNull("death_event_id") == scene.Number("event_id") && Finder.VowOf(figure) is not null)
+        {
+            yield return Sentence("tale.vow_unkept", ("name", Display("figure", figure)));
+        }
     }
 
     /// <summary>The winner of a duel, if the law had taken a hand of theirs before.</summary>
@@ -270,6 +301,10 @@ public sealed partial class LegendBook
             && !Facts.EffectsOf(s).Any(e => e.Text("type") == "event.murder_discovered")))
         {
             yield return Sentence("tale.secret_murder", ("name", Display(Facts.ParticipantsOf(murder).First(p => p.Text("role") == "figure"))));
+        }
+        foreach (int sworn in tale.Cast.Prepend(tale.Hero).Where(c => !Facts.Get("figure", c).Has("death_year") && Finder.VowOf(c) is not null))
+        {
+            yield return Sentence("tale.vow_open", ("name", Display("figure", sworn)));
         }
         HashSet<(string, int)> subjects = [("figure", tale.Hero), .. tale.Cast.Select(c => ("figure", c))];
         int[] relics = [.. tale.Scenes.SelectMany(Facts.ParticipantsOf).Where(p => p.Text("kind") == "artifact").Select(p => p.Number("ref_id")).Distinct()];
