@@ -4705,3 +4705,66 @@ msgstr "{date}, {figure} brought the paid witness before the court of {civ}, and
 
 msgid "event.truth_told.lie_own"
 msgstr "{date}, with {culprit} dead, {figure} told at last of the lie, and nobody was left to answer for it."
+
+msgid "event.secret_learned.murder_again"
+msgstr "{date}, {figure} went through what {old} had left behind, and found the knife that had killed {victim}. Now {figure} knew what {old} had known: it belonged to {other}."
+
+msgid "event.secret_learned.murder_papers"
+msgstr "{date}, among the papers of {old}, {figure} found a page that told how {victim} had died, and that it was the work of {other}."
+
+msgid "event.secret_learned.theft_papers"
+msgstr "{date}, among the papers of {old}, {figure} found a list of all that {other} had taken from {victim}."
+
+msgid "event.secret_learned.lie_papers"
+msgstr "{date}, among the papers of {old}, {figure} found the name of the witness whom {other} had paid to speak against {victim}."
+
+msgid "event.secret_told.murder_sorry"
+msgstr "{date}, {figure} said before all of {civ} what should have been said long before: {target} had murdered {victim}."
+
+msgid "event.secret_told.theft_sorry"
+msgstr "{date}, {figure} said before all of {civ} what should have been said long before: {target} had robbed the treasury."
+
+msgid "event.secret_told.lie_sorry"
+msgstr "{date}, {figure} said before all of {civ} what should have been said long before: {target} had lied about {victim}."
+
+msgid "event.blackmail_ended"
+msgstr "{date}, {figure} asked {target} for no more silver. By then nobody knew either of them as well as the other did, and they had become friends."
+
+msgid "event.silence_weighed.death"
+msgstr "{date}, {figure} stood at the grave of {victim}, and knew that one word about {other}, spoken in time, would have been enough."
+
+msgid "event.silence_weighed.blame"
+msgstr "{date}, {figure} watched {victim} being led to the gate for what {other} had done, and did not say a word."
+
+msgid "event.proof_sought.found"
+msgstr "{date}, {figure} searched the rooms of {old} for the knife, found it, and threw it where nobody would look."
+
+msgid "event.proof_sought.missed"
+msgstr "{date}, {figure} searched the rooms of {old} for the knife until it grew light, and did not find it."
+
+msgid "event.wrongly_blamed.enemy"
+msgstr "{date}, {civ} wanted a murderer, and blamed {figure} for the death of {victim}. They had been enemies, and that was proof enough."
+
+msgid "event.name_cleared.home"
+msgstr "{date}, {civ} learned that {figure} had been innocent, and opened the gate. Nobody found the right words."
+
+msgid "event.name_cleared.away"
+msgstr "{date}, {civ} learned that {figure} had been innocent, and sent a messenger. By then {figure} had another home."
+
+msgid "tale.kind_blamed"
+msgstr "{name}, Who Was Blamed"
+
+msgid "tale.knew_too_much"
+msgstr "{name} had known too much."
+
+msgid "tale.still_blamed"
+msgstr "{name} was never cleared of the murder of {victim}."
+
+msgid "event.wrongly_blamed.ruler"
+msgstr "{date}, {civ} wanted a murderer, and blamed {figure} for the death of {victim}. There was no proof, but {ruler} had been looking for a reason."
+
+msgid "event.silence_weighed.exile"
+msgstr "{date}, {figure} thought of {victim}, cast out for what {other} had done, and could not sleep."
+
+msgid "event.silence_weighed.lie"
+msgstr "{date}, {figure} met {victim}, who had lost an office to the lie of {other}, and could not look them in the eye."

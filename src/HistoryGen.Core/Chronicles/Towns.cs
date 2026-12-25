@@ -173,7 +173,7 @@ internal sealed class Towns(Chronicle story) : Chapter(story)
         {
             if (!figure.IsAlive || figure.Realm != realm || Story.RaceOf(figure) is null || figure.IsRecluse
                 || !Story.DiceOf(figure).ChancePermille(stayed ? 35 : 70)
-                || (IsRuler(figure) && Story.Faith.HealsRuler(realm, figure)))
+                || (IsRuler(figure) && Story.Faith.HealsRuler(realm, figure)) || Story.Oaths.TakesFromBed(figure))
             {
                 continue;
             }

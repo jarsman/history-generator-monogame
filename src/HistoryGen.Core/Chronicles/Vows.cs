@@ -241,9 +241,9 @@ internal sealed class Vows(Chronicle story) : Chapter(story)
             return;
         }
         Pcg32 dice = DiceOf(figure);
-        if (figure.Realm != home && (IsRuler(figure) || (figure.HasFled && Year - vow.Oath.Year >= 8 && dice.ChancePermille(figure.Spouse is null ? 60 : 120))))
+        if (figure.Realm != home && IsLive(figure.Realm) && (IsRuler(figure) || (figure.HasFled && Year - vow.Oath.Year >= 8 && dice.ChancePermille(figure.Spouse is null ? 60 : 120))))
         {
-            End(figure, vow, "event.vow_left", vow.IsProud ? "settled_proud" : "settled", [("civ", figure.Realm!), ("from", home)]);
+            End(figure, vow, "event.vow_left", vow.IsProud ? "settled_proud" : "settled", [("civ", figure.Realm), ("from", home)]);
             return;
         }
         PayFor(figure, vow, dice);

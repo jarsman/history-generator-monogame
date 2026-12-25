@@ -143,6 +143,10 @@ public sealed partial class LegendBook
                 }
                 sentences.AddRange(ExplainTie(scene, by, to, told, known));
             }
+            if (scene.Text("type") == "event.murdered" && Facts.CausesOf(scene).Any(c => c.Text("type") is "event.blackmail_ended" or "event.secret_kept" or "event.silence_weighed"))
+            {
+                sentences.Add(Sentence("tale.knew_too_much", ("name", Display("figure", WhoIs(scene, "figure")!.Value))));
+            }
             if (scene.Text("type") is "event.slain_in_duel" or "event.duel_fought" && OneHandedIn(scene) is { } maimed)
             {
                 sentences.Add(Sentence("tale.one_hand", ("name", Display("figure", maimed))));
@@ -313,6 +317,10 @@ public sealed partial class LegendBook
             int? knower = later.LastOrDefault(e => e.Text("type") is "event.secret_learned" or "event.secret_passed") is { } learned ? WhoIs(learned, "figure") : null;
             yield return knower is null ? Sentence("tale.secret_murder", victim)
                 : Sentence(Facts.Get("figure", knower.Value).Has("death_year") ? "tale.secret_grave" : "tale.secret_known", victim, ("knower", Display("figure", knower.Value)));
+        }
+        foreach (Fact blame in tale.Scenes.Where(s => s.Text("type") == "event.wrongly_blamed" && !Facts.EffectsOf(s).Any(e => e.Text("type") == "event.name_cleared")))
+        {
+            yield return Sentence("tale.still_blamed", ("name", Display("figure", WhoIs(blame, "figure")!.Value)), ("victim", Display("figure", WhoIs(blame, "victim")!.Value)));
         }
         foreach (int sworn in tale.Cast.Prepend(tale.Hero).Where(c => !Facts.Get("figure", c).Has("death_year") && Finder.VowOf(c) is not null))
         {
