@@ -41,6 +41,12 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     /// <summary>What a voice brings alone counts up to this.</summary>
     private const int MostOwn = 40;
 
+    /// <summary>A chapter with fewer scenes than this has room for more.</summary>
+    private const int FullChapter = 3;
+
+    /// <summary>What only says that something else is about to happen.</summary>
+    private static readonly string[] TooSmall = ["event.challenged"];
+
     private static readonly string[] Truths = ["event.murder_discovered", "event.secret_told", "event.confessed", "event.truth_told"];
     private static readonly string[] Knowing = ["event.secret_learned", "event.secret_passed", "event.vow"];
 
@@ -123,6 +129,7 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
             (NovelPartKind.After, Divide(seen[after..])),
         ];
         (int? Voice, List<Fact> Scenes)[] order = [.. parts.SelectMany(p => p.Chapters)];
+        FillThin(order, voices);
         var chapterOf = new Dictionary<Fact, int>();
         for (int c = 0; c < order.Length; c++)
         {
@@ -231,6 +238,34 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
             }
         }
         return chapters;
+    }
+
+    /// <summary>
+    /// A chapter of a single scene has too little to tell. It gets smaller things that its voice went through close
+    /// to it, as long as they fall between the chapters around it.
+    /// </summary>
+    private void FillThin((int? Voice, List<Fact> Scenes)[] order, int[] voices)
+    {
+        HashSet<Fact> told = [.. order.SelectMany(c => c.Scenes)];
+        for (int c = 0; c < order.Length; c++)
+        {
+            (int? voice, List<Fact> scenes) = order[c];
+            if (voice is not { } v || scenes.Count >= FullChapter)
+            {
+                continue;
+            }
+            int from = order.Take(c).SelectMany(o => o.Scenes).Select(IdOf).DefaultIfEmpty(int.MinValue).Max();
+            int to = order.Skip(c + 1).SelectMany(o => o.Scenes).Select(IdOf).DefaultIfEmpty(int.MaxValue).Min();
+            (int first, int last) = (scenes[0].Number("year") - ChapterYears, scenes[^1].Number("year") + ChapterYears);
+            HashSet<string> types = [.. scenes.Select(s => s.Text("type")), .. TooSmall];
+            Fact[] more = [.. facts.ChronicleOf(v).Where(e => IdOf(e) > from && IdOf(e) < to && e.Number("year") >= first && e.Number("year") <= last
+                    && !told.Contains(e) && !types.Contains(e.Text("type")) && VoicesAt(e, voices).Contains(v))
+                .OrderByDescending(e => tales.WeightOf(e, v)).ThenByDescending(e => e.Number("importance")).ThenBy(IdOf)
+                .DistinctBy(e => e.Text("type")).Take(FullChapter - scenes.Count)];
+            told.UnionWith(more);
+            scenes.AddRange(more);
+            scenes.Sort((a, b) => IdOf(a).CompareTo(IdOf(b)));
+        }
     }
 
     /// <summary>A murder that touches the voice, while they do not know whose deed it was at the time of a scene.</summary>
