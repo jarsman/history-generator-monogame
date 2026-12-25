@@ -264,10 +264,13 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
             }
             int from = order.Take(c).SelectMany(o => o.Scenes).Select(IdOf).DefaultIfEmpty(int.MinValue).Max();
             int to = order.Skip(c + 1).SelectMany(o => o.Scenes).Select(IdOf).DefaultIfEmpty(int.MaxValue).Min();
+            // After the last scene of the novel comes only what follows from it.
+            Fact? end = c == order.Length - 1 ? scenes[^1] : null;
             (int first, int last) = (scenes[0].Number("year") - ChapterYears, scenes[^1].Number("year") + ChapterYears);
             HashSet<string> types = [.. scenes.Select(s => s.Text("type")), .. TooSmall];
             Fact[] more = [.. facts.ChronicleOf(v).Where(e => IdOf(e) > from && IdOf(e) < to && e.Number("year") >= first && e.Number("year") <= last
-                    && !told.Contains(e) && !types.Contains(e.Text("type")) && VoicesAt(e, voices).Contains(v))
+                    && !told.Contains(e) && !types.Contains(e.Text("type")) && VoicesAt(e, voices).Contains(v)
+                    && (end is null || IdOf(e) < IdOf(end) || facts.CausesOf(e).Contains(end)))
                 .OrderByDescending(e => tales.WeightOf(e, v)).ThenByDescending(e => e.Number("importance")).ThenBy(IdOf)
                 .DistinctBy(e => e.Text("type")).Take(FullChapter - scenes.Count)];
             told.UnionWith(more);

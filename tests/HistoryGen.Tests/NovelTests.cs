@@ -229,6 +229,15 @@ public class NovelTests
                 p => p.Text("kind") == "figure" && p.Number("ref_id") == c.First.Voice)));
     });
 
+    /// <summary>The last thing a reader hears is the last scene, or what came of it, and not what happened elsewhere.</summary>
+    [Fact]
+    public void A_novel_ends_with_its_last_scene() => Assert.All(All, n =>
+    {
+        TalePart end = n.Book.Tell(n.Novel).Parts.Last(p => p.Heading.StartsWith("Chapter ", StringComparison.Ordinal));
+        Fact last = n.Novel.Chapters.Last().Scenes[^1];
+        Assert.All(end.Lines.Where(l => l.Event > IdOf(last)), l => Assert.Contains(last, n.Book.Facts.CausesOf(n.Book.Facts.Get("event", l.Event!.Value))));
+    });
+
     /// <summary>A monster is more than a name when someone comes for it.</summary>
     [Fact]
     public void A_slain_monster_has_a_past()

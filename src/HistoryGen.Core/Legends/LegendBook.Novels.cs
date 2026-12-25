@@ -345,7 +345,9 @@ public sealed partial class LegendBook
         [
             .. Facts.ChronicleEvents.Where(e => e.Number("year") >= from && e.Number("year") <= to && !NoNews.Contains(e.Text("type"))
                     && !told.Contains(e.Number("event_id")) && IsNear(e)
-                    && !GivesAway(e))
+                    && !GivesAway(e)
+                    // The novel ends with a scene or with what follows from it, and not with what happened elsewhere.
+                    && (chapter != chapters[^1] || e.Number("event_id") < last || Facts.CausesOf(e).Contains(chapter.Scenes[^1])))
                 .OrderByDescending(WorthOf).ThenBy(e => e.Number("event_id")).DistinctBy(e => e.Text("type"))
                 .Take(Math.Min(MostMeanwhile, 1 + ((to - from) / 2))).OrderBy(e => e.Number("event_id")),
         ];
