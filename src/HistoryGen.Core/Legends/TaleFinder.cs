@@ -45,6 +45,10 @@ internal sealed class TaleFinder
         ["event.succeeded"] = 5,
         ["event.tech_discovered"] = Passing,
         ["event.usurpation"] = 5,
+        ["event.vow"] = 4,
+        ["event.vow_kept"] = 6,
+        ["event.vow_left"] = 6,
+        ["event.vow_lost"] = 5,
     };
 
     /// <summary>Deeds that say something when a second person does what a first one did.</summary>
@@ -168,6 +172,12 @@ internal sealed class TaleFinder
         ["event.uprising_crushed"] = [("figure", 4)],
         ["event.usurpation"] = [("usurper", 8), ("figure", 7)],
         ["event.vision"] = [("figure", 2)],
+        ["event.vow"] = [("figure", 7), ("target", 4)],
+        ["event.vow_kept"] = [("figure", 9), ("ruler", 3)],
+        ["event.vow_left"] = [("figure", 9), ("target", 5)],
+        ["event.vow_lost"] = [("figure", 8)],
+        ["event.vow_price"] = [("figure", 6), ("other", 4)],
+        ["event.vow_refused"] = [("figure", 4), ("ruler", 2)],
         ["event.won_favour"] = [("figure", 1)],
     };
 
@@ -201,6 +211,9 @@ internal sealed class TaleFinder
         (TaleKind.Reclaimer, "ruler", ["event.regent_ousted"]),
         (TaleKind.Usurper, "usurper", ["event.usurpation", "event.deposed"]),
         (TaleKind.Rebel, "figure", ["event.rebellion", "event.uprising", "event.civ_seceded"]),
+        (TaleKind.VowKept, "figure", ["event.vow_kept"]),
+        (TaleKind.VowLeft, "figure", ["event.vow_left"]),
+        (TaleKind.VowLost, "figure", ["event.vow_lost"]),
         (TaleKind.Murderer, "murderer", ["event.murdered"]),
         (TaleKind.Traitor, "figure", ["event.defected"]),
         (TaleKind.Avenger, "figure", ["event.oath_of_vengeance"]),
@@ -266,10 +279,19 @@ internal sealed class TaleFinder
 
     private static readonly Dictionary<string, string[]> Premises = new()
     {
+        ["event.duel_fought"] = ["event.vow"],
+        ["event.executed"] = ["event.vow"],
         ["event.law_enforced"] = ["event.law_broken", "event.guest_slain"],
         ["event.law_pardoned"] = ["event.law_broken", "event.guest_slain"],
         ["event.regency_ended"] = ["event.regent_named", "event.regency_kept"],
         ["event.regency_kept"] = ["event.regent_named", "event.regency_kept"],
+        ["event.murdered"] = ["event.vow"],
+        ["event.slain_in_duel"] = ["event.vow"],
+        ["event.vow_kept"] = ["event.vow", "event.executed", "event.murdered", "event.slain_in_duel"],
+        ["event.vow_left"] = ["event.vow"],
+        ["event.vow_lost"] = ["event.vow"],
+        ["event.vow_price"] = ["event.vow"],
+        ["event.vow_refused"] = ["event.vow"],
     };
 
     private static readonly HashSet<string> Rises =
@@ -356,6 +378,12 @@ internal sealed class TaleFinder
         {
             weights.TryAdd(reason, Grave + 1);
         }
+        // What made the hero swear, and what was done to keep the vow.
+        foreach (Fact reason in own.Where(e => e.Text("type") is "event.vow" or "event.vow_kept" or "event.vow_lost" && PersonIn(e, "figure") == hero)
+            .SelectMany(_facts.CausesOf).Where(e => e.Number("era") == 1))
+        {
+            weights.TryAdd(reason, Grave + 2);
+        }
         // The oath that the hero broke may be younger than that.
         foreach (Fact oath in own.Where(e => e.Text("type") == "event.oath_broken").SelectMany(_facts.CausesOf).Where(e => e.Number("era") == 1))
         {
@@ -431,7 +459,7 @@ internal sealed class TaleFinder
         HashSet<Fact> kept = [.. weights.OrderByDescending(w => w.Key == death).ThenByDescending(w => w.Value).ThenBy(w => IdOf(w.Key)).Take(MostScenes + (divine.Count > 0 ? 4 : 0)).Select(w => w.Key)];
         // The start of it stays, however small it was.
         kept.Add(own[0]);
-        kept.UnionWith(kept.Select(PremiseOf).OfType<Fact>().ToArray());
+        kept.UnionWith(kept.SelectMany(PremisesOf).ToArray());
         Fact[] scenes = [.. WithoutRepeats(kept.OrderBy(IdOf))];
         int end = death is not null && Array.IndexOf(scenes, death) is >= 0 and var place ? place : Array.FindLastIndex(scenes, e => PartOf(e, hero));
         int turn = Enumerable.Range(0, end + 1).Where(i => WeightOf(scenes[i], hero) > 0 && scenes[i] != death)
@@ -553,14 +581,18 @@ internal sealed class TaleFinder
                 return kind;
             }
         }
-        return TaleKind.Other;
+        return VowOf(hero) is null ? TaleKind.Other : TaleKind.VowLost;
     }
+
+    /// <summary>The vow of someone that has no end in the chronicle: they died with it, or still live with it.</summary>
+    public Fact? VowOf(int figure) => _facts.ChronicleOf(figure).FirstOrDefault(e => e.Text("type") == "event.vow" && PersonIn(e, "figure") == figure
+        && !_facts.EffectsOf(e).Any(x => x.Text("type") is "event.vow_kept" or "event.vow_left" or "event.vow_lost"));
 
     /// <summary>
     /// What a scene cannot be understood without: the crime behind a judgement, and how a regent came
-    /// to rule. Null if it stands by itself.
+    /// to rule. Empty if it stands by itself.
     /// </summary>
-    public Fact? PremiseOf(Fact e) => Premises.TryGetValue(e.Text("type"), out string[]? types) ? _facts.CausesOf(e).FirstOrDefault(c => types.Contains(c.Text("type"))) : null;
+    public IEnumerable<Fact> PremisesOf(Fact e) => Premises.TryGetValue(e.Text("type"), out string[]? types) ? _facts.CausesOf(e).Where(c => types.Contains(c.Text("type"))) : [];
 
     /// <summary>How much an event means to someone in it. 0 if it is no scene.</summary>
     public int WeightOf(Fact e, int figure)

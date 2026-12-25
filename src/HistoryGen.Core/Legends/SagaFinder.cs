@@ -288,7 +288,7 @@ internal sealed class SagaFinder(Facts facts, Ties ties, TaleFinder tales)
         ];
     }
 
-    private IEnumerable<Fact> WithPremises(IEnumerable<Fact> scenes) => scenes.SelectMany(e => tales.PremiseOf(e) is { } premise ? [premise, e] : (Fact[])[e]).Distinct();
+    private IEnumerable<Fact> WithPremises(IEnumerable<Fact> scenes) => scenes.SelectMany(e => tales.PremisesOf(e).Append(e)).Distinct();
 
     private int? EntityIn(Fact e, string role) => facts.ParticipantsOf(e).FirstOrDefault(p => p.Text("role") == role && p.Text("kind") == "entity")?.Number("ref_id");
 
