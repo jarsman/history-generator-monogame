@@ -133,6 +133,86 @@ public class NovelTests
         Assert.Contains(first.Lines, l => l.Text.Contains("put Idris to death", StringComparison.Ordinal));
     }
 
+    /// <summary>A writer who marries two people has to know what one of them will do to the other.</summary>
+    [Fact]
+    public void A_bond_that_ends_badly_is_announced_where_it_begins()
+    {
+        var bonds = All.SelectMany(n => n.Novel.Chapters.Select((c, i) => (n.Novel, Chapter: c, Index: i))).Where(c => c.Chapter.Bond is not null).ToArray();
+        Assert.NotEmpty(bonds);
+        Assert.All(bonds, c =>
+        {
+            Assert.True(c.Chapter.Bond!.Chapter > c.Index);
+            Assert.Contains(c.Chapter.Bond.End, c.Novel.Chapters.ElementAt(c.Chapter.Bond.Chapter).Scenes);
+        });
+    }
+
+    /// <summary>Scenes and other news stand in one order, by their events.</summary>
+    [Fact]
+    public void A_chapter_runs_in_the_order_of_time() => Assert.All(All, n => Assert.All(n.Book.Tell(n.Novel).Parts, p =>
+    {
+        int[] events = [.. p.Lines.Where(l => l.Event is not null).Select(l => l.Event!.Value)];
+        Assert.True(p.Heading == n.Book.Phrases["novel.ties"] || events.SequenceEqual(events.Order()), p.Heading);
+    }));
+
+    /// <summary>Everything runs towards the climax, so most of the novel lies before it.</summary>
+    [Fact]
+    public void The_climax_comes_late() => Assert.All(All, n =>
+    {
+        Fact[] scenes = [.. n.Novel.Chapters.SelectMany(c => c.Scenes)];
+        Assert.True(scenes.Count(s => IdOf(s) < IdOf(n.Novel.Climax)) >= scenes.Length / 2);
+    });
+
+    /// <summary>A feud that lasts for twenty years does not begin for nothing.</summary>
+    [Fact]
+    public void Most_quarrels_have_a_reason()
+    {
+        string[] quarrels = [.. All.SelectMany(n => n.Book.Tell(n.Novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text)).Where(l => l.Contains("quarrelled at the court"))];
+        Assert.NotEmpty(quarrels);
+        Assert.True(quarrels.Count(q => q.Contains("stood in the way") || q.Contains("feared the gods") || q.Contains("had no patience") || q.Contains("closest to the throne")) >= quarrels.Length * 3 / 4);
+    }
+
+    /// <summary>Rivals remember their earlier fights.</summary>
+    [Fact]
+    public void A_fight_after_other_fights_says_how_those_went()
+    {
+        string[] fights = [.. All.SelectMany(n => n.Book.Tell(n.Novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text)).Where(l => l.Contains(" in single combat"))];
+        Assert.All((string[])["once before.", "times before, and never lost.", "Until then it had always been", "fights before, "],
+            how => Assert.Contains(fights, f => f.Contains(how)));
+        Assert.DoesNotContain(fights, f => f.Contains("had won 0"));
+    }
+
+    /// <summary>A writer has to know who a voice has to do with. In world 5 the smith Branwen was only a name.</summary>
+    [Fact]
+    public void Newcomers_are_introduced_once()
+    {
+        Assert.All(All, n =>
+        {
+            string[] names = [.. n.Book.Tell(n.Novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text).Where(l => l.StartsWith("New here: ", StringComparison.Ordinal))];
+            Assert.Equal(names.Length, names.Distinct().Count());
+        });
+        (LegendBook book, Novel novel) = All.First(n => n.Book == LazyBooks.Value[4]);
+        Assert.Contains(book.Tell(novel).Parts.SelectMany(p => p.Lines), l => l.Text.StartsWith("New here: Branwen (", StringComparison.Ordinal) && l.Text.EndsWith("; once made Sunshadow", StringComparison.Ordinal));
+    }
+
+    /// <summary>What someone does is not news to them.</summary>
+    [Fact]
+    public void News_is_about_others() => Assert.All(All, n =>
+    {
+        TalePart[] parts = [.. n.Book.Tell(n.Novel).Parts.Where(p => p.Heading.StartsWith("Chapter ", StringComparison.Ordinal))];
+        Assert.All(n.Novel.Chapters.Zip(parts), c => Assert.All(c.Second.Lines.Where(l => l.Text.StartsWith("Meanwhile", StringComparison.Ordinal)),
+            l => Assert.DoesNotContain(n.Book.Facts.ParticipantsOf(n.Book.Facts.Get("event", l.Event!.Value)),
+                p => p.Text("kind") == "figure" && p.Number("ref_id") == c.First.Voice)));
+    });
+
+    /// <summary>A monster is more than a name when someone comes for it.</summary>
+    [Fact]
+    public void A_slain_monster_has_a_past()
+    {
+        string[] hunts = [.. All.SelectMany(n => n.Book.Tell(n.Novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text)).Where(l => l.Contains(" slew "))];
+        Assert.NotEmpty(hunts);
+        Assert.Contains(hunts, h => h.Contains("had lain there for"));
+    }
+
     [Fact]
     public void Parts_stand_above_their_chapters() => Assert.All(All, n =>
     {
@@ -150,7 +230,7 @@ public class NovelTests
             {
                 TaleText text = new LegendBook(n.Book.Facts, HistoryDefinitions.Parse(Reference.ReadDefinitions()), phrases).Tell(n.Novel);
                 Assert.All(text.Parts.SelectMany(p => p.Lines).Select(l => l.Text).Append(text.Title).Concat(text.About).Concat(text.Parts.Select(p => p.Heading)),
-                    t => Assert.DoesNotMatch(@"\{\w+\}|\b(novel|saga|tale|legends|event|goal)\.\w", t));
+                    t => Assert.DoesNotMatch(@"\{\w+\}|\b(novel|saga|tale|legends|event|goal|portrait|look|habit|speech|keepsake)\.\w", t));
             });
         }
     }

@@ -41,6 +41,19 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     /// <summary>What a voice brings alone counts up to this.</summary>
     private const int MostOwn = 40;
 
+    /// <summary>A chapter with fewer scenes than this has room for more.</summary>
+    private const int FullChapter = 3;
+
+    /// <summary>What only says that something else is about to happen.</summary>
+    private static readonly string[] TooSmall = ["event.challenged"];
+
+    /// <summary>What begins something can hurt a lot, but nothing runs towards it.</summary>
+    private static readonly string[] Openings =
+    [
+        "event.ambition", "event.artifact_inherited", "event.befriended", "event.blackmail", "event.married", "event.path_taken", "event.plot_formed",
+        "event.quarrel", "event.quest_begun", "event.fled_to", "event.secret_learned", "event.secret_passed", "event.vow", "event.vow_left",
+    ];
+
     private static readonly string[] Truths = ["event.murder_discovered", "event.secret_told", "event.confessed", "event.truth_told"];
     private static readonly string[] Knowing = ["event.secret_learned", "event.secret_passed", "event.vow"];
 
@@ -123,6 +136,7 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
             (NovelPartKind.After, Divide(seen[after..])),
         ];
         (int? Voice, List<Fact> Scenes)[] order = [.. parts.SelectMany(p => p.Chapters)];
+        FillThin(order, voices);
         var chapterOf = new Dictionary<Fact, int>();
         for (int c = 0; c < order.Length; c++)
         {
@@ -137,7 +151,7 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
             {
                 warned.Add((voice, hidden));
             }
-            chapters.Add(new(voice, own, hidden, ReturnOf(own, chapters.Count, chapterOf, order)));
+            chapters.Add(new(voice, own, hidden, ReturnOf(own, chapters.Count, chapterOf, order), BondIn(own, chapters.Count, order)));
         }
         int first = 0;
         var told = new List<NovelPart>();
@@ -166,13 +180,14 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
         return [.. tales.WithoutRepeats(kept.OrderBy(IdOf))];
     }
 
-    /// <summary>The scene past the middle, and not at the very end, in which the most is at stake for the most voices.</summary>
+    /// <summary>The scene well past the middle, and not at the very end, in which the most is at stake for the most voices.</summary>
     private int FindClimax(Fact[] plot, Tale[] strands, int[] voices)
     {
         int StakesOf(Fact e) => voices.Sum(v => tales.WeightOf(e, v)) + (strands.Any(s => s.Scenes[s.Turn] == e) ? Heavy : 0)
             + (Meeting * (voices.Count(v => tales.WeightOf(e, v) >= Shared) - 1));
-        return Enumerable.Range(plot.Length / 2, plot.Length - (plot.Length / 2) - 2)
-            .OrderByDescending(i => voices.Max(v => tales.WeightOf(plot[i], v)) >= Grave).ThenByDescending(i => StakesOf(plot[i])).First();
+        int from = plot.Length * 3 / 5;
+        return Enumerable.Range(from, plot.Length - from - 2).OrderBy(i => Openings.Contains(plot[i].Text("type")))
+            .ThenByDescending(i => voices.Max(v => tales.WeightOf(plot[i], v)) >= Grave).ThenByDescending(i => StakesOf(plot[i])).First();
     }
 
     /// <summary>The first heavy blow after the opening. From there on nobody can go back.</summary>
@@ -233,6 +248,34 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
         return chapters;
     }
 
+    /// <summary>
+    /// A chapter of a single scene has too little to tell. It gets smaller things that its voice went through close
+    /// to it, as long as they fall between the chapters around it.
+    /// </summary>
+    private void FillThin((int? Voice, List<Fact> Scenes)[] order, int[] voices)
+    {
+        HashSet<Fact> told = [.. order.SelectMany(c => c.Scenes)];
+        for (int c = 0; c < order.Length; c++)
+        {
+            (int? voice, List<Fact> scenes) = order[c];
+            if (voice is not { } v || scenes.Count >= FullChapter)
+            {
+                continue;
+            }
+            int from = order.Take(c).SelectMany(o => o.Scenes).Select(IdOf).DefaultIfEmpty(int.MinValue).Max();
+            int to = order.Skip(c + 1).SelectMany(o => o.Scenes).Select(IdOf).DefaultIfEmpty(int.MaxValue).Min();
+            (int first, int last) = (scenes[0].Number("year") - ChapterYears, scenes[^1].Number("year") + ChapterYears);
+            HashSet<string> types = [.. scenes.Select(s => s.Text("type")), .. TooSmall];
+            Fact[] more = [.. facts.ChronicleOf(v).Where(e => IdOf(e) > from && IdOf(e) < to && e.Number("year") >= first && e.Number("year") <= last
+                    && !told.Contains(e) && !types.Contains(e.Text("type")) && VoicesAt(e, voices).Contains(v))
+                .OrderByDescending(e => tales.WeightOf(e, v)).ThenByDescending(e => e.Number("importance")).ThenBy(IdOf)
+                .DistinctBy(e => e.Text("type")).Take(FullChapter - scenes.Count)];
+            told.UnionWith(more);
+            scenes.AddRange(more);
+            scenes.Sort((a, b) => IdOf(a).CompareTo(IdOf(b)));
+        }
+    }
+
     /// <summary>A murder that touches the voice, while they do not know whose deed it was at the time of a scene.</summary>
     private bool IsHidden(Fact murder, int voice, Fact now)
     {
@@ -253,6 +296,42 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     private int? ReturnOf(List<Fact> scenes, int self, Dictionary<Fact, int> chapterOf, (int? Voice, List<Fact> Scenes)[] order) => scenes.SelectMany(facts.EffectsOf)
         .Where(e => chapterOf.TryGetValue(e, out int c) && c > self + 1 && order[c].Voice is { } other && other != order[self].Voice && tales.WeightOf(e, other) >= Heavy)
         .OrderByDescending(e => tales.WeightOf(e, order[chapterOf[e]].Voice!.Value)).ThenBy(IdOf).Select(e => (int?)chapterOf[e]).FirstOrDefault();
+
+    /// <summary>
+    /// A marriage or friendship that begins in a chapter, with the worst that one of the two does to the other later on.
+    /// A writer has to know of it from the start.
+    /// </summary>
+    private NovelBond? BondIn(List<Fact> scenes, int self, (int? Voice, List<Fact> Scenes)[] order)
+    {
+        var worst = new List<(NovelBond Bond, int Weight)>();
+        foreach ((int a, int b) in scenes.SelectMany(BondsOf).Distinct())
+        {
+            for (int c = self + 1; c < order.Length; c++)
+            {
+                foreach (Fact e in order[c].Scenes.Where(e => IsBetrayal(e, a, b)))
+                {
+                    worst.Add((new NovelBond(a, b, c, e), Math.Max(tales.WeightOf(e, a), tales.WeightOf(e, b))));
+                }
+            }
+        }
+        return worst.OrderByDescending(w => w.Weight).ThenByDescending(w => w.Bond.Chapter).Select(w => w.Bond).FirstOrDefault();
+    }
+
+    private IEnumerable<(int, int)> BondsOf(Fact scene)
+    {
+        int id = IdOf(scene);
+        if (scene.Text("type") is "event.married" or "event.befriended" && tales.PeopleIn(scene).ToArray() is [var one, var other])
+        {
+            return [(Math.Min(one, other), Math.Max(one, other))];
+        }
+        return facts["figure_link"].Where(l => l.Text("link_type") is "link.friend" or "link.spouse" && l.NumberOrNull("cause_event_id") == id)
+            .Select(l => (l.Number("figure_id"), l.Number("other_id"))).Select(p => (Math.Min(p.Item1, p.Item2), Math.Max(p.Item1, p.Item2)));
+    }
+
+    /// <summary>Whether one of two does the other grave harm, or loses all memory of them.</summary>
+    private bool IsBetrayal(Fact e, int a, int b) => tales.HarmIn(e) is { } harm
+        ? (harm == (a, b) || harm == (b, a)) && Math.Max(tales.WeightOf(e, a), tales.WeightOf(e, b)) >= Heavy
+        : facts.ParticipantsOf(e).Any(p => p.Text("role") == "left") && facts.ParticipantsOf(e).Count(p => p.Text("kind") == "figure" && p.Number("ref_id") is var f && (f == a || f == b)) == 2;
 
     /// <summary>Those old enough and still in the world when a scene happens.</summary>
     private int[] VoicesAt(Fact scene, int[] voices) => [.. voices.Where(v => BornIn(v) + LeastAge <= scene.Number("year")

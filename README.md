@@ -62,8 +62,12 @@ The longest form is the outline of a novel. It takes three or four tales whose h
 weaves them into one plot: a beginning, a knot, a reckoning and what remained. Each chapter is seen through the eyes of
 one of them, and says what they want by then, what the reader knows and they do not, and in which later chapter it
 comes back. It also names the family ties between those in it, describes the customs of a realm when the story first comes there,
-and tells what else happened in those years. The outline is the first entry of the chapter "Tales", and nothing in it is invented
+and tells what else happened in those years, in the order of time. The outline is the first entry of the chapter "Tales", and nothing in it is invented
 (`Legends/NovelFinder.cs`).
+
+Everyone has a portrait for writers: a look, a habit, a way to speak and a thing they always carry. Habits and speech
+follow from character and skills, keepsakes from how people grew up. Portraits are drawn when the world is told and change
+nothing in its history, so older worlds have them too (`Legends/LegendBook.Portraits.cs`).
 
 Everything begins with food. The land around a site decides how its people live: they farm, herd, fish, hunt,
 gather in the woods or grow mushrooms in the deep. That shapes the temper of a realm, the character of those

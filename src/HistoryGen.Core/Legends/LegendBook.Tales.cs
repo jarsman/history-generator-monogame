@@ -38,6 +38,9 @@ public sealed partial class LegendBook
         public HashSet<(int, int, Known)> Known { get; } = [];
     }
 
+    /// <summary>Events whose own words say that two people became friends.</summary>
+    private static readonly string[] TellsFriendship = ["event.befriended", "event.blackmail_ended", "event.feast"];
+
     private Ties? _ties;
     private TaleFinder? _finder;
 
@@ -72,6 +75,7 @@ public sealed partial class LegendBook
         AddField("legends.raised_among", UpbringingOf(hero));
         AddField("legends.character", CharacterOf(hero));
         AddField("legends.goal", WantsOf(tale));
+        AddField("portrait.label", PortraitOf(hero));
 
         string[] scenes = TellScenes(tale);
         TalePart Part(string heading, int from, int to) =>
@@ -165,14 +169,30 @@ public sealed partial class LegendBook
             {
                 sentences.Add(Sentence("tale.one_hand", ("name", Display("figure", maimed))));
             }
+            if (!IsAgain(tale.Scenes, i))
+            {
+                sentences.AddRange(TellRivalry(scene));
+            }
             if (scene.Text("type") is "event.married" or "event.befriended")
             {
                 int[] pair = [.. Facts.ParticipantsOf(scene).Where(p => p.Text("kind") == "figure").Select(p => p.Number("ref_id"))];
                 known.Add((pair.Min(), pair.Max(), Known.Tie));
             }
+            else if (scene.Text("type") == "event.figure_born" && WhoIs(scene, "figure") is { } child)
+            {
+                known.UnionWith(Finder.PeopleIn(scene).Where(p => p != child).Select(p => (Math.Min(p, child), Math.Max(p, child), Known.Tie)));
+            }
             else if (scene.Text("type") == "event.feast")
             {
                 sentences.AddRange(TellPeace(scene));
+            }
+            else if (scene.Text("type") == "event.quarrel")
+            {
+                sentences.AddRange(ExplainQuarrel(scene));
+            }
+            else if (scene.Text("type") == "event.beast_slain")
+            {
+                sentences.AddRange(TellTerror(scene));
             }
             if (Finder.EchoIn(tale.Scenes, i) is var (first, year))
             {
@@ -185,9 +205,94 @@ public sealed partial class LegendBook
             {
                 sentences.AddRange(TellTie(scene, tale.Cast[index], tale.Hero, known));
             }
+            sentences.AddRange(TellNewFriend(scene, tale.Hero));
             texts[i] = sentences.Aggregate((a, b) => Phrases.Fill("tale.two_sentences", ("a", a), ("b", b)));
         }
         return texts;
+    }
+
+    /// <summary>How the earlier fights of the two in a duel went, so that a fight is a step in a story and not just one more.</summary>
+    private IEnumerable<string> TellRivalry(Fact scene)
+    {
+        if (FightersIn(scene) is not var (winner, loser))
+        {
+            yield break;
+        }
+        (int Winner, int Loser)[] before = [.. Facts.ChronicleOf(winner).Where(e => e.Number("event_id") < scene.Number("event_id")).Select(FightersIn).OfType<(int, int)>()];
+        int won = before.Count(f => f.Loser == loser);
+        int lost = before.Count(f => f.Winner == loser);
+        if (won + lost > 0)
+        {
+            string how = lost == 0 ? won == 1 ? "once" : "always" : won == 0 ? "turned" : "both";
+            yield return Sentence("tale.fought_" + how, ("a", Display("figure", winner)), ("b", Display("figure", loser)), ("won", won), ("fights", won + lost));
+        }
+    }
+
+    /// <summary>Who won and who lost a single combat. Null if a scene is something else.</summary>
+    private (int Winner, int Loser)? FightersIn(Fact scene) => scene.Text("type") switch
+    {
+        "event.duel_fought" when WhoIs(scene, "figure") is { } winner && WhoIs(scene, "loser") is { } loser => (winner, loser),
+        "event.slain_in_duel" when WhoIs(scene, "slayer") is { } winner && WhoIs(scene, "figure") is { } loser => (winner, loser),
+        _ => null,
+    };
+
+    /// <summary>
+    /// What set two people of a court against each other. It is in their characters, because those are what makes
+    /// them fall out.
+    /// </summary>
+    private IEnumerable<string> ExplainQuarrel(Fact scene)
+    {
+        const int Apart = 55;
+        const int Ambitious = 60;
+        if (WhoIs(scene, "figure") is not { } one || WhoIs(scene, "other") is not { } two)
+        {
+            yield break;
+        }
+        int TraitOf(int figure, string trait) => Facts.Get("figure", figure).Json("traits_json").GetProperty(trait).GetInt32();
+        (int High, int Low, int Gap) Compare(string trait)
+        {
+            int gap = TraitOf(one, trait) - TraitOf(two, trait);
+            return gap >= 0 ? (one, two, gap) : (two, one, -gap);
+        }
+        (int High, int Low, int Gap) faith = Compare("piety");
+        (int High, int Low, int Gap) courage = Compare("bravery");
+        (int High, int Low, int Gap) hunger = Compare("ambition");
+        (string Why, int High, int Low)? reason = faith.Gap >= Apart && faith.Gap >= courage.Gap ? ("faith", faith.High, faith.Low)
+            : courage.Gap >= Apart ? ("courage", courage.High, courage.Low)
+            : TraitOf(hunger.Low, "ambition") >= Ambitious ? ("both", hunger.High, hunger.Low)
+            : TraitOf(hunger.High, "ambition") >= Ambitious ? ("ambition", hunger.High, hunger.Low)
+            : null;
+        if (reason is var (why, high, low))
+        {
+            yield return Sentence("tale.quarrel_" + why, ("a", Display("figure", high)), ("b", Display("figure", low)));
+        }
+    }
+
+    /// <summary>What a monster had done before someone came for it.</summary>
+    private IEnumerable<string> TellTerror(Fact scene)
+    {
+        if (WhoIs(scene, "figure") is not { } beast)
+        {
+            yield break;
+        }
+        Fact[] before = [.. Facts.EventsOf("figure", beast).Where(e => e.Number("event_id") < scene.Number("event_id"))];
+        int deaths = before.Where(e => e.Text("type") == "event.beast_attack").Sum(e => e.Json("params_json").GetProperty("deaths").GetInt32());
+        if (before.FirstOrDefault(e => e.Text("type") is "event.beast_arrived" or "event.beast_awakened") is { } arrival
+            && scene.Number("year") - arrival.Number("year") is >= 2 and var years)
+        {
+            yield return deaths > 0 ? Sentence("tale.beast_terror", ("name", Display("figure", beast)), ("years", years), ("deaths", deaths))
+                : Sentence("tale.beast_quiet", ("name", Display("figure", beast)), ("years", years));
+        }
+    }
+
+    /// <summary>A friendship of the hero that began with a scene, if the scene does not say so itself.</summary>
+    private IEnumerable<string> TellNewFriend(Fact scene, int hero)
+    {
+        if (!TellsFriendship.Contains(scene.Text("type")) && Facts["figure_link"].FirstOrDefault(l => l.Text("link_type") == "link.friend" && l.Number("figure_id") == hero
+            && l.NumberOrNull("cause_event_id") == scene.Number("event_id")) is { } link)
+        {
+            yield return Sentence("tale.friends_since", ("a", Display("figure", hero)), ("b", Display("figure", link.Number("other_id"))));
+        }
     }
 
     /// <summary>The same person has broken the same law against the same victim before, for the same reason.</summary>
@@ -348,16 +453,19 @@ public sealed partial class LegendBook
         int[] relics = [.. tale.Scenes.SelectMany(Facts.ParticipantsOf).Where(p => p.Text("kind") == "artifact").Select(p => p.Number("ref_id")).Distinct()];
         subjects.UnionWith(relics.Select(r => ("artifact", r)));
         var toldRelics = new HashSet<int>();
+        List<int[]> toldPeople = [];
         foreach (Fact seed in Facts["story_seed"].Where(s => !IsResolved(s)
             && Facts.PartiesOf(s).Any(p => subjects.Contains((p.Text("kind"), p.Number("ref_id"))))))
         {
             toldRelics.UnionWith(Facts.PartiesOf(seed).Where(p => p.Text("kind") == "artifact").Select(p => p.Number("ref_id")));
+            toldPeople.Add([.. Facts.PartiesOf(seed).Where(p => p.Text("kind") == "figure").Select(p => p.Number("ref_id"))]);
             yield return TellSeed(seed);
         }
         int[] living = [.. tale.Cast.Prepend(tale.Hero).Where(c => !Facts.Get("figure", c).Has("death_year"))];
         for (int i = 0; i < living.Length; i++)
         {
-            foreach (int other in living.Skip(i + 1).Where(o => Ties.RivalryOf(living[i], o, Facts.EndYear) is { } r && !r.Has("end_year")))
+            foreach (int other in living.Skip(i + 1).Where(o => Ties.RivalryOf(living[i], o, Facts.EndYear) is { } r && !r.Has("end_year")
+                && !toldPeople.Any(p => p.Contains(living[i]) && p.Contains(o))))
             {
                 yield return Sentence("tale.still_enemies", ("a", Display("figure", Math.Min(living[i], other))), ("b", Display("figure", Math.Max(living[i], other))));
             }
