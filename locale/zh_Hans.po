@@ -4839,7 +4839,7 @@ msgid "novel.knot"
 msgstr "第二部：纠葛"
 
 msgid "novel.knot_about"
-msgstr "第一次重击之后，谁也无法回头。"
+msgstr "命运交缠，谁也无法回头。"
 
 msgid "novel.reckoning"
 msgstr "第三部：清算"

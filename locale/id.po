@@ -4839,7 +4839,7 @@ msgid "novel.knot"
 msgstr "Bagian dua: simpul"
 
 msgid "novel.knot_about"
-msgstr "Setelah pukulan berat yang pertama, tidak ada yang bisa kembali."
+msgstr "Jalan mereka menjadi kusut, dan tidak ada yang bisa kembali."
 
 msgid "novel.reckoning"
 msgstr "Bagian tiga: perhitungan"

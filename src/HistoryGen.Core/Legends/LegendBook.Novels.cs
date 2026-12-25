@@ -19,7 +19,7 @@ public sealed partial class LegendBook
     /// <summary>What happens all the time, or says nothing by itself.</summary>
     private static readonly HashSet<string> NoNews =
     [
-        "event.ambition", "event.appointed", "event.artifact_inherited", "event.band_gathered", "event.breakthrough", "event.challenged", "event.duel_fought",
+        "event.ambition", "event.appointed", "event.artifact_inherited", "event.band_gathered", "event.breakthrough", "event.challenged", "event.dismissed", "event.duel_fought",
         "event.dynasty_founded", "event.figure_born", "event.new_age", "event.preached", "event.quest_begun", "event.site_grew", "event.tech_spread",
         "event.trade_route_closed", "event.trade_route_opened", "event.won_favour",
     ];
@@ -273,10 +273,13 @@ public sealed partial class LegendBook
             + (months.Contains((e.Number("year"), e.Number("month"))) ? SameMonth : 0);
         bool IsNear(Fact e) => Finder.PeopleIn(e).Any(people.Contains)
             || (e.Number("importance") >= LeastNews && Facts.ParticipantsOf(e).Any(p => p.Text("kind") == "entity" && p.Number("ref_id") == realm));
+        // What follows from a scene that is still to come would give it away.
+        int last = chapter.Scenes[^1].Number("event_id");
         Fact[] news =
         [
             .. Facts.ChronicleEvents.Where(e => e.Number("year") >= from && e.Number("year") <= to && !NoNews.Contains(e.Text("type"))
-                    && !told.Contains(e.Number("event_id")) && IsNear(e))
+                    && !told.Contains(e.Number("event_id")) && IsNear(e)
+                    && !Facts.CausesOf(e).Any(c => c.Number("event_id") > last))
                 .OrderByDescending(WorthOf).ThenBy(e => e.Number("event_id")).DistinctBy(e => e.Text("type"))
                 .Take(Math.Min(MostMeanwhile, 1 + ((to - from) / 2))).OrderBy(e => e.Number("event_id")),
         ];

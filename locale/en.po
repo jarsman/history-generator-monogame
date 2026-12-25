@@ -4839,7 +4839,7 @@ msgid "novel.knot"
 msgstr "Part two: the knot"
 
 msgid "novel.knot_about"
-msgstr "After the first heavy blow, nobody can go back."
+msgstr "Their paths tangle, and nobody can go back."
 
 msgid "novel.reckoning"
 msgstr "Part three: the reckoning"
