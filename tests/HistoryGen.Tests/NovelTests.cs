@@ -102,6 +102,45 @@ public class NovelTests
         }
     });
 
+    /// <summary>Scenes and news are told in the years of their chapter, and nothing is told in two chapters.</summary>
+    [Fact]
+    public void News_belongs_to_the_years_of_its_chapter()
+    {
+        int news = 0;
+        Assert.All(All, n =>
+        {
+            NovelChapter[] chapters = [.. n.Novel.Chapters];
+            TalePart[] parts = [.. n.Book.Tell(n.Novel).Parts.Where(p => p.Heading.StartsWith("Chapter ", StringComparison.Ordinal))];
+            Assert.Equal(chapters.Length, parts.Length);
+            int[] told = [.. parts.SelectMany(p => p.Lines).Select(l => l.Event).OfType<int>()];
+            Assert.Equal(told.Length, told.Distinct().Count());
+            Assert.All(chapters.Zip(parts), c => Assert.All(c.Second.Lines.Select(l => l.Event).OfType<int>().Except(c.First.Scenes.Select(IdOf)), id =>
+            {
+                news++;
+                Assert.InRange(n.Book.Facts.Get("event", id).Number("year"), c.First.Scenes[0].Number("year"), c.First.Scenes[^1].Number("year"));
+            }));
+        });
+        Assert.True(news > Worlds);
+    }
+
+    /// <summary>In world 5 the thief was married to the ruler who put him to death, and that is what the first chapter is about.</summary>
+    [Fact]
+    public void A_chapter_tells_who_judged_their_own_family()
+    {
+        (LegendBook book, Novel novel) = All.First(n => n.Book == LazyBooks.Value[4]);
+        TalePart first = book.Tell(novel).Parts.First(p => p.Heading.StartsWith("Chapter 1:", StringComparison.Ordinal));
+        Assert.Contains(first.Lines, l => l.Text.Contains("Idris and Lunedwen were married", StringComparison.Ordinal));
+        Assert.Contains(first.Lines, l => l.Text.Contains("put Idris to death", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Parts_stand_above_their_chapters() => Assert.All(All, n =>
+    {
+        LegendLine[] lines = [.. new LegendPages(n.Book).Open(new LegendRef("novel", n.Novel.Strands[0].Hero)).Lines];
+        Assert.Equal(n.Novel.Parts.Count(), lines.Count(l => l.Kind == LineKind.PartHeading));
+        Assert.All(lines.Index().Where(l => l.Item.Kind == LineKind.PartHeading), l => Assert.Equal(LineKind.Heading, lines[l.Index + 2].Kind));
+    });
+
     [Fact]
     public void Every_novel_can_be_told_in_every_language()
     {

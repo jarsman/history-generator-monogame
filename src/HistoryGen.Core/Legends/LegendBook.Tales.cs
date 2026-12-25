@@ -8,7 +8,11 @@ namespace HistoryGen.Core.Legends;
 public sealed record TaleText(string Title, IReadOnlyList<string> About, IReadOnlyList<TalePart> Parts);
 
 /// <param name="Lines">Each with the event it tells, if it tells one.</param>
-public sealed record TalePart(string Heading, IReadOnlyList<(string Text, int? Event)> Lines);
+public sealed record TalePart(string Heading, IReadOnlyList<(string Text, int? Event)> Lines)
+{
+    /// <summary>Whether the parts after it belong to it, up to the next such part, as chapters do to a part of a novel.</summary>
+    public bool HoldsParts { get; init; }
+}
 
 /// <summary>The stories that lie in the history, told from their beginning to what they left behind.</summary>
 public sealed partial class LegendBook

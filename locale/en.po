@@ -4839,7 +4839,7 @@ msgid "novel.knot"
 msgstr "Part two: the knot"
 
 msgid "novel.knot_about"
-msgstr "After the first heavy blow, nobody can go back."
+msgstr "Their paths tangle, and nobody can go back."
 
 msgid "novel.reckoning"
 msgstr "Part three: the reckoning"
@@ -4870,3 +4870,12 @@ msgstr "The reader knows what {name} does not: it was {murderer} who murdered {v
 
 msgid "novel.return"
 msgstr "This comes back in chapter {number}, with {name}."
+
+msgid "novel.setting"
+msgstr "The setting, {civ}: {customs}."
+
+msgid "novel.family"
+msgstr "Family"
+
+msgid "novel.meanwhile"
+msgstr "Meanwhile"

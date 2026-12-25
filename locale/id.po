@@ -4839,7 +4839,7 @@ msgid "novel.knot"
 msgstr "Bagian dua: simpul"
 
 msgid "novel.knot_about"
-msgstr "Setelah pukulan berat yang pertama, tidak ada yang bisa kembali."
+msgstr "Jalan mereka menjadi kusut, dan tidak ada yang bisa kembali."
 
 msgid "novel.reckoning"
 msgstr "Bagian tiga: perhitungan"
@@ -4870,3 +4870,12 @@ msgstr "Pembaca tahu apa yang tidak diketahui {name}: {murderer} yang membunuh {
 
 msgid "novel.return"
 msgstr "Ini kembali di bab {number}, bersama {name}."
+
+msgid "novel.setting"
+msgstr "Latar, {civ}: {customs}."
+
+msgid "novel.family"
+msgstr "Keluarga"
+
+msgid "novel.meanwhile"
+msgstr "Sementara itu"

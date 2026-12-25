@@ -4839,7 +4839,7 @@ msgid "novel.knot"
 msgstr "第二部：纠葛"
 
 msgid "novel.knot_about"
-msgstr "第一次重击之后，谁也无法回头。"
+msgstr "命运交缠，谁也无法回头。"
 
 msgid "novel.reckoning"
 msgstr "第三部：清算"
@@ -4870,3 +4870,12 @@ msgstr "读者知道而{name}不知道的是：杀害{victim}的正是{murderer}
 
 msgid "novel.return"
 msgstr "此事将在第{number}章随{name}再度归来。"
+
+msgid "novel.setting"
+msgstr "背景，{civ}：{customs}。"
+
+msgid "novel.family"
+msgstr "亲属"
+
+msgid "novel.meanwhile"
+msgstr "与此同时"

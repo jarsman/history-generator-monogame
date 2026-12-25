@@ -161,15 +161,17 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
         kept.UnionWith(kept.SelectMany(facts.CausesOf).Where(all.Contains).ToArray());
         kept.UnionWith(kept.SelectMany(tales.PremisesOf).ToArray());
         kept.UnionWith(all.Where(e => e.Number("era") != 1));
+        // What nobody who still lives has a part in, and what leads to nothing, is no scene for them.
+        kept.RemoveWhere(e => VoicesAt(e, voices) is { Length: > 0 } there && there.All(v => tales.WeightOf(e, v) == 0) && !facts.EffectsOf(e).Any(kept.Contains));
         return [.. tales.WithoutRepeats(kept.OrderBy(IdOf))];
     }
 
-    /// <summary>The scene past the middle in which the most is at stake for the most voices.</summary>
+    /// <summary>The scene past the middle, and not at the very end, in which the most is at stake for the most voices.</summary>
     private int FindClimax(Fact[] plot, Tale[] strands, int[] voices)
     {
         int StakesOf(Fact e) => voices.Sum(v => tales.WeightOf(e, v)) + (strands.Any(s => s.Scenes[s.Turn] == e) ? Heavy : 0)
             + (Meeting * (voices.Count(v => tales.WeightOf(e, v) >= Shared) - 1));
-        return Enumerable.Range(plot.Length / 2, Math.Max(1, plot.Length * 2 / 5))
+        return Enumerable.Range(plot.Length / 2, plot.Length - (plot.Length / 2) - 2)
             .OrderByDescending(i => voices.Max(v => tales.WeightOf(plot[i], v)) >= Grave).ThenByDescending(i => StakesOf(plot[i])).First();
     }
 
@@ -178,7 +180,7 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     {
         int from = plot.Length / 5;
         int found = Array.FindIndex(plot, from, climax - from, e => strands.Any(s => s.Scenes[s.Turn] == e)
-            || (tales.HarmIn(e) is { } harm && voices.Contains(harm.By) && voices.Contains(harm.To)));
+            || (tales.HarmIn(e) is { } harm && voices.Contains(harm.By) && voices.Contains(harm.To) && voices.Max(v => tales.WeightOf(e, v)) > Heavy));
         return found >= 0 ? found : (from + climax) / 2;
     }
 
