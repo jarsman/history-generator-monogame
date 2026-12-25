@@ -5,6 +5,27 @@ public sealed partial class LegendBook
 {
     private const int MostLooseEnds = 6;
 
+    /// <summary>What a chapter says about families, and about what else happened, at most.</summary>
+    private const int MostKin = 4;
+    private const int MostMeanwhile = 4;
+
+    /// <summary>Events less important than this are no news, unless they are about people of the chapter.</summary>
+    private const int LeastNews = 35;
+
+    /// <summary>What happens to people of the chapter is worth more, and so is what happens in the month of a scene.</summary>
+    private const int TheirNews = 40;
+    private const int SameMonth = 25;
+
+    /// <summary>What happens all the time, or says nothing by itself.</summary>
+    private static readonly HashSet<string> NoNews =
+    [
+        "event.ambition", "event.appointed", "event.artifact_inherited", "event.band_gathered", "event.breakthrough", "event.challenged", "event.duel_fought",
+        "event.dynasty_founded", "event.figure_born", "event.new_age", "event.preached", "event.quest_begun", "event.site_grew", "event.tech_spread",
+        "event.trade_route_closed", "event.trade_route_opened", "event.won_favour",
+    ];
+
+    private static readonly string[] SettingFacets = ["facet.feast", "facet.burial", "facet.law"];
+
     private static readonly Dictionary<string, string> TitlesOfNovels = new()
     {
         ["event.ascended"] = "heaven",
@@ -79,6 +100,9 @@ public sealed partial class LegendBook
         ];
         var reader = new Reader();
         var wanted = new Dictionary<int, string>();
+        // Nothing that a chapter tells is news beside another one.
+        HashSet<int> told = [.. chapters.SelectMany(c => c.Scenes).Select(s => s.Number("event_id"))];
+        var seenRealms = new HashSet<int>();
         int number = 0;
         foreach (NovelPart part in novel.Parts)
         {
@@ -86,7 +110,7 @@ public sealed partial class LegendBook
             parts.Add(new(Phrases["novel." + name], [(Phrases[$"novel.{name}_about"], null)]));
             foreach (NovelChapter chapter in part.Chapters)
             {
-                parts.Add(new(HeadingOf(chapter, ++number), [.. TellChapter(novel, chapter, chapters, reader, wanted)]));
+                parts.Add(new(HeadingOf(chapter, ++number), [.. TellChapter(novel, chapter, chapters, reader, wanted, told, seenRealms)]));
             }
         }
         string[] open = [.. novel.Strands.SelectMany(s => OpenEndsOf(s).Take(MostOpenEnds)).Distinct().Take(MostLooseEnds)];
@@ -141,8 +165,16 @@ public sealed partial class LegendBook
     }
 
     /// <param name="wanted">What each voice was last said to want.</param>
-    private IEnumerable<(string, int?)> TellChapter(Novel novel, NovelChapter chapter, NovelChapter[] all, Reader reader, Dictionary<int, string> wanted)
+    /// <param name="told">Events that have their place in the novel, or were news in it.</param>
+    /// <param name="seenRealms">Realms that the reader has been to.</param>
+    private IEnumerable<(string, int?)> TellChapter(
+        Novel novel, NovelChapter chapter, NovelChapter[] all, Reader reader, Dictionary<int, string> wanted, HashSet<int> told, HashSet<int> seenRealms)
     {
+        int? realm = RealmOf(chapter);
+        if (realm is { } place && seenRealms.Add(place) && DescribeSetting(place) is { Length: > 0 } setting)
+        {
+            yield return (setting, null);
+        }
         if (chapter.Voice is { } voice && WishAt(voice, chapter.Scenes[0]) is { } wish && wanted.GetValueOrDefault(voice) != wish)
         {
             wanted[voice] = wish;
@@ -159,6 +191,21 @@ public sealed partial class LegendBook
         {
             yield return (scenes[i], chapter.Scenes[i].Number("event_id"));
         }
+        if (chapter.Voice is { } eyes)
+        {
+            Fact[] news = [.. NewsDuring(chapter, eyes, realm, told)];
+            // Told like scenes, so that it is clear what those in it were to each other.
+            string[] meanwhile = [.. news.Select(e => TellScenes(new Tale(eyes, TaleKind.Other, [e], 0, 0, 1, cast, 0), reader)[0])];
+            string kin = string.Join(' ', TellKin(novel, chapter, realm, reader));
+            if (kin != "")
+            {
+                yield return (Phrases.Fill("legends.field", ("label", Phrases["novel.family"]), ("value", kin)), null);
+            }
+            for (int i = 0; i < news.Length; i++)
+            {
+                yield return (Phrases.Fill("legends.field", ("label", Phrases["novel.meanwhile"]), ("value", meanwhile[i])), news[i].Number("event_id"));
+            }
+        }
         if (chapter.Hidden is { } murder && chapter.Voice is { } unaware)
         {
             yield return (Sentence("novel.hidden", ("name", Display("figure", unaware)), ("murderer", Display("figure", WhoIs(murder, "murderer")!.Value)),
@@ -168,6 +215,73 @@ public sealed partial class LegendBook
         {
             yield return (Sentence("novel.return", ("number", later + 1), ("name", Display("figure", all[later].Voice!.Value))), null);
         }
+    }
+
+    /// <summary>The realm in which a chapter happens: the one most of its scenes are about, or else that of its voice.</summary>
+    private int? RealmOf(NovelChapter chapter) => chapter.Scenes.Where(s => s.Number("era") == 1).SelectMany(Facts.ParticipantsOf)
+        .Where(p => p.Text("role") == "civ").GroupBy(p => p.Number("ref_id")).MaxBy(g => g.Count())?.Key
+        ?? (chapter.Voice is { } voice ? Facts.Get("figure", voice).NumberOrNull("entity_id") : null);
+
+    /// <summary>How a people lives, feasts, buries its dead and judges, or "" if nothing is known of it.</summary>
+    private string DescribeSetting(int realm)
+    {
+        Dictionary<string, string> customs = Facts["realm_custom"].Where(c => c.Number("entity_id") == realm).ToDictionary(c => c.Text("facet"), c => c.Text("custom_key"));
+        List<string> parts = [.. SettingFacets.Where(customs.ContainsKey)
+            .Select(f => Phrases.Fill("legends.field", ("label", Phrases[f].ToLowerInvariant()), ("value", Phrases[customs[f]])))];
+        if (customs.TryGetValue("facet.livelihood", out string? way))
+        {
+            parts.Insert(0, Phrases[way]);
+        }
+        return parts.Count == 0 ? "" : Sentence("novel.setting", ("civ", Display("entity", realm)), ("customs", string.Join(Phrases["tale.note_sep"], parts)));
+    }
+
+    /// <summary>
+    /// Blood and marriage between those in a chapter, the voices and the ruler, as far as the reader does not know of
+    /// it. That a judge was married to the one they condemned can change what a chapter is about.
+    /// </summary>
+    private IEnumerable<string> TellKin(Novel novel, NovelChapter chapter, int? realm, Reader reader)
+    {
+        int left = MostKin;
+        foreach (Fact scene in chapter.Scenes)
+        {
+            int year = scene.Number("year");
+            int[] here = [.. Finder.PeopleIn(scene)];
+            int? ruler = realm is { } r ? Ties.RulerOf(r, year) : null;
+            int[] others = [.. here.Concat(ruler is { } one ? [one] : []).Concat(novel.Voices).Distinct()];
+            foreach ((int a, int b) in here.SelectMany(a => others.Where(o => o != a).Select(o => (a, o))))
+            {
+                Tie tie = Ties.Between(a, b, year);
+                if (left > 0 && tie is Tie.Spouse or Tie.Parent or Tie.Child or Tie.Sibling && reader.Known.Add((Math.Min(a, b), Math.Max(a, b), Known.Tie)))
+                {
+                    left--;
+                    yield return Sentence("tale.were_" + tie.ToString().ToLowerInvariant(), ("a", Display("figure", a)), ("b", Display("figure", b)));
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// What else happened in the years of a chapter, in its realm or to its people. More fits into a chapter
+    /// that takes years.
+    /// </summary>
+    private Fact[] NewsDuring(NovelChapter chapter, int voice, int? realm, HashSet<int> told)
+    {
+        (int from, int to) = (chapter.Scenes[0].Number("year"), chapter.Scenes[^1].Number("year"));
+        HashSet<int> people = [.. chapter.Scenes.SelectMany(Finder.PeopleIn), voice];
+        HashSet<(int, int)> months = [.. chapter.Scenes.Select(s => (s.Number("year"), s.Number("month")))];
+        int WorthOf(Fact e) => e.Number("importance") + (Finder.PeopleIn(e).Any(people.Contains) ? TheirNews : 0)
+            + (months.Contains((e.Number("year"), e.Number("month"))) ? SameMonth : 0);
+        bool IsNear(Fact e) => Finder.PeopleIn(e).Any(people.Contains)
+            || (e.Number("importance") >= LeastNews && Facts.ParticipantsOf(e).Any(p => p.Text("kind") == "entity" && p.Number("ref_id") == realm));
+        Fact[] news =
+        [
+            .. Facts.ChronicleEvents.Where(e => e.Number("year") >= from && e.Number("year") <= to && !NoNews.Contains(e.Text("type"))
+                    && !told.Contains(e.Number("event_id")) && IsNear(e))
+                .OrderByDescending(WorthOf).ThenBy(e => e.Number("event_id")).DistinctBy(e => e.Text("type"))
+                .Take(Math.Min(MostMeanwhile, 1 + ((to - from) / 2))).OrderBy(e => e.Number("event_id")),
+        ];
+        told.UnionWith(news.Select(e => e.Number("event_id")));
+        return news;
     }
 
     /// <summary>What someone had last set out for before a scene, or "" if that is over.</summary>

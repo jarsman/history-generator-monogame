@@ -4870,3 +4870,12 @@ msgstr "The reader knows what {name} does not: it was {murderer} who murdered {v
 
 msgid "novel.return"
 msgstr "This comes back in chapter {number}, with {name}."
+
+msgid "novel.setting"
+msgstr "The setting, {civ}: {customs}."
+
+msgid "novel.family"
+msgstr "Family"
+
+msgid "novel.meanwhile"
+msgstr "Meanwhile"

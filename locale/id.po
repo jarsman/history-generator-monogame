@@ -4870,3 +4870,12 @@ msgstr "Pembaca tahu apa yang tidak diketahui {name}: {murderer} yang membunuh {
 
 msgid "novel.return"
 msgstr "Ini kembali di bab {number}, bersama {name}."
+
+msgid "novel.setting"
+msgstr "Latar, {civ}: {customs}."
+
+msgid "novel.family"
+msgstr "Keluarga"
+
+msgid "novel.meanwhile"
+msgstr "Sementara itu"
