@@ -128,6 +128,7 @@ public sealed partial class LegendPages
             page.AddField("legends.raised_among", _plain.UpbringingOf(figure));
             page.AddField("legends.character", _plain.CharacterOf(figure));
             page.AddField("legends.skills", SkillsOf(figure));
+            page.AddField("portrait.label", _plain.PortraitOf(figure));
         }
         if (figure.TextOrNull("goal_key") is { } goal)
         {

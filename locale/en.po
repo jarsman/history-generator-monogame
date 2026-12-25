@@ -4872,10 +4872,439 @@ msgid "novel.return"
 msgstr "This comes back in chapter {number}, with {name}."
 
 msgid "novel.setting"
-msgstr "The setting, {civ}: {customs}."
+msgstr "The setting is {civ}. People there live by {livelihood}."
 
 msgid "novel.family"
 msgstr "Family"
 
 msgid "novel.meanwhile"
 msgstr "Meanwhile"
+
+msgid "look.any_1"
+msgstr "one eye lighter than the other"
+
+msgid "look.any_2"
+msgstr "a white streak in the hair since childhood"
+
+msgid "look.any_3"
+msgstr "a nose that was broken once and set badly"
+
+msgid "look.any_4"
+msgstr "very long fingers"
+
+msgid "look.any_5"
+msgstr "a burn on the left forearm, old and smooth"
+
+msgid "look.any_6"
+msgstr "a gap between the front teeth"
+
+msgid "look.any_7"
+msgstr "a slight limp that is worse in the rain"
+
+msgid "look.any_8"
+msgstr "heavy eyebrows that meet in the middle"
+
+msgid "look.any_9"
+msgstr "a birthmark on the neck, the shape of a leaf"
+
+msgid "look.any_10"
+msgstr "a face that looks younger than it is"
+
+msgid "look.any_11"
+msgstr "half an ear missing on the right"
+
+msgid "look.any_12"
+msgstr "small, quick hands"
+
+msgid "look.human_1"
+msgstr "freckles, even in winter"
+
+msgid "look.human_2"
+msgstr "a head of curls that no comb has ever won against"
+
+msgid "look.human_3"
+msgstr "stooped shoulders, as if every door were too low"
+
+msgid "look.human_4"
+msgstr "cheeks that go red at the first word"
+
+msgid "look.dwarf_1"
+msgstr "grey stone dust in the creases of the hands"
+
+msgid "look.dwarf_2"
+msgstr "hair in three tight braids, one of them always loose"
+
+msgid "look.dwarf_3"
+msgstr "eyes that water in daylight"
+
+msgid "look.dwarf_4"
+msgstr "a chest like a barrel, and short legs even for a dwarf"
+
+msgid "look.elf_1"
+msgstr "ears that move when listening"
+
+msgid "look.elf_2"
+msgstr "skin that tans in patches, like light through leaves"
+
+msgid "look.elf_3"
+msgstr "hair to the waist, tied back with grass"
+
+msgid "look.elf_4"
+msgstr "bare feet in every weather"
+
+msgid "look.orc_1"
+msgstr "a chipped tusk"
+
+msgid "look.orc_2"
+msgstr "old clan scars on both cheeks, one row unfinished"
+
+msgid "look.orc_3"
+msgstr "a shaved head with a ring of blue ink"
+
+msgid "look.orc_4"
+msgstr "hands so broad that cups look like thimbles"
+
+msgid "habit.ambition_high_1"
+msgstr "always knows who is sitting closest to the throne"
+
+msgid "habit.ambition_high_2"
+msgstr "walks into a room half a step before everyone else"
+
+msgid "habit.ambition_high_3"
+msgstr "practises speeches when nobody seems to be there"
+
+msgid "habit.ambition_low_1"
+msgstr "takes the seat by the door"
+
+msgid "habit.ambition_low_2"
+msgstr "gives the credit away before anyone can offer it"
+
+msgid "habit.ambition_low_3"
+msgstr "naps in the sun at the same hour each day"
+
+msgid "habit.bravery_high_1"
+msgstr "laughs when others reach for a weapon"
+
+msgid "habit.bravery_high_2"
+msgstr "sits with the back to the door"
+
+msgid "habit.bravery_high_3"
+msgstr "tests the ice, the horse and the wine first"
+
+msgid "habit.bravery_low_1"
+msgstr "counts the ways out of every room"
+
+msgid "habit.bravery_low_2"
+msgstr "sleeps with a lamp burning"
+
+msgid "habit.bravery_low_3"
+msgstr "wipes the hands dry again and again"
+
+msgid "habit.cruelty_high_1"
+msgstr "remembers every slight, with the date"
+
+msgid "habit.cruelty_high_2"
+msgstr "watches the faces, never the fight"
+
+msgid "habit.cruelty_high_3"
+msgstr "pulls the wings off a silence by waiting"
+
+msgid "habit.cruelty_low_1"
+msgstr "carries beetles out of the house"
+
+msgid "habit.cruelty_low_2"
+msgstr "feeds a dog that belongs to nobody"
+
+msgid "habit.cruelty_low_3"
+msgstr "apologises to horses"
+
+msgid "habit.greed_high_1"
+msgstr "weighs every coin in the palm before pocketing it"
+
+msgid "habit.greed_high_2"
+msgstr "never leaves food on a plate, own or not"
+
+msgid "habit.greed_high_3"
+msgstr "picks up string, nails and buttons from the road"
+
+msgid "habit.greed_low_1"
+msgstr "gives away gifts on the day they come"
+
+msgid "habit.greed_low_2"
+msgstr "wears the same coat until it falls apart"
+
+msgid "habit.greed_low_3"
+msgstr "forgets to be paid"
+
+msgid "habit.piety_high_1"
+msgstr "touches the doorpost and murmurs before going out"
+
+msgid "habit.piety_high_2"
+msgstr "leaves the first bite for the gods"
+
+msgid "habit.piety_high_3"
+msgstr "rises before dawn to pray, whatever the night was"
+
+msgid "habit.piety_low_1"
+msgstr "yawns in temples"
+
+msgid "habit.piety_low_2"
+msgstr "asks priests questions they cannot answer"
+
+msgid "habit.piety_low_3"
+msgstr "whistles at funerals without noticing"
+
+msgid "habit.skill_craft_1"
+msgstr "repairs small things while listening"
+
+msgid "habit.skill_craft_2"
+msgstr "runs a thumb along every edge and joint"
+
+msgid "habit.skill_lore_1"
+msgstr "writes in the margins of other people's books"
+
+msgid "habit.skill_lore_2"
+msgstr "corrects dates, even in songs"
+
+msgid "habit.skill_rule_1"
+msgstr "has a list for everything, and a list of the lists"
+
+msgid "habit.skill_rule_2"
+msgstr "knows the names of the cooks and the grooms"
+
+msgid "habit.skill_war_1"
+msgstr "stands where the light is in the other one's eyes"
+
+msgid "habit.skill_war_2"
+msgstr "trains alone every morning, always the same twelve strokes"
+
+msgid "speech.ambition_high_1"
+msgstr "says \"we\" and means \"I\""
+
+msgid "speech.ambition_high_2"
+msgstr "answers a question with a plan"
+
+msgid "speech.ambition_low_1"
+msgstr "ends every opinion with \"but it hardly matters\""
+
+msgid "speech.ambition_low_2"
+msgstr "has to be asked twice"
+
+msgid "speech.bravery_high_1"
+msgstr "speaks too loudly for the room"
+
+msgid "speech.bravery_high_2"
+msgstr "says the thing that everyone else is stepping around"
+
+msgid "speech.bravery_low_1"
+msgstr "starts a sentence three times"
+
+msgid "speech.bravery_low_2"
+msgstr "looks at the floor when saying no"
+
+msgid "speech.cruelty_high_1"
+msgstr "grows quieter when angry"
+
+msgid "speech.cruelty_high_2"
+msgstr "uses pet names as threats"
+
+msgid "speech.cruelty_low_1"
+msgstr "asks after people's children by name"
+
+msgid "speech.cruelty_low_2"
+msgstr "softens bad news until nobody understands it"
+
+msgid "speech.greed_high_1"
+msgstr "mentions what everything cost"
+
+msgid "speech.greed_high_2"
+msgstr "never says a price first"
+
+msgid "speech.greed_low_1"
+msgstr "calls everything borrowed"
+
+msgid "speech.greed_low_2"
+msgstr "uses few words, and gives those away too"
+
+msgid "speech.piety_high_1"
+msgstr "swears by a god in every second sentence, and means it"
+
+msgid "speech.piety_high_2"
+msgstr "quotes hymns in quarrels"
+
+msgid "speech.piety_low_1"
+msgstr "says \"if you believe that sort of thing\""
+
+msgid "speech.piety_low_2"
+msgstr "makes jokes about the gods, and looks up afterwards"
+
+msgid "keepsake.farming_1"
+msgstr "a pouch of seed corn from the first field"
+
+msgid "keepsake.farming_2"
+msgstr "a sickle blade worn thin as paper"
+
+msgid "keepsake.farming_3"
+msgstr "a straw knot from the last sheaf of a good year"
+
+msgid "keepsake.herding_1"
+msgstr "a bell from a mare long dead"
+
+msgid "keepsake.herding_2"
+msgstr "a braided strap of horsehair"
+
+msgid "keepsake.herding_3"
+msgstr "a sheep's knucklebone, thrown to settle small questions"
+
+msgid "keepsake.fishing_1"
+msgstr "a bone fish hook on a cord"
+
+msgid "keepsake.fishing_2"
+msgstr "a flat stone with a hole made by the sea"
+
+msgid "keepsake.fishing_3"
+msgstr "a net needle carved by a grandparent"
+
+msgid "keepsake.hunting_1"
+msgstr "the claw of the first kill"
+
+msgid "keepsake.hunting_2"
+msgstr "a bow string, though the bow is gone"
+
+msgid "keepsake.hunting_3"
+msgstr "a whistle that only dogs can hear"
+
+msgid "keepsake.gathering_1"
+msgstr "a small knife for mushrooms, never lent"
+
+msgid "keepsake.gathering_2"
+msgstr "three acorns, replaced each autumn"
+
+msgid "keepsake.gathering_3"
+msgstr "a lump of beeswax with a thumbprint in it"
+
+msgid "keepsake.deep_farming_1"
+msgstr "a candle stub from the deepest gallery"
+
+msgid "keepsake.deep_farming_2"
+msgstr "a piece of raw crystal, warm from the pocket"
+
+msgid "keepsake.deep_farming_3"
+msgstr "a key to a door that was walled up"
+
+msgid "keepsake.any_1"
+msgstr "a letter that was never sent"
+
+msgid "keepsake.any_2"
+msgstr "a coin from a realm that nobody can name"
+
+msgid "keepsake.any_3"
+msgstr "a child's shoe"
+
+msgid "portrait.line"
+msgstr "{name}: {look}. Habit: {habit}. In speech: {speech}. Always carries {keepsake}."
+
+msgid "portrait.short"
+msgstr "{look}; {habit}; {speech}; always carries {keepsake}"
+
+msgid "portrait.label"
+msgstr "To picture them"
+
+msgid "novel.others"
+msgstr "Others who matter"
+
+msgid "novel.other"
+msgstr "{who}. {portrait}"
+
+msgid "look.any_13"
+msgstr "a voice so low that it is felt more than heard"
+
+msgid "look.any_14"
+msgstr "eyes that hardly ever blink"
+
+msgid "look.any_15"
+msgstr "a crooked little finger, the same as a parent's"
+
+msgid "look.any_16"
+msgstr "pockmarks on both cheeks"
+
+msgid "look.any_17"
+msgstr "a very straight back"
+
+msgid "look.any_18"
+msgstr "one shoulder higher than the other"
+
+msgid "look.any_19"
+msgstr "a scar through one eyebrow, from a fall in childhood"
+
+msgid "look.any_20"
+msgstr "a smile that only reaches one side"
+
+msgid "keepsake.farming_4"
+msgstr "a wooden spoon with a bitten edge"
+
+msgid "keepsake.farming_5"
+msgstr "a jar of earth no bigger than a thumb"
+
+msgid "keepsake.farming_6"
+msgstr "a ribbon from a harvest feast"
+
+msgid "keepsake.herding_4"
+msgstr "a felt cap that is far too small"
+
+msgid "keepsake.herding_5"
+msgstr "a flute made from a crane's bone"
+
+msgid "keepsake.herding_6"
+msgstr "a brand with no mark that anyone knows"
+
+msgid "keepsake.fishing_4"
+msgstr "a blue glass float"
+
+msgid "keepsake.fishing_5"
+msgstr "a rope end with a knot that nobody else can tie"
+
+msgid "keepsake.fishing_6"
+msgstr "a shell that is said to know the tides"
+
+msgid "keepsake.hunting_4"
+msgstr "a flint that has never failed"
+
+msgid "keepsake.hunting_5"
+msgstr "a strip of wolf fur, worn smooth"
+
+msgid "keepsake.hunting_6"
+msgstr "an arrowhead that was once cut out of the owner"
+
+msgid "keepsake.gathering_4"
+msgstr "a needle case made of birch bark"
+
+msgid "keepsake.gathering_5"
+msgstr "a pressed flower that no longer has a colour"
+
+msgid "keepsake.gathering_6"
+msgstr "a horn cup, stained by berries"
+
+msgid "keepsake.deep_farming_4"
+msgstr "a small hammer with a mended handle"
+
+msgid "keepsake.deep_farming_5"
+msgstr "a tin of mushroom spores"
+
+msgid "keepsake.deep_farming_6"
+msgstr "a stone tag with someone else's name"
+
+msgid "keepsake.any_4"
+msgstr "half of a broken ring"
+
+msgid "keepsake.any_5"
+msgstr "a die that always falls on two"
+
+msgid "keepsake.any_6"
+msgstr "a page torn from a book of songs"
+
+msgid "keepsake.any_7"
+msgstr "a lock of hair in a twist of cloth"
+
+msgid "keepsake.any_8"
+msgstr "a spoon from somebody's wedding"

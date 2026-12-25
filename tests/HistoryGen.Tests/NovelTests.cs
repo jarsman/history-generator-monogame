@@ -150,7 +150,7 @@ public class NovelTests
             {
                 TaleText text = new LegendBook(n.Book.Facts, HistoryDefinitions.Parse(Reference.ReadDefinitions()), phrases).Tell(n.Novel);
                 Assert.All(text.Parts.SelectMany(p => p.Lines).Select(l => l.Text).Append(text.Title).Concat(text.About).Concat(text.Parts.Select(p => p.Heading)),
-                    t => Assert.DoesNotMatch(@"\{\w+\}|\b(novel|saga|tale|legends|event|goal)\.\w", t));
+                    t => Assert.DoesNotMatch(@"\{\w+\}|\b(novel|saga|tale|legends|event|goal|portrait|look|habit|speech|keepsake)\.\w", t));
             });
         }
     }

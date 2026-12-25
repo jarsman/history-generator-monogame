@@ -4872,10 +4872,439 @@ msgid "novel.return"
 msgstr "此事将在第{number}章随{name}再度归来。"
 
 msgid "novel.setting"
-msgstr "背景，{civ}：{customs}。"
+msgstr "背景是{civ}。那里的人以{livelihood}为生。"
 
 msgid "novel.family"
 msgstr "亲属"
 
 msgid "novel.meanwhile"
 msgstr "与此同时"
+
+msgid "look.any_1"
+msgstr "一只眼睛的颜色比另一只浅"
+
+msgid "look.any_2"
+msgstr "从小就有一缕白发"
+
+msgid "look.any_3"
+msgstr "鼻子断过，没有接正"
+
+msgid "look.any_4"
+msgstr "手指格外修长"
+
+msgid "look.any_5"
+msgstr "左前臂上有一块光滑的旧烫伤"
+
+msgid "look.any_6"
+msgstr "门牙之间有一道缝"
+
+msgid "look.any_7"
+msgstr "走路有点瘸，下雨天更明显"
+
+msgid "look.any_8"
+msgstr "浓眉连成一线"
+
+msgid "look.any_9"
+msgstr "颈上有一块叶形胎记"
+
+msgid "look.any_10"
+msgstr "面容比年纪显得年轻"
+
+msgid "look.any_11"
+msgstr "右耳缺了一半"
+
+msgid "look.any_12"
+msgstr "一双小而灵巧的手"
+
+msgid "look.human_1"
+msgstr "满脸雀斑，冬天也不褪"
+
+msgid "look.human_2"
+msgstr "一头梳子从来治不服的卷发"
+
+msgid "look.human_3"
+msgstr "双肩微驼，仿佛每扇门都太矮"
+
+msgid "look.human_4"
+msgstr "一开口就脸红"
+
+msgid "look.dwarf_1"
+msgstr "手上的纹路里嵌着灰色石粉"
+
+msgid "look.dwarf_2"
+msgstr "头发扎成三根紧辫，总有一根松着"
+
+msgid "look.dwarf_3"
+msgstr "一见日光就流泪的眼睛"
+
+msgid "look.dwarf_4"
+msgstr "胸膛像只木桶，腿在矮人里也算短"
+
+msgid "look.elf_1"
+msgstr "倾听时耳朵会动"
+
+msgid "look.elf_2"
+msgstr "皮肤晒成斑驳，像叶间漏下的光"
+
+msgid "look.elf_3"
+msgstr "长发及腰，用草绳束着"
+
+msgid "look.elf_4"
+msgstr "无论什么天气都赤着脚"
+
+msgid "look.orc_1"
+msgstr "一根缺了口的獠牙"
+
+msgid "look.orc_2"
+msgstr "双颊有氏族旧疤，其中一排没有刻完"
+
+msgid "look.orc_3"
+msgstr "剃光的头上有一圈蓝色纹墨"
+
+msgid "look.orc_4"
+msgstr "手掌宽得让杯子看起来像顶针"
+
+msgid "habit.ambition_high_1"
+msgstr "总知道谁坐得离王座最近"
+
+msgid "habit.ambition_high_2"
+msgstr "进屋总比旁人早半步"
+
+msgid "habit.ambition_high_3"
+msgstr "以为没人时便练习演说"
+
+msgid "habit.ambition_low_1"
+msgstr "总坐在靠门的位子"
+
+msgid "habit.ambition_low_2"
+msgstr "功劳还没到手就先让给别人"
+
+msgid "habit.ambition_low_3"
+msgstr "每天在同一时辰晒着太阳小睡"
+
+msgid "habit.bravery_high_1"
+msgstr "别人伸手拿武器时，反而笑出声"
+
+msgid "habit.bravery_high_2"
+msgstr "坐下时总背对着门"
+
+msgid "habit.bravery_high_3"
+msgstr "冰面、烈马和酒，都要自己先试"
+
+msgid "habit.bravery_low_1"
+msgstr "每进一间屋子都先数出口"
+
+msgid "habit.bravery_low_2"
+msgstr "睡觉时留着一盏灯"
+
+msgid "habit.bravery_low_3"
+msgstr "一遍又一遍擦干双手"
+
+msgid "habit.cruelty_high_1"
+msgstr "记得每一次冒犯，连日子都不差"
+
+msgid "habit.cruelty_high_2"
+msgstr "看打斗时只看人的脸"
+
+msgid "habit.cruelty_high_3"
+msgstr "故意沉默，看着对方煎熬"
+
+msgid "habit.cruelty_low_1"
+msgstr "把屋里的甲虫捧到外面放生"
+
+msgid "habit.cruelty_low_2"
+msgstr "喂着一条没有主人的狗"
+
+msgid "habit.cruelty_low_3"
+msgstr "会向马道歉"
+
+msgid "habit.greed_high_1"
+msgstr "收钱前总要在掌心掂一掂"
+
+msgid "habit.greed_high_2"
+msgstr "不管谁的盘子，从不剩下食物"
+
+msgid "habit.greed_high_3"
+msgstr "在路上捡绳头、钉子和纽扣"
+
+msgid "habit.greed_low_1"
+msgstr "收到礼物当天就转送出去"
+
+msgid "habit.greed_low_2"
+msgstr "一件外衣穿到破烂为止"
+
+msgid "habit.greed_low_3"
+msgstr "常常忘了收报酬"
+
+msgid "habit.piety_high_1"
+msgstr "出门前摸一摸门柱，低声念几句"
+
+msgid "habit.piety_high_2"
+msgstr "第一口饭总留给神明"
+
+msgid "habit.piety_high_3"
+msgstr "无论夜里如何，天不亮就起来祷告"
+
+msgid "habit.piety_low_1"
+msgstr "在神殿里打哈欠"
+
+msgid "habit.piety_low_2"
+msgstr "专问祭司答不上来的问题"
+
+msgid "habit.piety_low_3"
+msgstr "葬礼上会不自觉地吹口哨"
+
+msgid "habit.skill_craft_1"
+msgstr "一边听人说话，一边修补小物件"
+
+msgid "habit.skill_craft_2"
+msgstr "见到边角接缝，总要用拇指摸过去"
+
+msgid "habit.skill_lore_1"
+msgstr "爱在别人的书页边写字"
+
+msgid "habit.skill_lore_2"
+msgstr "连歌里的年份也要纠正"
+
+msgid "habit.skill_rule_1"
+msgstr "凡事都列清单，还有一份清单的清单"
+
+msgid "habit.skill_rule_2"
+msgstr "叫得出每个厨子和马夫的名字"
+
+msgid "habit.skill_war_1"
+msgstr "站位总让光照着对方的眼睛"
+
+msgid "habit.skill_war_2"
+msgstr "每天清晨独自练武，总是那十二式"
+
+msgid "speech.ambition_high_1"
+msgstr "嘴上说“我们”，心里指“我”"
+
+msgid "speech.ambition_high_2"
+msgstr "别人一问，答的总是计划"
+
+msgid "speech.ambition_low_1"
+msgstr "每次发表看法都以“不过也无所谓”收尾"
+
+msgid "speech.ambition_low_2"
+msgstr "要问两遍才肯开口"
+
+msgid "speech.bravery_high_1"
+msgstr "说话声总比屋子大"
+
+msgid "speech.bravery_high_2"
+msgstr "专说大家都绕开的话"
+
+msgid "speech.bravery_low_1"
+msgstr "一句话要起三次头"
+
+msgid "speech.bravery_low_2"
+msgstr "说“不”的时候盯着地面"
+
+msgid "speech.cruelty_high_1"
+msgstr "越生气声音越轻"
+
+msgid "speech.cruelty_high_2"
+msgstr "用爱称来威胁人"
+
+msgid "speech.cruelty_low_1"
+msgstr "问候别人的孩子时叫得出名字"
+
+msgid "speech.cruelty_low_2"
+msgstr "把坏消息说得太委婉，谁也听不懂"
+
+msgid "speech.greed_high_1"
+msgstr "什么都要提一句花了多少钱"
+
+msgid "speech.greed_high_2"
+msgstr "从不先开价"
+
+msgid "speech.greed_low_1"
+msgstr "把所有东西都说成是借来的"
+
+msgid "speech.greed_low_2"
+msgstr "话不多，却从来舍得许诺"
+
+msgid "speech.piety_high_1"
+msgstr "每两句话就以神起誓，而且当真"
+
+msgid "speech.piety_high_2"
+msgstr "吵架时引用圣歌"
+
+msgid "speech.piety_low_1"
+msgstr "常说“要是你信那一套的话”"
+
+msgid "speech.piety_low_2"
+msgstr "拿神明开玩笑，说完又抬头看一眼"
+
+msgid "keepsake.farming_1"
+msgstr "一小袋来自第一块田的种子"
+
+msgid "keepsake.farming_2"
+msgstr "一片磨得薄如纸的镰刀"
+
+msgid "keepsake.farming_3"
+msgstr "丰年最后一捆庄稼上的草结"
+
+msgid "keepsake.herding_1"
+msgstr "一匹早已死去的母马的铃"
+
+msgid "keepsake.herding_2"
+msgstr "一条马鬃编的带子"
+
+msgid "keepsake.herding_3"
+msgstr "一枚羊拐骨，小事都靠掷它决定"
+
+msgid "keepsake.fishing_1"
+msgstr "一枚系在绳上的骨鱼钩"
+
+msgid "keepsake.fishing_2"
+msgstr "一块被海水磨出洞的扁石"
+
+msgid "keepsake.fishing_3"
+msgstr "祖辈刻的一根织网针"
+
+msgid "keepsake.hunting_1"
+msgstr "第一只猎物的爪子"
+
+msgid "keepsake.hunting_2"
+msgstr "一根弓弦，弓早已不在"
+
+msgid "keepsake.hunting_3"
+msgstr "一只只有狗才听得见的哨子"
+
+msgid "keepsake.gathering_1"
+msgstr "一把从不外借的采菇小刀"
+
+msgid "keepsake.gathering_2"
+msgstr "三颗橡子，每年秋天换新的"
+
+msgid "keepsake.gathering_3"
+msgstr "一块印着拇指印的蜂蜡"
+
+msgid "keepsake.deep_farming_1"
+msgstr "最深坑道里的一截蜡烛头"
+
+msgid "keepsake.deep_farming_2"
+msgstr "一块在口袋里暖热的原石"
+
+msgid "keepsake.deep_farming_3"
+msgstr "一把钥匙，它的门早已砌死"
+
+msgid "keepsake.any_1"
+msgstr "一封从未寄出的信"
+
+msgid "keepsake.any_2"
+msgstr "一枚谁也认不出来历的钱币"
+
+msgid "keepsake.any_3"
+msgstr "一只小孩的鞋"
+
+msgid "portrait.line"
+msgstr "{name}：{look}。习惯：{habit}。说话：{speech}。随身带着{keepsake}。"
+
+msgid "portrait.short"
+msgstr "{look}；{habit}；{speech}；随身带着{keepsake}"
+
+msgid "portrait.label"
+msgstr "形象"
+
+msgid "novel.others"
+msgstr "其他重要人物"
+
+msgid "novel.other"
+msgstr "{who}。{portrait}"
+
+msgid "look.any_13"
+msgstr "嗓音低沉，与其说听见，不如说感觉到"
+
+msgid "look.any_14"
+msgstr "几乎从不眨眼的眼睛"
+
+msgid "look.any_15"
+msgstr "小指弯曲，和父母一样"
+
+msgid "look.any_16"
+msgstr "双颊有痘疤"
+
+msgid "look.any_17"
+msgstr "腰背挺得笔直"
+
+msgid "look.any_18"
+msgstr "一肩高一肩低"
+
+msgid "look.any_19"
+msgstr "一道眉上有儿时摔出的疤"
+
+msgid "look.any_20"
+msgstr "笑起来只有一边嘴角上扬"
+
+msgid "keepsake.farming_4"
+msgstr "一把边上有牙印的木勺"
+
+msgid "keepsake.farming_5"
+msgstr "拇指大的一小罐泥土"
+
+msgid "keepsake.farming_6"
+msgstr "一条丰收节上的丝带"
+
+msgid "keepsake.herding_4"
+msgstr "一顶早已太小的毡帽"
+
+msgid "keepsake.herding_5"
+msgstr "一支鹤骨做的笛子"
+
+msgid "keepsake.herding_6"
+msgstr "一枚谁也不认得的烙印铁"
+
+msgid "keepsake.fishing_4"
+msgstr "一个蓝色的玻璃浮子"
+
+msgid "keepsake.fishing_5"
+msgstr "一截绳头，上面的结别人都不会打"
+
+msgid "keepsake.fishing_6"
+msgstr "一枚据说懂得潮汐的贝壳"
+
+msgid "keepsake.hunting_4"
+msgstr "一块从未失灵的火石"
+
+msgid "keepsake.hunting_5"
+msgstr "一条磨得光滑的狼皮"
+
+msgid "keepsake.hunting_6"
+msgstr "一枚曾从自己身上取出的箭头"
+
+msgid "keepsake.gathering_4"
+msgstr "一个树皮做的针盒"
+
+msgid "keepsake.gathering_5"
+msgstr "一朵已经褪尽颜色的压花"
+
+msgid "keepsake.gathering_6"
+msgstr "一只被浆果染了色的角杯"
+
+msgid "keepsake.deep_farming_4"
+msgstr "一把柄上修补过的小锤"
+
+msgid "keepsake.deep_farming_5"
+msgstr "一小盒蘑菇种"
+
+msgid "keepsake.deep_farming_6"
+msgstr "一块刻着别人名字的石牌"
+
+msgid "keepsake.any_4"
+msgstr "半枚断开的戒指"
+
+msgid "keepsake.any_5"
+msgstr "一颗总是掷出二点的色子"
+
+msgid "keepsake.any_6"
+msgstr "从歌本上撕下的一页"
+
+msgid "keepsake.any_7"
+msgstr "一缕包在布里的头发"
+
+msgid "keepsake.any_8"
+msgstr "一把来自某场婚礼的勺子"

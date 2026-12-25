@@ -4872,10 +4872,439 @@ msgid "novel.return"
 msgstr "Ini kembali di bab {number}, bersama {name}."
 
 msgid "novel.setting"
-msgstr "Latar, {civ}: {customs}."
+msgstr "Latarnya {civ}. Orang di sana hidup dari {livelihood}."
 
 msgid "novel.family"
 msgstr "Keluarga"
 
 msgid "novel.meanwhile"
 msgstr "Sementara itu"
+
+msgid "look.any_1"
+msgstr "satu mata lebih terang daripada yang lain"
+
+msgid "look.any_2"
+msgstr "segaris rambut putih sejak kecil"
+
+msgid "look.any_3"
+msgstr "hidung yang pernah patah dan tidak lurus lagi"
+
+msgid "look.any_4"
+msgstr "jari-jari yang sangat panjang"
+
+msgid "look.any_5"
+msgstr "bekas luka bakar lama yang licin di lengan kiri"
+
+msgid "look.any_6"
+msgstr "celah di antara gigi depan"
+
+msgid "look.any_7"
+msgstr "sedikit pincang, dan lebih parah saat hujan"
+
+msgid "look.any_8"
+msgstr "alis tebal yang bertemu di tengah"
+
+msgid "look.any_9"
+msgstr "tanda lahir berbentuk daun di leher"
+
+msgid "look.any_10"
+msgstr "wajah yang tampak lebih muda daripada umurnya"
+
+msgid "look.any_11"
+msgstr "telinga kanan yang tinggal separuh"
+
+msgid "look.any_12"
+msgstr "tangan yang kecil dan cekatan"
+
+msgid "look.human_1"
+msgstr "wajah berbintik, bahkan di musim dingin"
+
+msgid "look.human_2"
+msgstr "rambut ikal yang tidak pernah kalah oleh sisir"
+
+msgid "look.human_3"
+msgstr "bahu bungkuk, seolah semua pintu terlalu rendah"
+
+msgid "look.human_4"
+msgstr "pipi yang memerah sejak kata pertama"
+
+msgid "look.dwarf_1"
+msgstr "debu batu kelabu di sela-sela kulit tangan"
+
+msgid "look.dwarf_2"
+msgstr "rambut dalam tiga kepang ketat, satu di antaranya selalu lepas"
+
+msgid "look.dwarf_3"
+msgstr "mata yang berair di bawah sinar matahari"
+
+msgid "look.dwarf_4"
+msgstr "dada sebesar tong, dan kaki yang pendek bahkan untuk seorang kurcaci"
+
+msgid "look.elf_1"
+msgstr "telinga yang bergerak saat menyimak"
+
+msgid "look.elf_2"
+msgstr "kulit yang menggelap belang-belang, seperti cahaya di sela daun"
+
+msgid "look.elf_3"
+msgstr "rambut sepinggang yang diikat dengan rumput"
+
+msgid "look.elf_4"
+msgstr "kaki telanjang dalam segala cuaca"
+
+msgid "look.orc_1"
+msgstr "taring yang sumbing"
+
+msgid "look.orc_2"
+msgstr "bekas goresan marga di kedua pipi, satu barisnya belum selesai"
+
+msgid "look.orc_3"
+msgstr "kepala gundul dengan lingkaran tinta biru"
+
+msgid "look.orc_4"
+msgstr "tangan yang begitu lebar sampai cangkir tampak seperti bidal"
+
+msgid "habit.ambition_high_1"
+msgstr "selalu tahu siapa yang duduk paling dekat dengan takhta"
+
+msgid "habit.ambition_high_2"
+msgstr "masuk ruangan setengah langkah di depan orang lain"
+
+msgid "habit.ambition_high_3"
+msgstr "berlatih pidato saat mengira tidak ada orang"
+
+msgid "habit.ambition_low_1"
+msgstr "memilih tempat duduk di dekat pintu"
+
+msgid "habit.ambition_low_2"
+msgstr "menyerahkan pujian kepada orang lain sebelum sempat diberikan"
+
+msgid "habit.ambition_low_3"
+msgstr "tidur siang di bawah matahari pada jam yang sama tiap hari"
+
+msgid "habit.bravery_high_1"
+msgstr "tertawa saat orang lain meraih senjata"
+
+msgid "habit.bravery_high_2"
+msgstr "duduk membelakangi pintu"
+
+msgid "habit.bravery_high_3"
+msgstr "selalu yang pertama mencoba es, kuda, dan anggur"
+
+msgid "habit.bravery_low_1"
+msgstr "menghitung jalan keluar di setiap ruangan"
+
+msgid "habit.bravery_low_2"
+msgstr "tidur dengan lampu menyala"
+
+msgid "habit.bravery_low_3"
+msgstr "berulang kali mengeringkan tangan"
+
+msgid "habit.cruelty_high_1"
+msgstr "mengingat setiap hinaan, lengkap dengan tanggalnya"
+
+msgid "habit.cruelty_high_2"
+msgstr "menonton wajah orang, bukan pertarungannya"
+
+msgid "habit.cruelty_high_3"
+msgstr "membiarkan orang tersiksa dalam diam yang panjang"
+
+msgid "habit.cruelty_low_1"
+msgstr "mengeluarkan kumbang dari rumah tanpa membunuhnya"
+
+msgid "habit.cruelty_low_2"
+msgstr "memberi makan seekor anjing tak bertuan"
+
+msgid "habit.cruelty_low_3"
+msgstr "meminta maaf kepada kuda"
+
+msgid "habit.greed_high_1"
+msgstr "menimbang setiap keping di telapak tangan sebelum menyimpannya"
+
+msgid "habit.greed_high_2"
+msgstr "tidak pernah menyisakan makanan, di piring siapa pun"
+
+msgid "habit.greed_high_3"
+msgstr "memungut tali, paku, dan kancing dari jalan"
+
+msgid "habit.greed_low_1"
+msgstr "memberikan hadiah kepada orang lain pada hari diterimanya"
+
+msgid "habit.greed_low_2"
+msgstr "memakai mantel yang sama sampai hancur"
+
+msgid "habit.greed_low_3"
+msgstr "lupa menagih upah"
+
+msgid "habit.piety_high_1"
+msgstr "menyentuh tiang pintu dan bergumam sebelum keluar"
+
+msgid "habit.piety_high_2"
+msgstr "menyisihkan suapan pertama untuk para dewa"
+
+msgid "habit.piety_high_3"
+msgstr "bangun sebelum fajar untuk berdoa, seburuk apa pun malamnya"
+
+msgid "habit.piety_low_1"
+msgstr "menguap di kuil"
+
+msgid "habit.piety_low_2"
+msgstr "mengajukan pertanyaan yang tidak bisa dijawab pendeta"
+
+msgid "habit.piety_low_3"
+msgstr "bersiul di pemakaman tanpa sadar"
+
+msgid "habit.skill_craft_1"
+msgstr "memperbaiki barang kecil sambil mendengarkan"
+
+msgid "habit.skill_craft_2"
+msgstr "meraba setiap tepi dan sambungan dengan ibu jari"
+
+msgid "habit.skill_lore_1"
+msgstr "menulis di tepi halaman buku orang lain"
+
+msgid "habit.skill_lore_2"
+msgstr "membetulkan tanggal, bahkan dalam lagu"
+
+msgid "habit.skill_rule_1"
+msgstr "punya daftar untuk segalanya, dan daftar dari semua daftar itu"
+
+msgid "habit.skill_rule_2"
+msgstr "hafal nama para juru masak dan pengurus kuda"
+
+msgid "habit.skill_war_1"
+msgstr "selalu berdiri agar cahaya menyilaukan lawan bicara"
+
+msgid "habit.skill_war_2"
+msgstr "berlatih sendirian tiap pagi, selalu dua belas gerakan yang sama"
+
+msgid "speech.ambition_high_1"
+msgstr "berkata \"kita\" padahal maksudnya \"aku\""
+
+msgid "speech.ambition_high_2"
+msgstr "menjawab pertanyaan dengan rencana"
+
+msgid "speech.ambition_low_1"
+msgstr "menutup setiap pendapat dengan \"tapi tidak penting juga\""
+
+msgid "speech.ambition_low_2"
+msgstr "harus ditanya dua kali"
+
+msgid "speech.bravery_high_1"
+msgstr "bicara terlalu keras untuk ruangan mana pun"
+
+msgid "speech.bravery_high_2"
+msgstr "mengatakan hal yang dihindari semua orang"
+
+msgid "speech.bravery_low_1"
+msgstr "mengulang awal kalimat sampai tiga kali"
+
+msgid "speech.bravery_low_2"
+msgstr "menatap lantai saat berkata tidak"
+
+msgid "speech.cruelty_high_1"
+msgstr "suaranya makin pelan saat marah"
+
+msgid "speech.cruelty_high_2"
+msgstr "memakai panggilan sayang sebagai ancaman"
+
+msgid "speech.cruelty_low_1"
+msgstr "menanyakan kabar anak orang dengan menyebut namanya"
+
+msgid "speech.cruelty_low_2"
+msgstr "melembutkan kabar buruk sampai tidak ada yang paham"
+
+msgid "speech.greed_high_1"
+msgstr "selalu menyebut harga segala sesuatu"
+
+msgid "speech.greed_high_2"
+msgstr "tidak pernah menyebut harga lebih dulu"
+
+msgid "speech.greed_low_1"
+msgstr "menyebut semua barang sebagai pinjaman"
+
+msgid "speech.greed_low_2"
+msgstr "hemat kata, tetapi tidak pelit janji"
+
+msgid "speech.piety_high_1"
+msgstr "bersumpah demi dewa di setiap dua kalimat, dan sungguh-sungguh"
+
+msgid "speech.piety_high_2"
+msgstr "mengutip himne saat bertengkar"
+
+msgid "speech.piety_low_1"
+msgstr "suka berkata \"kalau kau percaya hal semacam itu\""
+
+msgid "speech.piety_low_2"
+msgstr "melucu tentang para dewa, lalu melirik ke atas"
+
+msgid "keepsake.farming_1"
+msgstr "sekantong benih dari ladang pertama"
+
+msgid "keepsake.farming_2"
+msgstr "mata sabit yang sudah setipis kertas"
+
+msgid "keepsake.farming_3"
+msgstr "simpul jerami dari ikatan padi terakhir pada tahun yang baik"
+
+msgid "keepsake.herding_1"
+msgstr "lonceng seekor kuda betina yang sudah lama mati"
+
+msgid "keepsake.herding_2"
+msgstr "tali kepang dari bulu kuda"
+
+msgid "keepsake.herding_3"
+msgstr "tulang buku domba, dilempar untuk memutuskan hal-hal kecil"
+
+msgid "keepsake.fishing_1"
+msgstr "kail tulang pada seutas tali"
+
+msgid "keepsake.fishing_2"
+msgstr "batu pipih yang dilubangi laut"
+
+msgid "keepsake.fishing_3"
+msgstr "jarum jala ukiran kakek atau neneknya"
+
+msgid "keepsake.hunting_1"
+msgstr "cakar buruan pertamanya"
+
+msgid "keepsake.hunting_2"
+msgstr "tali busur, meski busurnya sudah tidak ada"
+
+msgid "keepsake.hunting_3"
+msgstr "peluit yang hanya bisa didengar anjing"
+
+msgid "keepsake.gathering_1"
+msgstr "pisau kecil untuk jamur yang tidak pernah dipinjamkan"
+
+msgid "keepsake.gathering_2"
+msgstr "tiga biji ek yang diganti tiap musim gugur"
+
+msgid "keepsake.gathering_3"
+msgstr "segumpal malam lebah dengan bekas ibu jari"
+
+msgid "keepsake.deep_farming_1"
+msgstr "puntung lilin dari lorong terdalam"
+
+msgid "keepsake.deep_farming_2"
+msgstr "sepotong kristal mentah yang hangat dari saku"
+
+msgid "keepsake.deep_farming_3"
+msgstr "kunci sebuah pintu yang sudah ditembok"
+
+msgid "keepsake.any_1"
+msgstr "sepucuk surat yang tidak pernah dikirim"
+
+msgid "keepsake.any_2"
+msgstr "sekeping uang dari negeri yang tidak dikenal siapa pun"
+
+msgid "keepsake.any_3"
+msgstr "sebuah sepatu anak-anak"
+
+msgid "portrait.line"
+msgstr "{name}: {look}. Kebiasaan: {habit}. Cara bicara: {speech}. Selalu membawa {keepsake}."
+
+msgid "portrait.short"
+msgstr "{look}; {habit}; {speech}; selalu membawa {keepsake}"
+
+msgid "portrait.label"
+msgstr "Gambaran"
+
+msgid "novel.others"
+msgstr "Orang lain yang penting"
+
+msgid "novel.other"
+msgstr "{who}. {portrait}"
+
+msgid "look.any_13"
+msgstr "suara yang begitu rendah sampai lebih terasa daripada terdengar"
+
+msgid "look.any_14"
+msgstr "mata yang hampir tidak pernah berkedip"
+
+msgid "look.any_15"
+msgstr "kelingking bengkok, sama seperti orang tuanya"
+
+msgid "look.any_16"
+msgstr "bekas cacar di kedua pipi"
+
+msgid "look.any_17"
+msgstr "punggung yang sangat tegak"
+
+msgid "look.any_18"
+msgstr "satu bahu lebih tinggi daripada yang lain"
+
+msgid "look.any_19"
+msgstr "bekas luka di satu alis, akibat jatuh saat kecil"
+
+msgid "look.any_20"
+msgstr "senyum yang hanya sampai di satu sisi"
+
+msgid "keepsake.farming_4"
+msgstr "sendok kayu yang tepinya bekas gigitan"
+
+msgid "keepsake.farming_5"
+msgstr "guci tanah sebesar ibu jari"
+
+msgid "keepsake.farming_6"
+msgstr "pita dari sebuah pesta panen"
+
+msgid "keepsake.herding_4"
+msgstr "topi kempa yang sudah terlalu kecil"
+
+msgid "keepsake.herding_5"
+msgstr "seruling dari tulang burung bangau"
+
+msgid "keepsake.herding_6"
+msgstr "besi cap dengan tanda yang tidak dikenal siapa pun"
+
+msgid "keepsake.fishing_4"
+msgstr "pelampung dari kaca biru"
+
+msgid "keepsake.fishing_5"
+msgstr "ujung tali dengan simpul yang tidak bisa ditiru orang lain"
+
+msgid "keepsake.fishing_6"
+msgstr "kerang yang konon mengenal pasang surut"
+
+msgid "keepsake.hunting_4"
+msgstr "batu api yang belum pernah gagal"
+
+msgid "keepsake.hunting_5"
+msgstr "secarik bulu serigala yang sudah licin"
+
+msgid "keepsake.hunting_6"
+msgstr "mata panah yang pernah dikeluarkan dari tubuhnya sendiri"
+
+msgid "keepsake.gathering_4"
+msgstr "wadah jarum dari kulit pohon birka"
+
+msgid "keepsake.gathering_5"
+msgstr "bunga kering yang sudah kehilangan warnanya"
+
+msgid "keepsake.gathering_6"
+msgstr "cangkir tanduk yang bernoda buah beri"
+
+msgid "keepsake.deep_farming_4"
+msgstr "palu kecil yang gagangnya pernah diperbaiki"
+
+msgid "keepsake.deep_farming_5"
+msgstr "sekaleng spora jamur"
+
+msgid "keepsake.deep_farming_6"
+msgstr "kepingan batu bertuliskan nama orang lain"
+
+msgid "keepsake.any_4"
+msgstr "separuh cincin yang patah"
+
+msgid "keepsake.any_5"
+msgstr "dadu yang selalu jatuh pada angka dua"
+
+msgid "keepsake.any_6"
+msgstr "selembar halaman sobekan buku lagu"
+
+msgid "keepsake.any_7"
+msgstr "sejumput rambut dalam gulungan kain"
+
+msgid "keepsake.any_8"
+msgstr "sendok dari pernikahan seseorang"

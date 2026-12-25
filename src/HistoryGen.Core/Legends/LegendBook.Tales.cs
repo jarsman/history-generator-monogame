@@ -72,6 +72,7 @@ public sealed partial class LegendBook
         AddField("legends.raised_among", UpbringingOf(hero));
         AddField("legends.character", CharacterOf(hero));
         AddField("legends.goal", WantsOf(tale));
+        AddField("portrait.label", PortraitOf(hero));
 
         string[] scenes = TellScenes(tale);
         TalePart Part(string heading, int from, int to) =>
