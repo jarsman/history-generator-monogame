@@ -155,7 +155,9 @@ public sealed class HistoryState
         Name name = Names.Pick("collection", rng, "war", nameGiver.Race.Language);
         var used = Collections.Select(c => c.Name.Word).ToHashSet();
         IEnumerable<Site> near = ground is null ? [] : [ground, .. Sites.Where(s => s != ground && s.Owner == ground.Owner).OrderBy(s => s.Id),
-            .. Sites.Where(s => s.Owner == nameGiver).OrderBy(s => s.Id)];
+            .. Sites.Where(s => s.Owner == nameGiver).OrderBy(s => s.Id),
+            // After many wars the names at hand are used up.
+            .. Sites.OrderBy(s => ground?.SquaredDistanceTo(s) ?? 0).ThenBy(s => s.Id)];
         name = name with { Word = near.Select(s => s.Name.Word).FirstOrDefault(w => w is not null && !used.Contains(w)) };
         var collection = new EventCollection(Collections.Count + 1, type, name, start, end);
         Collections.Add(collection);

@@ -121,4 +121,16 @@ internal sealed class Ties
         ];
         return rulers is [var only] ? only : null;
     }
+
+    /// <summary>Who decided in a realm in a year: the regent of a child, or else the ruler. Null if that changed in the year.</summary>
+    public int? VoiceOf(int realm, int year)
+    {
+        Fact[] regencies = [.. _offices[(realm, "position.regent")].Where(p => p.Number("start_year") <= year && (p.NumberOrNull("end_year") ?? year) >= year)];
+        return regencies switch
+        {
+            [] => RulerOf(realm, year),
+            [var only] when only.Number("start_year") < year && only.NumberOrNull("end_year") != year => only.Number("figure_id"),
+            _ => null,
+        };
+    }
 }

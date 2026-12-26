@@ -603,6 +603,7 @@ public sealed class Chronicle
         Wild.EndYear();
         Faith.EndYear();
         Ascension.EndYear();
+        Economy.CloseLostRoutes();
         StorySeeds.Review(this);
         TakeSnapshots();
         Living = [.. Living.Where(f => f.IsAlive)];

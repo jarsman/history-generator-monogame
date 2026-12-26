@@ -54,10 +54,16 @@ public class WorldCheckTests
         // A site belongs to a realm that does not exist.
         tables["site"] = [With(tables["site"][0], 1, 9999), .. tables["site"].Skip(1)];
 
+        // Someone else is marshal at the same time.
+        DbValue[] marshal = tables["position_held"].First(p => p[2].Text == "position.marshal" && (p[4].IsNull || p[4].Number > p[3].Number));
+        DbValue other = tables["figure"].First(f => f[0].Number != marshal[0].Number)[0];
+        tables["position_held"] = [.. tables["position_held"], With(marshal, 0, other)];
+
         string[] rules = [.. WorldCheck.Find(tables).Select(c => c.Rule)];
         Assert.Contains("The dead hold an office", rules);
         Assert.Contains("The death of a figure does not match its event", rules);
         Assert.Contains("A living realm has no seat of its own", rules);
+        Assert.Contains("An office has two holders at once", rules);
         Assert.Contains("site.owner_entity_id points at nothing", rules);
     }
 

@@ -272,6 +272,7 @@ internal sealed class Vows(Chronicle story) : Chapter(story)
             Story.Offices.Vacate(figure);
             (figure.Realm, figure.Home) = (home, home.Capital);
             (figure.IsExiled, figure.HasFled) = (false, false);
+            figure.BanishedBy.Remove(home);
             End(figure, vow, "event.vow_kept", vow.IsProud ? "return_proud" : ruler == vow.Judge ? "return_forgiven" : "return", [("ruler", ruler), ("civ", home)]);
             Story.Bonds.Strengthen(ruler, figure, Bonds.Friend, 25, vow.End);
             return;

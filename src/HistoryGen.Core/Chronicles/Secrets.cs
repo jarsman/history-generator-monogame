@@ -288,7 +288,8 @@ internal sealed class Secrets(Chronicle story) : Chapter(story)
     private void Blackmail(Secret secret, Figure knower, Figure culprit)
     {
         Realm realm = culprit.Realm!;
-        bool canServe = knower is { Office: null, IsExiled: false } && knower.Realm == realm && !IsRuler(knower) && realm.Ruler.IsAlive;
+        bool canServe = knower is { Office: null, IsExiled: false } && knower.Realm == realm && !IsRuler(knower)
+            && knower != realm.Regent && realm.Ruler.IsAlive;
         string? office = !canServe ? null : IsRuler(culprit) ? Offices.Steward : culprit.Office;
         HistoryEvent demand = Tell("event.blackmail", 45, [("figure", knower), ("target", culprit), ("civ", realm)],
             office is null ? [("variant", "silver")] : [("variant", IsRuler(culprit) ? "seat" : "office"), ("position_key", office)],
@@ -347,7 +348,7 @@ internal sealed class Secrets(Chronicle story) : Chapter(story)
         }
     }
 
-    private bool WantsToSilence(Figure culprit) => culprit.Traits["cruelty"] >= Cruel && !culprit.IsHandless && !culprit.IsExiled && Dice.ChancePermille(MurderPermille);
+    private bool WantsToSilence(Figure culprit) => Story.IsAdult(culprit) && culprit.Traits["cruelty"] >= Cruel && !culprit.IsHandless && !culprit.IsExiled && Dice.ChancePermille(MurderPermille);
 
     private void Silence(Secret secret, Figure knower)
     {
@@ -383,16 +384,17 @@ internal sealed class Secrets(Chronicle story) : Chapter(story)
             return;
         }
         bool CanBeBlamed(Figure f) => f is { IsAlive: true, IsExiled: false, IsRecluse: false, IsBusy: false } && f.Realm == realm && f != secret.Culprit && f != secret.Knower
-            && !IsRuler(f) && Story.IsAdult(f);
+            && !IsRuler(f) && f != realm.Regent && Story.IsAdult(f);
         Figure? enemy = State.Links.Where(l => l.Figure == victim && l.Type == Bonds.Rival).OrderByDescending(l => l.Strength).ThenBy(l => l.Other.Id).Select(l => l.Other)
             .FirstOrDefault(CanBeBlamed);
         // If the dead had none, the ruler has.
-        if ((enemy ?? Array.Find(Bonds.Of(realm.Ruler, Bonds.Rival), CanBeBlamed)) is not { } suspect)
+        Figure ruler = Regents.VoiceOf(realm);
+        if ((enemy ?? Array.Find(Bonds.Of(ruler, Bonds.Rival), CanBeBlamed)) is not { } suspect)
         {
             return;
         }
         secret.Blamed = suspect;
-        secret.Blame = Tell("event.wrongly_blamed", 45, [("figure", suspect), ("victim", victim), ("civ", realm), ("ruler", realm.Ruler)],
+        secret.Blame = Tell("event.wrongly_blamed", 45, [("figure", suspect), ("victim", victim), ("civ", realm), ("ruler", ruler)],
             [("variant", enemy is null ? "ruler" : "enemy")], [secret.Act], realm.Capital);
         Story.Court.Exile(realm, suspect, secret.Blame);
         if (secret.Stage is Stage.Learned or Stage.Kept or Stage.Paid)
@@ -441,6 +443,7 @@ internal sealed class Secrets(Chronicle story) : Chapter(story)
             (innocent.Realm, innocent.Home) = (realm, realm.Capital);
             (innocent.IsExiled, innocent.HasFled) = (false, false);
         }
+        innocent.BanishedBy.Remove(realm);
     }
 
     // The truth.

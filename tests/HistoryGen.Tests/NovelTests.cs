@@ -18,6 +18,8 @@ public class NovelTests
 
     private static IEnumerable<(LegendBook Book, Novel Novel)> All => LazyBooks.Value.Where(b => b.FindNovel() is not null).Select(b => (b, b.FindNovel()!));
 
+    private static (LegendBook Book, Novel Novel) NovelOf(int seed) => All.First(n => n.Book == LazyBooks.Value[seed - 1]);
+
     private static int IdOf(Fact e) => e.Number("event_id");
 
     private static bool IsIn(LegendBook book, Fact e, int figure) => book.Facts.ParticipantsOf(e).Any(p => p.Text("kind") == "figure" && p.Number("ref_id") == figure);
@@ -127,10 +129,10 @@ public class NovelTests
     [Fact]
     public void A_chapter_tells_who_judged_their_own_family()
     {
-        (LegendBook book, Novel novel) = All.First(n => n.Book == LazyBooks.Value[4]);
-        TalePart first = book.Tell(novel).Parts.First(p => p.Heading.StartsWith("Chapter 1:", StringComparison.Ordinal));
-        Assert.Contains(first.Lines, l => l.Text.Contains("Idris and Lunedwen were married", StringComparison.Ordinal));
-        Assert.Contains(first.Lines, l => l.Text.Contains("put Idris to death", StringComparison.Ordinal));
+        (LegendBook book, Novel novel) = NovelOf(11);
+        TalePart chapter = book.Tell(novel).Parts.First(p => p.Heading.StartsWith("Chapter 4:", StringComparison.Ordinal));
+        Assert.Contains(chapter.Lines, l => l.Text.Contains("Baleld was driven out", StringComparison.Ordinal)
+            && l.Text.Contains("It was Solveig who gave the order. Solveig and Baleld were married to each other.", StringComparison.Ordinal));
     }
 
     /// <summary>A writer who marries two people has to know what one of them will do to the other.</summary>
@@ -233,33 +235,32 @@ public class NovelTests
             string[] names = [.. n.Book.Tell(n.Novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text).Where(l => l.StartsWith("New here: ", StringComparison.Ordinal))];
             Assert.Equal(names.Length, names.Distinct().Count());
         });
-        (LegendBook book, Novel novel) = All.First(n => n.Book == LazyBooks.Value[4]);
-        Assert.Contains(book.Tell(novel).Parts.SelectMany(p => p.Lines), l => l.Text.StartsWith("New here: Branwen (", StringComparison.Ordinal) && l.Text.EndsWith("; once made Sunshadow", StringComparison.Ordinal));
+        (LegendBook book, Novel novel) = NovelOf(2);
+        Assert.Contains(book.Tell(novel).Parts.SelectMany(p => p.Lines), l => l.Text.StartsWith("New here: Seren (", StringComparison.Ordinal) && l.Text.EndsWith("; once made Whitedawn", StringComparison.Ordinal));
     }
 
     /// <summary>A newcomer comes before the scene they enter with, and shares no look, habit or keepsake with someone who was introduced.</summary>
     [Fact]
     public void Newcomers_enter_before_their_scene()
     {
-        (LegendBook book, Novel novel) = All.First(n => n.Book == LazyBooks.Value[4]);
+        (LegendBook book, Novel novel) = NovelOf(11);
         TalePart[] parts = [.. book.Tell(novel).Parts];
-        string[] first = [.. parts.First(p => p.Heading.StartsWith("Chapter 1:", StringComparison.Ordinal)).Lines.Select(l => l.Text)];
-        int entrance = Array.FindIndex(first, l => l.StartsWith("New here: Idris (", StringComparison.Ordinal));
+        string[] chapter = [.. parts.First(p => p.Heading.StartsWith("Chapter 4:", StringComparison.Ordinal)).Lines.Select(l => l.Text)];
+        int entrance = Array.FindIndex(chapter, l => l.StartsWith("New here: Baleld (", StringComparison.Ordinal));
         Assert.True(entrance >= 0);
-        Assert.Equal(entrance + 1, Array.FindIndex(first, l => l.Contains("Idris counted the treasury", StringComparison.Ordinal)));
-        // Nesta, who matters more, has the acorns.
-        Assert.DoesNotContain("acorns", first[entrance]);
+        Assert.Equal(entrance + 1, Array.FindIndex(chapter, l => l.Contains("Baleld slandered Hildveig", StringComparison.Ordinal)));
+        Assert.Single(parts.SelectMany(p => p.Lines), l => l.Text.Contains("sheep's knucklebone", StringComparison.Ordinal));
         Assert.DoesNotContain(parts.SelectMany(p => p.Lines), l => l.Text.StartsWith("Meanwhile: Then,", StringComparison.Ordinal));
     }
 
-    /// <summary>In world 5 Madoc talks Euran out of his office and gets it himself.</summary>
+    /// <summary>In world 32 Brona talks Olwlys out of an office and gets it.</summary>
     [Fact]
     public void A_lost_office_goes_to_someone()
     {
-        (LegendBook book, Novel novel) = All.First(n => n.Book == LazyBooks.Value[4]);
+        (LegendBook book, Novel novel) = NovelOf(32);
         string[] lines = [.. book.Tell(novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text)];
-        Assert.Contains(lines, l => l.Contains("stripped Euran of the office", StringComparison.Ordinal) && l.Contains("The office went to Madoc.", StringComparison.Ordinal));
-        Assert.Contains(lines, l => l.Contains("Madoc had hoped to be champion, but Euran was chosen.", StringComparison.Ordinal));
+        Assert.Contains(lines, l => l.Contains("stripped Olwlys of the office", StringComparison.Ordinal) && l.Contains("The office went to Brona.", StringComparison.Ordinal));
+        Assert.Contains(lines, l => l.Contains("Brona had hoped to be champion, but Olwlys was chosen.", StringComparison.Ordinal));
     }
 
     /// <summary>What someone does is not news to them.</summary>

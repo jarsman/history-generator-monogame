@@ -21,6 +21,9 @@ internal sealed class Regents(Chronicle story) : Chapter(story)
     /// <summary>The one who decides in a realm: the regent if there is one, else the ruler.</summary>
     public static Figure VoiceOf(Realm realm) => realm.Regent is { IsAlive: true } regent ? regent : realm.Ruler;
 
+    /// <summary>Who judges someone of a realm. A regent answers to nobody but the ruler, even a young one.</summary>
+    public static Figure JudgeOf(Realm realm, Figure accused) => VoiceOf(realm) is var voice && voice != accused ? voice : realm.Ruler;
+
     /// <summary>A child on the throne needs someone who rules for them.</summary>
     public void OnNewRuler(Realm realm, HistoryEvent accession)
     {
@@ -50,6 +53,10 @@ internal sealed class Regents(Chronicle story) : Chapter(story)
         if (figure.Realm is { } realm && realm.Regent == figure)
         {
             End(realm);
+            if (IsLive(realm) && realm.Ruler.IsAlive && !Story.IsAdult(realm.Ruler))
+            {
+                Name(realm, figure.DeathEvent);
+            }
         }
     }
 
@@ -92,15 +99,12 @@ internal sealed class Regents(Chronicle story) : Chapter(story)
         HashSet<Figure> parents = [.. ParentsOf(child)];
         int ScoreOf(Figure f) => f.Traits["skill_rule"] + f.Traits["ambition"] + (parents.Contains(f) ? ForParent : 0)
             + (f.House == child.House ? ForKin : 0) + (f.Office == Offices.Steward ? ForSteward : 0);
-        Figure? regent = Story.Offices.MembersOf(realm).Where(f => !f.IsBusy && f.IsAtHome).MaxBy(ScoreOf)
-            ?? Story.Offices.Appoint(realm, Offices.Steward, cause);
-        if (regent is null)
-        {
-            return;
-        }
+        Figure regent = Story.Offices.MembersOf(realm).Where(f => !f.IsBusy && f.IsAtHome).MaxBy(ScoreOf)
+            ?? Story.Offices.RaiseCommoner(realm, Offices.Steward);
         string who = parents.Contains(regent) ? "parent" : regent.House == child.House ? "kin" : "court";
         realm.RegencyEvent = Tell("event.regent_named", 50, [("figure", regent), ("ruler", child), ("civ", realm)],
             [("variant", who), ("age", Story.AgeOf(child))], [cause], realm.Capital);
+        Story.Offices.Vacate(regent); // whoever rules needs no other office
         realm.Regent = regent;
         Story.Offices.BeginTerm(regent, realm, Offices.Regent);
     }

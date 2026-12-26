@@ -126,11 +126,11 @@ internal sealed class Scholars(Chronicle story) : Chapter(story)
         return Math.Max(1, points * (100 + Chronicle.BonusOf(realm, "research")) / 100);
     }
 
-    /// <summary>The most learned of the court or the ruler. If two are, the older id.</summary>
+    /// <summary>The most learned of the court or the ruler, once grown. If two are, the older id.</summary>
     private Figure? WisestOf(Realm realm)
     {
         IEnumerable<Figure> court = Story.Offices.MembersOf(realm);
-        return (realm.Ruler.IsAlive ? court.Append(realm.Ruler) : court)
+        return (realm.Ruler.IsAlive && Story.IsAdult(realm.Ruler) ? court.Append(realm.Ruler) : court)
             .OrderByDescending(f => f.Traits["skill_lore"]).ThenBy(f => f.Id).FirstOrDefault();
     }
 

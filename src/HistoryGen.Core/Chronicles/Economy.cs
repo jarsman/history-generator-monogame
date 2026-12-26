@@ -326,7 +326,7 @@ internal sealed class Economy : Chapter
         realm.LastTaxRise = Year;
         bool hasRuler = realm.Ruler.IsAlive;
         Tell("event.taxes_raised", 40,
-            hasRuler ? [("civ", realm), ("ruler", realm.Ruler)] : [("civ", realm)],
+            hasRuler ? [("civ", realm), ("ruler", Regents.VoiceOf(realm))] : [("civ", realm)],
             hasRuler ? null : [("variant", "no_ruler")], [realm.BrokeEvent], realm.Capital);
         foreach (Site site in Story.SitesOf(realm))
         {
@@ -351,7 +351,7 @@ internal sealed class Economy : Chapter
         Chronicle.AddWealth(site, 6);
         bool hasRuler = realm.Ruler.IsAlive;
         Tell("event.works_built", 40,
-            hasRuler ? [("civ", realm), ("site", site), ("ruler", realm.Ruler)] : [("civ", realm), ("site", site)],
+            hasRuler ? [("civ", realm), ("site", site), ("ruler", Regents.VoiceOf(realm))] : [("civ", realm), ("site", site)],
             hasRuler ? [("work_key", work)] : [("work_key", work), ("variant", "no_ruler")], site: site);
         if (work == "work.temple")
         {
@@ -394,6 +394,18 @@ internal sealed class Economy : Chapter
             if (Story.RelationOf(route.From, route.To) is { Usual: < 30 } relation)
             {
                 relation.Usual++;
+            }
+        }
+    }
+
+    /// <summary>What a disaster or a beast took at the end of the year ends the trade that went there.</summary>
+    public void CloseLostRoutes()
+    {
+        foreach (TradeRoute route in OpenRoutes.ToArray())
+        {
+            if (ReasonToClose(route) is "cause.realm_fell" or "cause.site_lost")
+            {
+                Close(route, ReasonToClose(route)!);
             }
         }
     }
