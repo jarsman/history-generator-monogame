@@ -81,10 +81,10 @@ public static class WorldBuilder
     {
         ArgumentOutOfRangeException.ThrowIfNegative(years);
         Manifest manifest = world.Manifest;
-        if (manifest.GeneratorVersion != GeneratorVersion)
+        if (!WorldVersions.CanContinue(GeneratorVersion, manifest.GeneratorVersion))
         {
             throw new WorldPackageException(
-                $"The world was made by generator {manifest.GeneratorVersion}, and only that version can go on with it. This is {GeneratorVersion}.");
+                $"The world was made by generator {manifest.GeneratorVersion}, whose histories this version, {GeneratorVersion}, cannot go on with.");
         }
         var settings = new WorldSettings(
             long.Parse(manifest.Seed, CultureInfo.InvariantCulture), manifest.Parameters.WorldSize, manifest.Parameters.LandPercent, manifest.Parameters.TempOffset);
