@@ -156,6 +156,39 @@ public class NovelTests
         Assert.True(p.Heading == n.Book.Phrases["novel.ties"] || events.SequenceEqual(events.Order()), p.Heading);
     }));
 
+    /// <summary>The scenes leave some lives open. A writer learns how each of them went on, and nothing is told twice.</summary>
+    [Fact]
+    public void What_became_of_people_comes_after_their_last_scene()
+    {
+        int told = 0;
+        foreach ((LegendBook book, Novel novel) in All)
+        {
+            IReadOnlyList<TalePart> parts = book.Tell(novel).Parts;
+            if (parts.FirstOrDefault(p => p.Heading == book.Phrases["novel.fates"]) is not { } fates)
+            {
+                continue;
+            }
+            told++;
+            int[] events = [.. fates.Lines.Where(l => l.Event is not null).Select(l => l.Event!.Value)];
+            Assert.NotEmpty(events);
+            Assert.Empty(events.Intersect(parts.Where(p => p != fates).SelectMany(p => p.Lines).Select(l => l.Event).OfType<int>()));
+            Fact[] scenes = [.. novel.Chapters.SelectMany(c => c.Scenes)];
+            Assert.All(events, id => Assert.Contains(book.Facts.ParticipantsOf(book.Facts.Get("event", id)).Where(p => p.Text("kind") == "figure").Select(p => p.Number("ref_id")),
+                f => scenes.Where(s => IsIn(book, s, f)).Select(IdOf).DefaultIfEmpty(int.MaxValue).Max() < id));
+        }
+        Assert.True(told > Worlds / 2);
+    }
+
+    /// <summary>In world 12345 Dagveig is silent while Durik is blamed, and reaches his refuge two months after his death.</summary>
+    [Fact]
+    public void Who_comes_too_late_is_told()
+    {
+        LegendBook book = Open(WorldBuilder.Build(new WorldSettings(12345), Reference.ReadDefinitions()));
+        IReadOnlyList<TalePart> parts = book.Tell(book.FindNovels()[0]).Parts;
+        Assert.Contains(parts.Single(p => p.Heading == "What became of them").Lines, l => l.Text.StartsWith("Dagveig came too late to meet Durik, who had found refuge there in year 29.", StringComparison.Ordinal));
+        Assert.Contains(parts[0].Lines, l => l.Text.StartsWith("Durik (carpenter; ", StringComparison.Ordinal));
+    }
+
     /// <summary>Everything runs towards the climax, so most of the novel lies before it.</summary>
     [Fact]
     public void The_climax_comes_late() => Assert.All(All, n =>

@@ -4919,6 +4919,12 @@ msgstr "Yang diinginkan {name} sekarang: {goal}."
 msgid "novel.hidden"
 msgstr "Pembaca tahu apa yang tidak diketahui {name}: {murderer} yang membunuh {victim}."
 
+msgid "novel.fates"
+msgstr "Nasib mereka kemudian"
+
+msgid "novel.too_late"
+msgstr "{a} datang terlambat untuk bertemu {b}, yang berlindung di sana sejak tahun {year}. {event}"
+
 msgid "novel.return"
 msgstr "Ini kembali di bab {number}, bersama {name}."
 

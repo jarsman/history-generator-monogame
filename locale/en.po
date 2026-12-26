@@ -4919,6 +4919,12 @@ msgstr "What {name} wants now: {goal}."
 msgid "novel.hidden"
 msgstr "The reader knows what {name} does not: it was {murderer} who murdered {victim}."
 
+msgid "novel.fates"
+msgstr "What became of them"
+
+msgid "novel.too_late"
+msgstr "{a} came too late to meet {b}, who had found refuge there in year {year}. {event}"
+
 msgid "novel.return"
 msgstr "This comes back in chapter {number}, with {name}."
 
