@@ -277,7 +277,8 @@ internal sealed class Towns(Chronicle story) : Chapter(story)
         int settlers = Math.Max(least, from.TotalPopulation / 10) + dice.Range(0, 40);
         settlers = Math.Min(settlers, Math.Max(10, from.TotalPopulation / 3));
         Chronicle.AddPeople(from, -settlers);
-        to.Population = new() { [to.RaceKey] = settlers };
+        to.Empty();
+        to.SetPeople(to.RaceKey, settlers);
         to.Wealth = 5;
     }
 }

@@ -63,13 +63,14 @@ internal sealed class Canons(Chronicle story, Schools schools) : Chapter(story)
 
     public void EndYear()
     {
+        Cultivator[] walking = [.. Story.Ascension.Walking.Where(c => c.Figure.IsAlive)];
         foreach (Canon canon in _canons)
         {
             if (canon.LostAt is not null)
             {
                 continue;
             }
-            if (ReadersOf(canon).FirstOrDefault() is { } reader)
+            if (walking.Where(c => Knows(c, canon)).MaxBy(c => c.Stage) is { } reader)
             {
                 canon.LastReader = reader;
                 continue;
@@ -87,9 +88,6 @@ internal sealed class Canons(Chronicle story, Schools schools) : Chapter(story)
             }
         }
     }
-
-    private IEnumerable<Cultivator> ReadersOf(Canon canon) =>
-        Story.Ascension.Walking.Where(c => c.Figure.IsAlive && Knows(c, canon)).OrderByDescending(c => c.Stage);
 
     /// <summary>Whoever reads a book also knows those it grew out of.</summary>
     private static bool Knows(Cultivator cultivator, Canon canon)

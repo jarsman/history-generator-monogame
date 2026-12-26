@@ -192,6 +192,8 @@ public sealed record Schism(HistoryEvent Event, Faith OldFaith, Faith NewFaith, 
 
 public sealed partial class Site(int id, int x, int y, string type, Name name) : Subject(id)
 {
+    private readonly Dictionary<string, int> _population = [];
+
     public override string Kind => "site";
 
     public int X { get; } = x;
@@ -200,7 +202,15 @@ public sealed partial class Site(int id, int x, int y, string type, Name name) :
 
     public (int X, int Y) Cell => (X, Y);
 
-    public string Type { get; set; } = type;
+    public string Type
+    {
+        get;
+        set
+        {
+            field = value;
+            Owner?.ForgetSites();
+        }
+    } = type;
 
     public Name Name { get; set; } = name;
 
@@ -211,9 +221,26 @@ public sealed partial class Site(int id, int x, int y, string type, Name name) :
     public required Realm? Founder { get; set; }
 
     /// <summary>Who holds it today.</summary>
-    public required Realm? Owner { get; set; }
+    public required Realm? Owner
+    {
+        get;
+        set
+        {
+            field?.ForgetSites();
+            field = value;
+            field?.ForgetSites();
+        }
+    }
 
-    public string State { get; set; } = "state.thriving";
+    public string State
+    {
+        get;
+        set
+        {
+            field = value;
+            Owner?.ForgetSites();
+        }
+    } = "state.thriving";
 
     public string ThemeKey { get; set; } = ThemeOf(type);
 
@@ -221,7 +248,7 @@ public sealed partial class Site(int id, int x, int y, string type, Name name) :
     public bool IsCapital { get; set; }
 
     /// <summary>People by race.</summary>
-    public Dictionary<string, int> Population { get; set; } = [];
+    public IReadOnlyDictionary<string, int> Population => _population;
 
     public int Wealth { get; set; }
 
@@ -248,7 +275,8 @@ public sealed partial class Site(int id, int x, int y, string type, Name name) :
 
     public bool IsRuined => State == "state.ruined";
 
-    public int TotalPopulation => Population.Values.Sum();
+    /// <summary>Kept along with <see cref="Population"/>, because a chronicle asks for it all the time.</summary>
+    public int TotalPopulation { get; private set; }
 
     public static string ThemeOf(string type) => "theme." + WithoutPrefix(type);
 
@@ -270,6 +298,19 @@ public sealed partial class Site(int id, int x, int y, string type, Name name) :
         return dx * dx + dy * dy;
     }
 
+    internal void SetPeople(string race, int count)
+    {
+        TotalPopulation += count - _population.GetValueOrDefault(race);
+        _population[race] = count;
+    }
+
+    /// <summary>Nobody lives here any more.</summary>
+    internal void Empty()
+    {
+        _population.Clear();
+        TotalPopulation = 0;
+    }
+
     public void Ruin(int year, HistoryEvent why)
     {
         State = "state.ruined";
@@ -277,7 +318,7 @@ public sealed partial class Site(int id, int x, int y, string type, Name name) :
         RuinedEvent = why;
         Owner = null;
         Kin = null;
-        Population = [];
+        Empty();
         Livelihood = null;
         ThemeKey = "theme.ruin_" + WithoutPrefix(RaceKey);
     }

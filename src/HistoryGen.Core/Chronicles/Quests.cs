@@ -65,13 +65,12 @@ internal sealed class Quests(Chronicle story) : Chapter(story)
                 continue;
             }
             // A relic from a story seed is talked about more.
-            bool isFamous = State.StorySeeds.Exists(s => Array.Exists(s.Parties, p => p.Subject == relic));
-            int chance = isFamous ? 80 : 40;
+            int Chance() => State.StorySeeds.Exists(s => Array.Exists(s.Parties, p => p.Subject == relic)) ? 80 : 40;
             if (relic.IsUnclaimed)
             {
                 (int x, int y) = relic.LastSeen;
                 if (State.LivingRealms.MinBy(r => r.Capital.SquaredDistanceTo(x, y)) is { } nearest
-                    && Story.Stirs(nearest, nearest.Dice, chance))
+                    && Story.Stirs(nearest, nearest.Dice, Chance()))
                 {
                     int distance = RealmPlacement.SquareRoot(nearest.Capital.SquaredDistanceTo(x, y));
                     int months = 3 + distance / 6 + nearest.Dice.Range(0, 6);
@@ -83,7 +82,7 @@ internal sealed class Quests(Chronicle story) : Chapter(story)
             else if (IsLive(relic.TakenFrom) && relic.HolderRealm != relic.TakenFrom)
             {
                 Realm owner = relic.TakenFrom;
-                if (Story.Stirs(owner, owner.Dice, chance))
+                if (Story.Stirs(owner, owner.Dice, Chance()))
                 {
                     int months = owner.Dice.Range(3, 10);
                     Figure seeker = PickSeeker(owner, "bravery", 60);

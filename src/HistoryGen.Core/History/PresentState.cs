@@ -117,6 +117,11 @@ public sealed partial class Realm
 
     private int Shifted(string key, int value) => Math.Clamp(value + Shifts.GetValueOrDefault(key), 0, 100);
 
+    /// <summary>Null until someone asks, and again as soon as a site is won, lost, ruined or settled. See <see cref="Chronicles.Chronicle.SitesOf"/>.</summary>
+    internal Site[]? StandingSites { get; set; }
+
+    internal void ForgetSites() => StandingSites = null;
+
     // Technology.
 
     internal HashSet<string> Technologies { get; } = [];

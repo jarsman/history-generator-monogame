@@ -17,9 +17,19 @@ internal sealed class Religion(Chronicle story) : Chapter(story)
 
     private readonly Dictionary<Faith, int> _lastSaint = [];
 
+    /// <summary>The holy sites of the records by faith, in the same order.</summary>
+    private readonly Dictionary<Faith, List<HolySite>> _holySites = [];
+
     /// <summary>The percent bonus of a realm's gods, in full at a devotion of 50.</summary>
-    public static int BonusOf(Realm realm, string effect) =>
-        realm.Faith.Gods.Sum(g => g.DomainRules.Effects.GetValueOrDefault(effect)) * Math.Min(realm.Devotion, 100) / 50;
+    public static int BonusOf(Realm realm, string effect)
+    {
+        int bonus = 0;
+        foreach (Deity god in realm.Faith.Gods)
+        {
+            bonus += god.DomainRules.Effects.GetValueOrDefault(effect);
+        }
+        return bonus * Math.Min(realm.Devotion, 100) / 50;
+    }
 
     public static void Inspire(Realm realm, int change) => realm.Devotion = Math.Clamp(realm.Devotion + change, 0, 100);
 
@@ -159,7 +169,13 @@ internal sealed class Religion(Chronicle story) : Chapter(story)
     {
         if (!IsHolyTo(site, faith))
         {
-            Records.HolySites.Add(new HolySite(faith, site, reason, Year, why));
+            var holy = new HolySite(faith, site, reason, Year, why);
+            Records.HolySites.Add(holy);
+            if (!_holySites.TryGetValue(faith, out List<HolySite>? known))
+            {
+                _holySites[faith] = known = [];
+            }
+            known.Add(holy);
         }
     }
 
@@ -181,7 +197,7 @@ internal sealed class Religion(Chronicle story) : Chapter(story)
     public Site? HolyPlaceHeldBy(Realm realm, Realm other) =>
         other.Faith == realm.Faith || ZealOf(realm) < 25
             ? null
-            : HolySitesOf(realm.Faith).FirstOrDefault(s => s.Owner == other);
+            : _holySites.GetValueOrDefault(realm.Faith)?.Find(h => h.Site.Owner == other && !h.Site.IsRuined)?.Site;
 
     /// <summary>What made a site holy to a faith.</summary>
     public HistoryEvent? ReasonFor(Faith faith, Site site) =>
@@ -421,7 +437,7 @@ internal sealed class Religion(Chronicle story) : Chapter(story)
     }
 
     private IEnumerable<Site> HolySitesOf(Faith faith) =>
-        Records.HolySites.Where(h => h.Faith == faith && !h.Site.IsRuined).Select(h => h.Site);
+        _holySites.GetValueOrDefault(faith, []).Where(h => !h.Site.IsRuined).Select(h => h.Site);
 
     private bool IsHolyTo(Site site, Faith faith) => Records.HolySites.Exists(h => h.Site == site && h.Faith == faith);
 

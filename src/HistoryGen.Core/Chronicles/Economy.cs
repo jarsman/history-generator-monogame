@@ -37,7 +37,8 @@ internal sealed class Economy : Chapter
             .ToLookup(d => d.Cell, d => (d.good, d.Abundance));
     }
 
-    private IEnumerable<TradeRoute> OpenRoutes => Records.TradeRoutes.Where(r => r.IsOpen);
+    /// <summary>Those of the records that are open. There are few of them, while the records grow with every century.</summary>
+    private List<TradeRoute> OpenRoutes { get; } = [];
 
     /// <summary>A thief at court takes a share of the year's income. The books show it at the end of the year.</summary>
     public static int Skim(Realm realm, int permille)
@@ -70,9 +71,14 @@ internal sealed class Economy : Chapter
         }
         Site? best = null;
         int bestValue = 99; // less is not worth a war
-        foreach (Site site in Story.SitesOf(other).Where(s => !s.IsCapital))
+        (int harvest, int mining) = SkillOf(other);
+        foreach (Site site in Story.SitesOf(other))
         {
-            int[] output = OutputOf(site);
+            if (site.IsCapital)
+            {
+                continue;
+            }
+            int[] output = OutputOf(site, harvest, mining);
             foreach (int good in lacking)
             {
                 int value = output[good] * _goods[good].Value;
@@ -194,16 +200,25 @@ internal sealed class Economy : Chapter
     /// <summary>What a site makes in a year of each good.</summary>
     private int[] OutputOf(Site site)
     {
+        (int harvest, int mining) = site.Owner is { } owner ? SkillOf(owner) : (0, 0);
+        return OutputOf(site, harvest, mining);
+    }
+
+    /// <summary>What a realm gets out of its fields and its mines, in percent.</summary>
+    private (int Harvest, int Mining) SkillOf(Realm realm) =>
+        (100 + Chronicle.BonusOf(realm, "food") - Story.Disasters.DroughtCutOf(realm), 100 + Chronicle.BonusOf(realm, "mine"));
+
+    /// <summary>The same, for many sites of one realm.</summary>
+    private int[] OutputOf(Site site, int harvest, int mining)
+    {
         int[] output = new int[_goods.Length];
         int labour = Math.Min(site.TotalPopulation / 20, 100);
-        if (site.Owner is not { } owner || site.IsRuined || site.IsLair || labour <= 0)
+        if (site.Owner is null || site.IsRuined || site.IsLair || labour <= 0)
         {
             return output;
         }
         int[] land = LandOf(site);
         int dig = site.Type == "site.mine_hall" ? Rules.Economy.MineHallFactor : 1;
-        int harvest = 100 + Chronicle.BonusOf(owner, "food") - Story.Disasters.DroughtCutOf(owner);
-        int mining = 100 + Chronicle.BonusOf(owner, "mine");
         for (int g = 0; g < _goods.Length; g++)
         {
             int amount = _goods[g].IsFood
@@ -225,10 +240,11 @@ internal sealed class Economy : Chapter
     {
         int[] made = new int[_goods.Length];
         realm.People = 0;
+        (int harvest, int mining) = SkillOf(realm);
         foreach (Site site in Story.SitesOf(realm))
         {
             realm.People += site.TotalPopulation;
-            int[] output = OutputOf(site);
+            int[] output = OutputOf(site, harvest, mining);
             for (int g = 0; g < made.Length; g++)
             {
                 made[g] += output[g];
@@ -434,6 +450,7 @@ internal sealed class Economy : Chapter
             [("good_key", route.GoodKey), ("cause_key", reason)],
             [route.OpenedEvent, route.From.EndedEvent, route.To.EndedEvent], route.Source);
         route.EndYear = Year;
+        OpenRoutes.Remove(route);
     }
 
     /// <summary>Each pair of realms may begin to trade the good with the most profit.</summary>
@@ -496,8 +513,9 @@ internal sealed class Economy : Chapter
             steward.Renown += 5;
         }
         HistoryEvent opening = Tell("event.trade_route_opened", 45, [.. who], [.. details], site: source);
-        Records.TradeRoutes.Add(new TradeRoute(
-            Records.TradeRoutes.Count + 1, from, to, source, market, good, key, volume, Year, opening));
+        var route = new TradeRoute(Records.TradeRoutes.Count + 1, from, to, source, market, good, key, volume, Year, opening);
+        Records.TradeRoutes.Add(route);
+        OpenRoutes.Add(route);
         Story.ShiftStanding(from, to, 5);
     }
 }

@@ -165,8 +165,13 @@ internal sealed class SitePlacement
         }
     }
 
-    private static List<(int Score, int Cell)> BestFirst(IEnumerable<(int Score, int Cell)> cells) =>
-        [.. cells.OrderByDescending(c => c.Score).ThenBy(c => c.Cell)];
+    /// <summary>Of equal scores the lower cell comes first. Score and cell make one number, which sorts much faster than pairs.</summary>
+    private static List<(int Score, int Cell)> BestFirst(IEnumerable<(int Score, int Cell)> cells)
+    {
+        long[] order = [.. cells.Select(c => (-(long)c.Score << 32) | (uint)c.Cell)];
+        Array.Sort(order);
+        return [.. order.Select(o => (-(int)(o >> 32), (int)(o & uint.MaxValue)))];
+    }
 
     private void PlaceTowns(Pcg32 rng, Realm realm, List<(int Score, int Cell)> candidates, int want)
     {
