@@ -4,8 +4,8 @@ A deterministic fantasy world and history generator, and the games played in
 its worlds. The same seed always gives the same world, bit for bit, on every
 operating system.
 
-**Status: the generator is complete, and a window shows its worlds** (steps 1 to 5 of the
-porting plan, and part of 6). The idle game can be played and saved. This began as a C# port
+**Status: 1.0.0, release candidate.** The generator is complete, and a window shows its worlds (steps 1 to 5 of the
+porting plan, and part of 6). Its histories are frozen: see [What a version promises](#what-a-version-promises). The idle game can be played and saved. This began as a C# port
 that matched an existing Godot prototype exactly. Since generator 0.11.0 it goes its own way:
 a seed still gives the same land as in the prototype, but its history no longer contradicts itself.
 
@@ -223,7 +223,7 @@ Any change to the history of a known seed fails the tests. If the change is mean
 
 ## What a version promises
 
-Before 1.0 nothing: any version may change the histories or the format of a world. From 1.0 on, for every 1.x:
+For every 1.x:
 
 - **Same history.** The same seed, world size, land share, climate and number of years give the same history. A history that
   contradicts itself waits for 2.0, and only its telling is mended. A seed that crashes is fixed at once.
@@ -237,6 +237,11 @@ Before 1.0 nothing: any version may change the histories or the format of a worl
 | Events, odds, names, definitions that change a history, anything removed or renamed | 2.0 |
 
 The rules of the games are not part of this. They have versions of their own.
+
+1.0.0 is a release candidate first. If a fault turns up that forces another history, the next candidate has it, and worlds
+of the first candidate do not go on. After two weeks without such a fault the candidate is 1.0. A world made by the
+candidate stays in `tests/reference`, and every 1.x has to open it and go on with it. The tests refuse to write the frozen
+histories anew.
 
 `tests/BrowserCheck` makes six reference worlds with the runtime of browsers and compares them. It runs once a week, beside
 the tests on Windows, macOS and Linux.

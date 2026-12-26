@@ -14,9 +14,8 @@ namespace HistoryGen.Tests;
 /// contradictions; now this version writes it.
 /// </summary>
 /// <remarks>
-/// When a change of the rules is meant to give other histories: raise
-/// WorldBuilder.GeneratorVersion, run the tests once with UPDATE_REFERENCE=1, and commit
-/// the changed files. Without it any difference fails the tests.
+/// Any difference fails the tests. Run them once with UPDATE_REFERENCE=1 when the texts are meant to change, and commit
+/// the changed file. The histories of 1.0 are frozen: their files are only written anew for a generator with another major version.
 /// </remarks>
 internal static class Reference
 {
@@ -50,14 +49,15 @@ internal static class Reference
 
     /// <summary>Compares each world of a reference file with what is made now, or writes the file anew.</summary>
     /// <param name="describe">Makes the hashes of a world. It gets what is in the file, to know which ones.</param>
-    public static void AssertUnchanged(string file, int leastWorlds, Func<string, JsonObject, JsonObject> describe)
+    /// <param name="isFrozen">Whether every 1.x has to give the same.</param>
+    public static void AssertUnchanged(string file, int leastWorlds, Func<string, JsonObject, JsonObject> describe, bool isFrozen = true)
     {
         var reference = JsonNode.Parse(File.ReadAllText(file))!.AsObject();
         KeyValuePair<string, JsonNode?>[] worlds = [.. reference["worlds"]!.AsObject()];
         Assert.True(worlds.Length >= leastWorlds);
         (string Name, JsonObject Now)[] made =
             [.. worlds.AsParallel().AsOrdered().Select(w => (w.Key, describe(w.Key, w.Value!.AsObject())))];
-        if (IsUpdating)
+        if (IsUpdating && !(isFrozen && IsOfThisHistory(reference["generator_version"]!.GetValue<string>())))
         {
             IEnumerable<string> lines = made.Select(w => $"    {JsonSerializer.Serialize(w.Name)}: {w.Now.ToJsonString()}");
             File.WriteAllText(Path.Combine(SourceFolder(), Path.GetFileName(file)),
@@ -84,12 +84,14 @@ internal static class Reference
     /// <summary>Writes the reference world anew, if asked to.</summary>
     public static void UpdateWorld(Func<WorldPackage> make)
     {
-        if (IsUpdating)
+        if (IsUpdating && !IsOfThisHistory(JsonNode.Parse(File.ReadAllText(Path.Combine(World, "manifest.json")))!["generator_version"]!.GetValue<string>()))
         {
             WorldPackageFolder.Write(Path.Combine(SourceFolder(), Path.GetFileName(World)), make());
             WorldPackageFolder.Write(World, make());
         }
     }
+
+    private static bool IsOfThisHistory(string generator) => WorldVersions.HistoryOf(generator) == WorldVersions.HistoryOf(WorldBuilder.GeneratorVersion);
 
     private static IEnumerable<string> DifferencesIn(string path, JsonNode? expected, JsonNode? actual) =>
         expected is JsonObject before && actual is JsonObject after

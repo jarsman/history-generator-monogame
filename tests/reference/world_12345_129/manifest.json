@@ -24,8 +24,8 @@
     "tech": 2,
     "wild": 1
   },
-  "format_version": "0.16.0",
-  "generator_version": "0.33.0",
+  "format_version": "1.0.0",
+  "generator_version": "1.0.0",
   "grid": {
     "cell_bytes": 24,
     "compression": "zstd",

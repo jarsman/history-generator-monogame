@@ -19,7 +19,7 @@ public class LegendTests
 
     /// <summary>Every sentence about many worlds, in every language.</summary>
     [Fact]
-    public void Texts_are_the_same_as_before() => Reference.AssertUnchanged(Reference.LegendsFile, 61, (name, _) => TextsOf(name));
+    public void Texts_are_the_same_as_before() => Reference.AssertUnchanged(Reference.LegendsFile, 61, (name, _) => TextsOf(name), isFrozen: false);
 
     [Fact]
     public void A_world_package_is_told_without_the_generator()
