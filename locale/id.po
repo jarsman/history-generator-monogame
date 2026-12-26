@@ -179,6 +179,15 @@ msgstr "Geologi dan sumber daya"
 msgid "map.regions"
 msgstr "Wilayah"
 
+msgid "ui.made_in"
+msgstr "Sejarah {years} tahun, dibuat dalam {time}."
+
+msgid "ui.seconds"
+msgstr "{seconds} detik"
+
+msgid "ui.minutes"
+msgstr "{minutes} menit {seconds} detik"
+
 msgid "ui.world_summary"
 msgstr "{regions} wilayah, {lakes} danau, {rivers} sel sungai, {deposits} deposit."
 

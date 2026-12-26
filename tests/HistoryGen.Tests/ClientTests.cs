@@ -74,11 +74,20 @@ public class ClientTests
             var book = new LegendBook(World.Facts, World.History, phrases);
             string[] texts =
             [
-                WorldTexts.Hint(phrases), WorldTexts.Summary(World, phrases), WorldTexts.Cell(World, book, new Point(seat.X, seat.Y)),
+                WorldTexts.Hint(phrases), WorldTexts.MadeIn(50, TimeSpan.Zero, phrases), WorldTexts.MadeIn(1000, TimeSpan.FromSeconds(65), phrases),
+                WorldTexts.Summary(World, phrases), WorldTexts.Cell(World, book, new Point(seat.X, seat.Y)),
             ];
             Assert.All(texts, t => Assert.DoesNotMatch(@"\{\w+\}|\b(ui|event|biome|name|seed)\.\w", t));
         }
     }
+
+    [Theory]
+    [InlineData(0.2, "50 years of history, made in 1 s.")]
+    [InlineData(59.4, "50 years of history, made in 59 s.")]
+    [InlineData(59.6, "50 years of history, made in 1 min 0 s.")]
+    [InlineData(125, "50 years of history, made in 2 min 5 s.")]
+    public void The_time_it_took_is_told(double seconds, string expected) =>
+        Assert.Equal(expected, WorldTexts.MadeIn(50, TimeSpan.FromSeconds(seconds), Phrasebook.Parse(Reference.ReadLocale("en"))));
 
     [Fact]
     public void Zooming_keeps_the_cell_under_the_pointer()

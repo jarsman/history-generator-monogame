@@ -179,6 +179,15 @@ msgstr "地质和资源"
 msgid "map.regions"
 msgstr "地区"
 
+msgid "ui.made_in"
+msgstr "{years}年的历史，用时{time}。"
+
+msgid "ui.seconds"
+msgstr "{seconds}秒"
+
+msgid "ui.minutes"
+msgstr "{minutes}分{seconds}秒"
+
 msgid "ui.world_summary"
 msgstr "{regions}个地区，{lakes}个湖泊，{rivers}个河流格，{deposits}处矿藏。"
 
