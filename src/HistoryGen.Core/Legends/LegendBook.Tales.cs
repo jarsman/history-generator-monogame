@@ -305,7 +305,7 @@ public sealed partial class LegendBook
         if (!TellsFriendship.Contains(scene.Text("type")) && Facts["figure_link"].FirstOrDefault(l => l.Text("link_type") == "link.friend" && l.Number("figure_id") == hero
             && l.NumberOrNull("cause_event_id") == scene.Number("event_id")) is { } link)
         {
-            yield return Sentence("tale.friends_since", ("a", Display("figure", hero)), ("b", Display("figure", link.Number("other_id"))));
+            yield return Sentence("tale.friends_since", ("a", Display("figure", hero)), ("b", Display("figure", link.Number("other_figure_id"))));
         }
     }
 

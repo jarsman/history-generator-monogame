@@ -45,7 +45,6 @@ public sealed record CalendarInfo
     public required int ChronicleYears { get; init; }
     public required string Note { get; init; }
     public required int NowYear { get; init; }
-    public required int SimulatedToYear { get; init; }
 }
 
 public sealed record WorldParameters

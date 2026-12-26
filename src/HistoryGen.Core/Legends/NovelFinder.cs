@@ -426,7 +426,7 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
         }
         _bonds ??= facts["figure_link"].Where(l => l.Text("link_type") is "link.friend" or "link.spouse" && l.Has("cause_event_id")).ToLookup(l => l.Number("cause_event_id"));
         return _bonds[id]
-            .Select(l => (l.Number("figure_id"), l.Number("other_id"))).Select(p => (Math.Min(p.Item1, p.Item2), Math.Max(p.Item1, p.Item2)));
+            .Select(l => (l.Number("figure_id"), l.Number("other_figure_id"))).Select(p => (Math.Min(p.Item1, p.Item2), Math.Max(p.Item1, p.Item2)));
     }
 
     /// <summary>Whether one of two does the other grave harm, or loses all memory of them.</summary>

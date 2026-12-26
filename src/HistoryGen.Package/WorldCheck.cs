@@ -17,40 +17,6 @@ public sealed record Contradiction(string Rule, int Rows, string Example)
 /// </summary>
 public static class WorldCheck
 {
-    /// <summary>What a column with an id points at: "table.column table.column", the second being the key.</summary>
-    private static readonly string[] References =
-    [
-        "artifact.creator_figure_id figure.figure_id", "artifact.created_event_id event.event_id",
-        "cultivator.figure_id figure.figure_id", "cultivator.master_id figure.figure_id", "cultivator.god_entity_id entity.entity_id",
-        "cultivator.school_entity_id entity.entity_id", "cultivator.canon_entity_id entity.entity_id",
-        "dynasty.entity_id entity.entity_id", "dynasty.founder_figure_id figure.figure_id", "dynasty.founded_event_id event.event_id",
-        "entity.parent_entity_id entity.entity_id", "entity.founded_event_id event.event_id",
-        "entity.ended_event_id event.event_id", "entity.capital_site_id site.site_id",
-        "entity_relation.entity_a entity.entity_id", "entity_relation.entity_b entity.entity_id",
-        "event.site_id site.site_id", "event.collection_id event_collection.collection_id",
-        "event_cause.event_id event.event_id", "event_cause.cause_event_id event.event_id",
-        "event_participant.event_id event.event_id",
-        "figure.death_event_id event.event_id", "figure.home_site_id site.site_id",
-        "figure.dynasty_id dynasty.dynasty_id", "figure.entity_id entity.entity_id",
-        "figure_link.figure_id figure.figure_id", "figure_link.other_id figure.figure_id", "figure_link.cause_event_id event.event_id",
-        "species.parent_species_id species.species_id", "species.shaper_entity_id entity.entity_id", "species.region_id region.region_id",
-        "species.emerged_event_id event.event_id", "species.ended_event_id event.event_id",
-        "forebear.species_id species.species_id", "forebear.created_event_id event.event_id",
-        "holy_site.faith_id entity.entity_id", "holy_site.site_id site.site_id", "holy_site.event_id event.event_id",
-        "market.entity_id entity.entity_id", "realm_custom.entity_id entity.entity_id",
-        "position_held.figure_id figure.figure_id", "position_held.entity_id entity.entity_id",
-        "realm_economy.entity_id entity.entity_id", "realm_faith.entity_id entity.entity_id", "realm_faith.faith_id entity.entity_id",
-        "realm_tech.entity_id entity.entity_id", "realm_tech.event_id event.event_id", "realm_tech.source_entity_id entity.entity_id",
-        "site.owner_entity_id entity.entity_id", "site.founded_event_id event.event_id", "site.ruined_event_id event.event_id",
-        "site_output.site_id site.site_id", "site_snapshot.site_id site.site_id", "site_snapshot.owner entity.entity_id",
-        "story_seed.cause_event_id event.event_id", "story_seed.resolved_event_id event.event_id",
-        "story_seed_party.story_seed_id story_seed.story_seed_id",
-        "territory_run.entity_id entity.entity_id",
-        "trade_route.entity_from entity.entity_id", "trade_route.entity_to entity.entity_id",
-        "trade_route.site_from site.site_id", "trade_route.site_to site.site_id",
-        "trade_route.opened_event_id event.event_id", "trade_route.closed_event_id event.event_id",
-    ];
-
     /// <summary>Pairs of columns with a kind and an id, which can point at any subject.</summary>
     private static readonly (string Table, string Kind, string Id)[] SubjectReferences =
     [
@@ -137,19 +103,19 @@ public static class WorldCheck
         // Origins.
         ("The peoples do not come from one pair", """
             SELECT 'first species: ' || roots || ', forebears: ' || pair FROM (
-                SELECT (SELECT COUNT(*) FROM species WHERE parent_species_id IS NULL) AS roots, (SELECT COUNT(*) FROM forebear JOIN species USING (species_id) WHERE race_id IS NULL) AS pair)
+                SELECT (SELECT COUNT(*) FROM species WHERE parent_species_id IS NULL) AS roots, (SELECT COUNT(*) FROM forebear JOIN species USING (species_id) WHERE race_key IS NULL) AS pair)
             WHERE roots <> 1 OR pair <> 2
             """),
         ("A realm is of a people without an origin", """
             SELECT 'entity ' || entity_id FROM entity e WHERE type = 'entity.civilization'
-                AND (SELECT COUNT(*) FROM species s WHERE s.race_id = e.race_id AND s.ended_year IS NULL) <> 1
+                AND (SELECT COUNT(*) FROM species s WHERE s.race_key = e.race_key AND s.ended_year IS NULL) <> 1
             """),
         ("A species does not live at the time its child splits off", """
             SELECT 'species ' || c.species_id FROM species c JOIN species p ON p.species_id = c.parent_species_id
             WHERE c.emerged_year <= p.emerged_year OR c.emerged_year > p.ended_year
             """),
         ("Only the peoples of today are still there", """
-            SELECT 'species ' || species_id FROM species WHERE (race_id IS NULL) <> (ended_year IS NOT NULL)
+            SELECT 'species ' || species_id FROM species WHERE (race_key IS NULL) <> (ended_year IS NOT NULL)
             """),
 
         // Lives.
@@ -159,12 +125,12 @@ public static class WorldCheck
             """),
         ("A child is younger or older than its parent allows", """
             SELECT 'figure ' || c.figure_id || ', child of ' || p.figure_id
-            FROM figure_link l JOIN figure p USING (figure_id) JOIN figure c ON c.figure_id = l.other_id
+            FROM figure_link l JOIN figure p USING (figure_id) JOIN figure c ON c.figure_id = l.other_figure_id
             WHERE l.link_type = 'link.child' AND (c.birth_year < p.birth_year + 10 OR c.birth_year > p.death_year + 1)
             """),
         ("The dead are still married, friends or rivals", """
             SELECT l.link_type || ' of figures ' || a.figure_id || ' and ' || b.figure_id
-            FROM figure_link l JOIN figure a USING (figure_id) JOIN figure b ON b.figure_id = l.other_id
+            FROM figure_link l JOIN figure a USING (figure_id) JOIN figure b ON b.figure_id = l.other_figure_id
             WHERE l.end_year IS NULL AND l.link_type IN ('link.spouse', 'link.friend', 'link.rival')
                 AND (a.death_year IS NOT NULL OR b.death_year IS NOT NULL)
             """),
@@ -237,8 +203,8 @@ public static class WorldCheck
                 UNION ALL SELECT position_key, entity_id FROM position_held WHERE end_year IS NULL
                 UNION ALL SELECT 'dynasty ' || dynasty_id, entity_id FROM dynasty WHERE ended_year IS NULL
                 UNION ALL SELECT 'artifact ' || artifact_id, holder_id FROM artifact WHERE holder_kind = 'entity'
-                UNION ALL SELECT 'trade route ' || trade_route_id, entity_from FROM trade_route WHERE end_year IS NULL
-                UNION ALL SELECT 'trade route ' || trade_route_id, entity_to FROM trade_route WHERE end_year IS NULL
+                UNION ALL SELECT 'trade route ' || trade_route_id, from_entity_id FROM trade_route WHERE end_year IS NULL
+                UNION ALL SELECT 'trade route ' || trade_route_id, to_entity_id FROM trade_route WHERE end_year IS NULL
             ) JOIN realm USING (entity_id) WHERE ended_event_id IS NOT NULL
             """),
         ("A ruin has an owner or people, or no event that ruined it", """
@@ -247,8 +213,8 @@ public static class WorldCheck
                 OR state <> 'state.ruined' AND ruined_event_id IS NOT NULL
             """),
         ("Trade goes on between sites that changed hands", """
-            SELECT 'trade route ' || trade_route_id FROM trade_route t JOIN site a ON a.site_id = site_from JOIN site b ON b.site_id = site_to
-            WHERE t.end_year IS NULL AND (a.owner_entity_id IS NOT t.entity_from OR b.owner_entity_id IS NOT t.entity_to)
+            SELECT 'trade route ' || trade_route_id FROM trade_route t JOIN site a ON a.site_id = from_site_id JOIN site b ON b.site_id = to_site_id
+            WHERE t.end_year IS NULL AND (a.owner_entity_id IS NOT t.from_entity_id OR b.owner_entity_id IS NOT t.to_entity_id)
             """),
         ("A number is below zero", """
             SELECT 'treasury of entity ' || entity_id FROM realm_economy WHERE treasury < 0
@@ -261,7 +227,7 @@ public static class WorldCheck
             WHERE e.ended_event_id IS NOT NULL AND c.state_key = 'cultivation.walking' AND f.death_year IS NULL
             """),
         ("A disciple does not go the way of the school", """
-            SELECT 'figure ' || c.figure_id FROM cultivator c JOIN entity e ON e.entity_id = c.school_entity_id WHERE e.race_id <> c.way_key
+            SELECT 'figure ' || c.figure_id FROM cultivator c JOIN entity e ON e.entity_id = c.school_entity_id WHERE e.race_key <> c.way_key
             """),
 
         ("A lost book of ascension still has a reader", """
@@ -269,7 +235,7 @@ public static class WorldCheck
             WHERE json_extract(e.values_json, '$.site') IS NOT NULL AND c.state_key = 'cultivation.walking' AND f.death_year IS NULL
             """),
         ("Someone reads a book of another way", """
-            SELECT 'figure ' || c.figure_id FROM cultivator c JOIN entity e ON e.entity_id = c.canon_entity_id WHERE e.race_id <> c.way_key
+            SELECT 'figure ' || c.figure_id FROM cultivator c JOIN entity e ON e.entity_id = c.canon_entity_id WHERE e.race_key <> c.way_key
             """),
 
         // Relics and story seeds.
@@ -327,11 +293,16 @@ public static class WorldCheck
 
     private static IEnumerable<(string Rule, string Query)> ReferenceRules()
     {
-        foreach (string reference in References)
+        foreach (Table table in WorldSchema.Tables)
         {
-            string[] parts = reference.Split(' ', '.');
-            yield return ($"{parts[0]}.{parts[1]} points at nothing",
-                $"SELECT {parts[1]} FROM {parts[0]} WHERE {parts[1]} NOT IN (SELECT {parts[3]} FROM {parts[2]})");
+            foreach (Column column in table.Columns)
+            {
+                if (WorldSchema.TargetOf(table, column) is { } target)
+                {
+                    yield return ($"{table.Name}.{column.Name} points at nothing",
+                        $"SELECT {column.Name} FROM {table.Name} WHERE {column.Name} NOT IN (SELECT {target.PrimaryKey[0]} FROM {target.Name})");
+                }
+            }
         }
         foreach ((string table, string kind, string id) in SubjectReferences)
         {

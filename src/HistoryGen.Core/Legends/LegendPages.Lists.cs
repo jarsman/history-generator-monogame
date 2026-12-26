@@ -149,7 +149,7 @@ public sealed partial class LegendPages
     private IEnumerable<Entry> ListMonsters() =>
     [
         .. Facts["figure"].Where(Facts.IsBeast).OrderBy(f => f.Has("death_year"))
-            .Select(f => Row("figure", f.Number("figure_id"), Phrases.Join([Phrases[f.Text("race_id")], _plain.LifeOf(f)]))),
+            .Select(f => Row("figure", f.Number("figure_id"), Phrases.Join([Phrases[f.Text("race_key")], _plain.LifeOf(f)]))),
         .. Facts["entity"].Where(e => e.Text("type") == "entity.band").OrderBy(b => b.Has("ended_event_id"))
             .Select(b => Row("entity", b.Number("entity_id"), AboutBand(b))),
     ];
@@ -161,13 +161,13 @@ public sealed partial class LegendPages
     /// <summary>Whether it is still there, when it arose and where.</summary>
     private string AboutSpecies(Fact species) => Phrases.Join(
     [
-        Phrases[species.Has("race_id") ? "legends.people_today" : HasChildren(species) ? "legends.ancestor" : "legends.lost_branch"],
+        Phrases[species.Has("race_key") ? "legends.people_today" : HasChildren(species) ? "legends.ancestor" : "legends.lost_branch"],
         AgeOf(species, "emerged_event_id"),
         HomeOf(species),
     ]);
 
     /// <summary>The first hero of a people, not one of the first pair.</summary>
-    private bool IsHero(Fact forebear) => Facts.Get("species", forebear.Number("species_id")).Has("race_id");
+    private bool IsHero(Fact forebear) => Facts.Get("species", forebear.Number("species_id")).Has("race_key");
 
     private string AboutForebear(Fact forebear) => Phrases.Fill(IsHero(forebear) ? "legends.hero_of" : "legends.forebear_of", ("species", _plain.Display("species", forebear.Number("species_id"))));
 
@@ -198,7 +198,7 @@ public sealed partial class LegendPages
         int id = realm.Number("entity_id");
         return Phrases.Join(
         [
-            Phrases[realm.Text("race_id")],
+            Phrases[realm.Text("race_key")],
             realm.NumberOrNull("ended_event_id") is { } end
                 ? Phrases.Fill("legends.fell", ("when", _plain.YearOf(Facts.Get("event", end).Number("year"))))
                 : Phrases.Fill("legends.towns_people", ("sites", TownsOf(id).Count()), ("population", PeopleOf(id))),
@@ -244,13 +244,13 @@ public sealed partial class LegendPages
         string? second = values.GetProperty("second").GetString();
         return Phrases.Join(((string[])
         [
-            Phrases[canon.Text("race_id")], second is null ? "" : Phrases[second],
+            Phrases[canon.Text("race_key")], second is null ? "" : Phrases[second],
             Phrases[values.GetProperty("gift").GetString()!], ValueOf(canon, "site") is null ? "" : Phrases["legends.lost_book"],
         ]).Where(p => p != ""));
     }
 
     private string AboutSchool(Fact school) => Phrases.Join(
-        [Phrases[school.Text("race_id")], TermOf(YearOf(school, "founded_event_id")!.Value, YearOf(school, "ended_event_id"))]);
+        [Phrases[school.Text("race_key")], TermOf(YearOf(school, "founded_event_id")!.Value, YearOf(school, "ended_event_id"))]);
 
     /// <summary>The year of the event in the column.</summary>
     private int? YearOf(Fact entity, string column) =>
@@ -271,7 +271,7 @@ public sealed partial class LegendPages
     private int? RealmOf(Fact figure) => figure.NumberOrNull("entity_id")
         ?? (figure.NumberOrNull("dynasty_id") is { } house ? Facts.Get("dynasty", house).Number("entity_id") : null);
 
-    private string RaceOf(Fact figure) => Phrases["legends." + figure.Text("race_id")];
+    private string RaceOf(Fact figure) => Phrases["legends." + figure.Text("race_key")];
 
     private IEnumerable<Fact> TownsOf(int realm) => Facts["site"].Where(s => s.NumberOrNull("owner_entity_id") == realm);
 
@@ -300,7 +300,7 @@ public sealed partial class LegendPages
     {
         _faithNow ??= _plain.LastYearOf("realm_faith");
         return Facts.LivingRealms.Select(r => _faithNow.GetValueOrDefault(r.Number("entity_id"))).OfType<Fact>()
-            .Where(f => f.Number("faith_id") == faith);
+            .Where(f => f.Number("faith_entity_id") == faith);
     }
 
     private string MakeOf(Fact relic) => Phrases.Fill("legends.relic_make",

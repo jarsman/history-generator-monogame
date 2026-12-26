@@ -21,6 +21,7 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
     dotnet run --project src/App.Cli -- verify worlds/12345
     dotnet run --project src/App.Cli -- check 100
     dotnet run --project src/App.Cli -- generate 12345 worlds/long 129 1000
+    dotnet run --project src/App.Cli -- continue worlds/12345 worlds/later 5
 
 The first is the window. It opens with the idle game: pick the ending you hope for, watch the
 world live by itself, and push it at a crossroads every five years. The pace starts at 6 seconds
@@ -121,9 +122,16 @@ It also runs in a web browser, on a phone too:
 `generate` makes a whole world and writes it to a folder. `legends` tells its history as
 Markdown; add `zh_Hans` or `id` for Chinese or Indonesian. `tales` tells only the best stories in it,
 in the same languages. `verify` checks a world against
-its content hash. `check` makes many worlds and looks for contradictions in their history, such
+its content hash. `continue` makes the same world some years later. `check` makes many worlds and looks for contradictions in their history, such
 as the dead who act or a realm without a town. `terrain`, `backstory` and `chronicle` print the hashes of each layer and
 table of a seed, to find where two versions differ.
+
+## Use a world in a game
+
+[docs/world-format.md](docs/world-format.md) explains every file, table, column, type of event and story seed of a world, how an
+event becomes a sentence in each language, how a history goes on, and how to ask the usual questions in SQL.
+[docs/world-format.json](docs/world-format.json) lists all keys for tools. Both are written by `historygen format docs`,
+and the tests fail if they miss something.
 
 ## What it will do
 
@@ -172,6 +180,7 @@ rest builds without the WebAssembly tools.
 | `data/defs/` | Races, biomes, goods, techs and other definitions, as JSON |
 | `assets/fonts/` | Noto Sans SC, cut down by `tools/make_font.py` to the characters we need |
 | `locale/` | Every text in English, Simplified Chinese and Indonesian, as gettext files |
+| `docs/` | The reference of the world format |
 | `tests/reference/` | What known worlds are like: the hashes of 162 backstories and 158 chronicles, the texts of 59 worlds, and one whole world. The land of 102 worlds is still that of the Godot prototype |
 
 ## Rules of the core
@@ -190,7 +199,9 @@ Any change to the history of a known seed fails the tests. If the change is mean
 1. Raise `WorldBuilder.GeneratorVersion`. Saves of the idle game made with older rules can then
    no longer be continued.
 2. Run the tests with `UPDATE_REFERENCE=1` to write `tests/reference/` anew.
-3. Run them again without it. `WorldCheckTests` must pass: it looks for contradictions in about
+3. Run `historygen format docs`, which adds new types of events and keys to the reference. For a rare one, let it make more worlds,
+   as in `format docs 500 100`.
+4. Run the tests again without `UPDATE_REFERENCE`. `WorldCheckTests` must pass: it looks for contradictions in about
    100 worlds, with up to 1,000 years. Its rules are in `src/HistoryGen.Package/WorldCheck.cs`.
 
 ## Porting plan

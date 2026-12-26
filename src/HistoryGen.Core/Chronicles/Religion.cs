@@ -470,11 +470,6 @@ internal sealed class Religion(Chronicle story) : Chapter(story)
             realm.LastFervour = Year;
             Tell("event.fervour", 45, [("civ", realm), ("faith", realm.Faith)], site: realm.Capital);
         }
-        else if (realm.Devotion <= 20 && before > 20 && Year - realm.LastWaning >= YearsBetweenMoods)
-        {
-            realm.LastWaning = Year;
-            Tell("event.faith_waned", 45, [("civ", realm), ("faith", realm.Faith)], site: realm.Capital);
-        }
     }
 
     /// <summary>A god appears to the most devout, who becomes a prophet.</summary>

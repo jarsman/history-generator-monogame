@@ -252,7 +252,7 @@ public sealed partial class LegendBook
                 end = Phrases.Fill("tale.two_sentences", ("a", end), ("b", Sentence("tale.by_order", ("name", Display("figure", harm.By)))));
             }
             // Some friendships only fade, long before the end.
-            if (Facts["figure_link"].FirstOrDefault(l => l.Text("link_type") == "link.friend" && l.Number("figure_id") == bond.A && l.Number("other_id") == bond.B)
+            if (Facts["figure_link"].FirstOrDefault(l => l.Text("link_type") == "link.friend" && l.Number("figure_id") == bond.A && l.Number("other_figure_id") == bond.B)
                 ?.NumberOrNull("end_year") is { } faded && faded < bond.End.Number("year"))
             {
                 end = Phrases.Fill("tale.two_sentences", ("a", end), ("b", Sentence("novel.faded", ("year", faded))));
@@ -366,8 +366,8 @@ public sealed partial class LegendBook
         int since = (before?.Scenes[^1] ?? chapter.Scenes[0]).Number("event_id");
         HashSet<Fact> ahead = [.. chapters.SkipWhile(c => c != chapter).Skip(1).SelectMany(c => c.Scenes)];
         var losses = new List<(Fact Death, int Dead, Tie Tie)>();
-        foreach (int kin in Facts["figure_link"].Where(l => l.Number("figure_id") == voice || l.Number("other_id") == voice)
-            .Select(l => l.Number("figure_id") == voice ? l.Number("other_id") : l.Number("figure_id"))
+        foreach (int kin in Facts["figure_link"].Where(l => l.Number("figure_id") == voice || l.Number("other_figure_id") == voice)
+            .Select(l => l.Number("figure_id") == voice ? l.Number("other_figure_id") : l.Number("figure_id"))
             .Concat(Ties.SiblingsOf(voice)).Distinct())
         {
             if (Facts.Get("figure", kin).NumberOrNull("death_event_id") is not { } id || id <= since || id >= last)

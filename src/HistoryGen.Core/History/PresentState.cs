@@ -153,8 +153,6 @@ public sealed partial class Realm
 
     internal int LastFervour { get; set; } = Never;
 
-    internal int LastWaning { get; set; } = Never;
-
     internal int LastBattleAid { get; set; } = Never;
 
     internal bool HasOpenSplit => Split is { IsOpen: true };

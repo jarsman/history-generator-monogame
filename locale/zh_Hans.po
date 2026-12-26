@@ -116,9 +116,6 @@ msgstr "{date}，{figure}因{cause}去世。"
 msgid "event.took_position"
 msgstr "{date}，{figure}成为{civ}的{position}。"
 
-msgid "event.rivalry_formed"
-msgstr "{date}，{figure}与{rival}因{cause}成为对手。"
-
 msgid "ui.size"
 msgstr "世界大小"
 
@@ -997,9 +994,6 @@ msgstr "{date}，{attacker}的劫掠者洗劫了{defender}的{site}，{deaths}�
 
 msgid "event.war_joined"
 msgstr "{date}，{ally}加入{war}，站在{side}一方。"
-
-msgid "event.took_command"
-msgstr "{date}，{figure}接掌{civ}的军队。"
 
 msgid "event.site_ceded"
 msgstr "{date}，根据和约，{loser}将{site}割让给{civ}。"
@@ -1888,9 +1882,6 @@ msgstr "{date}，{faith}尊{figure}为圣徒，其位于{site}的坟墓成为圣
 
 msgid "event.fervour"
 msgstr "{date}，一股对{faith}的狂热席卷了{civ}。"
-
-msgid "event.faith_waned"
-msgstr "{date}，{civ}对{faith}日渐懈怠，神殿冷冷清清。"
 
 msgid "event.new_god"
 msgstr "{date}，{faith}的先知宣告了一位新神：{domain}之神{god}。"
