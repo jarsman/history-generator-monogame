@@ -17,6 +17,12 @@ public sealed partial class LegendBook
     private const int MostKin = 4;
     private const int MostMeanwhile = 4;
 
+    /// <summary>The dead of a family that a chapter mourns, at most.</summary>
+    private const int MostLosses = 3;
+
+    /// <summary>Whose death weighs the most comes first.</summary>
+    private static readonly Tie[] Mourned = [Tie.Spouse, Tie.Child, Tie.Parent, Tie.Sibling];
+
     /// <summary>Events less important than this are no news, unless they are about people of the chapter.</summary>
     private const int LeastNews = 35;
 
@@ -229,14 +235,23 @@ public sealed partial class LegendBook
         int[] cast = chapter.Voice is null ? [] : [.. novel.Voices.Where(v => v != hero)];
         // What else happened stands among the scenes, in the order of time. It is news only if the voice had no part in it.
         HashSet<Fact> news = chapter.Voice is { } eyes ? [.. NewsDuring(chapter, chapters, eyes, realm, told)] : [];
-        Fact[] all = [.. chapter.Scenes.Concat(news).OrderBy(e => e.Number("event_id"))];
-        string[] texts = TellScenes(new Tale(hero, TaleKind.Other, all, 0, all.Length - 1, all.Length, cast, 0), reader, news);
+        Dictionary<Fact, (int Dead, Tie Tie)> losses = chapter.Voice is { } mourner ? FindLosses(chapter, chapters, mourner, news, told) : [];
+        news.ExceptWith(losses.Keys);
+        Fact[] all = [.. chapter.Scenes.Concat(news).Concat(losses.Keys).OrderBy(e => e.Number("event_id"))];
+        string[] texts = TellScenes(new Tale(hero, TaleKind.Other, all, 0, all.Length - 1, all.Length, cast, 0), reader, [.. news, .. losses.Keys]);
         int[] newcomers = FindNewcomers(chapter, met);
         for (int i = 0; i < all.Length; i++)
         {
             foreach (int newcomer in newcomers.Where(n => IsIn(all[i], n) && met.Add(n)))
             {
                 yield return (Phrases.Fill("legends.field", ("label", Phrases["novel.newcomer"]), ("value", IntroduceNewcomer(newcomer, all[i], reader))), null);
+            }
+            if (losses.TryGetValue(all[i], out (int Dead, Tie Tie) loss))
+            {
+                reader.Known.Add((Math.Min(loss.Dead, hero), Math.Max(loss.Dead, hero), Known.Tie));
+                string whose = Sentence("novel.lost_" + loss.Tie.ToString().ToLowerInvariant(), ("voice", Display("figure", hero)));
+                yield return (Phrases.Fill("legends.field", ("label", Phrases["novel.loss"]), ("value", Phrases.Fill("tale.two_sentences", ("a", texts[i]), ("b", whose)))), all[i].Number("event_id"));
+                continue;
             }
             yield return (news.Contains(all[i]) && !Finder.PeopleIn(all[i]).Contains(chapter.Voice!.Value) ? Phrases.Fill("legends.field", ("label", Phrases["novel.meanwhile"]), ("value", texts[i])) : texts[i], all[i].Number("event_id"));
         }
@@ -353,6 +368,42 @@ public sealed partial class LegendBook
         ];
         told.UnionWith(news.Select(e => e.Number("event_id")));
         return news;
+    }
+
+    /// <summary>
+    /// Deaths in the family of a voice, during a chapter or since their last one. The history may think little of
+    /// such a death, but whoever writes the voice has to know that a wife or a mother is gone.
+    /// </summary>
+    private Dictionary<Fact, (int Dead, Tie Tie)> FindLosses(NovelChapter chapter, NovelChapter[] chapters, int voice, HashSet<Fact> news, HashSet<int> told)
+    {
+        int last = chapter.Scenes[^1].Number("event_id");
+        NovelChapter? before = chapters.TakeWhile(c => c != chapter).LastOrDefault(c => c.Voice == voice);
+        int since = (before?.Scenes[^1] ?? chapter.Scenes[0]).Number("event_id");
+        HashSet<Fact> ahead = [.. chapters.SkipWhile(c => c != chapter).Skip(1).SelectMany(c => c.Scenes)];
+        var losses = new List<(Fact Death, int Dead, Tie Tie)>();
+        foreach (int kin in Facts["figure_link"].Where(l => l.Number("figure_id") == voice || l.Number("other_id") == voice)
+            .Select(l => l.Number("figure_id") == voice ? l.Number("other_id") : l.Number("figure_id"))
+            .Concat(Ties.SiblingsOf(voice)).Distinct())
+        {
+            if (Facts.Get("figure", kin).NumberOrNull("death_event_id") is not { } id || id <= since || id >= last)
+            {
+                continue;
+            }
+            Fact death = Facts.Get("event", id);
+            // A death with a place of its own in the novel is not told here, nor is one that gives away why it came.
+            if ((told.Contains(id) && !news.Contains(death)) || Facts.CausesOf(death).Any(ahead.Contains))
+            {
+                continue;
+            }
+            Tie tie = Ties.Between(kin, voice, death.Number("year"));
+            if (Mourned.Contains(tie))
+            {
+                losses.Add((death, kin, tie));
+            }
+        }
+        var chosen = losses.OrderBy(l => Array.IndexOf(Mourned, l.Tie)).ThenBy(l => l.Dead).DistinctBy(l => l.Death).Take(MostLosses).ToDictionary(l => l.Death, l => (l.Dead, l.Tie));
+        told.UnionWith(chosen.Keys.Select(d => d.Number("event_id")));
+        return chosen;
     }
 
     /// <summary>What someone had last set out for before a scene, or "" if that is over.</summary>

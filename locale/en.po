@@ -4880,6 +4880,21 @@ msgstr "Family"
 msgid "novel.meanwhile"
 msgstr "Meanwhile"
 
+msgid "novel.loss"
+msgstr "Loss"
+
+msgid "novel.lost_spouse"
+msgstr "{voice} had lost a spouse."
+
+msgid "novel.lost_child"
+msgstr "{voice} had lost a child."
+
+msgid "novel.lost_parent"
+msgstr "{voice} had lost a parent."
+
+msgid "novel.lost_sibling"
+msgstr "{voice} had lost a sibling."
+
 msgid "look.any_1"
 msgstr "one eye lighter than the other"
 

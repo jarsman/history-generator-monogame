@@ -114,7 +114,7 @@ public class NovelTests
             Assert.Equal(chapters.Length, parts.Length);
             int[] told = [.. parts.SelectMany(p => p.Lines).Select(l => l.Event).OfType<int>()];
             Assert.Equal(told.Length, told.Distinct().Count());
-            Assert.All(chapters.Zip(parts), c => Assert.All(c.Second.Lines.Select(l => l.Event).OfType<int>().Except(c.First.Scenes.Select(IdOf)), id =>
+            Assert.All(chapters.Zip(parts), c => Assert.All(c.Second.Lines.Where(l => !l.Text.StartsWith("Loss:", StringComparison.Ordinal)).Select(l => l.Event).OfType<int>().Except(c.First.Scenes.Select(IdOf)), id =>
             {
                 news++;
                 Assert.InRange(n.Book.Facts.Get("event", id).Number("year"), c.First.Scenes[0].Number("year"), c.First.Scenes[^1].Number("year"));
@@ -237,6 +237,30 @@ public class NovelTests
         Fact last = n.Novel.Chapters.Last().Scenes[^1];
         Assert.All(end.Lines.Where(l => l.Event > IdOf(last)), l => Assert.Contains(last, n.Book.Facts.CausesOf(n.Book.Facts.Get("event", l.Event!.Value))));
     });
+
+    /// <summary>Whoever writes a voice knows whom they lost since their last chapter, even if the history hardly speaks of it.</summary>
+    [Fact]
+    public void A_chapter_mourns_the_family_of_its_voice()
+    {
+        int losses = 0;
+        Assert.All(All, n =>
+        {
+            NovelChapter[] chapters = [.. n.Novel.Chapters];
+            TalePart[] parts = [.. n.Book.Tell(n.Novel).Parts.Where(p => p.Heading.StartsWith("Chapter ", StringComparison.Ordinal))];
+            for (int i = 0; i < chapters.Length; i++)
+            {
+                foreach (int loss in parts[i].Lines.Where(l => l.Text.StartsWith("Loss:", StringComparison.Ordinal)).Select(l => l.Event!.Value))
+                {
+                    losses++;
+                    int voice = chapters[i].Voice!.Value;
+                    Fact since = chapters.Take(i).LastOrDefault(c => c.Voice == voice)?.Scenes[^1] ?? chapters[i].Scenes[0];
+                    Assert.InRange(loss, IdOf(since) + 1, IdOf(chapters[i].Scenes[^1]) - 1);
+                    Assert.Contains(n.Book.Facts["figure"], f => f.NumberOrNull("death_event_id") == loss && f.Number("figure_id") != voice);
+                }
+            }
+        });
+        Assert.True(losses >= Worlds / 2, $"{losses} losses");
+    }
 
     /// <summary>A monster is more than a name when someone comes for it.</summary>
     [Fact]
