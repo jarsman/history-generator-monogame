@@ -104,6 +104,8 @@ public sealed class WorldScreen : Screen
 
     public override Widget Root => _root;
 
+    public override MapPane? Map => _map;
+
     public override int UprightHeight => 560;
 
     public override bool HasLowLayout => true;

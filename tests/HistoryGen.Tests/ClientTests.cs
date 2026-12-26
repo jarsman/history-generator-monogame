@@ -6,6 +6,7 @@ using HistoryGen.Core.Legends;
 using HistoryGen.Core.World;
 using HistoryGen.Package;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 
 namespace HistoryGen.Tests;
 
@@ -51,6 +52,48 @@ public class ClientTests
                 Assert.Contains("map." + view.ToString().ToLowerInvariant(), Phrasebook.Parse(Reference.ReadLocale(language)).Keys);
             }
         }
+    }
+
+    [Theory]
+    [InlineData(MapView.Realms)]
+    [InlineData(MapView.Rainfall)]
+    [InlineData(MapView.Regions)]
+    public void The_smooth_areas_cover_the_whole_map_once(MapView view)
+    {
+        int size = World.Map.Size;
+        Color[] colors = new MapPainter(World.Map).Paint(view);
+        var pen = new MapPen();
+        var outlines = new MapOutlines(colors, size, pen);
+        Assert.True(outlines.Count > size);
+
+        double covered = 0;
+        double hidden = 0;
+        var painted = new Color[colors.Length];
+        VertexPositionColor[] corners = pen.ToArray();
+        for (int i = 0; i < corners.Length; i += 3)
+        {
+            Vector2 At(int corner) => new(corners[i + corner].Position.X, corners[i + corner].Position.Y);
+            (Vector2 a, Vector2 b, Vector2 c) = (At(0), At(1), At(2));
+            float Turn(Vector2 from, Vector2 to, Vector2 at) => (to.X - from.X) * (at.Y - from.Y) - (to.Y - from.Y) * (at.X - from.X);
+            float area = Turn(a, b, c) / 2f;
+            covered += area;
+            hidden += Math.Max(0f, -area);
+            // The middle of a cell keeps the colour of the cell.
+            for (int y = (int)Math.Min(a.Y, Math.Min(b.Y, c.Y)); y < Math.Min(size, Math.Max(a.Y, Math.Max(b.Y, c.Y))); y++)
+            {
+                for (int x = (int)Math.Min(a.X, Math.Min(b.X, c.X)); x < Math.Min(size, Math.Max(a.X, Math.Max(b.X, c.X))); x++)
+                {
+                    var middle = new Vector2(x + 0.5f, y + 0.5f);
+                    if (Turn(a, b, middle) >= 0 && Turn(b, c, middle) >= 0 && Turn(c, a, middle) >= 0)
+                    {
+                        painted[y * size + x] = corners[i].Color;
+                    }
+                }
+            }
+        }
+        Assert.Equal(size * size, covered, 1.0);
+        Assert.True(hidden < size * size / 1000.0, $"{hidden} cells are folded over");
+        Assert.Equal(colors, painted);
     }
 
     [Fact]

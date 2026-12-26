@@ -140,6 +140,8 @@ public sealed class FateScreen : Screen
 
     public override Widget Root => _root;
 
+    public override MapPane? Map => _map;
+
     private FateGame Game => _story.Game;
 
     /// <summary>The time of day, which goes on while the game is closed.</summary>

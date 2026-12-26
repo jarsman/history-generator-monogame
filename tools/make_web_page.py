@@ -56,7 +56,7 @@ if args.viewer:
         "<title>History Generator</title>": "<title>Legends Viewer</title>",
         'aria-label="History Generator"': 'aria-label="Legends Viewer"',
         "<strong>History Generator</strong>": "<strong>Legends Viewer</strong>",
-        'content="An idle game in a fantasy world, for a phone or a computer. The world runs by itself on a pixel map, with wars, plagues and gods, and the player chooses which ending to push it toward. A world viewer shows the map and the history of any seed.':
+        'content="An idle game in a fantasy world, for a phone or a computer. The world runs by itself on a map, with wars, plagues and gods, and the player chooses which ending to push it toward. A world viewer shows the map and the history of any seed.':
             'content="Reads the whole history of a generated fantasy world: a page for every person, realm, town, war, relic and god, all linked to one another, with a timeline, family trees, search and a map.',
     }.items():
         assert old in html, old

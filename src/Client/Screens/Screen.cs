@@ -1,3 +1,4 @@
+using Client.Ui;
 using HistoryGen.Core.Legends;
 using Microsoft.Xna.Framework;
 using Myra.Graphics2D.UI;
@@ -8,6 +9,9 @@ namespace Client.Screens;
 public abstract class Screen
 {
     public abstract Widget Root { get; }
+
+    /// <summary>The map on this screen, if it has one.</summary>
+    public virtual MapPane? Map => null;
 
     /// <summary>The least height in units that an upright window needs. In a lower one everything is drawn smaller.</summary>
     public virtual int UprightHeight => 760;

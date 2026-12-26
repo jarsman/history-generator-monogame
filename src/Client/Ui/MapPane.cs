@@ -27,12 +27,16 @@ public sealed class MapPane : Widget
     /// <summary>Pixels for each cell from which on every town has its name.</summary>
     private const float NamesFrom = 13f;
 
+    /// <summary>A name is written in the colour of paper this far to every side, and then in ink over it.</summary>
+    private static readonly Vector2[] Halo =
+        [new(-1.5f, 0f), new(1.5f, 0f), new(0f, -1.5f), new(0f, 1.5f), new(-1.1f, -1.1f), new(1.1f, -1.1f), new(-1.1f, 1.1f), new(1.1f, 1.1f)];
+
     private readonly GraphicsDevice _device;
     private readonly SpriteFontBase _font = Theme.Font(15);
     private readonly Dictionary<int, string> _names = [];
     private MapData? _map;
-    private MapPainter? _painter;
-    private Texture2D? _texture;
+    private readonly MapCamera _shown = new(); // what the picture shows. The camera itself may move before the next one
+    private MapSheet? _sheet;
     private Point? _pressedAt;
     private Point _lastTouch;
     private bool _isDragging;
@@ -76,18 +80,17 @@ public sealed class MapPane : Widget
     public void Show(MapData map, MapView view)
     {
         _map = map;
-        _painter = new MapPainter(map);
         _names.Clear();
         PointedCell = null;
         Highlights = [];
-        _texture?.Dispose();
-        _texture = new Texture2D(_device, map.Size, map.Size);
+        _sheet?.Dispose();
+        _sheet = new MapSheet(_device, map);
         SetView(view);
         Camera.Resize(ActualBounds.Size);
         Camera.Show(map.Size);
     }
 
-    public void SetView(MapView view) => _texture?.SetData(_painter!.Paint(view));
+    public void SetView(MapView view) => _sheet?.Paint(view);
 
     /// <summary>Draws the eye to one cell, and brings it into sight. Null for none.</summary>
     public void PointOut(Point? cell)
@@ -136,36 +139,42 @@ public sealed class MapPane : Widget
         _pressedAt = null; // the first finger no longer drags or picks
     }
 
+    /// <summary>Draws the map into a picture, which the pane shows. Call it before anything is drawn on the screen.</summary>
+    public void DrawAside()
+    {
+        Rectangle area = ActualBounds;
+        if (_sheet is null || Desktop is not { } desktop || area.Width < 1 || area.Height < 1)
+        {
+            return;
+        }
+        Camera.Resize(area.Size);
+        _shown.Follow(Camera);
+        _sheet.Draw(_shown, new Point((int)MathF.Round(area.Width * desktop.Scale.X), (int)MathF.Round(area.Height * desktop.Scale.Y)), desktop.Scale.X);
+    }
+
     public override void InternalRender(RenderContext context)
     {
-        if (_map is null || _texture is null)
+        if (_map is null || _sheet is null)
         {
             return;
         }
         Rectangle area = ActualBounds;
-        Camera.Resize(area.Size);
         Vector2 origin = area.Location.ToVector2();
-        Vector2 corner = Camera.ToView(Vector2.Zero) + origin;
-        context.Draw(_texture, corner, null, Color.White, 0f, new Vector2(Camera.Zoom), 0f, TextureFiltering.Nearest);
-
-        foreach (MapMarker marker in _map.Markers)
+        if (_sheet.Picture is { } picture)
         {
-            Vector2 place = Camera.ToView(new Vector2(marker.X + 0.5f, marker.Y + 0.5f)) + origin;
-            if (area.Contains(place))
-            {
-                DrawMarker(context, marker, place);
-            }
+            context.Draw(picture, origin, null, Color.White, 0f, new Vector2(area.Width / (float)picture.Width, area.Height / (float)picture.Height), 0f, TextureFiltering.Linear);
         }
+
         // Names come last, so no marker covers them. The seats of realms go first, as names that would touch another are left out.
         var taken = new List<Rectangle>();
-        foreach (MapMarker marker in _map.Markers.Where(m => m.Kind == MarkerKind.Seat || (m.Kind == MarkerKind.Town && Camera.Zoom >= NamesFrom))
+        foreach (MapMarker marker in _map.Markers.Where(m => m.Kind == MarkerKind.Seat || (m.Kind == MarkerKind.Town && _shown.Zoom >= NamesFrom))
             .OrderBy(m => m.Kind != MarkerKind.Seat).ThenByDescending(m => m.Rank))
         {
             DrawName(context, marker, area, taken);
         }
         foreach (Point cell in Highlights)
         {
-            DrawRing(context, Camera.ToView(new Vector2(cell.X + 0.5f, cell.Y + 0.5f)) + origin);
+            DrawRing(context, _shown.ToView(new Vector2(cell.X + 0.5f, cell.Y + 0.5f)) + origin);
         }
     }
 
@@ -248,51 +257,25 @@ public sealed class MapPane : Widget
         return _map?.Contains(found.X, found.Y) == true ? found : null;
     }
 
-    private void DrawMarker(RenderContext context, MapMarker marker, Vector2 place)
-    {
-        float scale = Math.Clamp(Camera.Zoom / 5f, 0.8f, 2.5f);
-        float radius = MathF.Round((2f + marker.Rank / 3f + (marker.Kind == MarkerKind.Seat ? 1f : 0f)) * scale);
-        switch (marker.Kind)
-        {
-            case MarkerKind.Ruin:
-                DrawCross(context, place, radius, new Color(64, 64, 64));
-                break;
-            case MarkerKind.Lair:
-                DrawCross(context, place, radius + 1f, new Color(217, 26, 26));
-                break;
-            case MarkerKind.EmptyLair:
-                DrawCross(context, place, radius + 1f, new Color(128, 77, 77));
-                break;
-            default:
-                context.FillRectangle(place.X - radius - 1f, place.Y - radius - 1f, radius * 2f + 2f, radius * 2f + 2f, Theme.Night);
-                context.FillRectangle(place.X - radius, place.Y - radius, radius * 2f, radius * 2f,
-                    marker.Kind == MarkerKind.Seat ? new Color(255, 230, 51) : Color.White);
-                break;
-        }
-    }
-
-    private static void DrawCross(RenderContext context, Vector2 place, float radius, Color color)
-    {
-        float thick = Math.Max(2f, radius / 2f);
-        context.DrawLine(place - new Vector2(radius), place + new Vector2(radius), color, thick);
-        context.DrawLine(place + new Vector2(-radius, radius), place + new Vector2(radius, -radius), color, thick);
-    }
-
     private void DrawName(RenderContext context, MapMarker marker, Rectangle area, List<Rectangle> taken)
     {
         if (!_names.TryGetValue(marker.SiteId, out string? name))
         {
             _names[marker.SiteId] = name = NameOf(marker.SiteId);
         }
-        Vector2 place = Camera.ToView(new Vector2(marker.X + 0.5f, marker.Y + 0.5f)) + area.Location.ToVector2();
+        Vector2 place = _shown.ToView(new Vector2(marker.X + 0.5f, marker.Y + 0.5f)) + area.Location.ToVector2();
         Vector2 size = _font.MeasureString(name);
-        var box = new Rectangle((int)(place.X - size.X / 2f) - 4, (int)(place.Y + 8f + Camera.Zoom / 3f), (int)size.X + 8, (int)size.Y + 2);
+        var box = new Rectangle((int)(place.X - size.X / 2f) - 4, (int)(place.Y + 8f + _shown.Zoom / 3f), (int)size.X + 8, (int)size.Y + 2);
         if (!area.Intersects(box) || taken.Any(box.Intersects))
         {
             return;
         }
         taken.Add(box);
-        context.FillRectangle(box, Theme.Night * 0.7f);
-        context.DrawString(_font, name, new Vector2(box.X + 4, box.Y + 1), marker.Kind == MarkerKind.Seat ? Theme.Gold : Theme.Paper, 0f);
+        var start = new Vector2(box.X + 4, box.Y + 1);
+        foreach (Vector2 off in Halo)
+        {
+            context.DrawString(_font, name, start + off, MapPainter.Paper, 0f);
+        }
+        context.DrawString(_font, name, start, MapSigns.Ink, 0f);
     }
 }

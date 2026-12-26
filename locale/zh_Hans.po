@@ -951,7 +951,7 @@ msgid "slot.banner"
 msgstr "旗"
 
 msgid "ui.map_key"
-msgstr "地图：白色方块是地点，黄色方块是国度的都城，灰色叉是废墟，红色叉是巨兽的巢穴。"
+msgstr "地图：房屋是城镇，圆点是较小的地点，蓝色城堡是国度的都城，灰色断墙是废墟，红色山洞是巨兽的巢穴。"
 
 msgid "event.came_of_age"
 msgstr "{date}，{dynasty}的{figure}成年了。"

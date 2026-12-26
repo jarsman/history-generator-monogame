@@ -27,6 +27,10 @@ public sealed class MapCamera
         Zoom = FittingZoom;
     }
 
+    /// <summary>Looks at the same as another camera.</summary>
+    public void Follow(MapCamera other) =>
+        (_mapSize, _view, Center, Zoom) = (other._mapSize, other._view, other.Center, other.Zoom);
+
     /// <summary>The view got another size. A map that was wholly in sight stays so.</summary>
     public void Resize(Point view)
     {
