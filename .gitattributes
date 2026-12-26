@@ -4,6 +4,8 @@ grid.bin binary
 # Copied into world packages byte for byte
 data/** text eol=lf
 tests/reference/** text eol=lf
+# Written by "historygen format", and compared by the tests
+docs/world-format.* text eol=lf
 tests/reference/**/grid.bin binary
 tests/reference/**/world.histdb binary
 *.ttf binary

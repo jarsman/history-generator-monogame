@@ -186,7 +186,7 @@ rest builds without the WebAssembly tools.
 | `assets/fonts/` | Noto Sans SC, cut down by `tools/make_font.py` to the characters we need |
 | `locale/` | Every text in English, Simplified Chinese and Indonesian, as gettext files |
 | `docs/` | The reference of the world format |
-| `tests/reference/` | What known worlds are like: the hashes of 162 backstories and 158 chronicles, the texts of 59 worlds, and one whole world. The land of 102 worlds is still that of the Godot prototype |
+| `tests/reference/` | What known worlds are like: the hashes of 162 backstories and 164 chronicles of up to 1,000 years, the texts of 61 worlds, and one whole world. The land of 102 worlds is still that of the Godot prototype |
 
 ## Rules of the core
 

@@ -30,10 +30,10 @@ internal static class Reference
     /// <summary>Hashes of 162 worlds that have a backstory and no chronicle.</summary>
     public static string BackstoriesFile { get; } = Path.Combine(AppContext.BaseDirectory, "reference", "backstories.json");
 
-    /// <summary>Hashes of 158 worlds with a chronicle. The names have the number of years as a fifth part.</summary>
+    /// <summary>Hashes of 164 worlds with a chronicle. The names have the number of years as a fifth part.</summary>
     public static string ChroniclesFile { get; } = Path.Combine(AppContext.BaseDirectory, "reference", "chronicles.json");
 
-    /// <summary>Hashes of the texts of 59 worlds in three languages.</summary>
+    /// <summary>Hashes of the texts of 61 worlds in three languages.</summary>
     public static string LegendsFile { get; } = Path.Combine(AppContext.BaseDirectory, "reference", "legends.json");
 
     /// <summary>A whole world package: seed 12345, 129 x 129 cells.</summary>

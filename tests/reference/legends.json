@@ -60,6 +60,8 @@
     "777_257_40_0_50": {"en":"ebd6e8271ccda3b8","en_all":"c081ea75b809b51e","id":"7f0a9c3a7a042bf1","id_all":"55c4b1d1436cd797","zh_Hans":"1067041b8b93a82a","zh_Hans_all":"00536b16ea8f6be0"},
     "2026_129_40_0_50": {"en":"a6426ad2d6b4e5ea","en_all":"f9690493a78a7e71","id":"efa1fd7f19596bb9","id_all":"c438308f7bdca825","zh_Hans":"246bea46c1d14c15","zh_Hans_all":"d74e0834ddfc6a1e"},
     "12345_129_40_0_0": {"en":"ead090d5d6b34905","en_all":"5058236d704086b6","id":"29df92614a2ea0c4","id_all":"ca1f639ab81a45bf","zh_Hans":"76786b385c74c522","zh_Hans_all":"9b1457e6defb2bee"},
-    "12345_129_40_0_50": {"en":"f7506044d82be37b","en_all":"849d341ea5cac0ec","id":"32822a50e6017a8f","id_all":"6d89624cae4ae93a","zh_Hans":"790b9a777cb543ac","zh_Hans_all":"453d04cad8370706"}
+    "12345_129_40_0_50": {"en":"f7506044d82be37b","en_all":"849d341ea5cac0ec","id":"32822a50e6017a8f","id_all":"6d89624cae4ae93a","zh_Hans":"790b9a777cb543ac","zh_Hans_all":"453d04cad8370706"},
+    "12345_129_40_0_1000": {"en":"0f8e577681a387d7","en_all":"c2ecd966cfdcda74","id":"2ca2e00873a85d3d","id_all":"b53f79b1bd866dd9","zh_Hans":"a34cf607b4697878","zh_Hans_all":"5e9d4efd46024a6b"},
+    "77_129_60_8_500": {"en":"060b512822b22b71","en_all":"e4a88258147d7639","id":"4ae8c1618b1072e1","id_all":"f629d749ad5029ec","zh_Hans":"94637650bcdc3603","zh_Hans_all":"57c493fb9f7161b4"}
   }
 }
