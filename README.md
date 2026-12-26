@@ -20,6 +20,7 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
     dotnet run --project src/App.Cli -- tales worlds/12345
     dotnet run --project src/App.Cli -- verify worlds/12345
     dotnet run --project src/App.Cli -- check 100
+    dotnet run --project src/App.Cli -- generate 12345 worlds/long 129 1000
 
 The first is the window. It opens with the idle game: pick the ending you hope for, watch the
 world live by itself, and push it at a crossroads every five years. The pace starts at 6 seconds
@@ -32,7 +33,11 @@ person, realm, ruling house, place, war, relic, faith, god, monster and event, a
 pair and every species that came from it. The page of a
 person has their family, offices, friends and rivals, and all they did; that of a house its family
 tree; that of an event what led to it and what came of it. Pick a name to open its page, or the
-rest of a sentence to open the event. The lists can be searched, and narrowed to one realm.
+rest of a sentence to open the event. The lists can be searched, and narrowed to one realm
+or, in a long history, to one century.
+
+A history has 50 years unless you ask for more: up to 1,000, with "Length of history" in the window or a last number after the
+size on the command line. A small world of 1,000 years takes a few seconds on a computer.
 
 People, places, realms, houses, faiths and gods have names as in life, such as Edmund, Ashford and
 Aldmark, and each people has its own kind of names. A war is named after a place in it. Relics, books and wild
@@ -65,7 +70,8 @@ comes back. It also names the family ties between those in it, describes the cus
 and tells what else happened in those years, in the order of time. Everything runs towards one scene, and the title names the
 conflict in it: a throne, a secret, a lie, a murder, a duel, an oath, a law, a curse, heaven, a relic, the price of power, a heresy or
 hunger (`Legends/NovelTheme.cs`). Murders and thrones are in nearly every history, so a novel about something rarer, such as hunger, a heresy or a curse, is told
-if it is nearly as good as the best. A relic gets the list of all the hands it went through. The outline is the first entry of the chapter "Tales", and nothing in it is invented
+if it is nearly as good as the best. A relic gets the list of all the hands it went through. A history longer than 200 years has a novel for
+each age of about two centuries, with other people and if possible another theme. The outlines are the first entries of the chapter "Tales", and nothing in them is invented
 (`Legends/NovelFinder.cs`).
 
 Everyone has a portrait for writers: a look, a habit, a way to speak and a thing they always carry. Habits and speech
@@ -135,7 +141,8 @@ table of a seed, to find where two versions differ.
   of the Peoples, of Heroes, of Realms and of Chronicles. `Facts.Ages` gives them to a game, and the last one
   grows with every year that is played.
 - Give it a past: races, realms, dynasties, faiths, wars, ruins and relics.
-- Play 50 years of history month by month, and store it in a SQLite database.
+- Play 50 to 1,000 years of history month by month, and store it in a SQLite database. In a long history the far
+  provinces of the great realms break away from the second century on, so new realms keep rising (`Chronicles/Uprisings.cs`).
 - Tell that history in English, Simplified Chinese and Indonesian.
 - Let games use it: an idle game in which you are Fate and push a history that runs by
   itself towards an ending, a roguelike set in the world's ruins, and a
@@ -184,14 +191,14 @@ Any change to the history of a known seed fails the tests. If the change is mean
    no longer be continued.
 2. Run the tests with `UPDATE_REFERENCE=1` to write `tests/reference/` anew.
 3. Run them again without it. `WorldCheckTests` must pass: it looks for contradictions in about
-   100 worlds, with up to 500 years. Its rules are in `src/HistoryGen.Package/WorldCheck.cs`.
+   100 worlds, with up to 1,000 years. Its rules are in `src/HistoryGen.Package/WorldCheck.cs`.
 
 ## Porting plan
 
 1. Random streams, noise, elevation, and the world package reader and writer (done)
 2. The other world passes: climate, water, biomes, regions and resources (done)
 3. Backstory: realms, ruins, wars, faiths, dynasties, relics and story seeds (done)
-4. The 50-year chronicle: courts, wars, trade, technology, gods, disasters and monsters (done)
+4. The chronicle: courts, wars, trade, technology, gods, disasters and monsters (done)
 5. Legends in three languages, and the command line tool (done)
 6. MonoGame client (the window, the map and the texts are done) and the roguelike (postponed)
 7. Base-building game (postponed)

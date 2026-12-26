@@ -1,3 +1,5 @@
+using System.Text;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using HistoryGen.Core.Chronicles;
 using HistoryGen.Core.Definitions;
@@ -14,7 +16,7 @@ public static class WorldBuilder
     /// The version of the rules. It changes whenever a seed gives another world than
     /// before. 0.10.0 gave the worlds of the Godot version; those since have the same land.
     /// </summary>
-    public const string GeneratorVersion = "0.30.0";
+    public const string GeneratorVersion = "0.31.0";
 
     private const string CalendarNote =
         "Years before the chronicle are 0 or negative (-250 = 250 years before it starts). The backstory (event.era 0) ends at "
@@ -58,7 +60,7 @@ public static class WorldBuilder
                 {
                     BackstoryYears = state.Scale.Depth,
                     ChronicleStartYear = 1,
-                    ChronicleYears = Chronicle.DefaultYears,
+                    ChronicleYears = years,
                     SimulatedToYear = years,
                     NowYear = 0,
                     Note = CalendarNote,
@@ -71,7 +73,21 @@ public static class WorldBuilder
     }
 
     private static SortedDictionary<string, int> VersionsOf(IReadOnlyDictionary<string, string> definitions) =>
-        new(definitions.ToDictionary(d => d.Key, d => JsonNode.Parse(d.Value)!["version"]!.GetValue<int>()), StringComparer.Ordinal);
+        new(definitions.ToDictionary(d => d.Key, d => VersionOf(d.Value)), StringComparer.Ordinal);
+
+    /// <summary>It stands at the top of the file, so the rest is not read.</summary>
+    private static int VersionOf(string definition)
+    {
+        var reader = new Utf8JsonReader(Encoding.UTF8.GetBytes(definition), new JsonReaderOptions { CommentHandling = JsonCommentHandling.Skip });
+        while (reader.Read())
+        {
+            if (reader.TokenType == JsonTokenType.PropertyName && reader.CurrentDepth == 1 && reader.ValueTextEquals("version"u8) && reader.Read())
+            {
+                return reader.GetInt32();
+            }
+        }
+        throw new JsonException("A definition file has no version.");
+    }
 
     private static JsonObject StatisticsOfLand(WorldMap map)
     {

@@ -1,5 +1,6 @@
 using Client.Maps;
 using Client.Ui;
+using HistoryGen.Core.Chronicles;
 using HistoryGen.Core.Legends;
 using HistoryGen.Core.Random;
 using HistoryGen.Core.World;
@@ -15,7 +16,11 @@ public sealed class WorldScreen : Screen
 {
     private static readonly (string Key, int Cells)[] Sizes = [("ui.size_small", 129), ("ui.size_medium", 257), ("ui.size_large", 513)];
     private static readonly (string Key, int Degrees)[] Climates = [("ui.climate_cold", -8), ("ui.climate_temperate", 0), ("ui.climate_hot", 8)];
+    private static readonly int[] Lengths = [Chronicle.LeastYears, 100, 200, 300, 500, 750, Chronicle.MostYears];
     private static readonly string[] NameStyles = ["ui.names_natural", "ui.names_translated", "ui.names_native", "ui.names_both"];
+
+    /// <summary>From here on, whoever waits is told that it takes a while.</summary>
+    private const int LongYears = 300;
 
     /// <summary>How near to a site a click must be, in cells.</summary>
     private const int Reach = 2;
@@ -35,6 +40,7 @@ public sealed class WorldScreen : Screen
     private readonly Picker _language;
     private readonly Picker _size;
     private readonly Picker _climate;
+    private readonly Picker _years;
     private readonly Picker _view;
     private readonly Picker _names;
     private readonly TextPane _info = new();
@@ -60,6 +66,7 @@ public sealed class WorldScreen : Screen
         _language = new Picker(() => _game.Language = Phrasebook.Languages[_language!.Index]);
         _size = new Picker(() => { });
         _climate = new Picker(() => { }, index: 1); // temperate
+        _years = new Picker(() => { });
         _view = new Picker(() => _map!.SetView((MapView)_view!.Index));
         _names = new Picker(() => Translate(_game.Phrases));
         _map = new MapPane(game.GraphicsDevice);
@@ -104,6 +111,7 @@ public sealed class WorldScreen : Screen
         _language.Fill(phrases["ui.language"], Picker.LanguageNames, Phrasebook.Languages.ToList().IndexOf(_game.Language));
         _size.Fill(phrases["ui.size"], Sizes.Select(s => phrases[s.Key]), _size.Index);
         _climate.Fill(phrases["ui.climate"], Climates.Select(c => phrases[c.Key]), _climate.Index);
+        _years.Fill(phrases["ui.years"], Lengths.Select(y => phrases.Fill("ui.years_count", ("years", y))), _years.Index);
         _view.Fill(phrases["ui.map_mode"], Enum.GetNames<MapView>().Select(v => phrases["map." + v.ToLowerInvariant()]), _view.Index);
         _names.Fill(phrases["ui.name_mode"], NameStyles.Select(n => phrases[n]), _names.Index);
         TellAnew();
@@ -130,7 +138,7 @@ public sealed class WorldScreen : Screen
         else if (_framesToWait == 0)
         {
             _framesToWait = null;
-            _making = WorldView.MakeAsync(Settings, _definitions);
+            _making = WorldView.MakeAsync(Settings, _definitions, Years);
         }
         else if (_making is { IsCompleted: true } done)
         {
@@ -158,7 +166,7 @@ public sealed class WorldScreen : Screen
     private Grid BuildWide()
     {
         Grid left = Rows([ProportionType.Auto, ProportionType.Fill],
-            Stack(_title, _language.Root, SeedField(), _size.Root, _climate.Root, _generate, _view.Root, _names.Root, _back), _info).AsPanel();
+            Stack(_title, _language.Root, SeedField(), _size.Root, _climate.Root, _years.Root, _generate, _view.Root, _names.Root, _back), _info).AsPanel();
         left.Width = 310;
         _info.Height = null;
         _legends.Root.AsPanel();
@@ -185,7 +193,8 @@ public sealed class WorldScreen : Screen
                     Columns(halves, SeedField(), Bottom(_generate)),
                     Columns(halves, _size.Root, _climate.Root),
                     Columns(halves, _view.Root, _names.Root),
-                    Columns(halves, _language.Root, Bottom(_back))),
+                    Columns(halves, _years.Root, _language.Root),
+                    _back),
                 _info),
         };
         if (_tab != Tab.Map)
@@ -257,6 +266,10 @@ public sealed class WorldScreen : Screen
     private WorldSettings Settings => new(
         SeedStreams.SeedFromText(_seed.Text ?? ""), Sizes[_size.Index].Cells, TempOffset: Climates[_climate.Index].Degrees);
 
+    private int Years => Lengths[_years.Index];
+
+    private string WorkingText => Years < LongYears ? _game.Phrases["ui.working"] : _game.Phrases.Fill("ui.working_long", ("years", Years));
+
     private void Generate()
     {
         if (IsBusy)
@@ -266,7 +279,7 @@ public sealed class WorldScreen : Screen
         _problem = null;
         _generate.Enabled = false;
         _framesToWait = FramesToShowWait;
-        _legends.Say(_game.Phrases["ui.working"]);
+        _legends.Say(WorkingText);
         ShowInfo();
         if (_isUpright)
         {
@@ -292,7 +305,7 @@ public sealed class WorldScreen : Screen
         }
         if (IsBusy)
         {
-            _legends.Say(_game.Phrases["ui.working"]);
+            _legends.Say(WorkingText);
         }
         else if (_book is not null && _problem is null)
         {
@@ -323,7 +336,7 @@ public sealed class WorldScreen : Screen
     {
         Phrasebook phrases = _game.Phrases;
         string text = _problem
-            ?? (IsBusy ? phrases["ui.working"]
+            ?? (IsBusy ? WorkingText
             : _world is null || _book is null ? ""
             : _map.PointedCell is { } cell ? WorldTexts.Cell(_world, _book, cell)
             : $"{WorldTexts.Summary(_world, phrases)}\n\n{WorldTexts.Hint(phrases)}");

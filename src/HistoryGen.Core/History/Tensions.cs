@@ -129,8 +129,8 @@ internal static class Tensions
             {
                 continue;
             }
-            FigureLink? child = state.Links.FindLast(
-                l => l.Figure == ruler && l.Type == "link.child" && l.Other.DeathYear is null);
+            FigureLink? child = ruler.Links.FindLast(
+                l => l.Type == "link.child" && l.Other.DeathYear is null);
             if (child is null)
             {
                 continue;
@@ -138,7 +138,7 @@ internal static class Tensions
             int died = ruler.DeathYear!.Value;
             candidates.Add(new Candidate("seed.blood_feud", 60 + (died + 80) / 4, ruler.DeathEvent!,
                 [("avenger", child.Other), ("slain", ruler), ("enemy", enemy)]));
-            state.Links.Add(new FigureLink(child.Other, ruler, "link.avenging", died));
+            state.AddLink(new FigureLink(child.Other, ruler, "link.avenging", died));
         }
     }
 

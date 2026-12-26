@@ -11,6 +11,9 @@ public sealed class HistoryState
     private static readonly string[] TraitKeys =
         ["ambition", "bravery", "cruelty", "greed", "piety", "skill_craft", "skill_lore", "skill_rule", "skill_war"];
 
+    private readonly List<FigureLink> _links = [];
+    private readonly List<PositionHeld> _positions = [];
+
     internal HistoryState(WorldMap map, HistoryDefinitions definitions)
     {
         Map = map;
@@ -61,9 +64,11 @@ public sealed class HistoryState
 
     public List<StorySeed> StorySeeds { get; } = [];
 
-    public List<FigureLink> Links { get; } = [];
+    /// <summary>Those of one figure are in <see cref="Figure.Links"/> too, as nobody wants to search a thousand years for them.</summary>
+    public IReadOnlyList<FigureLink> Links => _links;
 
-    public List<PositionHeld> Positions { get; } = [];
+    /// <summary>Those of one figure are in <see cref="Figure.Positions"/> too.</summary>
+    public IReadOnlyList<PositionHeld> Positions => _positions;
 
     public List<Relation> Relations { get; } = [];
 
@@ -162,6 +167,18 @@ public sealed class HistoryState
         var collection = new EventCollection(Collections.Count + 1, type, name, start, end);
         Collections.Add(collection);
         return collection;
+    }
+
+    internal void AddLink(FigureLink link)
+    {
+        _links.Add(link);
+        link.Figure.Links.Add(link);
+    }
+
+    internal void AddPosition(PositionHeld position)
+    {
+        _positions.Add(position);
+        position.Figure.Positions.Add(position);
     }
 
     /// <param name="name">Null for a new name.</param>

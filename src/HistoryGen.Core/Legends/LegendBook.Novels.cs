@@ -40,18 +40,13 @@ public sealed partial class LegendBook
 
     private static readonly string[] SettingFacets = ["facet.feast", "facet.burial", "facet.law"];
 
-    private Novel? _novel;
-    private bool _hasSoughtNovel;
+    private IReadOnlyList<Novel>? _novels;
 
-    /// <summary>The best novel that lies in the history. A quiet world may have none.</summary>
-    public Novel? FindNovel()
-    {
-        if (!_hasSoughtNovel)
-        {
-            (_novel, _hasSoughtNovel) = (new NovelFinder(Facts, Ties, Finder).Find(), true);
-        }
-        return _novel;
-    }
+    /// <summary>
+    /// The best novel that lies in the history, or in each age of about two centuries if it is a long one, in the order of time.
+    /// A quiet world may have none.
+    /// </summary>
+    public IReadOnlyList<Novel> FindNovels() => _novels ??= new NovelFinder(Facts, Ties, Finder).Find();
 
     /// <summary>Named after its theme, and after the realm where most of its chapters happen, or the one that lost the relic.</summary>
     public string TitleOf(Novel novel)

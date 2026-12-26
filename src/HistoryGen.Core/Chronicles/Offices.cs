@@ -124,7 +124,7 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
         {
             return;
         }
-        foreach (PositionHeld held in State.Positions.Where(p => p.Figure == figure && p.Key == office && p.EndYear is null))
+        foreach (PositionHeld held in figure.Positions.Where(p => p.Key == office && p.EndYear is null))
         {
             held.EndYear = Year;
         }
@@ -239,11 +239,11 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
     /// <summary>Someone sent away and called back in the same year has one term, not two.</summary>
     public void BeginTerm(Figure figure, Realm realm, string office)
     {
-        if (State.Positions.Find(p => p.Figure == figure && p.Realm == realm && p.Key == office && p.StartYear == Year) is { } term)
+        if (figure.Positions.Find(p => p.Realm == realm && p.Key == office && p.StartYear == Year) is { } term)
         {
             term.EndYear = null;
             return;
         }
-        State.Positions.Add(new PositionHeld(figure, realm, office, Year));
+        State.AddPosition(new PositionHeld(figure, realm, office, Year));
     }
 }

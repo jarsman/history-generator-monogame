@@ -106,11 +106,11 @@ internal sealed class Vows(Chronicle story) : Chapter(story)
     /// <summary>The living spouse, children, parents, brothers and sisters.</summary>
     private Figure[] KinOf(Figure figure)
     {
-        Figure[] parents = [.. State.Links.Where(l => l.Figure == figure && l.Type == "link.parent").Select(l => l.Other)];
+        Figure[] parents = [.. figure.Links.Where(l => l.Type == "link.parent").Select(l => l.Other)];
         return
         [
-            .. State.Links.Where(l => (l.Figure == figure && l.EndYear is null && l.Type is "link.child" or "link.parent" or "link.spouse")
-                    || (l.Type == "link.child" && parents.Contains(l.Figure)))
+            .. figure.Links.Where(l => l.EndYear is null && l.Type is "link.child" or "link.parent" or "link.spouse")
+                .Concat(parents.SelectMany(p => p.Links).Where(l => l.Type == "link.child"))
                 .Select(l => l.Other).Where(f => f != figure && f.IsAlive).Distinct().OrderBy(f => f.Id),
         ];
     }

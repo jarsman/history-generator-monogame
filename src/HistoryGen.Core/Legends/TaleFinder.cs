@@ -347,6 +347,7 @@ internal sealed class TaleFinder
     private readonly Facts _facts;
     private readonly Ties _ties;
     private readonly Dictionary<int, int> _godOf;
+    private readonly Dictionary<Fact, (int Figure, int Weight)[]> _weights = [];
     private Tale[]? _all;
 
     public TaleFinder(Facts facts, Ties ties)
@@ -661,11 +662,28 @@ internal sealed class TaleFinder
     /// <summary>How much an event means to someone in it. 0 if it is no scene.</summary>
     public int WeightOf(Fact e, int figure)
     {
-        if (!Weights.TryGetValue(e.Text("type"), out (string Role, int Weight)[]? parts))
+        foreach ((int person, int weight) in WeightsIn(e))
         {
-            return 0;
+            if (person == figure)
+            {
+                return weight;
+            }
         }
-        return parts.Where(p => _facts.ParticipantsOf(e).Any(x => x.Text("role") == p.Role && IsPerson(x, figure))).Select(p => p.Weight).DefaultIfEmpty().Max();
+        return 0;
+    }
+
+    /// <summary>Everyone to whom an event means something, and how much. The finders ask this again and again.</summary>
+    public (int Figure, int Weight)[] WeightsIn(Fact e)
+    {
+        if (!_weights.TryGetValue(e, out (int, int)[]? weights))
+        {
+            _weights[e] = weights = Weights.TryGetValue(e.Text("type"), out (string Role, int Weight)[]? parts)
+                ? [.. from p in _facts.ParticipantsOf(e) where p.Text("kind") == "figure"
+                    from part in parts where part.Role == p.Text("role")
+                    group part.Weight by p.Number("ref_id") into own select (own.Key, own.Max())]
+                : [];
+        }
+        return weights;
     }
 
     private bool PartOf(Fact e, int figure) => _facts.ParticipantsOf(e).Any(p => IsPerson(p, figure));

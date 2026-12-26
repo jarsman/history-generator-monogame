@@ -18,6 +18,7 @@ public class WorldCheckTests
     [InlineData(2001, 3, 257, 50)]
     [InlineData(3001, 12, 129, 200)]
     [InlineData(4001, 4, 129, 500)]
+    [InlineData(6001, 4, 129, 1000)]
     [InlineData(5001, 10, 129, 0)]
     public void Worlds_have_no_contradictions(int firstSeed, int worlds, int size, int years)
     {

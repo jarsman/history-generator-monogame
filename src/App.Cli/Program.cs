@@ -12,8 +12,8 @@ using HistoryGen.Core.World;
 using HistoryGen.Package;
 
 const string Usage = """
-    historygen generate <seed> <world folder> [size]
-        Makes a whole world with 50 years of history, and writes it to a folder.
+    historygen generate <seed> <world folder> [size] [years]
+        Makes a whole world with its history, and writes it to a folder.
     historygen legends <world folder> [language]
         Prints the history of a world as Markdown, in en, zh_Hans or id (en unless given).
     historygen tales <world folder> [language]
@@ -27,20 +27,21 @@ const string Usage = """
         Makes the land of a world and prints a summary and the hash of every layer.
     historygen backstory <seed> [size]
         Makes the land and its past, and prints a summary and the hash of every table.
-    historygen chronicle <seed> [size]
-        Makes the land and its past, plays 50 years of history, and prints the same.
+    historygen chronicle <seed> [size] [years]
+        Makes the land and its past, plays the history after it, and prints the same.
     historygen fate [worlds] [crossroads per visit]
         Plays the idle game in many worlds with simulated players, and prints how often each
         ending comes true. 100 worlds, and an answer to every crossroads at once, unless given.
 
     The seed is a number or any text. The size is 129 (Small), 257 (Medium) or 513 (Large)
-    or anything from 65 to 1025, and 129 unless given.
+    or anything from 65 to 1025, and 129 unless given. A history has 50 to 1000 years, and 50
+    unless given. A long one has the outline of a novel for about every 200 years.
     """;
 
 switch (args)
 {
-    case ["generate", string seed, string folder, .. string[] rest] when ReadSize(rest) is { } size:
-        return Generate(seed, folder, size);
+    case ["generate", string seed, string folder, .. string[] rest] when ReadSizeAndYears(rest) is var (size, years):
+        return Generate(seed, folder, size, years);
     case ["legends", string folder]:
         return Print(folder, Phrasebook.Languages[0], LegendDocument.Write);
     case ["legends", string folder, string language] when Phrasebook.Languages.Contains(language):
@@ -51,12 +52,14 @@ switch (args)
         return Print(folder, language, LegendDocument.WriteTales);
     case ["verify", string folder]:
         return Verify(folder);
-    case ["check", .. string[] rest] when ReadCounts(rest, 50, 1000) is var (worlds, years):
+    case ["check", .. string[] rest] when ReadCounts(rest, Chronicle.DefaultYears, Chronicle.MostYears) is var (worlds, years):
         return Check(worlds, years);
     case ["terrain", string seed, .. string[] rest] when ReadSize(rest) is { } size:
         return Terrain(seed, size);
-    case ["backstory" or "chronicle", string seed, .. string[] rest] when ReadSize(rest) is { } size:
-        return Past(seed, size, withChronicle: args[0] == "chronicle");
+    case ["backstory", string seed, .. string[] rest] when ReadSize(rest) is { } size:
+        return Past(seed, size, null);
+    case ["chronicle", string seed, .. string[] rest] when ReadSizeAndYears(rest) is var (size, years):
+        return Past(seed, size, years);
     case ["fate", .. string[] rest] when ReadCounts(rest, 1, FateGame.MostWaiting) is var (worlds, visitEvery):
         return PlayFate(worlds, visitEvery);
     default:
@@ -64,10 +67,10 @@ switch (args)
         return 2;
 }
 
-static int Generate(string seed, string folder, int size)
+static int Generate(string seed, string folder, int size, int years)
 {
     var clock = Stopwatch.StartNew();
-    WorldPackage world = WorldBuilder.Build(new WorldSettings(SeedStreams.SeedFromText(seed), size), ReadDefinitions());
+    WorldPackage world = WorldBuilder.Build(new WorldSettings(SeedStreams.SeedFromText(seed), size), ReadDefinitions(), years);
     WorldPackageFolder.Write(folder, world);
     Console.WriteLine($"Seed {world.Manifest.Seed} written to {folder} in {clock.ElapsedMilliseconds} ms");
     Console.WriteLine($"Content hash {world.Manifest.ContentHash}");
@@ -119,6 +122,14 @@ static int? ReadSize(string[] rest) => rest switch
     _ => null,
 };
 
+static (int Size, int Years)? ReadSizeAndYears(string[] rest)
+{
+    int years = Chronicle.DefaultYears;
+    bool isRead = rest.Length < 2 || int.TryParse(rest[1], CultureInfo.InvariantCulture, out years);
+    return isRead && rest.Length <= 2 && years is >= Chronicle.LeastYears and <= Chronicle.MostYears && ReadSize(rest[..Math.Min(1, rest.Length)]) is { } size
+        ? (size, years) : null;
+}
+
 static Dictionary<string, string> ReadDefinitions() =>
     Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "data", "defs"), "*.json")
         .ToDictionary(f => Path.GetFileNameWithoutExtension(f), File.ReadAllText);
@@ -143,7 +154,8 @@ static int Terrain(string seed, int size)
     return 0;
 }
 
-static int Past(string seed, int size, bool withChronicle)
+/// <param name="years">How long the chronicle is, or null for the past before it alone.</param>
+static int Past(string seed, int size, int? years)
 {
     Dictionary<string, string> files = ReadDefinitions();
     WorldDefinitions world = WorldDefinitions.Parse(files);
@@ -153,15 +165,15 @@ static int Past(string seed, int size, bool withChronicle)
     long landTime = clock.ElapsedMilliseconds;
     HistoryState state = Backstory.Write(map, history);
     long pastTime = clock.ElapsedMilliseconds - landTime;
-    if (withChronicle)
+    if (years is { } length)
     {
-        Chronicle.Run(state);
+        Chronicle.Run(state, length);
     }
     clock.Stop();
 
     Console.WriteLine($"Seed {map.Settings.Seed}, {size} x {size} cells: land in {landTime} ms, "
         + $"{state.Scale.Depth} years of backstory in {pastTime} ms"
-        + (withChronicle ? $", {Chronicle.DefaultYears} years of chronicle in {clock.ElapsedMilliseconds - landTime - pastTime} ms" : ""));
+        + (years is not null ? $", {years} years of chronicle in {clock.ElapsedMilliseconds - landTime - pastTime} ms" : ""));
     Console.WriteLine($"{state.LivingRealms.Count} living and {state.FallenRealms.Count} fallen realms, "
         + $"{state.Sites.Count} sites, {state.Sites.Count(s => s.IsRuined)} of them ruined, {state.Figures.Count} figures, "
         + $"{state.Events.Count} events, {state.Collections.Count} wars, {state.Artifacts.Count} artifacts, {state.StorySeeds.Count} story seeds");

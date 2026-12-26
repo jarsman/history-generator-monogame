@@ -25,15 +25,27 @@ public sealed partial class LegendPages
         page.Add(LineKind.Heading, Phrases["legends.contents"]);
         foreach (Chapter chapter in Enum.GetValues<Chapter>().Where(c => c != Chapter.World))
         {
-            string name = Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", EntriesOf(chapter).Length));
+            string name = CountOf(chapter) is { } count ? Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", count)) : NameOf(chapter);
             page.Add(LineKind.Row, $"{name}\n{Phrases[$"legends.{chapter.ToString().ToLowerInvariant()}_hint"]}", new LegendRef(chapter));
         }
-        page.Add(LineKind.Heading, Phrases["ui.chronicle"]);
+        page.Add(LineKind.Heading, Phrases.Fill("ui.chronicle", ("year", Facts.EndYear)));
         page.Add(LineKind.Body, _book.TellChronicle());
         page.AddItems("ui.realms", _book.TellRealms());
         page.AddItems("ui.story_seeds", _book.TellOpenSeeds());
         return page.Finish();
     }
+
+    /// <summary>
+    /// How much a chapter lists, without writing the longest lists for it. Null for the tales: they are only sought
+    /// when someone opens them, as that takes a while in a long history.
+    /// </summary>
+    private int? CountOf(Chapter chapter) => chapter switch
+    {
+        Chapter.Tales => null,
+        Chapter.Timeline => Facts["event"].Count,
+        Chapter.People => Facts["figure"].Count(f => !Facts.IsBeast(f)),
+        _ => EntriesOf(chapter).Length,
+    };
 
     /// <summary>What an age was, how long it lasted, and its major events.</summary>
     private LegendPage TellAge(LegendRef self)
@@ -67,7 +79,7 @@ public sealed partial class LegendPages
     /// <param name="self">The id is that of the main voice.</param>
     private LegendPage TellNovel(LegendRef self)
     {
-        Novel novel = _plain.FindNovel()!;
+        Novel novel = _plain.FindNovels().First(n => n.Strands[0].Hero == self.Id);
         return TellStory(self, _plain.TitleOf(novel), _book.Tell(novel), Facts.Get("figure", novel.Strands[0].Hero).NumberOrNull("home_site_id"));
     }
 

@@ -112,9 +112,9 @@ internal sealed class Court(Chronicle story) : Chapter(story)
         {
             spouse.Spouse = null;
             figure.Spouse = null;
-            foreach (FigureLink link in State.Links)
+            foreach (FigureLink link in figure.Links.Where(l => l.Type == "link.spouse").SelectMany(l => l.Other.Links.Where(o => o.Other == figure).Prepend(l)))
             {
-                if (link.Type == "link.spouse" && link.EndYear is null && (link.Figure == figure || link.Other == figure))
+                if (link.Type == "link.spouse" && link.EndYear is null)
                 {
                     link.EndYear = Year;
                 }
@@ -129,7 +129,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
 
     /// <summary>The living children of a figure, oldest first.</summary>
     public IEnumerable<Figure> ChildrenOf(Figure figure) => OldestFirst(
-        State.Links.Where(l => l.Figure == figure && l.Type == "link.child").Select(l => l.Other).Where(f => f.IsAlive));
+        figure.Links.Where(l => l.Type == "link.child").Select(l => l.Other).Where(f => f.IsAlive));
 
     /// <summary>The living members of a house who can inherit, oldest first.</summary>
     public Figure[] MembersOf(Dynasty house) =>
@@ -137,7 +137,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
 
     public void LeaveThrone(Realm realm, Figure figure)
     {
-        foreach (PositionHeld held in State.Positions.Where(p => p.Figure == figure && p.Realm == realm && p.EndYear is null))
+        foreach (PositionHeld held in figure.Positions.Where(p => p.Realm == realm && p.EndYear is null))
         {
             held.EndYear = Year;
         }
@@ -168,7 +168,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
 
     /// <summary>The most ambitious of a ruling house without a throne or an office, or null if all are content.</summary>
     public Figure? RestlessNobleOf(Realm realm) => MembersOf(realm.House)
-        .Where(f => f != realm.Ruler && f is { IsBusy: false, IsRecluse: false, Office: null }
+        .Where(f => f != realm.Ruler && f != realm.Regent && f is { IsBusy: false, IsRecluse: false, Office: null }
             && f.Realm == realm && Story.IsAdult(f) && f.Traits["ambition"] >= 60)
         .MaxBy(f => f.Traits["ambition"]);
 
@@ -227,7 +227,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
         HistoryEvent oath = Tell("event.oath_of_vengeance", 50, [("figure", child), ("slain", slain), ("enemy", enemy)],
             causes: [death]);
         Story.SetGoal(child, new Goal("goal.avenge", enemy) { Slain = slain, Cause = oath });
-        State.Links.Add(new FigureLink(child, slain, "link.avenging", Year));
+        State.AddLink(new FigureLink(child, slain, "link.avenging", Year));
     }
 
     /// <summary>Someone moves to the seat of a new realm, with all they carry.</summary>
@@ -317,8 +317,8 @@ internal sealed class Court(Chronicle story) : Chapter(story)
         spouse.Customs = foreign?.Customs ?? spouse.Customs;
         figure.Spouse = spouse;
         spouse.Spouse = figure;
-        State.Links.Add(new FigureLink(figure, spouse, "link.spouse", Year));
-        State.Links.Add(new FigureLink(spouse, figure, "link.spouse", Year));
+        State.AddLink(new FigureLink(figure, spouse, "link.spouse", Year));
+        State.AddLink(new FigureLink(spouse, figure, "link.spouse", Year));
         HistoryEvent wedding = Tell("event.married", IsRuler(figure) ? 40 : 25, [("figure", figure), ("spouse", spouse)],
             site: realm.Capital);
         if (foreign is not null && !realm.SwornAllies.Contains(foreign))
@@ -351,8 +351,8 @@ internal sealed class Court(Chronicle story) : Chapter(story)
         foreach (Figure parent in (Figure[])[figure, spouse])
         {
             parent.Children++;
-            State.Links.Add(new FigureLink(parent, child, "link.child", Year));
-            State.Links.Add(new FigureLink(child, parent, "link.parent", Year));
+            State.AddLink(new FigureLink(parent, child, "link.child", Year));
+            State.AddLink(new FigureLink(child, parent, "link.parent", Year));
         }
         Tell("event.figure_born", IsRuler(figure) ? 30 : 20, [("figure", child), ("parent", figure), ("parent2", spouse)],
             site: realm.Capital);
@@ -429,7 +429,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
     private void TakeThrone(Realm realm, Figure figure, HistoryEvent why)
     {
         Story.Offices.Vacate(figure); // also one at the court of another realm
-        State.Positions.Add(new PositionHeld(figure, realm, realm.Race.Position, Year));
+        State.AddPosition(new PositionHeld(figure, realm, realm.Race.Position, Year));
         realm.Ruler = figure;
         figure.BanishedBy.Remove(realm);
         figure.Realm = realm;

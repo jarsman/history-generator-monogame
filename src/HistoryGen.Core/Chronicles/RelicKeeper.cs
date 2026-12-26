@@ -170,8 +170,8 @@ internal sealed class RelicKeeper(Chronicle story) : Chapter(story)
     private Figure? HeirOf(Figure figure)
     {
         if (IsLive(figure.Realm) && figure.DeathEvent!.Type != "event.executed" && figure.Realm.Ruler is { IsAlive: true } ruler
-            && State.Positions.Exists(p =>
-                p.Figure == figure && p.Realm == figure.Realm && p.Key == figure.Realm.Race.Position && p.EndYear == Year))
+            && figure.Positions.Exists(p =>
+                p.Realm == figure.Realm && p.Key == figure.Realm.Race.Position && p.EndYear == Year))
         {
             return ruler;
         }

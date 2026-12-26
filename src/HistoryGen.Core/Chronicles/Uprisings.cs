@@ -7,6 +7,8 @@ namespace HistoryGen.Core.Chronicles;
 /// Conquered towns that remember the realm they belonged to. When it is gone they may
 /// rise against the one that holds them. If they win they found a realm: the old one
 /// again if an heir of its house leads them, or else a new one.
+/// In a long chronicle a few realms swallow all the others. Then their own far provinces
+/// break away, so that the world does not fall silent.
 /// </summary>
 internal sealed class Uprisings(Chronicle story) : Chapter(story)
 {
@@ -21,8 +23,28 @@ internal sealed class Uprisings(Chronicle story) : Chapter(story)
 
     private const int StandingWithOldMaster = -60;
 
+    /// <summary>Until then the borders of the backstory hold. Those who only want the first century get it as it is.</summary>
+    private const int CenturyOfOldBorders = 100;
+
+    /// <summary>The chance in a year that a province breaks away, in permille, for each realm that the world has lost.</summary>
+    private const int CallOfTheProvinces = 9;
+
+    /// <summary>The first years of a ruler, and those without money, are when governors dare it.</summary>
+    private const int WeakYears = 10;
+    private const int WeakFactor = 3;
+
+    /// <summary>A smaller realm is close enough to its throne.</summary>
+    private const int LeastTowns = 5;
+
+    private readonly Pcg32 _provinces = story.State.Stream("chronicle_provinces");
+    private readonly int _usual = story.State.LivingRealms.Count;
+
     public void EndYear()
     {
+        if (Year > CenturyOfOldBorders && _usual > State.LivingRealms.Count)
+        {
+            LoseProvince();
+        }
         foreach (Realm realm in Story.LivingRealms)
         {
             if (Discontented(realm) is { } towns && Story.Stirs(realm, realm.Dice, UnrestIn(realm, towns)))
@@ -104,10 +126,51 @@ internal sealed class Uprisings(Chronicle story) : Chapter(story)
     {
         Name name = isHeir ? kin.Name : State.Names.Pick("entity", master.Dice, "place", kin.Race.Language, "realm");
         Realm realm = Story.NewRealms.Raise(kin, name, Story.CellOf(seat), new(kin.Values));
+        Part(master, realm, towns, seat, leader, isHeir, uprising, isHeir ? "restored" : "new");
+        // Those of its people who still live under others look to the new realm now.
+        foreach (Site site in State.Sites.Where(s => s.Kin == kin))
+        {
+            site.Kin = realm;
+        }
+    }
+
+    /// <summary>
+    /// The realm with the most towns may lose those that lie nearer to a great town far away than to its seat.
+    /// The governor there has served the old ruler, and does not bow to a new or a poor one.
+    /// </summary>
+    private void LoseProvince()
+    {
+        Realm master = Story.LivingRealms.MaxBy(r => Story.SitesOf(r).Length)!;
+        Site[] own = Story.SitesOf(master);
+        bool isWeak = master.YearsBroke > 0 || master.Ruler.CrownedEvent?.Year > Year - WeakYears;
+        int chance = CallOfTheProvinces * (_usual - State.LivingRealms.Count) * (isWeak ? WeakFactor : 1);
+        if (!_provinces.ChancePermille(chance) || own.Length < LeastTowns || Story.War.HasRebellion(master))
+        {
+            return;
+        }
+        Site seat = own.Where(s => !s.IsCapital).MaxBy(s => (long)s.TotalPopulation * RealmPlacement.SquareRoot(s.SquaredDistanceTo(master.Capital)))!;
+        Site[] towns = [.. own.Where(s => !s.IsCapital && s.SquaredDistanceTo(seat) < s.SquaredDistanceTo(master.Capital))];
+        int maturity = master.Race.MaturityAge;
+        Figure governor = Story.Court.RestlessNobleOf(master) ?? Story.AddPerson(master, _provinces.Range(maturity + 10, maturity + 30), seat);
+        var values = master.Values.OrderBy(v => v.Key, StringComparer.Ordinal)
+            .ToDictionary(v => v.Key, v => Math.Clamp(v.Value + _provinces.Range(-25, 25), 0, 100));
+        Name name = State.Names.Pick("entity", _provinces, "place", master.Race.Language, "realm");
+        Realm realm = Story.NewRealms.Raise(master, name, Story.CellOf(seat), values);
+        Part(master, realm, towns, seat, governor, false, master.BrokeEvent is { } broke && master.YearsBroke > 0 ? broke : master.Ruler.CrownedEvent, "province");
+        foreach (Site town in towns)
+        {
+            town.Kin = realm;
+        }
+    }
+
+    /// <summary>Gives some towns of a realm to a new one, which begins with them.</summary>
+    /// <param name="variant">How it is told.</param>
+    private void Part(Realm master, Realm realm, Site[] towns, Site seat, Figure leader, bool isHeir, HistoryEvent? why, string variant)
+    {
         realm.Capital = seat;
         HistoryEvent secession = Tell("event.civ_seceded", 80,
             [("civ", realm), ("from", master), ("site", seat), ("figure", leader)],
-            [("variant", isHeir ? "restored" : "new")], [uprising], seat);
+            [("variant", variant)], [why], seat);
         realm.FoundedEvent = secession;
 
         seat.IsCapital = true;
@@ -116,11 +179,6 @@ internal sealed class Uprisings(Chronicle story) : Chapter(story)
             Story.Transfer(town, realm, secession);
             town.CapturedFrom = master;
             Story.Relics.FollowOwnerOf(town);
-        }
-        // Those of its people who still live under others look to the new realm now.
-        foreach (Site site in State.Sites.Where(s => s.Kin == kin))
-        {
-            site.Kin = realm;
         }
         foreach (Figure figure in Story.Living.Where(f => f.IsAlive && f.Realm == master && f.House is null
             && f.Office is null && !f.IsBusy && towns.Contains(f.Home)))

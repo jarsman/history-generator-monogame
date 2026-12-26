@@ -44,7 +44,7 @@ public class ChronicleTests
     {
         HistoryState[] worlds = [.. Enumerable.Range(1, 16).AsParallel().AsOrdered().Select(seed => Write($"{seed}_129_40_0_300"))];
         (HistoryState World, Realm Realm)[] founded =
-            [.. worlds.SelectMany(w => w.AllRealms.Where(r => r.FoundedEvent!.Type == "event.civ_seceded").Select(r => (w, r)))];
+            [.. worlds.SelectMany(w => w.AllRealms.Where(r => r.FoundedEvent!.Type == "event.civ_seceded" && !BrokeAway(r)).Select(r => (w, r)))];
         Assert.Contains(founded, f => f.Realm.Name == ((Realm)f.Realm.Parent!).Name);
         Assert.Contains(founded, f => f.Realm.Name != ((Realm)f.Realm.Parent!).Name);
         Assert.All(founded, f =>
@@ -55,6 +55,23 @@ public class ChronicleTests
                 Assert.Single(f.World.Relations, r => (r.A == o && r.B == f.Realm) || (r.A == f.Realm && r.B == o)));
         });
     }
+
+    /// <summary>In a long chronicle the great realms lose far provinces, but never in the first century.</summary>
+    [Fact]
+    public void Provinces_break_away_in_later_centuries()
+    {
+        HistoryState[] worlds = [.. Enumerable.Range(1, 8).AsParallel().AsOrdered().Select(seed => Write($"{seed}_129_40_0_600"))];
+        Realm[] founded = [.. worlds.SelectMany(w => w.AllRealms.Where(BrokeAway))];
+        Assert.True(founded.Length >= 8, $"{founded.Length} provinces broke away");
+        Assert.All(founded, r =>
+        {
+            Assert.True(r.Founded > 100);
+            Assert.Equal((r.Race, r.House.Realm), (((Realm)r.Parent!).Race, r));
+            Assert.False(r.Capital.IsRuined && !r.IsFallen);
+        });
+    }
+
+    private static bool BrokeAway(Realm realm) => realm.FoundedEvent!.Details.Any(d => d is { Key: "variant", Value.Text: "province" });
 
     /// <summary>Pioneers found realms in the wild and in ruins, each with a town, a ruler and the realm they came from.</summary>
     [Fact]

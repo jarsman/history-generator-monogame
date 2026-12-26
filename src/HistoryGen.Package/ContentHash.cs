@@ -48,14 +48,19 @@ public static class ContentHash
 
     private static void AppendRows(IncrementalHash hash, IReadOnlyList<DbValue[]> rows)
     {
-        var line = new StringBuilder();
+        const int Portion = 1 << 14;
+        var lines = new StringBuilder();
         foreach (DbValue[] row in rows)
         {
-            line.Clear();
-            CanonicalJson.AppendRow(line, row);
-            line.Append('\n');
-            hash.AppendData(Encoding.UTF8.GetBytes(line.ToString()));
+            CanonicalJson.AppendRow(lines, row);
+            lines.Append('\n');
+            if (lines.Length >= Portion)
+            {
+                hash.AppendData(Encoding.UTF8.GetBytes(lines.ToString()));
+                lines.Clear();
+            }
         }
+        hash.AppendData(Encoding.UTF8.GetBytes(lines.ToString()));
     }
 
     private static string Short(byte[] hash) => Convert.ToHexStringLower(hash)[..16];

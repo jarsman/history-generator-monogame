@@ -57,7 +57,7 @@ msgid "ui.step_backstory"
 msgstr "menulis sejarah berabad-abad sebelumnya"
 
 msgid "ui.step_chronicle"
-msgstr "memainkan 50 tahun"
+msgstr "memainkan tahun demi tahun"
 
 msgid "ui.step_export"
 msgstr "menyimpan dunia"
@@ -130,6 +130,15 @@ msgstr "Sedang (257 × 257)"
 
 msgid "ui.size_large"
 msgstr "Besar (513 × 513)"
+
+msgid "ui.years"
+msgstr "Panjang sejarah"
+
+msgid "ui.years_count"
+msgstr "{years} tahun"
+
+msgid "ui.working_long"
+msgstr "Memainkan {years} tahun. Sejarah yang panjang bisa butuh satu menit di HP."
 
 msgid "ui.climate"
 msgstr "Iklim"
@@ -1155,13 +1164,13 @@ msgid "collection.civil_war"
 msgstr "perang saudara"
 
 msgid "ui.filter_chronicle"
-msgstr "Kisah 50 tahun (tahun 1 sampai 50)"
+msgstr "Kisah {year} tahun (tahun 1 sampai {year})"
 
 msgid "ui.filter_backstory"
 msgstr "Sejarah latar (sebelum tahun 1)"
 
 msgid "ui.chronicle"
-msgstr "Kisah 50 tahun"
+msgstr "Kisah {year} tahun"
 
 msgid "ui.seeds_start"
 msgstr "Ketegangan di awal, dan akhirnya"
@@ -1998,7 +2007,7 @@ msgid "event.miracle.disaster_spared"
 msgstr "{date}, {god} membelokkan {disaster} menjauh dari {site} di {civ}."
 
 msgid "ui.disasters"
-msgstr "Bencana dan wabah selama 50 tahun"
+msgstr "Bencana dan wabah selama {year} tahun"
 
 msgid "bandform.wolves"
 msgstr "kawanan serigala {name}"
@@ -2713,6 +2722,9 @@ msgstr "{date}, {figure}, pewaris penguasa lama, melepaskan diri dari kekuasaan 
 
 msgid "event.civ_seceded.new"
 msgstr "{date}, {figure} melepaskan diri dari kekuasaan {from} dan mendirikan {civ} dengan pusat di {site}."
+
+msgid "event.civ_seceded.province"
+msgstr "{date}, {figure}, yang memerintah {site} atas nama {from}, tidak mau lagi tunduk pada takhtanya dan mendirikan {civ}."
 
 msgid "event.dynasty_founded.restored"
 msgstr "{date}, {figure} naik takhta di {civ}, dan {dynasty} kembali berkuasa."

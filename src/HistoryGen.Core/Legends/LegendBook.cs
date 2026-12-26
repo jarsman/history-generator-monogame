@@ -31,6 +31,7 @@ public sealed partial class LegendBook
     private readonly HistoryDefinitions _definitions;
     private readonly Dictionary<string, Dictionary<string, string>> _words;
     private readonly Dictionary<string, string> _joiners;
+    private readonly Dictionary<string, string> _names = [];
     private readonly Dictionary<string, string> _creatureForms;
 
     public LegendBook(Facts facts, HistoryDefinitions definitions, Phrasebook phrases)
@@ -62,7 +63,16 @@ public sealed partial class LegendBook
     /// <summary>The name in a name_slots column.</summary>
     public string NameOf(string nameSlots)
     {
-        Name name = Name.Parse(nameSlots);
+        // The same names are told thousands of times in a long history.
+        if (!_names.TryGetValue(nameSlots, out string? told))
+        {
+            _names[nameSlots] = told = TellName(Name.Parse(nameSlots));
+        }
+        return told;
+    }
+
+    private string TellName(Name name)
+    {
         if (NameStyle == NameStyle.Natural && name.Word is not null)
         {
             return name.Word;

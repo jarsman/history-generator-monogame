@@ -57,7 +57,7 @@ msgid "ui.step_backstory"
 msgstr "书写此前的几百年"
 
 msgid "ui.step_chronicle"
-msgstr "推演五十年"
+msgstr "推演岁月"
 
 msgid "ui.step_export"
 msgstr "保存世界"
@@ -130,6 +130,15 @@ msgstr "中（257 × 257）"
 
 msgid "ui.size_large"
 msgstr "大（513 × 513）"
+
+msgid "ui.years"
+msgstr "历史长度"
+
+msgid "ui.years_count"
+msgstr "{years}年"
+
+msgid "ui.working_long"
+msgstr "正在推演{years}年。在手机上，较长的历史可能需要一分钟。"
 
 msgid "ui.climate"
 msgstr "气候"
@@ -1155,13 +1164,13 @@ msgid "collection.civil_war"
 msgstr "内战"
 
 msgid "ui.filter_chronicle"
-msgstr "五十年纪事（第1至50年）"
+msgstr "{year}年纪事（第1至{year}年）"
 
 msgid "ui.filter_backstory"
 msgstr "前史（第1年之前）"
 
 msgid "ui.chronicle"
-msgstr "五十年纪事"
+msgstr "{year}年纪事"
 
 msgid "ui.seeds_start"
 msgstr "开局时的纷争及其结局"
@@ -1998,7 +2007,7 @@ msgid "event.miracle.disaster_spared"
 msgstr "{date}，{god}使{disaster}避开了{civ}的{site}。"
 
 msgid "ui.disasters"
-msgstr "五十年间的天灾与瘟疫"
+msgstr "{year}年间的天灾与瘟疫"
 
 msgid "bandform.wolves"
 msgstr "{name}狼群"
@@ -2713,6 +2722,9 @@ msgstr "{date}，旧王室的后裔{figure}挣脱了{from}的统治，在{site}�
 
 msgid "event.civ_seceded.new"
 msgstr "{date}，{figure}挣脱了{from}的统治，建立了{civ}，定都{site}。"
+
+msgid "event.civ_seceded.province"
+msgstr "{date}，为{from}治理{site}的{figure}不再向其王座低头，建立了{civ}。"
 
 msgid "event.dynasty_founded.restored"
 msgstr "{date}，{figure}登上{civ}的王位，{dynasty}重掌大权。"
