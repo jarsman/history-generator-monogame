@@ -49,6 +49,9 @@ public sealed class TextPane : Widget
     private const int BarWidth = 4;
     private const int RowPadding = 8;
 
+    /// <summary>Between two of a list, so that a finger can tell the names in them apart.</summary>
+    private const int ItemGap = 6;
+
     /// <summary>How far the pointer may slip for a press to count as a click.</summary>
     private const int Slip = 8;
 
@@ -335,6 +338,10 @@ public sealed class TextPane : Widget
                 _lines.Add(new Line(i, font, isFirst, isLast, isName, _height, above + lineHeight + below, above, RunsOf(block, texts[n], from, font, indent)));
                 _height += above + lineHeight + below;
                 from += texts[n].Length;
+            }
+            if (block.Style is TextStyle.Item or TextStyle.MarkedItem)
+            {
+                _height += ItemGap;
             }
         }
     }

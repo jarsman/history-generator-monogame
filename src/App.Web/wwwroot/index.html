@@ -37,6 +37,7 @@ dialog div { display: flex; justify-content: flex-end; gap: 8px; }
 <script type="module">
 const get = (id) => document.getElementById(id);
 let isRunning = false;
+globalThis.getPixelDensity = () => devicePixelRatio; // Program.cs asks for it
 const fail = (text) => {
     get("message").textContent = text;
     get("reload").hidden = get("status").hidden = false;
