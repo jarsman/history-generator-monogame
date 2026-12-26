@@ -249,8 +249,10 @@ public sealed partial class LegendBook
             if (losses.TryGetValue(all[i], out (int Dead, Tie Tie) loss))
             {
                 reader.Known.Add((Math.Min(loss.Dead, hero), Math.Max(loss.Dead, hero), Known.Tie));
-                string whose = Sentence("novel.lost_" + loss.Tie.ToString().ToLowerInvariant(), ("voice", Display("figure", hero)));
-                yield return (Phrases.Fill("legends.field", ("label", Phrases["novel.loss"]), ("value", Phrases.Fill("tale.two_sentences", ("a", texts[i]), ("b", whose)))), all[i].Number("event_id"));
+                // Who it was comes first, for the story of a death can be long. A death since the last chapter is a look back.
+                string whose = Phrases["novel.lost_" + loss.Tie.ToString().ToLowerInvariant()];
+                string label = all[i].Number("event_id") < chapter.Scenes[0].Number("event_id") ? Phrases.Fill("novel.lost_before", ("loss", whose)) : whose;
+                yield return (Phrases.Fill("legends.field", ("label", label), ("value", texts[i])), all[i].Number("event_id"));
                 continue;
             }
             yield return (news.Contains(all[i]) && !Finder.PeopleIn(all[i]).Contains(chapter.Voice!.Value) ? Phrases.Fill("legends.field", ("label", Phrases["novel.meanwhile"]), ("value", texts[i])) : texts[i], all[i].Number("event_id"));

@@ -114,7 +114,7 @@ public class NovelTests
             Assert.Equal(chapters.Length, parts.Length);
             int[] told = [.. parts.SelectMany(p => p.Lines).Select(l => l.Event).OfType<int>()];
             Assert.Equal(told.Length, told.Distinct().Count());
-            Assert.All(chapters.Zip(parts), c => Assert.All(c.Second.Lines.Where(l => !l.Text.StartsWith("Loss:", StringComparison.Ordinal)).Select(l => l.Event).OfType<int>().Except(c.First.Scenes.Select(IdOf)), id =>
+            Assert.All(chapters.Zip(parts), c => Assert.All(c.Second.Lines.Where(l => !l.Text.StartsWith("Loss of ", StringComparison.Ordinal)).Select(l => l.Event).OfType<int>().Except(c.First.Scenes.Select(IdOf)), id =>
             {
                 news++;
                 Assert.InRange(n.Book.Facts.Get("event", id).Number("year"), c.First.Scenes[0].Number("year"), c.First.Scenes[^1].Number("year"));
@@ -249,8 +249,10 @@ public class NovelTests
             TalePart[] parts = [.. n.Book.Tell(n.Novel).Parts.Where(p => p.Heading.StartsWith("Chapter ", StringComparison.Ordinal))];
             for (int i = 0; i < chapters.Length; i++)
             {
-                foreach (int loss in parts[i].Lines.Where(l => l.Text.StartsWith("Loss:", StringComparison.Ordinal)).Select(l => l.Event!.Value))
+                foreach ((string Text, int? Event) line in parts[i].Lines.Where(l => l.Text.StartsWith("Loss of ", StringComparison.Ordinal)))
                 {
+                    int loss = line.Event!.Value;
+                    Assert.Equal(loss < IdOf(chapters[i].Scenes[0]), line.Text.Contains(", before this chapter: ", StringComparison.Ordinal));
                     losses++;
                     int voice = chapters[i].Voice!.Value;
                     Fact since = chapters.Take(i).LastOrDefault(c => c.Voice == voice)?.Scenes[^1] ?? chapters[i].Scenes[0];
