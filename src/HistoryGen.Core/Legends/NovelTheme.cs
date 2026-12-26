@@ -122,7 +122,8 @@ internal static class NovelThemes
 
     /// <summary>
     /// A sentence of death is about the crime, and so is every event that says nothing by itself. A truth that comes
-    /// out is about what was hidden: a deed, or a lie about someone who had done nothing.
+    /// out is about what was hidden: a deed, or a lie about someone who had done nothing. Whoever takes a throne for a
+    /// starved child does it because of the hunger.
     /// </summary>
     public static NovelTheme Of(Fact scene, Facts facts)
     {
@@ -130,6 +131,10 @@ internal static class NovelThemes
         if (theme == NovelTheme.Secret)
         {
             return CausesBehind(scene, facts).Any(c => c.Text("type") == "event.slandered") ? NovelTheme.Lie : theme;
+        }
+        if (theme == NovelTheme.Throne && CausesBehind(scene, facts).Any(c => c.Text("type") == "event.hunger_oath"))
+        {
+            return NovelTheme.Hunger;
         }
         return theme != NovelTheme.People ? theme
             : CausesBehind(scene, facts).Select(c => Themes.GetValueOrDefault(c.Text("type"))).FirstOrDefault(t => t != NovelTheme.People);

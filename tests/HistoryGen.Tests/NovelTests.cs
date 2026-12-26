@@ -170,16 +170,15 @@ public class NovelTests
     {
         NovelTheme[] themes = [.. All.Select(n => n.Novel.Theme)];
         Assert.True(themes.Count(t => t == NovelTheme.People) <= themes.Length / 12);
-        Assert.True(themes.Distinct().Count() >= 10);
-        Assert.All(themes.GroupBy(t => t), g => Assert.True(g.Count() <= themes.Length / 4, g.Key.ToString()));
+        Assert.All(themes.GroupBy(t => t), g => Assert.True(g.Count() <= themes.Length / 5, g.Key.ToString()));
     }
 
-    /// <summary>They are in most histories, but murders and thrones weigh more.</summary>
+    /// <summary>Murders and thrones weigh more than hunger or a heresy, but do not push them out.</summary>
     [Fact]
-    public void Old_oaths_curses_and_relics_lead_some_novels()
+    public void Every_conflict_leads_some_novel()
     {
         NovelTheme[] themes = [.. All.Select(n => n.Novel.Theme)];
-        Assert.All([NovelTheme.Oath, NovelTheme.Curse, NovelTheme.Relic], t => Assert.Contains(t, themes));
+        Assert.All(Enum.GetValues<NovelTheme>().Where(t => t != NovelTheme.People), t => Assert.Contains(t, themes));
     }
 
     /// <summary>A novel about a relic tells whose hands it went through, in the order of time, up to its last scene.</summary>
@@ -196,6 +195,16 @@ public class NovelTests
     /// <summary>Someone who swears after a famine has only begun. What they do about it comes later.</summary>
     [Fact]
     public void An_oath_over_the_starved_is_no_climax() => Assert.All(All, n => Assert.NotEqual("event.hunger_oath", n.Novel.Climax.Text("type")));
+
+    /// <summary>Whoever takes the throne for a starved child does it because of the hunger. In world 15 Asa does.</summary>
+    [Fact]
+    public void A_throne_taken_for_the_starved_is_about_hunger()
+    {
+        Novel novel = NovelOf(15).Novel;
+        Assert.Equal("event.usurpation", novel.Climax.Text("type"));
+        Assert.Equal(NovelTheme.Hunger, novel.Theme);
+        Assert.Contains(novel.Chapters.SelectMany(c => c.Scenes), s => s.Text("type") == "event.hunger_oath");
+    }
 
     /// <summary>Each theme has a title of its own, in every language.</summary>
     [Fact]
@@ -253,14 +262,14 @@ public class NovelTests
         Assert.DoesNotContain(parts.SelectMany(p => p.Lines), l => l.Text.StartsWith("Meanwhile: Then,", StringComparison.Ordinal));
     }
 
-    /// <summary>In world 32 Brona talks Olwlys out of an office and gets it.</summary>
+    /// <summary>In world 5 Wilward talks Conrad out of an office and gets it.</summary>
     [Fact]
     public void A_lost_office_goes_to_someone()
     {
-        (LegendBook book, Novel novel) = NovelOf(32);
+        (LegendBook book, Novel novel) = NovelOf(5);
         string[] lines = [.. book.Tell(novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text)];
-        Assert.Contains(lines, l => l.Contains("stripped Olwlys of the office", StringComparison.Ordinal) && l.Contains("The office went to Brona.", StringComparison.Ordinal));
-        Assert.Contains(lines, l => l.Contains("Brona had hoped to be champion, but Olwlys was chosen.", StringComparison.Ordinal));
+        Assert.Contains(lines, l => l.Contains("stripped Conrad of the office", StringComparison.Ordinal) && l.Contains("The office went to Wilward.", StringComparison.Ordinal));
+        Assert.Contains(lines, l => l.Contains("Wilward had hoped to be champion, but Conrad was chosen.", StringComparison.Ordinal));
     }
 
     /// <summary>What someone does is not news to them.</summary>
