@@ -39,7 +39,8 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
 
     /// <param name="opensViewer">Whether the first screen is the world viewer, and not the idle game.</param>
     /// <param name="pixelDensity">How many pixels of the screen stand for one, as phones have small ones. 1 if it is not given.</param>
-    public GameClient(GameFiles files, ISaves saves, bool opensViewer = false, Func<float>? pixelDensity = null)
+    /// <param name="language">One of Phrasebook.Languages, for a player who never picked one.</param>
+    public GameClient(GameFiles files, ISaves saves, bool opensViewer = false, Func<float>? pixelDensity = null, string? language = null)
     {
         OpensViewer = opensViewer;
         _pixelDensity = pixelDensity ?? (() => 1f);
@@ -54,7 +55,7 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
         };
         Window.AllowUserResizing = true;
         IsMouseVisible = true;
-        Language = saves.Read(LanguageSave) is { } last && Phrasebook.Languages.Contains(last) ? last : Phrasebook.Languages[0];
+        Language = saves.Read(LanguageSave) is { } last && Phrasebook.Languages.Contains(last) ? last : language ?? Phrasebook.Languages[0];
     }
 
     /// <summary>One of Phrasebook.Languages. Every text on the screen follows it.</summary>

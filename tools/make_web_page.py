@@ -48,6 +48,8 @@ checksum = hashlib.sha256((args.out / "framework/dotnet.js").read_bytes()).hexdi
 no_build = '"./framework/", ""]'
 assert no_build in html
 html = html.replace(no_build, f'"./framework/", "{checksum}"]')
+assert "const SIZE = 0;" in html
+html = html.replace("const SIZE = 0;", f"const SIZE = {sum(f.stat().st_size for f in args.out.glob('framework/*.wasm'))};")
 if args.viewer:
     for old, new in {
         '<html lang="en">': '<html lang="en" data-opens="viewer">',

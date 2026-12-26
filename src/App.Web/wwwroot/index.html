@@ -14,6 +14,12 @@ html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: non
 #status[hidden] { display: none; }
 #status strong { color: #f2d161; font-size: 22px; font-weight: 600; }
 #status span { overflow-wrap: anywhere; }
+#amount { min-height: 1.5em; color: #a0968c; font-variant-numeric: tabular-nums; }
+progress { width: min(240px, 70vw); height: 8px; border: 1px solid #735c3a; background: #302834; appearance: none; }
+progress[hidden] { display: none; }
+progress::-webkit-progress-bar { background: #302834; }
+progress::-webkit-progress-value { background: #f2d161; }
+progress::-moz-progress-bar { background: #f2d161; }
 button, input { font: inherit; color: inherit; min-height: 44px; padding: 6px 14px; border: 1px solid #735c3a; background: #302834; }
 dialog { width: min(320px, 80vw); margin-top: 12vh; border: 1px solid #735c3a; background: #1e1a26; color: inherit; }
 dialog::backdrop { background: #000a; }
@@ -24,7 +30,7 @@ dialog div { display: flex; justify-content: flex-end; gap: 8px; }
 <body>
 <main id="host">
   <canvas id="canvas" aria-label="History Generator"></canvas>
-  <section id="status" role="status"><strong>History Generator</strong><span id="message">Loading…</span><button id="reload" type="button" hidden>Reload</button></section>
+  <section id="status"><strong>History Generator</strong><span id="message" role="status">Loading…</span><progress id="progress" max="1" value="0" aria-labelledby="message" hidden></progress><span id="amount"></span><button id="reload" type="button" hidden>Reload</button></section>
   <dialog id="keyboard">
     <form method="dialog">
       <label for="text" data-monogame-keyboard-title></label>
@@ -36,24 +42,87 @@ dialog div { display: flex; justify-content: flex-end; gap: 8px; }
 </main>
 <script type="module">
 const get = (id) => document.getElementById(id);
+// The page is read before the texts in locale/ are there, so it has its own few, by the names of Phrasebook.Languages.
+const TEXTS = {
+    en: { tag: "en", loading: "Downloading…", starting: "Starting…", reload: "Reload", failed: "The page could not be loaded.", amount: (done, all) => `${done} of ${all} MB` },
+    zh_Hans: { tag: "zh-Hans", loading: "正在下载…", starting: "正在启动…", reload: "重新加载", failed: "页面无法加载。", amount: (done, all) => `${done} / ${all} MB` },
+    id: { tag: "id", loading: "Mengunduh…", starting: "Memulai…", reload: "Muat ulang", failed: "Halaman tidak dapat dimuat.", amount: (done, all) => `${done} dari ${all} MB` },
+};
+const findLanguage = () => {
+    let saved = null;
+    try { saved = localStorage.getItem("history-generator.language"); } catch { } // BrowserSaves.cs writes it
+    const known = { en: "en", zh: "zh_Hans", id: "id", in: "id" }; // "in" is an old code for Indonesian
+    const wanted = navigator.languages.map((l) => known[l.toLowerCase().split("-")[0]]).find((l) => l);
+    return Object.hasOwn(TEXTS, saved ?? "") ? saved : wanted ?? "en";
+};
+const language = findLanguage();
+const texts = TEXTS[language];
+globalThis.getPageLanguage = () => language; // Program.cs asks for it
+document.documentElement.lang = texts.tag;
+get("message").textContent = texts.loading;
+get("reload").textContent = texts.reload;
 let isRunning = false;
 globalThis.getPixelDensity = () => devicePixelRatio; // Program.cs asks for it
 const fail = (text) => {
-    get("message").textContent = text;
+    get("message").textContent = texts.failed;
+    get("amount").textContent = text;
+    get("progress").hidden = true;
     get("reload").hidden = get("status").hidden = false;
 };
 get("reload").addEventListener("click", () => location.reload());
 // A file that does not load would otherwise leave the page at "Loading" for ever.
 addEventListener("unhandledrejection", ({ reason }) => { if (!isRunning) fail(String(reason?.message ?? reason)); });
-// tools/make_web_page.py renames these folders for hosts that do not take a leading underscore, and fills in BUILD.
+// tools/make_web_page.py renames these folders for hosts that do not take a leading underscore, and fills in BUILD
+// and SIZE, the bytes of all files that are loaded with a checksum.
 const [HOST, RUNTIME, BUILD] = ["./_monogame/", "./_framework/", ""];
+const SIZE = 0;
+let loaded = 0;
+const showLoaded = () => {
+    if (!SIZE || isRunning || !get("reload").hidden) return;
+    const megabytes = (bytes) => (bytes / 1048576).toFixed(0);
+    get("progress").hidden = false;
+    get("progress").value = Math.min(1, loaded / SIZE);
+    get("amount").textContent = texts.amount(megabytes(Math.min(loaded, SIZE)), megabytes(SIZE));
+    const text = loaded < SIZE ? texts.loading : texts.starting;
+    if (get("message").textContent !== text) get("message").textContent = text;
+};
+// Loads a file and counts its bytes on the way. The browser hands out a file with a checksum only when
+// it is complete, so the checksum is compared here instead.
+const load = async (address, integrity) => {
+    const response = await fetch(address, { cache: "no-cache" });
+    if (!response.ok || !response.body) return response;
+    const parts = [];
+    let own = 0;
+    try {
+        for (const reader = response.body.getReader(); ;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            parts.push(value);
+            own += value.length;
+            loaded += value.length;
+            showLoaded();
+        }
+        const file = new Blob(parts);
+        if (globalThis.crypto?.subtle) { // only on https and localhost
+            const sum = new Uint8Array(await crypto.subtle.digest("SHA-256", await file.arrayBuffer()));
+            if (`sha256-${btoa(String.fromCharCode(...sum))}` !== integrity) throw new Error(`Wrong checksum: ${address}`);
+        }
+        return new Response(file, { headers: { "content-type": response.headers.get("content-type") ?? "" } });
+    } catch (error) {
+        loaded -= own; // the runtime tries again
+        throw error;
+    }
+};
 try {
     // After an update the browser may still hold old files, and old and new do not run together.
     // So the address of each file changes with what is in it.
     const runtime = new URL(`${RUNTIME}dotnet.js?v=${BUILD}`, document.baseURI).href;
     const { dotnet } = await import(runtime);
-    dotnet.withResourceLoader((type, name, address, integrity) =>
-        integrity ? `${address}?v=${encodeURIComponent(integrity)}` : address);
+    dotnet.withResourceLoader((type, name, address, integrity) => {
+        if (!integrity) return address;
+        const versioned = `${address}?v=${encodeURIComponent(integrity)}`;
+        return name.endsWith(".wasm") && integrity.startsWith("sha256-") ? load(versioned, integrity) : versioned;
+    });
     const { start } = await import(HOST + "monogame-web-host.js");
     start({
         root: get("host"),
