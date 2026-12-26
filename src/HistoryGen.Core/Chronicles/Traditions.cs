@@ -103,13 +103,13 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
                 [("variant", law.Key["custom.law_".Length..]), ("custom_key", law.Key), ("why_key", why)], [past], realm.Capital);
             Story.Bonds.Strengthen(victim, culprit, Bonds.Rival, 50, crime);
         }
-        if (culprit != realm.Ruler)
+        if (culprit != realm.Ruler && culprit != realm.Regent)
         {
             Judge(realm, law, culprit, victim, crime);
         }
         else if (victim.IsAlive)
         {
-            TurnAgainst(realm, victim, crime); // there is no judge above the ruler
+            TurnAgainst(realm, victim, crime); // there is no judge above the one who rules
         }
     }
 
@@ -159,7 +159,7 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
 
     private void Judge(Realm realm, Law law, Figure culprit, Figure victim, HistoryEvent crime)
     {
-        Figure ruler = realm.Ruler;
+        Figure ruler = Regents.VoiceOf(realm);
         bool isWrongedRuler = victim == ruler;
         bool isDear = Bonds.FriendshipOf(ruler, culprit) >= CloseFriend || (culprit.House is not null && culprit.House == ruler.House);
         if (realm.Dice.ChancePermille(isDear ? Odds.FavourPermille : Odds.MercyPermille))
@@ -249,7 +249,7 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
     /// <summary>A hard ruler forbids the rites of a town that another people built, and someone there keeps them all the same.</summary>
     private void WatchTheConquered(Realm realm, Customs customs)
     {
-        Figure ruler = realm.Ruler;
+        Figure ruler = Regents.VoiceOf(realm);
         foreach (Site town in Story.SitesOf(realm))
         {
             if (town.Kin is not { Customs: { } old } kin || kin == realm || old.Burial == customs.Burial || !ruler.IsAlive)

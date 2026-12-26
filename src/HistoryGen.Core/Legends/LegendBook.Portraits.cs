@@ -20,7 +20,7 @@ public sealed partial class LegendBook
 
     private const int HabitsOfTrait = 3;
     private const int HabitsOfSkill = 2;
-    private const int SpeechesOfTrait = 2;
+    private const int SpeechesOfTrait = 4;
     private const int KeepsakesOfAnyone = 8;
     private const int KeepsakesOfUpbringing = 6;
 
@@ -33,6 +33,8 @@ public sealed partial class LegendBook
     private const int CardsReturn = 25;
 
     private readonly Dictionary<(int First, int More), Dictionary<int, int>> _cards = [];
+
+    private Dictionary<int, (string Look, string Habit, string Speech, string Keepsake)>? _voicePortraits;
 
     /// <summary>"one eye lighter than the other; counts the ways out of every room; ...".</summary>
     public string PortraitOf(Fact figure) => FillPortrait("portrait.short", figure);
@@ -66,7 +68,39 @@ public sealed partial class LegendBook
         return Phrases.Fill(key, ("name", Display("figure", figure.Number("figure_id"))), ("look", look), ("habit", habit), ("speech", speech), ("keepsake", keepsake));
     }
 
-    private (string Look, string Habit, string Speech, string Keepsake) DrawPortrait(Fact figure)
+    private (string Look, string Habit, string Speech, string Keepsake) DrawPortrait(Fact figure) =>
+        (_voicePortraits ??= PortrayVoices()).TryGetValue(figure.Number("figure_id"), out (string, string, string, string) portrait) ? portrait : DrawAlone(figure);
+
+    /// <summary>
+    /// The voices of the novel share nothing with each other, so that a reader can tell them apart. Whoever comes later
+    /// and is too like the others gets something else that suits them, and has it in every tale.
+    /// </summary>
+    private Dictionary<int, (string Look, string Habit, string Speech, string Keepsake)> PortrayVoices()
+    {
+        var portraits = new Dictionary<int, (string, string, string, string)>();
+        var told = new HashSet<string>();
+        foreach (int voice in FindNovel()?.Voices ?? [])
+        {
+            Fact figure = Facts.Get("figure", voice);
+            (string Name, string Pole)[] traits = MarkedTraits(figure);
+            string Unlike(string own, IEnumerable<string> others)
+            {
+                string part = told.Contains(own) ? others.Select(k => Phrases[k]).FirstOrDefault(p => !told.Contains(p)) ?? own : own;
+                told.Add(part);
+                return part;
+            }
+            // Cards that are seldom dealt, from another place for everyone.
+            IEnumerable<string> Spare(string group, int first, int more) => Enumerable.Range(0, more).Select(i => $"{group}_{first + 1 + ((i + voice) % more)}");
+            (string look, string habit, string speech, string keepsake) = DrawAlone(figure);
+            portraits[voice] = (Unlike(look, Spare("look.any", LooksOfAnyone, MoreLooks)),
+                Unlike(habit, traits.SelectMany(t => KeysOf($"habit.{t.Name}_{t.Pole}", HabitsOfTrait))),
+                Unlike(speech, traits.SelectMany(t => KeysOf($"speech.{t.Name}_{t.Pole}", SpeechesOfTrait))),
+                Unlike(keepsake, Spare("keepsake.any", KeepsakesOfAnyone, MoreKeepsakes)));
+        }
+        return portraits;
+    }
+
+    private (string Look, string Habit, string Speech, string Keepsake) DrawAlone(Fact figure)
     {
         string race = Site.WithoutPrefix(figure.Text("race_id"));
         Pcg32 dice = DiceFor(figure);

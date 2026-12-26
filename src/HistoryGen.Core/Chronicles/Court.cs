@@ -212,6 +212,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
     {
         Story.Offices.Vacate(figure);
         figure.IsExiled = true;
+        figure.BanishedBy.Add(realm);
         HistoryEvent exile = Tell("event.exiled", 45, [("figure", figure), ("civ", realm)], causes: [cause], site: realm.Capital);
         Story.Vows.OnExile(realm, figure, exile);
     }
@@ -232,6 +233,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
     /// <summary>Someone moves to the seat of a new realm, with all they carry.</summary>
     private void Join(Figure figure, Realm realm)
     {
+        Story.Offices.Vacate(figure);
         figure.Realm = realm;
         figure.Home = realm.Capital;
         foreach (Artifact relic in Story.Relics.HeldBy(figure))
@@ -426,15 +428,17 @@ internal sealed class Court(Chronicle story) : Chapter(story)
 
     private void TakeThrone(Realm realm, Figure figure, HistoryEvent why)
     {
+        Story.Offices.Vacate(figure); // also one at the court of another realm
         State.Positions.Add(new PositionHeld(figure, realm, realm.Race.Position, Year));
         realm.Ruler = figure;
+        figure.BanishedBy.Remove(realm);
         figure.Realm = realm;
         if (figure.Goal is { } goal && ((goal.Key == "goal.rule" && goal.Target == realm) || Ambitions.IsAmbition(goal)))
         {
             figure.Goal = null;
         }
-        Story.Offices.OnNewRuler(realm, figure, why);
         Story.Regents.OnNewRuler(realm, why);
+        Story.Offices.OnNewRuler(realm, why);
     }
 
     private void FoundHouse(Realm realm, Figure founder, string how, HistoryEvent cause)
@@ -552,7 +556,7 @@ internal sealed class Court(Chronicle story) : Chapter(story)
 
     private void Discover(Realm realm, Figure figure, Goal goal)
     {
-        Figure ruler = realm.Ruler;
+        Figure ruler = Regents.JudgeOf(realm, figure);
         HistoryEvent discovery = Tell("event.plot_discovered", 55, [("figure", figure), ("ruler", ruler), ("civ", realm)],
             // How they came to lay hands on someone who was out of their reach.
             figure.IsExiled ? [("variant", realm.Dice.Pick(["lured", "betrayed", "returned"]))] : null,

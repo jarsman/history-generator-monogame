@@ -187,6 +187,39 @@ public static class WorldCheck
                     AND z.type IN ('event.rebellion_crushed', 'event.deposed', 'event.usurpation'))
             """),
 
+        ("An office has two holders at once", """
+            SELECT a.position_key || ' of entity ' || a.entity_id || ', figures ' || a.figure_id || ' and ' || b.figure_id
+            FROM position_held a JOIN position_held b USING (entity_id, position_key)
+            WHERE a.figure_id < b.figure_id AND a.start_year < coalesce(b.end_year, 1e9) AND b.start_year < coalesce(a.end_year, 1e9)
+            """),
+        ("Someone serves two realms at once", """
+            SELECT 'figure ' || figure_id || ', ' || a.position_key || ' and ' || b.position_key
+            FROM position_held a JOIN position_held b USING (figure_id)
+            WHERE a.entity_id < b.entity_id AND a.start_year < coalesce(b.end_year, 1e9) AND b.start_year < coalesce(a.end_year, 1e9)
+            """),
+        ("Someone without hands leads an army or fights for a realm", """
+            SELECT 'figure ' || a.ref_id || ' in ' || a.year FROM named a
+                JOIN named l ON l.type = 'event.law_enforced' AND l.role = 'figure' AND l.ref_id = a.ref_id AND l.event_id < a.event_id
+            WHERE a.type = 'event.appointed' AND a.role = 'figure' AND json_extract(l.params_json, '$.variant') = 'last_hand'
+                AND json_extract(a.params_json, '$.position_key') IN ('position.marshal', 'position.champion')
+            """),
+        // No people is grown at ten.
+        ("A small child rules, kills or makes a discovery", """
+            SELECT 'figure ' || n.ref_id || ' in ' || n.type || ' in ' || n.year FROM named n JOIN figure f ON n.kind = 'figure' AND f.figure_id = n.ref_id
+            WHERE n.year < f.birth_year + 10 AND (n.role, n.type) IN (VALUES
+                ('ruler', 'event.appointed'), ('ruler', 'event.dismissed'), ('ruler', 'event.taxes_raised'), ('ruler', 'event.works_built'),
+                ('ruler', 'event.martyred'), ('ruler', 'event.law_enforced'), ('ruler', 'event.law_pardoned'), ('ruler', 'event.rite_defied'),
+                ('figure', 'event.rite_banned'), ('figure', 'event.tech_discovered'), ('figure', 'event.murder_failed'), ('murderer', 'event.murdered'))
+            """),
+        ("An exile finds refuge with the realm that cast them out", """
+            SELECT 'figure ' || f.ref_id || ' in ' || f.year FROM named f JOIN event_participant t ON t.event_id = f.event_id AND t.role = 'civ'
+                JOIN named x ON x.type = 'event.exiled' AND x.role = 'figure' AND x.ref_id = f.ref_id AND x.event_id < f.event_id
+                JOIN event_participant o ON o.event_id = x.event_id AND o.role = 'civ' AND o.ref_id = t.ref_id
+            WHERE f.type = 'event.fled_to' AND f.role = 'figure'
+                AND NOT EXISTS (SELECT 1 FROM named z WHERE z.kind = 'figure' AND z.ref_id = f.ref_id AND z.event_id > x.event_id AND z.event_id < f.event_id
+                    AND z.type IN ('event.vow_kept', 'event.name_cleared', 'event.seized_throne', 'event.succeeded', 'event.dynasty_founded', 'event.defected'))
+            """),
+
         // Realms.
         ("A living realm has no seat of its own", """
             SELECT 'entity ' || r.entity_id FROM realm r JOIN site s ON s.site_id = r.capital_site_id

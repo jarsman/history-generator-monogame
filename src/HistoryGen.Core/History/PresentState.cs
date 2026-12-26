@@ -240,6 +240,9 @@ public sealed partial class Figure
 
     internal bool IsExiled { get; set; }
 
+    /// <summary>The realms that cast them out and have not taken them back.</summary>
+    internal HashSet<Realm> BanishedBy { get; } = [];
+
     /// <summary>Left the world behind for the path of ascension.</summary>
     internal bool IsRecluse { get; set; }
 

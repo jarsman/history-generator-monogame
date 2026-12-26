@@ -385,13 +385,13 @@ internal sealed class TaleFinder
 
     /// <summary>
     /// The one who does harm in an event and the one it is done to, if both are people.
-    /// Behind a sentence of a realm stands its ruler.
+    /// Behind a sentence of a realm stands its ruler, or the regent of a child.
     /// </summary>
     public (int By, int To)? HarmIn(Fact e)
     {
         string type = e.Text("type");
         (int? By, int? To) pair = type is "event.executed" or "event.exiled"
-            ? (_facts.ParticipantsOf(e).FirstOrDefault(p => p.Text("role") == "civ") is { } realm ? _ties.RulerOf(realm.Number("ref_id"), e.Number("year")) : null,
+            ? (_facts.ParticipantsOf(e).FirstOrDefault(p => p.Text("role") == "civ") is { } realm ? _ties.VoiceOf(realm.Number("ref_id"), e.Number("year")) : null,
                 PersonIn(e, "figure"))
             : Harms.TryGetValue(type, out (string By, string To) roles) ? (PersonIn(e, roles.By), PersonIn(e, roles.To)) : (null, null);
         return pair is ({ } by, { } to) && by != to ? (by, to) : null;

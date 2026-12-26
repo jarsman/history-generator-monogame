@@ -30,9 +30,27 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
 
     /// <summary>
     /// A murder or a duel weighs more than an old oath, and nearly every history has one. This much is added for what
-    /// settles an oath, a curse or a theft, so that it wins if the stakes are close.
+    /// settles an oath, a curse or a theft, so that it wins if the stakes are close, and taken from
+    /// what came to nothing.
     /// </summary>
     private const int Rare = 5;
+
+    /// <summary>
+    /// Murders, thrones and secrets are in nearly every history. A novel about something rarer is told instead of
+    /// the best one if it is worth at least so many percent of it. The rarer, the less it has to be worth.
+    /// </summary>
+    private static readonly Dictionary<NovelTheme, int> Close = new()
+    {
+        [NovelTheme.Hunger] = 65,
+        [NovelTheme.Heresy] = 65,
+        [NovelTheme.Curse] = 65,
+        [NovelTheme.Relic] = 65,
+        [NovelTheme.Law] = 85,
+        [NovelTheme.Oath] = 90,
+    };
+
+    /// <summary>So many other scenes are about the same thing as the climax of a rare novel.</summary>
+    private const int LeastEchoes = 1;
 
     /// <summary>Someone younger cannot carry a chapter.</summary>
     private const int LeastAge = 6;
@@ -67,6 +85,9 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
         "event.oath_renewed", "event.vow_kept", "event.vow_lost",
     ];
 
+    /// <summary>What came to nothing. Any other blow is a better end for it all if the stakes are close.</summary>
+    private static readonly string[] Missed = ["event.murder_failed", "event.theft_foiled"];
+
     private static readonly string[] Truths = ["event.murder_discovered", "event.secret_told", "event.confessed", "event.truth_told"];
     private static readonly string[] Knowing = ["event.secret_learned", "event.secret_passed", "event.vow"];
 
@@ -74,17 +95,47 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     public Novel? Find()
     {
         IReadOnlyList<Tale> all = tales.All;
-        Tale[]? best = null;
-        int most = 0;
-        foreach (Tale lead in all.Take(Leads))
+        (Tale[] Strands, int Score)[] found = [.. all.Take(Leads).Select(lead => Gather(lead, all)).Where(g => g.Strands.Length >= LeastVoices)
+            .OrderByDescending(g => g.Score)];
+        if (found.Length == 0 || Weave(found[0].Strands) is not { } best)
         {
-            (Tale[] strands, int score) = Gather(lead, all);
-            if (strands.Length >= LeastVoices && score > most)
-            {
-                (best, most) = (strands, score);
-            }
+            return null;
         }
-        return best is null ? null : Weave(best);
+        if (IsRare(best))
+        {
+            return best;
+        }
+        int least = Close.Values.Min();
+        return found.Skip(1).Select(g => (g.Strands, Worth: g.Score * 100 / found[0].Score)).TakeWhile(g => g.Worth >= least)
+            .Select(g => (Novel: Weave(g.Strands), g.Worth)).Where(g => g.Novel is not null && IsRare(g.Novel) && g.Worth >= Close[g.Novel.Theme])
+            .OrderBy(g => Close[g.Novel!.Theme]).Select(g => g.Novel).FirstOrDefault() ?? best;
+    }
+
+    /// <summary>Whether a novel is about something rare from early on, and not only in its last great scene.</summary>
+    private bool IsRare(Novel novel)
+    {
+        if (!Close.ContainsKey(novel.Theme))
+        {
+            return false;
+        }
+        HashSet<(string, int)> matter = MatterOf(novel.Climax, novel.Theme);
+        return novel.Chapters.SelectMany(c => c.Scenes).Count(s => s != novel.Climax && NovelThemes.Of(s, facts) == novel.Theme && MatterOf(s, novel.Theme).Overlaps(matter)) >= LeastEchoes;
+    }
+
+    /// <summary>
+    /// What a scene has to share with another to be about the same thing: the relic, the realm that starves or keeps
+    /// a law, the teaching, the cursed house, or those who swore.
+    /// </summary>
+    private HashSet<(string, int)> MatterOf(Fact scene, NovelTheme theme)
+    {
+        string[] kinds = theme switch
+        {
+            NovelTheme.Relic => ["artifact"],
+            NovelTheme.Hunger => ["entity"],
+            NovelTheme.Heresy => ["figure", "entity"],
+            _ => ["figure", "dynasty"],
+        };
+        return [.. facts.ParticipantsOf(scene).Select(p => (p.Text("kind"), p.Number("ref_id"))).Where(p => kinds.Contains(p.Item1))];
     }
 
     /// <summary>Adds the tale that brings the most to those that are there, until none brings enough.</summary>
@@ -197,7 +248,7 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     private int FindClimax(Fact[] plot, Tale[] strands, int[] voices)
     {
         int StakesOf(Fact e) => voices.Sum(v => tales.WeightOf(e, v)) + (strands.Any(s => s.Scenes[s.Turn] == e) ? Heavy : 0)
-            + (Meeting * (voices.Count(v => tales.WeightOf(e, v) >= Shared) - 1)) + (Settling.Contains(e.Text("type")) ? Rare : 0);
+            + (Meeting * (voices.Count(v => tales.WeightOf(e, v) >= Shared) - 1)) + (Settling.Contains(e.Text("type")) ? Rare : 0) - (Missed.Contains(e.Text("type")) ? Rare : 0);
         int from = plot.Length * 3 / 5;
         return Enumerable.Range(from, plot.Length - from - 2).OrderBy(i => Openings.Contains(plot[i].Text("type")))
             .ThenByDescending(i => voices.Max(v => tales.WeightOf(plot[i], v)) >= Grave).ThenByDescending(i => StakesOf(plot[i])).First();

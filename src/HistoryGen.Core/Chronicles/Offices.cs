@@ -29,13 +29,16 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
     public static Figure? HolderOf(Realm realm, string office) =>
         realm.Offices.GetValueOrDefault(office) is { IsAlive: true } holder && holder.Realm == realm ? holder : null;
 
+    /// <summary>Whoever lost both hands to the law leads no army and fights for nobody.</summary>
+    public static bool CanServeAs(Figure figure, string office) => office is not (Marshal or Champion) || !figure.IsHandless;
+
     /// <summary>How well someone would do in an office.</summary>
     public static int SkillFor(Figure figure, string office)
     {
         Dictionary<string, int> traits = figure.Traits;
         return office switch
         {
-            Marshal or Champion when figure.IsHandless => 0,
+            _ when !CanServeAs(figure, office) => 0,
             Marshal => traits["skill_war"] * 2 + traits["bravery"] / 2 + traits["skill_rule"] / 2,
             HighPriest => traits["piety"] * 2 + traits["skill_lore"],
             Steward => traits["skill_rule"] * 2 + traits["skill_lore"] / 2 + traits["greed"] / 4,
@@ -55,7 +58,7 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
     {
         foreach (Realm realm in Story.LivingRealms)
         {
-            if (!realm.Ruler.IsAlive)
+            if (!realm.Ruler.IsAlive || !Story.IsAdult(Regents.VoiceOf(realm)))
             {
                 continue;
             }
@@ -74,16 +77,16 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
         HolderOf(realm, Marshal) ?? Appoint(realm, Marshal, cause);
 
     /// <summary>
-    /// Fills an office. The ruler weighs skill, renown, friendship and kin, and now
+    /// Fills an office. The ruler, or the regent of a child, weighs skill, renown, friendship and kin, and now
     /// and then raises someone from the common people. The best of those who were
     /// passed over may resent it.
     /// </summary>
     /// <param name="chosen">Gets the office without a contest.</param>
-    /// <returns>Null if there is no ruler to appoint anyone.</returns>
+    /// <returns>Null if there is no ruler to appoint anyone, if the chosen one rules already, or if they cannot hold a sword any more.</returns>
     public Figure? Appoint(Realm realm, string office, HistoryEvent? cause, Figure? chosen = null)
     {
-        Figure ruler = realm.Ruler;
-        if (!ruler.IsAlive)
+        Figure ruler = Regents.VoiceOf(realm);
+        if (!ruler.IsAlive || chosen == ruler || (chosen is not null && !CanServeAs(chosen, office)))
         {
             return null;
         }
@@ -144,30 +147,28 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
         {
             return null;
         }
-        HistoryEvent dismissal = Tell("event.dismissed", 35, [("figure", figure), ("ruler", realm.Ruler), ("civ", realm)],
+        Figure ruler = Regents.VoiceOf(realm);
+        HistoryEvent dismissal = Tell("event.dismissed", 35, [("figure", figure), ("ruler", ruler), ("civ", realm)],
             [("position_key", office)], [cause], realm.Capital);
         Vacate(figure);
-        if (realm.Ruler.IsAlive)
+        if (ruler.IsAlive)
         {
-            Story.Bonds.Strengthen(figure, realm.Ruler, Bonds.Rival, 20, dismissal);
+            Story.Bonds.Strengthen(figure, ruler, Bonds.Rival, 20, dismissal);
         }
         return dismissal;
     }
 
-    /// <summary>A new ruler sends rivals away, and sometimes others too.</summary>
-    public void OnNewRuler(Realm realm, Figure ruler, HistoryEvent accession)
+    /// <summary>A new ruler, or the regent of a child, sends rivals away, and sometimes others too.</summary>
+    public void OnNewRuler(Realm realm, HistoryEvent accession)
     {
+        Figure ruler = Regents.VoiceOf(realm);
         foreach (string office in All)
         {
             if (HolderOf(realm, office) is not { } holder)
             {
                 continue;
             }
-            if (holder == ruler)
-            {
-                Vacate(holder);
-            }
-            else if (Bonds.RivalryOf(ruler, holder) > 0 || realm.Dice.ChancePermille(100))
+            if (Bonds.RivalryOf(ruler, holder) > 0 || realm.Dice.ChancePermille(100))
             {
                 Dismiss(realm, holder, accession);
             }
@@ -184,7 +185,7 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
         int secondScore = -1000;
         foreach (Figure figure in MembersOf(realm))
         {
-            if (figure.Office is not null || figure.IsBusy || figure.IsConsumed)
+            if (figure == ruler || figure.Office is not null || figure.IsBusy || figure.IsConsumed)
             {
                 continue;
             }
@@ -207,7 +208,8 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
             : (best, second);
     }
 
-    private Figure RaiseCommoner(Realm realm, string office)
+    /// <summary>Someone from the common people with a gift for an office.</summary>
+    public Figure RaiseCommoner(Realm realm, string office)
     {
         Pcg32 dice = realm.Dice;
         int maturity = realm.Race.MaturityAge;

@@ -4838,6 +4838,9 @@ msgstr "{a} and {b} meet in {count} scenes. What weighs the most: {event}"
 msgid "novel.meet_once"
 msgstr "{a} and {b} meet once: {event}"
 
+msgid "novel.relic"
+msgstr "The way of {artifact}"
+
 msgid "novel.prologue"
 msgstr "Prologue"
 
@@ -5114,11 +5117,23 @@ msgstr "says \"we\" and means \"I\""
 msgid "speech.ambition_high_2"
 msgstr "answers a question with a plan"
 
+msgid "speech.ambition_high_3"
+msgstr "remembers every promise that others made"
+
+msgid "speech.ambition_high_4"
+msgstr "speaks of next year as if it were settled"
+
 msgid "speech.ambition_low_1"
 msgstr "ends every opinion with \"but it hardly matters\""
 
 msgid "speech.ambition_low_2"
 msgstr "has to be asked twice"
+
+msgid "speech.ambition_low_3"
+msgstr "answers with \"we will see\" and never does"
+
+msgid "speech.ambition_low_4"
+msgstr "lets others finish the sentence"
 
 msgid "speech.bravery_high_1"
 msgstr "speaks too loudly for the room"
@@ -5126,11 +5141,23 @@ msgstr "speaks too loudly for the room"
 msgid "speech.bravery_high_2"
 msgstr "says the thing that everyone else is stepping around"
 
+msgid "speech.bravery_high_3"
+msgstr "answers a threat with a question"
+
+msgid "speech.bravery_high_4"
+msgstr "gives bad news first, and standing up"
+
 msgid "speech.bravery_low_1"
 msgstr "starts a sentence three times"
 
 msgid "speech.bravery_low_2"
 msgstr "looks at the floor when saying no"
+
+msgid "speech.bravery_low_3"
+msgstr "says \"perhaps\" where others say \"yes\""
+
+msgid "speech.bravery_low_4"
+msgstr "tells the truth only on the way out of the door"
 
 msgid "speech.cruelty_high_1"
 msgstr "grows quieter when angry"
@@ -5138,11 +5165,23 @@ msgstr "grows quieter when angry"
 msgid "speech.cruelty_high_2"
 msgstr "uses pet names as threats"
 
+msgid "speech.cruelty_high_3"
+msgstr "repeats what someone said, slowly, until they take it back"
+
+msgid "speech.cruelty_high_4"
+msgstr "thanks people for their mistakes"
+
 msgid "speech.cruelty_low_1"
 msgstr "asks after people's children by name"
 
 msgid "speech.cruelty_low_2"
 msgstr "softens bad news until nobody understands it"
+
+msgid "speech.cruelty_low_3"
+msgstr "says sorry for things that others did"
+
+msgid "speech.cruelty_low_4"
+msgstr "lowers the voice so that nobody else hears a rebuke"
 
 msgid "speech.greed_high_1"
 msgstr "mentions what everything cost"
@@ -5150,11 +5189,23 @@ msgstr "mentions what everything cost"
 msgid "speech.greed_high_2"
 msgstr "never says a price first"
 
+msgid "speech.greed_high_3"
+msgstr "begins every favour with \"you will owe me\""
+
+msgid "speech.greed_high_4"
+msgstr "counts aloud without noticing"
+
 msgid "speech.greed_low_1"
 msgstr "calls everything borrowed"
 
 msgid "speech.greed_low_2"
 msgstr "uses few words, and gives those away too"
+
+msgid "speech.greed_low_3"
+msgstr "says \"take it\" before anyone has asked"
+
+msgid "speech.greed_low_4"
+msgstr "changes the subject when thanked"
 
 msgid "speech.piety_high_1"
 msgstr "swears by a god in every second sentence, and means it"
@@ -5162,11 +5213,23 @@ msgstr "swears by a god in every second sentence, and means it"
 msgid "speech.piety_high_2"
 msgstr "quotes hymns in quarrels"
 
+msgid "speech.piety_high_3"
+msgstr "ends each piece of news with a blessing"
+
+msgid "speech.piety_high_4"
+msgstr "calls every piece of luck an answer"
+
 msgid "speech.piety_low_1"
 msgstr "says \"if you believe that sort of thing\""
 
 msgid "speech.piety_low_2"
 msgstr "makes jokes about the gods, and looks up afterwards"
+
+msgid "speech.piety_low_3"
+msgstr "asks the priests for proof"
+
+msgid "speech.piety_low_4"
+msgstr "speaks through every prayer"
 
 msgid "keepsake.farming_1"
 msgstr "a pouch of seed corn from the first field"

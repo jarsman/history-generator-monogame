@@ -53,12 +53,16 @@ public sealed partial class LegendBook
         return _novel;
     }
 
-    /// <summary>Named after its theme, and after the realm where most of its chapters happen.</summary>
+    /// <summary>Named after its theme, and after the realm where most of its chapters happen, or the one that lost the relic.</summary>
     public string TitleOf(Novel novel)
     {
-        int? realm = novel.Chapters.Select(RealmOf).OfType<int>().GroupBy(r => r).MaxBy(g => g.Count())?.Key;
+        int? realm = (novel.Theme == NovelTheme.Relic ? RobbedIn(novel.Climax) : null) ?? novel.Chapters.Select(RealmOf).OfType<int>().GroupBy(r => r).MaxBy(g => g.Count())?.Key;
         return realm is null ? Phrases["novel.title"] : Sentence("novel.title_" + novel.Theme.ToString().ToLowerInvariant(), ("civ", Display("entity", realm.Value)));
     }
+
+    /// <summary>The realm that is robbed in a scene, itself or one of its people. Null if nobody is.</summary>
+    private int? RobbedIn(Fact scene) => Facts.ParticipantsOf(scene).FirstOrDefault(p => p.Text("role") == "victim") is not { } victim ? null
+        : victim.Text("kind") == "figure" ? HomeOf(victim.Number("ref_id"), scene) : victim.Number("ref_id");
 
     /// <summary>How long it is, whose eyes it is told through and when, in one line.</summary>
     public string Summarize(Novel novel) => Sentence("novel.about", ("count", novel.Chapters.Count()), ("names", Phrases.Join(novel.Voices.Select(v => Display("figure", v)))),
@@ -75,6 +79,7 @@ public sealed partial class LegendBook
             new(Phrases["novel.voices"], [.. novel.Strands.SelectMany(s => (string[])[IntroduceVoice(s), Portray(Facts.Get("figure", s.Hero))]).Select(t => (t, (int?)null))]),
             new(Phrases["novel.others"], [.. FindOthers(novel).Select(o => (IntroduceOther(Facts.Get("figure", o), reader), (int?)null))]),
             new(Phrases["novel.ties"], [.. TellMeetings(novel)]),
+            .. TellRelic(novel),
         ];
         parts.RemoveAll(p => p.Lines.Count == 0);
         var wanted = new Dictionary<int, string>();
@@ -128,8 +133,10 @@ public sealed partial class LegendBook
     private string IntroduceOther(Fact figure, Reader reader)
     {
         string note = string.Join(Phrases["tale.note_sep"], ((string[])[OfficeOf(figure.Number("figure_id")), CharacterOf(figure), MasteryOf(figure), LifeOf(figure)]).Where(n => n != ""));
-        return Capitalize(Phrases.Fill("novel.other",
-            ("who", Phrases.Fill("legends.with_note", ("name", Display("figure", figure.Number("figure_id"))), ("note", note))), ("portrait", Capitalize(PortrayBriefly(figure, reader.Traits)))));
+        string who = Phrases.Fill("legends.with_note", ("name", Display("figure", figure.Number("figure_id"))), ("note", note));
+        string portrait = PortrayBriefly(figure, reader.Traits);
+        // Late in a long novel others may have had it all.
+        return Capitalize(portrait == "" ? who : Phrases.Fill("novel.other", ("who", who), ("portrait", Capitalize(portrait))));
     }
 
     /// <summary>What someone does better than nearly everyone, or "".</summary>
@@ -158,6 +165,20 @@ public sealed partial class LegendBook
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// The way of the relic that a novel is about, from hand to hand. Some of it happens to people who are in no chapter.
+    /// </summary>
+    private IEnumerable<TalePart> TellRelic(Novel novel)
+    {
+        if (novel.Theme != NovelTheme.Relic || Facts.ParticipantsOf(novel.Climax).FirstOrDefault(p => p.Text("kind") == "artifact")?.Number("ref_id") is not { } relic)
+        {
+            yield break;
+        }
+        int last = novel.Chapters.SelectMany(c => c.Scenes).Max(s => s.Number("event_id"));
+        yield return new(Phrases.Fill("novel.relic", ("artifact", WithMarks(false).Display("artifact", relic))),
+            [.. Facts.EventsOf("artifact", relic).Where(e => e.Number("event_id") <= last).Select(e => (Tell(e), (int?)e.Number("event_id")))]);
     }
 
     private string HeadingOf(NovelChapter chapter, int number)
@@ -260,7 +281,13 @@ public sealed partial class LegendBook
     /// <summary>The realm in which a chapter happens: the one most of its scenes are about, or else that of its voice.</summary>
     private int? RealmOf(NovelChapter chapter) => chapter.Scenes.Where(s => s.Number("era") == 1).SelectMany(Facts.ParticipantsOf)
         .Where(p => p.Text("role") == "civ").GroupBy(p => p.Number("ref_id")).MaxBy(g => g.Count())?.Key
-        ?? (chapter.Voice is { } voice ? Facts.Get("figure", voice).NumberOrNull("entity_id") : null);
+        ?? (chapter.Voice is { } voice ? HomeOf(voice, chapter.Scenes[0]) : null);
+
+    /// <summary>Whose realm someone lived in at the time of a scene. The history knows only their last one, and each time they left.</summary>
+    private int? HomeOf(int figure, Fact scene) => Facts.ChronicleOf(figure)
+        .Where(e => e.Number("event_id") > scene.Number("event_id") && e.Text("type") is "event.fled_to" or "event.defected" && WhoIs(e, "figure") == figure)
+        .Select(e => Facts.ParticipantsOf(e).First(p => p.Text("role") == "from").Number("ref_id")).Cast<int?>().FirstOrDefault()
+        ?? Facts.Get("figure", figure).NumberOrNull("entity_id");
 
     /// <summary>How a people lives, feasts, buries its dead and judges, a line for each. Nothing if it is not known.</summary>
     private IEnumerable<string> DescribeSetting(int realm)

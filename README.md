@@ -64,12 +64,13 @@ one of them, and says what they want by then, what the reader knows and they do 
 comes back. It also names the family ties between those in it, describes the customs of a realm when the story first comes there,
 and tells what else happened in those years, in the order of time. Everything runs towards one scene, and the title names the
 conflict in it: a throne, a secret, a lie, a murder, a duel, an oath, a law, a curse, heaven, a relic, the price of power, a heresy or
-hunger (`Legends/NovelTheme.cs`). The outline is the first entry of the chapter "Tales", and nothing in it is invented
+hunger (`Legends/NovelTheme.cs`). Murders and thrones are in nearly every history, so a novel about something rarer, such as hunger, a heresy or a curse, is told
+if it is nearly as good as the best. A relic gets the list of all the hands it went through. The outline is the first entry of the chapter "Tales", and nothing in it is invented
 (`Legends/NovelFinder.cs`).
 
 Everyone has a portrait for writers: a look, a habit, a way to speak and a thing they always carry. Habits and speech
-follow from character and skills, keepsakes from how people grew up. Portraits are drawn when the world is told and change
-nothing in its history, so older worlds have them too (`Legends/LegendBook.Portraits.cs`).
+follow from character and skills, keepsakes from how people grew up. No two voices of a novel
+have anything of it in common. Portraits are drawn when the world is told and change nothing in its history, so older worlds have them too (`Legends/LegendBook.Portraits.cs`).
 
 Everything begins with food. The land around a site decides how its people live: they farm, herd, fish, hunt,
 gather in the woods or grow mushrooms in the deep. That shapes the temper of a realm, the character of those

@@ -84,6 +84,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
         figure.Realm = to;
         figure.Home = to.Capital;
         figure.IsExiled = false;
+        figure.BanishedBy.Remove(to);
         figure.HasFled = true;
         return flight;
     }
@@ -142,11 +143,16 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
             figure.Goal = null;
             return;
         }
+        Figure ruler = Regents.VoiceOf(realm);
+        if (figure == ruler || !Offices.CanServeAs(figure, office))
+        {
+            figure.Goal = null; // a regent has more than an office, and nobody fights without hands
+            return;
+        }
         if (Offices.HolderOf(realm, office) is not { } holder)
         {
             return; // the next appointment favours them
         }
-        Figure ruler = realm.Ruler;
         if (Bonds.RivalryOf(figure, holder) >= 30 || figure.Traits["cruelty"] >= 65)
         {
             Slander(realm, figure, holder, office, goal.Cause, dice);
@@ -174,7 +180,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
 
     private void Slander(Realm realm, Figure figure, Figure holder, string office, HistoryEvent? cause, Pcg32 dice)
     {
-        Figure ruler = realm.Ruler;
+        Figure ruler = Regents.VoiceOf(realm);
         (string, Subject)[] who = [("figure", figure), ("target", holder), ("ruler", ruler), ("civ", realm)];
         int odds = 350 + figure.Traits["skill_lore"] * 3 - holder.Traits["skill_lore"] * 2 - Bonds.FriendshipOf(ruler, holder) * 3;
         if (dice.ChancePermille(Math.Clamp(odds, 100, 750)))
@@ -277,11 +283,11 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
             }
             return;
         }
-        if (RefugeFrom(realm) is not { } refuge)
+        if (RefugeFrom(realm, figure) is not { } refuge)
         {
             return;
         }
-        Figure ruler = realm.Ruler;
+        Figure ruler = Regents.VoiceOf(realm);
         Subject victim = loot.Holder is Figure owner ? owner : realm;
         if (dice.ChancePermille(Math.Clamp(250 + figure.Traits["skill_lore"] * 4, 250, 700)))
         {
@@ -308,7 +314,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
 
     private void Embezzle(Realm realm, Figure figure, string office, Pcg32 dice)
     {
-        Figure ruler = realm.Ruler;
+        Figure ruler = Regents.VoiceOf(realm);
         int risk = 150 + ruler.Traits["skill_rule"] * 3 - figure.Traits["skill_lore"] * 2;
         if (dice.ChancePermille(Math.Clamp(risk, 80, 600)))
         {
@@ -335,10 +341,10 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
     /// <summary>A cruel ruler may put the guilty to death. Otherwise they are sent into exile.</summary>
     public void Punish(Realm realm, Figure figure, HistoryEvent crime, string causeKey, Pcg32 dice)
     {
-        Figure ruler = realm.Ruler;
-        if (figure == ruler)
+        Figure ruler = Regents.VoiceOf(realm);
+        if (figure == ruler || figure == realm.Ruler)
         {
-            return; // nobody in the realm can punish its ruler
+            return; // nobody in the realm can punish the one who rules it
         }
         if (ruler.IsAlive)
         {
@@ -354,9 +360,9 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
         }
     }
 
-    /// <summary>Where someone on the run goes: to the realm on the worst terms with their own.</summary>
-    private Realm? RefugeFrom(Realm realm) =>
-        State.LivingRealms.Where(o => o != realm).MinBy(o => Story.StandingOf(realm, o));
+    /// <summary>Where someone on the run goes: to the realm on the worst terms with their own, unless it cast them out.</summary>
+    private Realm? RefugeFrom(Realm realm, Figure figure) =>
+        State.LivingRealms.Where(o => o != realm && !figure.BanishedBy.Contains(o)).MinBy(o => Story.StandingOf(realm, o));
 
     // Faith.
 
@@ -421,7 +427,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
             causes: [cause], site: host.Capital);
         figure.Renown += 10;
         figure.Goal = null;
-        Figure ruler = host.Ruler;
+        Figure ruler = Regents.VoiceOf(host);
         if (roll < 100 + figure.Traits["skill_lore"] && host.Faith != faith && !host.HasOpenSplit)
         {
             Story.Faith.TellConversion(host, faith, 55, sermon);
@@ -477,7 +483,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
     {
         foreach (Figure figure in Story.Living.ToArray())
         {
-            if (!figure.IsAlive || figure.IsBusy || figure.IsExiled || figure.IsHandless || figure.Traits["cruelty"] < 60 || !IsLive(figure.Realm))
+            if (!figure.IsAlive || figure.IsBusy || figure.IsExiled || figure.IsHandless || figure.Traits["cruelty"] < 60 || !Story.IsAdult(figure) || !IsLive(figure.Realm))
             {
                 continue;
             }
@@ -527,7 +533,7 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
             }
             Realm realm = figure.Realm;
             if (!Story.DiceOf(figure).ChancePermille(150)
-                || RefugeFrom(realm) is not { } refuge || Story.StandingOf(realm, refuge) > 10)
+                || RefugeFrom(realm, figure) is not { } refuge || Story.StandingOf(realm, refuge) > 10)
             {
                 continue;
             }
