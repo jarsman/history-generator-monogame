@@ -78,7 +78,14 @@ public sealed class CityPlanner
         {
             throw new ArgumentException($"There is no plan for a place like site {siteId}.", nameof(siteId));
         }
-        return new CityPlanner(story, new CityLand(cells, size, story.Site.Number("cell_x"), story.Site.Number("cell_y"), biomes)).Draw();
+        var land = new CityLand(cells, size, story.Site.Number("cell_x"), story.Site.Number("cell_y"), biomes);
+        return story.Site.Text("type") switch
+        {
+            "site.mine_hall" => new HallPlanner(story, land).Draw(),
+            "site.forest_retreat" => new GrovePlanner(story, land).Draw(),
+            "site.camp" => new CampPlanner(story, land).Draw(),
+            _ => new CityPlanner(story, land).Draw(),
+        };
     }
 
     private Pcg32 Dice(string stage, long part = 0) => SeedStreams.Stream(_seed, "city." + stage, part);

@@ -6383,6 +6383,75 @@ msgstr "Ketuk untuk melihat lebih dekat dan membaca kisah setiap bangunan."
 msgid "city.history"
 msgstr "Seluruh sejarah tempat ini"
 
+msgid "city.market.hall"
+msgstr "Aula agung"
+
+msgid "city.market.grove"
+msgstr "Lapangan pohon hati"
+
+msgid "city.market.camp"
+msgstr "Api musyawarah"
+
+msgid "city.castle.hall"
+msgstr "Aula takhta"
+
+msgid "city.castle.grove"
+msgstr "Pohon mahkota"
+
+msgid "city.castle.camp"
+msgstr "Tenda kepala perang"
+
+msgid "city.plague.hall"
+msgstr "Ruang makam wabah"
+
+msgid "city.plague.grove"
+msgstr "Ladang wabah"
+
+msgid "city.plague.camp"
+msgstr "Ladang wabah"
+
+msgid "city.wall.hall"
+msgstr "Benteng di depan gerbang"
+
+msgid "city.wall.grove"
+msgstr "Pagar duri"
+
+msgid "city.wall.camp"
+msgstr "Pagar kayu runcing"
+
+msgid "city.old_wall.hall"
+msgstr "Benteng lama"
+
+msgid "city.old_wall.grove"
+msgstr "Pagar duri lama"
+
+msgid "city.old_wall.camp"
+msgstr "Pagar kayu lama"
+
+msgid "city.empty.hall"
+msgstr "rumah kosong"
+
+msgid "city.empty.grove"
+msgstr "rumah kosong"
+
+msgid "city.empty.camp"
+msgstr "bekas tenda"
+
+msgid "city.growth_about.hall"
+msgstr "Warna rumah menunjukkan masa ketika lorongnya dipahat."
+
+msgid "city.growth_about.grove"
+msgstr "Warna rumah menunjukkan masa ketika pohonnya mulai dihuni."
+
+msgid "city.growth_about.camp"
+msgstr "Warna tenda menunjukkan masa ketika klannya datang ke kamp."
+
+msgid "city.mine"
+msgstr "Tambang"
+
+msgid "city.mine_about"
+msgstr "{number} penambang bekerja di sini."
+
 msgid "city.capital"
 msgstr "Ibu kota {realm}"
 
@@ -6393,7 +6462,7 @@ msgid "city.people"
 msgstr "{people} jiwa pada tahun {year}"
 
 msgid "city.growth"
-msgstr "Cara kota ini tumbuh"
+msgstr "Pertumbuhan dari masa ke masa"
 
 msgid "city.growth_about"
 msgstr "Warna rumah menunjukkan masa ketika distriknya pertama dibangun."
@@ -6492,4 +6561,4 @@ msgid "city.metres"
 msgstr "{number} meter"
 
 msgid "city.no_plan"
-msgstr "Belum ada denah untuk {name}. Denah dibuat untuk kota, desa, dusun, dan benteng yang masih dihuni."
+msgstr "Tidak ada denah untuk {name}. Denah dibuat untuk permukiman yang masih dihuni, bukan untuk menara, biara, dan sarang."

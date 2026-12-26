@@ -17,7 +17,7 @@ public sealed class CityTests
 
     [Theory]
     [MemberData(nameof(Worlds))]
-    public void Every_place_with_streets_has_a_plan(int seed, int years)
+    public void Every_place_has_a_plan(int seed, int years)
     {
         WorldPackage world = WorldBuilder.Build(new WorldSettings(seed), Reference.ReadDefinitions(), years);
         string before = world.ComputeContentHash();
@@ -60,14 +60,49 @@ public sealed class CityTests
             kind => Assert.Single(plan.Landmarks, l => l.Kind == kind));
     }
 
+    [Theory]
+    [InlineData("site.mine_hall", PlanStyle.Hall, MarkKind.Ore)]
+    [InlineData("site.forest_retreat", PlanStyle.Grove, MarkKind.Canopy)]
+    [InlineData("site.camp", PlanStyle.Camp, MarkKind.Fire)]
+    public void Dwarves_elves_and_orcs_build_in_their_own_way(string type, PlanStyle style, MarkKind mark)
+    {
+        WorldPackage world = WorldBuilder.Build(new WorldSettings(7), Reference.ReadDefinitions(), 300);
+        var facts = new Facts(world.Tables);
+        int[] sites = [.. facts["site"].Where(s => s.Text("type") == type && CityStory.HasPlan(s)).Select(s => s.Number("site_id"))];
+        Assert.NotEmpty(sites);
+        CityPlan[] plans = [.. sites.Select(s => Draw(world, facts, s))];
+        Assert.All(plans, p => Assert.Equal(style, p.Style));
+        Assert.Contains(plans, p => p.Marks.Any(m => m.Kind == mark));
+        foreach (CityPlan plan in plans)
+        {
+            // Homes do not stand in each other.
+            Spot[] homes = [.. plan.Houses.Select(h => MiddleOf(h.Shape))];
+            for (int i = 0; i < homes.Length; i++)
+            {
+                Assert.DoesNotContain(plan.Houses.Skip(i + 1), h => IsWithin(h.Shape, homes[i]));
+            }
+            // Whoever came after a wall was built does not live in it.
+            Assert.All(plan.Walls.SelectMany(w => w.Sides), s => Assert.DoesNotContain(plan.Houses, h =>
+                IsWithin(h.Shape, new Spot((s.From.X + s.To.X) / 2, (s.From.Y + s.To.Y) / 2)) || IsWithin(h.Shape, s.From)));
+        }
+        foreach (string language in Phrasebook.Languages)
+        {
+            string svg = CityDrawing.Draw(plans[0], BookOf(world, facts, language));
+            Assert.Equal(svg, CityDrawing.Draw(Draw(world, facts, sites[0]), BookOf(world, facts, language)));
+            Assert.DoesNotMatch(@">[^<]*\bcity\.[a-z_]+", svg);
+        }
+    }
+
     [Fact]
-    public void Places_of_another_kind_have_none_yet()
+    public void A_lair_has_no_plan()
     {
         WorldPackage world = WorldBuilder.Build(new WorldSettings(12345), Reference.ReadDefinitions());
         var facts = new Facts(world.Tables);
-        int camp = facts["site"].First(s => s.Text("type") == "site.camp").Number("site_id");
-        Assert.Throws<ArgumentException>(() => Draw(world, facts, camp));
+        int other = facts["site"].First(s => !CityStory.HasPlan(s)).Number("site_id");
+        Assert.Throws<ArgumentException>(() => Draw(world, facts, other));
     }
+
+    private static Spot MiddleOf(Spot[] shape) => new((int)shape.Average(s => s.X), (int)shape.Average(s => s.Y));
 
     private static void AssertPossible(CityPlan plan)
     {

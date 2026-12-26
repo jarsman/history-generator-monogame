@@ -6383,6 +6383,75 @@ msgstr "Tap to look closer, and to read what each building tells."
 msgid "city.history"
 msgstr "The whole history of this place"
 
+msgid "city.market.hall"
+msgstr "Great hall"
+
+msgid "city.market.grove"
+msgstr "Glade of the heart tree"
+
+msgid "city.market.camp"
+msgstr "Council fire"
+
+msgid "city.castle.hall"
+msgstr "Throne hall"
+
+msgid "city.castle.grove"
+msgstr "Crown tree"
+
+msgid "city.castle.camp"
+msgstr "Tent of the war chief"
+
+msgid "city.plague.hall"
+msgstr "Plague vault"
+
+msgid "city.plague.grove"
+msgstr "Plague field"
+
+msgid "city.plague.camp"
+msgstr "Plague field"
+
+msgid "city.wall.hall"
+msgstr "Bulwark before the gate"
+
+msgid "city.wall.grove"
+msgstr "Thorn hedge"
+
+msgid "city.wall.camp"
+msgstr "Palisade"
+
+msgid "city.old_wall.hall"
+msgstr "Old bulwark"
+
+msgid "city.old_wall.grove"
+msgstr "Old thorn hedge"
+
+msgid "city.old_wall.camp"
+msgstr "Old palisade"
+
+msgid "city.empty.hall"
+msgstr "empty home"
+
+msgid "city.empty.grove"
+msgstr "empty home"
+
+msgid "city.empty.camp"
+msgstr "empty tent place"
+
+msgid "city.growth_about.hall"
+msgstr "Homes have the colour of the time when their gallery was cut."
+
+msgid "city.growth_about.grove"
+msgstr "Homes have the colour of the time when their tree was first settled."
+
+msgid "city.growth_about.camp"
+msgstr "Tents have the colour of the time when their clan came to the camp."
+
+msgid "city.mine"
+msgstr "Mine"
+
+msgid "city.mine_about"
+msgstr "{number} miners dig here."
+
 msgid "city.capital"
 msgstr "Capital of {realm}"
 
@@ -6492,4 +6561,4 @@ msgid "city.metres"
 msgstr "{number} metres"
 
 msgid "city.no_plan"
-msgstr "There is no plan for {name} yet. Plans show cities, towns, villages, hamlets and fortresses that people live in."
+msgstr "There is no plan for {name}. Plans show settlements where people live, but not towers, monasteries and lairs."

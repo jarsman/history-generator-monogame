@@ -63,7 +63,7 @@ public sealed class CityLegend
         {
             // On the longest piece, away from the gates.
             (Spot a, Spot b) = wall.Sides.MaxBy(s => (s.To - s.From).SquaredLength);
-            yield return new CityEntry(new Spot((a.X + b.X) / 2, (a.Y + b.Y) / 2), Phrases[wall.IsOutgrown ? "city.old_wall" : "city.wall"],
+            yield return new CityEntry(new Spot((a.X + b.X) / 2, (a.Y + b.Y) / 2), Named(wall.IsOutgrown ? "city.old_wall" : "city.wall"),
                 [Phrases.Fill("city.wall_about", ("year", wall.Year), ("people", Phrases.Number(_plan.Story.PeopleIn(wall.Year))))]);
         }
     }
@@ -87,9 +87,9 @@ public sealed class CityLegend
                 {
                     lines.Add(LegendBook.Capitalize(Phrases.Fill("city.sacked", ("attacker", _book.Display("entity", attacker)), ("ago", When(sack)))));
                 }
-                return (Phrases["city.market"], [.. lines]);
+                return (Named("city.market"), [.. lines]);
             case LandmarkKind.Castle:
-                return (Phrases["city.castle"], [story.CapitalSince is > 0 and var since
+                return (Named("city.castle"), [story.CapitalSince is > 0 and var since
                     ? Phrases.Fill("city.castle_about", ("realm", realm), ("year", since)) : Phrases.Fill("city.castle_old", ("realm", realm))]);
             case LandmarkKind.Temple or LandmarkKind.Hall:
                 string builder = Party("ruler", "figure");
@@ -109,12 +109,28 @@ public sealed class CityLegend
                     ("number", WorkersOf("occupation.boatwright", "occupation.navigator", "occupation.fisher")))]);
             case LandmarkKind.PlagueField:
                 Fact[] plagues = [.. story.Events("event.plague").Where(e => e.Number("year") > 0)];
-                return (Phrases["city.plague"], [Phrases.Fill("city.plague_about", ("count", plagues.Length), ("year", year))]);
+                return (Named("city.plague"), [Phrases.Fill("city.plague_about", ("count", plagues.Length), ("year", year))]);
+            case LandmarkKind.Mine:
+                return (Phrases["city.mine"], [Phrases.Fill("city.mine_about", ("number", WorkersOf("occupation.miner")))]);
             default:
                 return (Phrases["city.battlefield"], [Phrases.Fill("city.battlefield_about", ("year", year), ("victor", Party("victor", "entity")),
                     ("loser", Party("loser", "entity")), ("number", Phrases.Number(cause!.Json("params_json").GetProperty("casualties").GetInt32())))]);
         }
     }
+
+    /// <summary>Dwarves, elves and orcs have their own words for some things.</summary>
+    private string Named(string key) => Phrases[_plan.Style switch
+    {
+        PlanStyle.Hall => key + ".hall",
+        PlanStyle.Grove => key + ".grove",
+        PlanStyle.Camp => key + ".camp",
+        _ => key,
+    }];
+
+    /// <summary>What the colours of the homes mean.</summary>
+    public string AboutColors => Named("city.growth_about");
+
+    public string NameOfEmpty => Named("city.empty");
 
     private string When(Fact e) => _book.DateOf(e);
 

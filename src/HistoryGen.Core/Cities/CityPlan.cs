@@ -13,7 +13,38 @@ public enum LandmarkKind
     Harbour,
     PlagueField,
     Battlefield,
+
+    /// <summary>Where dwarves dig.</summary>
+    Mine,
 }
+
+/// <summary>How a place is built, which its people decide.</summary>
+public enum PlanStyle
+{
+    /// <summary>Streets and houses.</summary>
+    Town,
+
+    /// <summary>Halls and galleries inside a mountain.</summary>
+    Hall,
+
+    /// <summary>Homes in great trees.</summary>
+    Grove,
+
+    /// <summary>Tents around fires.</summary>
+    Camp,
+}
+
+public enum MarkKind
+{
+    /// <summary>The crown of a great tree.</summary>
+    Canopy,
+    Trunk,
+    Fire,
+    Ore,
+}
+
+/// <summary>Something round.</summary>
+public sealed record Mark(MarkKind Kind, Spot Place, int Radius);
 
 /// <param name="Shapes">Its buildings. Those that touch are one building.</param>
 /// <param name="Event">The event it comes from, or 0.</param>
@@ -48,6 +79,8 @@ public sealed class CityPlan
     /// <summary>The houses of each era, the oldest darkest.</summary>
     private static readonly string[] EraColors = ["#7d2f2b", "#b5533c", "#d98a55", "#ebb98a", "#f3dcc0"];
 
+    public PlanStyle Style { get; init; }
+
     public required CityStory Story { get; init; }
 
     /// <summary>From the middle to each side of the plan.</summary>
@@ -58,7 +91,16 @@ public sealed class CityPlan
 
     public required string BiomeKey { get; init; }
 
-    /// <summary>The ground of each ward, with its streets.</summary>
+    /// <summary>The land outside of a mountain, if the place lies inside one.</summary>
+    public IReadOnlyList<Spot[]> Open { get; init; } = [];
+
+    /// <summary>Crowns come before the trunks under them.</summary>
+    public IReadOnlyList<Mark> Marks { get; init; } = [];
+
+    /// <summary>Tunnels of a mine, or bridges between trees.</summary>
+    public IReadOnlyList<(Spot From, Spot To)> Paths { get; init; } = [];
+
+    /// <summary>The ground of each ward, with its streets. In a mountain, the floors of its rooms.</summary>
     public required IReadOnlyList<Spot[]> Wards { get; init; }
 
     public required IReadOnlyList<House> Houses { get; init; }
@@ -86,6 +128,17 @@ public sealed class CityPlan
     public required int RiverWidth { get; init; }
 
     public required IReadOnlyList<Spot[]> Piers { get; init; }
+
+    /// <summary>The colour of a wall: stone, wood or thorns.</summary>
+    public string ColorOf(Wall wall) => (Style, wall.IsOutgrown) switch
+    {
+        (PlanStyle.Grove, true) => "#8a9a78",
+        (PlanStyle.Grove, false) => "#2f4a2c",
+        (PlanStyle.Camp, true) => "#a08c74",
+        (PlanStyle.Camp, false) => "#5a3d28",
+        (_, true) => "#77727a",
+        _ => "#2b2a33",
+    };
 
     /// <summary>The colour of the houses of an era, as in "#7d2f2b".</summary>
     public string ColorOf(int era) => Eras.Count switch

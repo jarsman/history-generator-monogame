@@ -277,7 +277,7 @@ public sealed class LegendBrowser
             }),
             new(TextStyle.Heading, phrases["city.growth"]),
             .. plan.Eras.Select((_, era) => new TextBlock(TextStyle.Item, legend.NameOfEra(era)) { Swatch = MapPainter.FromHex(plan.ColorOf(era)) }),
-            new(TextStyle.Body, phrases["city.growth_about"]),
+            new(TextStyle.Body, legend.AboutColors),
         ];
     }
 
