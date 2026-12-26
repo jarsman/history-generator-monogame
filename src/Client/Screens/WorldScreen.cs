@@ -48,7 +48,7 @@ public sealed class WorldScreen : Screen
     private readonly Picker _view;
     private readonly Picker _names;
     private readonly TextPane _info = new();
-    private readonly LegendBrowser _legends = new();
+    private readonly LegendBrowser _legends;
     private readonly MapPane _map;
     private readonly Panel _root = new();
     private readonly List<Container> _boxes = [];
@@ -78,6 +78,7 @@ public sealed class WorldScreen : Screen
         _view = new Picker(() => _map!.SetView((MapView)_view!.Index));
         _names = new Picker(() => Translate(_game.Phrases));
         _map = new MapPane(game.GraphicsDevice);
+        _legends = new LegendBrowser(game.Copier);
         _map.CellPointed += _ => ShowInfo();
         _map.CellPicked += PickSite;
         _legends.Opened += _map.PointOut;

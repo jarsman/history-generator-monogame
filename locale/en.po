@@ -6367,3 +6367,9 @@ msgstr "Both {a} and {b} are gone."
 
 msgid "oath.was_keeper"
 msgstr "It was the same {name} who had held to it in {year}."
+
+msgid "legends.copy"
+msgstr "Copy"
+
+msgid "legends.copied"
+msgstr "Copied"

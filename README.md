@@ -77,7 +77,7 @@ conflict in it: a throne, a secret, a lie, a murder, a duel, an oath, a law, a c
 hunger (`Legends/NovelTheme.cs`). Murders and thrones are in nearly every history, so a novel about something rarer, such as hunger, a heresy or a curse, is told
 if it is nearly as good as the best. A relic gets the list of all the hands it went through. A history longer than 200 years has a novel for
 each age of about two centuries, with other people and if possible another theme. The outlines are the first entries of the chapter "Tales", and nothing in them is invented
-(`Legends/NovelFinder.cs`).
+(`Legends/NovelFinder.cs`). In a browser, every story there has a button that copies it as plain text.
 
 Everyone has a portrait for writers: a look, a habit, a way to speak and a thing they always carry. Habits and speech
 follow from character and skills, keepsakes from how people grew up. No two voices of a novel

@@ -12,6 +12,9 @@ namespace Client.Screens;
 /// </summary>
 public sealed class LegendBrowser
 {
+    /// <summary>Enough for "Copied" in every language.</summary>
+    private const int CopyWidth = 92;
+
     private static readonly LegendRef Start = new(Chapter.World);
 
     private readonly Label _backText;
@@ -19,6 +22,9 @@ public sealed class LegendBrowser
     private readonly Label _contentsText;
     private readonly Button _back;
     private readonly Button _forward;
+    private readonly Label _copyText;
+    private readonly Button _copy;
+    private readonly Func<string, Task<bool>>? _copier;
     private readonly Grid _tools;
     private readonly Label _searchCaption = Theme.Caption();
     private readonly TextBox _search;
@@ -28,10 +34,16 @@ public sealed class LegendBrowser
     private readonly Stack<Visit> _future = new();
     private Visit _now = new(Start);
     private LegendPages? _pages;
+    private LegendPage? _page;
     private bool _isFilling;
 
-    public LegendBrowser()
+    /// <param name="copier">Puts a text on the clipboard, and says whether it did. Without it, stories cannot be copied.</param>
+    public LegendBrowser(Func<string, Task<bool>>? copier)
     {
+        _copier = copier;
+        _copy = Theme.TallButton(Copy, out _copyText);
+        _copy.Width = CopyWidth;
+        _copy.Visible = false;
         _back = Theme.TallButton(() => Travel(_past, _future), out _backText);
         _forward = Theme.TallButton(() => Travel(_future, _past), out _forwardText);
         Button contents = Theme.TallButton(() => Open(Start), out _contentsText);
@@ -49,7 +61,7 @@ public sealed class LegendBrowser
         var layout = new Layout();
         _tools = layout.Even(8, _filter.Root, layout.Stack(3, _searchCaption, _search));
         Root = layout.Rows(8,
-            (ProportionType.Auto, layout.Columns(8, false, (ProportionType.Auto, _back), (ProportionType.Auto, _forward), (ProportionType.Fill, contents))),
+            (ProportionType.Auto, layout.Columns(8, false, (ProportionType.Auto, _back), (ProportionType.Auto, _forward), (ProportionType.Fill, contents), (ProportionType.Auto, _copy))),
             (ProportionType.Auto, _tools),
             (ProportionType.Fill, _text));
     }
@@ -82,6 +94,7 @@ public sealed class LegendBrowser
     public void Say(string text)
     {
         _pages = null;
+        _copy.Visible = false;
         _tools.Visible = false;
         _text.Show([new TextBlock(TextStyle.Body, text)]);
     }
@@ -120,6 +133,17 @@ public sealed class LegendBrowser
         }
     }
 
+    private async void Copy()
+    {
+        LegendPage page = _page!;
+        string done = _pages!.Phrases["legends.copied"];
+        // The reader may have gone on by then.
+        if (await _copier!(page.Write()) && page == _page)
+        {
+            _copyText.Write(done);
+        }
+    }
+
     private void PickFilter()
     {
         _now.Filter = _filter.Index;
@@ -144,19 +168,21 @@ public sealed class LegendBrowser
         _backText.TextColor = _back.Enabled ? Theme.Paper : Theme.Line;
         _forwardText.TextColor = _forward.Enabled ? Theme.Paper : Theme.Line;
         _tools.Visible = _now.Target.Chapter is not (null or Chapter.World);
+        _copy.Visible = _copier is not null && _now.Target.IsStory;
+        _copyText.Write(_pages!.Phrases["legends.copy"]);
         if (_tools.Visible)
         {
             _isFilling = true;
             _search.Text = _now.Search;
             _isFilling = false;
-            _filter.Fill(_pages!.Phrases["legends.filter"], _pages.FiltersOf(_now.Target.Chapter!.Value).Select(_pages.NameOf), _now.Filter);
+            _filter.Fill(_pages.Phrases["legends.filter"], _pages.FiltersOf(_now.Target.Chapter!.Value).Select(_pages.NameOf), _now.Filter);
         }
         Opened?.Invoke(ShowText());
     }
 
     private Point? ShowText()
     {
-        LegendPage page = _now.Target.Chapter is { } chapter
+        LegendPage page = _page = _now.Target.Chapter is { } chapter
             ? _pages!.List(chapter, _pages.FiltersOf(chapter)[_now.Filter], _now.Search)
             : _pages!.Open(_now.Target);
         _text.Show([.. page.Lines.Select(BlockOf)], scroll: _now.Scroll);
