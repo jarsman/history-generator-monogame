@@ -17,6 +17,12 @@ internal sealed class Ascension : Chapter
     /// <summary>From this stage on no illness touches them, and they take disciples.</summary>
     private const int MasterStage = 2;
 
+    /// <summary>
+    /// The prayers of two or three realms are as much as a god can hold. In a long history the same few gods
+    /// are shared by ever more realms, and without a limit heaven would close to mortals.
+    /// </summary>
+    private const int MostDevotion = 120;
+
     private static readonly int[] BreakthroughImportance = [25, 45, 55, 70];
 
     private readonly Pcg32 _dice;
@@ -415,7 +421,7 @@ internal sealed class Ascension : Chapter
     public int PowerOf(Cultivator cultivator)
     {
         Dictionary<string, int> traits = cultivator.Figure.Traits;
-        return StageOf(cultivator).Power + cultivator.Talent / 4 + cultivator.Way.Power + (cultivator.Canon?.Gift.Power ?? 0) + cultivator.Flock / 4
+        return StageOf(cultivator).Power + cultivator.Talent / 4 + cultivator.Way.Power + (cultivator.Canon?.Gift.Power ?? 0) + cultivator.Flock / 6
             + (traits["skill_war"] + traits["skill_lore"] + traits["bravery"]) / 6;
     }
 
@@ -478,7 +484,7 @@ internal sealed class Ascension : Chapter
     public IEnumerable<Realm> FollowersOf(Deity god) => State.LivingRealms.Where(r => r.Faith.Gods.Contains(god));
 
     /// <summary>The strength of a god is the devotion of the realms that pray to it.</summary>
-    private int MightOf(Deity god) => _rules.GodStrength + FollowersOf(god).Sum(r => r.Devotion) / 2;
+    private int MightOf(Deity god) => _rules.GodStrength + Math.Min(MostDevotion, FollowersOf(god).Sum(r => r.Devotion)) / 2;
 
     /// <summary>At the threshold they wait for a god to weaken, but not forever.</summary>
     private void LookToHeaven(Cultivator cultivator)

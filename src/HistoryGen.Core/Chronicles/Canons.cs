@@ -80,13 +80,22 @@ internal sealed class Canons(Chronicle story, Schools schools) : Chapter(story)
                 causes: [last.DeathEvent ?? canon.LastReader.LastEvent], site: last.Home);
             Lose(canon, last.Home!, loss);
         }
-        foreach (Canon canon in _canons.Where(c => c.LostAt is not null && Year - c.LostYear >= LeastYearsLost).ToArray())
+        SeekLost();
+    }
+
+    /// <summary>
+    /// In some years someone finds a lost book. In a long history many lie lost, but the odds stop growing after
+    /// a few, or nobody would set out for any other reason. No way is found more often because it has more books.
+    /// </summary>
+    private void SeekLost()
+    {
+        Canon[] lost = [.. _canons.Where(c => c.LostAt is not null && Year - c.LostYear >= LeastYearsLost)];
+        if (lost.Length == 0 || !_dice.ChancePermille(_rules.FindPermille * Math.Min(lost.Length, _rules.MostSought)))
         {
-            if (_dice.ChancePermille(_rules.FindPermille))
-            {
-                Find(canon);
-            }
+            return;
         }
+        Way way = _dice.Pick(lost.Select(c => c.Way).Distinct().ToArray());
+        Find(_dice.Pick(lost.Where(c => c.Way == way).ToArray()));
     }
 
     /// <summary>Whoever reads a book also knows those it grew out of.</summary>

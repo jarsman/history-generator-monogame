@@ -16,6 +16,6 @@ public static class WorldVersions
         Version.TryParse(maker, out Version? made) && Version.Parse(generator) is var mine
             && HistoryOf(maker) == HistoryOf(generator) && made <= mine;
 
-    /// <summary>The same for all generators that give the same histories: "0.31.0" before 1.0, and "1" for every 1.x.</summary>
+    /// <summary>The same for all generators that give the same histories: "0.32.0" before 1.0, and "1" for every 1.x.</summary>
     public static string HistoryOf(string generator) => Version.Parse(generator) is { Major: > 0 and var major } ? $"{major}" : generator;
 }

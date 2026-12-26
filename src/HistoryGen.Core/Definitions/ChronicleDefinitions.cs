@@ -199,11 +199,12 @@ public sealed record CanonGift(string Key, int Pace, int Power, int Death, int M
 /// <param name="WritePermille">That such a master writes a book in a year.</param>
 /// <param name="JoinPermille">That a book joins two ways.</param>
 /// <param name="HeresyPermille">That the head of the school calls the book of another member a heresy.</param>
-/// <param name="FindPermille">That someone finds a lost book in a year.</param>
+/// <param name="FindPermille">That someone finds a lost book in a year, for each one that is lost.</param>
+/// <param name="MostSought">More lost books than this do not raise the odds that one is found.</param>
 /// <param name="MostAncient">How many books may be lost from the start.</param>
 /// <param name="AncientPermille">The odds of each of them.</param>
 public sealed record CanonRules(
-    int LeastGift, int WritePermille, int JoinPermille, int HeresyPermille, int FindPermille, int MostAncient, int AncientPermille, CanonGift[] Gifts);
+    int LeastGift, int WritePermille, int JoinPermille, int HeresyPermille, int FindPermille, int MostSought, int MostAncient, int AncientPermille, CanonGift[] Gifts);
 
 /// <summary>One way to ascend.</summary>
 /// <param name="Pace">Extra progress a year.</param>

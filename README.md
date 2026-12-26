@@ -107,7 +107,9 @@ pass from head to head, split when someone is passed over, feud, are outlawed an
 The ways grow too. A gifted master writes a book, which is swifter, safer or fiercer than the bare way, or
 joins two ways in one. The school learns from it, or calls it a heresy and drives its author out. When
 the last reader is gone the book is lost, until someone finds it. A few were lost before the chronicle
-begins (`Chronicles/Canons.cs`).
+begins (`Chronicles/Canons.cs`). In a history of centuries many books lie lost, but only now and then is one
+found, so most people still set out for a reason of their own. All four ways stay alive, and
+about once in a hundred years a mortal takes a throne.
 
 The others are the command line tool.
 
