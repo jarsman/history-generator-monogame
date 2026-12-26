@@ -17,7 +17,7 @@ public sealed class HistoryRows
     private HistoryRows(HistoryState state)
     {
         _state = state;
-        _events = [.. state.Events.OrderBy(e => e.Year).ThenBy(e => e.Month).ThenBy(e => e.Order)];
+        _events = [.. ByDate(state.Events)];
         _eventIds = new int[_events.Length];
         for (int k = 0; k < _events.Length; k++)
         {
@@ -49,7 +49,7 @@ public sealed class HistoryRows
             ["site"] = Rows(state.Sites, rows.Site),
             ["site_snapshot"] = state.Records is null
                 ? Rows(state.Sites, s => [s.Id, 0, s.TotalPopulation, s.Wealth, Id(s.Owner)])
-                : Rows(records.Snapshots.OrderBy(s => s.Site.Id).ThenBy(s => s.Year), s =>
+                : Rows(ById(records.Snapshots, s => s.Site.Id), s =>
                     [s.Site.Id, s.Year, s.Population, s.Wealth, Id(s.Owner)]),
             ["territory_run"] = Territory(state),
             ["figure"] = Rows(state.Figures, rows.Figure),
@@ -68,7 +68,7 @@ public sealed class HistoryRows
                 state.StorySeeds.SelectMany(s => s.Parties, (s, p) => (s.Id, p.Role, p.Subject)),
                 p => [p.Id, p.Role, p.Subject.Kind, p.Subject.Id]),
             ["realm_custom"] = Rows(state.AllRealms.OrderBy(r => r.Id).SelectMany(CustomsOf), c => [c.Realm.Id, c.Facet, c.Key]),
-            ["realm_economy"] = Rows(records.Books.OrderBy(b => b.Realm.Id).ThenBy(b => b.Year), b =>
+            ["realm_economy"] = Rows(ById(records.Books, b => b.Realm.Id), b =>
                 [b.Realm.Id, b.Year, b.Treasury, b.Income, b.Expenses, b.Population]),
             ["trade_route"] = Rows(records.TradeRoutes, r =>
                 [r.Id, r.From.Id, r.To.Id, r.Source.Id, r.Market.Id, r.GoodKey, r.Volume, r.StartYear, Number(r.EndYear),
@@ -79,7 +79,7 @@ public sealed class HistoryRows
                 [o.Site.Id, o.GoodKey, o.Amount]),
             ["realm_tech"] = Rows(records.Technologies.OrderBy(t => t.Realm.Id).ThenBy(t => t.Key, StringComparer.Ordinal), t =>
                 [t.Realm.Id, t.Key, t.Year, t.Means, rows.EventId(t.Event), Id(t.Source)]),
-            ["realm_faith"] = Rows(records.Faiths.OrderBy(f => f.Realm.Id).ThenBy(f => f.Year), f =>
+            ["realm_faith"] = Rows(ById(records.Faiths, f => f.Realm.Id), f =>
                 [f.Realm.Id, f.Year, f.Faith.Id, f.Devotion, f.Favour]),
             ["holy_site"] = Rows(records.HolySites.OrderBy(h => h.Faith.Id).ThenBy(h => h.Site.Id), h =>
                 [h.Faith.Id, h.Site.Id, h.Reason, h.Year, rows.EventId(h.Event)]),
@@ -95,6 +95,34 @@ public sealed class HistoryRows
     }
 
     private static DbValue[][] Rows<T>(IEnumerable<T> items, Func<T, DbValue[]> row) => [.. items.Select(row)];
+
+    private static HistoryEvent[] ByDate(IReadOnlyList<HistoryEvent> events)
+    {
+        // Year, month and order make one number each, which sorts much faster than three keys.
+        long[] order = [.. events.Select(e => ((e.Year * 16L + e.Month) << 32) | (uint)e.Order)];
+        Array.Sort(order);
+        return [.. order.Select(o => events[(int)(o & uint.MaxValue)])];
+    }
+
+    /// <summary>Sorted by an id that counts from 1. Records with the same id stay in the order they were written, which is that of the years.</summary>
+    private static T[] ById<T>(List<T> records, Func<T, int> idOf)
+    {
+        var next = new int[records.Count == 0 ? 1 : records.Max(idOf) + 2];
+        foreach (T record in records)
+        {
+            next[idOf(record) + 1]++;
+        }
+        for (int id = 1; id < next.Length; id++)
+        {
+            next[id] += next[id - 1];
+        }
+        var sorted = new T[records.Count];
+        foreach (T record in records)
+        {
+            sorted[next[idOf(record)]++] = record;
+        }
+        return sorted;
+    }
 
     private static DbValue Number(int? value) => value is { } number ? number : DbValue.Null;
 

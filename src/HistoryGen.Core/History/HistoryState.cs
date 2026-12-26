@@ -14,6 +14,9 @@ public sealed class HistoryState
     private readonly List<FigureLink> _links = [];
     private readonly List<PositionHeld> _positions = [];
 
+    /// <summary>The places that a war is named after.</summary>
+    private readonly HashSet<string> _usedWords = [];
+
     internal HistoryState(WorldMap map, HistoryDefinitions definitions)
     {
         Map = map;
@@ -158,14 +161,17 @@ public sealed class HistoryState
     internal EventCollection AddCollection(string type, Pcg32 rng, Realm nameGiver, Site? ground, int start, int end)
     {
         Name name = Names.Pick("collection", rng, "war", nameGiver.Race.Language);
-        var used = Collections.Select(c => c.Name.Word).ToHashSet();
         IEnumerable<Site> near = ground is null ? [] : [ground, .. Sites.Where(s => s != ground && s.Owner == ground.Owner).OrderBy(s => s.Id),
             .. Sites.Where(s => s.Owner == nameGiver).OrderBy(s => s.Id),
             // After many wars the names at hand are used up.
             .. Sites.OrderBy(s => ground?.SquaredDistanceTo(s) ?? 0).ThenBy(s => s.Id)];
-        name = name with { Word = near.Select(s => s.Name.Word).FirstOrDefault(w => w is not null && !used.Contains(w)) };
+        name = name with { Word = near.Select(s => s.Name.Word).FirstOrDefault(w => w is not null && !_usedWords.Contains(w)) };
         var collection = new EventCollection(Collections.Count + 1, type, name, start, end);
         Collections.Add(collection);
+        if (name.Word is { } word)
+        {
+            _usedWords.Add(word);
+        }
         return collection;
     }
 
@@ -227,16 +233,16 @@ public sealed class HistoryState
     {
         SiteType type = Definitions.SiteType(site.Type);
         int total = rng.Range(type.Population);
-        site.Population = [];
+        site.Empty();
         if (minorityRace is not null && total > 0)
         {
             int share = total * rng.Range(5, 20) / 100;
-            site.Population[minorityRace] = share;
+            site.SetPeople(minorityRace, share);
             total -= share;
         }
         if (total > 0)
         {
-            site.Population[site.RaceKey] = total;
+            site.SetPeople(site.RaceKey, total);
         }
         site.Wealth = rng.Range(5, 40) + type.Rank * 10;
     }

@@ -29,9 +29,10 @@ public sealed class Chronicle
     /// <summary>An event at least this important ends the calm of the realms in it.</summary>
     private const int MajorImportance = 60;
 
-    private readonly Dictionary<(Realm, Realm), Relation> _relations = [];
+    /// <summary>By <see cref="PairOf"/>.</summary>
+    private readonly Dictionary<long, Relation> _relations = [];
     private readonly Dictionary<Figure, Pcg32> _figureDice = [];
-    private Dictionary<(int A, int B), int>? _borders;
+    private Dictionary<long, int>? _borders;
     private List<(Figure Figure, int Due, Action Resolve)> _journeys = [];
     private Realm[] _livingRealms = [];
     private int _monthsTold;
@@ -273,7 +274,10 @@ public sealed class Chronicle
 
     /// <summary>Null unless both are realms that lived at the same time in the chronicle.</summary>
     internal Relation? RelationOf(Realm? a, Realm? b) =>
-        a is null || b is null ? null : _relations.GetValueOrDefault(a.Id < b.Id ? (a, b) : (b, a));
+        a is null || b is null ? null : _relations.GetValueOrDefault(PairOf(a.Id, b.Id));
+
+    /// <summary>One number for two realms, in either order. A browser finds it several times faster than a pair.</summary>
+    private static long PairOf(int a, int b) => ((long)Math.Min(a, b) << 32) | (uint)Math.Max(a, b);
 
     internal int StandingOf(Realm a, Realm b) => RelationOf(a, b)?.Standing ?? 0;
 
@@ -306,18 +310,20 @@ public sealed class Chronicle
         {
             Relation relation = Tensions.RelationBetween(State, other, realm, AreNeighbours(other, realm));
             State.Relations.Add(relation);
-            _relations[(other, realm)] = relation;
+            _relations[PairOf(other.Id, realm.Id)] = relation;
         }
     }
 
     internal bool AreNeighbours(Realm a, Realm b)
     {
-        _borders ??= RealmPlacement.SharedBorders(State);
-        return _borders.GetValueOrDefault((Math.Min(a.Id, b.Id), Math.Max(a.Id, b.Id))) >= Wars.MinSharedBorder;
+        _borders ??= RealmPlacement.SharedBorders(State).ToDictionary(b => PairOf(b.Key.A, b.Key.B), b => b.Value);
+        return _borders.GetValueOrDefault(PairOf(a.Id, b.Id)) >= Wars.MinSharedBorder;
     }
 
-    /// <summary>The standing sites of a realm, in order of id.</summary>
-    internal Site[] SitesOf(Realm realm)
+    /// <summary>The standing sites of a realm, in order of id. The array is shared, so nobody may change it.</summary>
+    internal Site[] SitesOf(Realm realm) => realm.StandingSites ??= FindSitesOf(realm);
+
+    private Site[] FindSitesOf(Realm realm)
     {
         var own = new List<Site>();
         foreach (Site site in State.Sites)
@@ -333,9 +339,9 @@ public sealed class Chronicle
     internal int PeopleOf(Realm realm)
     {
         int people = 0;
-        foreach (Site site in State.Sites)
+        foreach (Site site in SitesOf(realm))
         {
-            people += site.Owner == realm && !site.IsRuined && !site.IsLair ? site.TotalPopulation : 0;
+            people += site.TotalPopulation;
         }
         return people;
     }
@@ -362,8 +368,14 @@ public sealed class Chronicle
         {
             if (change > 0)
             {
-                site.Population = new() { [site.RaceKey] = change };
+                site.Empty();
+                site.SetPeople(site.RaceKey, change);
             }
+            return;
+        }
+        if (site.Population.Count == 1)
+        {
+            site.SetPeople(site.Population.Keys.First(), Math.Max(0, total + change));
             return;
         }
         string[] races = [.. site.Population.Keys.Order(StringComparer.Ordinal)];
@@ -371,11 +383,11 @@ public sealed class Chronicle
         foreach (string race in races)
         {
             int share = change * site.Population[race] / total;
-            site.Population[race] = Math.Max(0, site.Population[race] + share);
+            site.SetPeople(race, Math.Max(0, site.Population[race] + share));
             left -= share;
         }
         string largest = races.MaxBy(r => site.Population[r])!;
-        site.Population[largest] = Math.Max(0, site.Population[largest] + left);
+        site.SetPeople(largest, Math.Max(0, site.Population[largest] + left));
     }
 
     internal static void AddWealth(Site site, int change) => site.Wealth = Math.Clamp(site.Wealth + change, 0, 100);
@@ -547,7 +559,7 @@ public sealed class Chronicle
     {
         foreach (Relation relation in State.Relations)
         {
-            _relations[(relation.A, relation.B)] = relation;
+            _relations[PairOf(relation.A.Id, relation.B.Id)] = relation;
             relation.SouredBy = State.Wars.Where(w => w.Involves(relation.A) && w.Involves(relation.B)).MaxBy(w => w.End)?.PeaceEvent;
         }
         foreach (Realm realm in State.LivingRealms)

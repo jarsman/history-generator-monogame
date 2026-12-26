@@ -29,17 +29,17 @@ internal sealed class Warfare(Chronicle story) : Chapter(story)
     public IEnumerable<OpenWar> OpenWars => _conflicts.OfType<OpenWar>();
 
     /// <summary>On opposite sides of a war, as leaders or as allies.</summary>
-    public bool AreAtWar(Realm a, Realm b) => OpenWars.Any(w =>
-        (w.Attacker.Realms.Contains(a) && w.Defender.Realms.Contains(b))
-        || (w.Attacker.Realms.Contains(b) && w.Defender.Realms.Contains(a)));
+    public bool AreAtWar(Realm a, Realm b) => _conflicts.Exists(c => c is OpenWar w
+        && ((w.Attacker.Realms.Contains(a) && w.Defender.Realms.Contains(b))
+            || (w.Attacker.Realms.Contains(b) && w.Defender.Realms.Contains(a))));
 
     /// <summary>Leads one side of a war.</summary>
-    public bool InWar(Realm realm) => OpenWars.Any(w => w.Involves(realm));
+    public bool InWar(Realm realm) => _conflicts.Exists(c => c is OpenWar && c.Involves(realm));
 
-    public bool HasRebellion(Realm realm) => _conflicts.OfType<Rebellion>().Any(r => r.Involves(realm));
+    public bool HasRebellion(Realm realm) => _conflicts.Exists(c => c is Rebellion && c.Involves(realm));
 
     /// <summary>Leads a rebellion that goes on.</summary>
-    public bool IsRebel(Figure figure) => _conflicts.OfType<Rebellion>().Any(r => r.Rebel == figure);
+    public bool IsRebel(Figure figure) => _conflicts.Exists(c => c is Rebellion r && r.Rebel == figure);
 
     // Politics.
 

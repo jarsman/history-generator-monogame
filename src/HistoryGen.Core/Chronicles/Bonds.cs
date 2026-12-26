@@ -20,13 +20,34 @@ internal sealed class Bonds(Chronicle story) : Chapter(story)
     public static int RivalryOf(Figure a, Figure b) => StrengthOf(a, b, Rival);
 
     /// <summary>The living friends or rivals of a figure, the strongest bond first.</summary>
-    public static Figure[] Of(Figure figure, string kind) =>
-    [
-        .. figure.Bonds.Where(b => b.Value.Kind == kind && b.Key.IsAlive)
-            .OrderByDescending(b => b.Value.Strength).ThenBy(b => b.Key.Id).Select(b => b.Key),
-    ];
+    public static Figure[] Of(Figure figure, string kind)
+    {
+        var others = new List<Figure>();
+        foreach ((Figure other, Bond bond) in figure.Bonds)
+        {
+            if (bond.Kind == kind && other.IsAlive)
+            {
+                others.Add(other);
+            }
+        }
+        others.Sort((a, b) => figure.Bonds[b].Strength.CompareTo(figure.Bonds[a].Strength) is not 0 and var order ? order : a.Id.CompareTo(b.Id));
+        return [.. others];
+    }
 
-    public static Figure? BestFriendOf(Figure figure) => Of(figure, Friend).FirstOrDefault();
+    public static Figure? BestFriendOf(Figure figure)
+    {
+        Figure? best = null;
+        int strength = 0;
+        foreach ((Figure other, Bond bond) in figure.Bonds)
+        {
+            if (bond.Kind == Friend && other.IsAlive
+                && (best is null || bond.Strength > strength || (bond.Strength == strength && other.Id < best.Id)))
+            {
+                (best, strength) = (other, bond.Strength);
+            }
+        }
+        return best;
+    }
 
     /// <summary>Brothers who both wanted a throne in the backstory are still rivals.</summary>
     public void SetUp()

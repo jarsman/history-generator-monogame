@@ -96,28 +96,51 @@ internal static class RealmPlacement
     /// <summary>For each pair of realms that touch, lower id first, how many cell edges they share.</summary>
     public static Dictionary<(int A, int B), int> SharedBorders(HistoryState state)
     {
+        int[] territory = state.Territory;
         int size = state.Map.Size;
         var borders = new Dictionary<(int, int), int>();
+        (int A, int B) last = default;
+        int run = 0;
         void Count(int a, int b)
         {
-            if (a != 0 && b != 0 && a != b)
+            if (a == 0 || b == 0)
             {
-                (int, int) pair = (Math.Min(a, b), Math.Max(a, b));
-                borders[pair] = borders.GetValueOrDefault(pair) + 1;
+                return;
             }
+            // A border goes on for a while, so only a new pair is looked up.
+            if (Math.Min(a, b) != last.A || Math.Max(a, b) != last.B)
+            {
+                Note();
+                last = (Math.Min(a, b), Math.Max(a, b));
+            }
+            run++;
+        }
+        void Note()
+        {
+            if (run > 0)
+            {
+                borders[last] = borders.GetValueOrDefault(last) + run;
+            }
+            run = 0;
         }
 
-        for (int i = 0; i < state.Territory.Length; i++)
+        for (int y = 0; y < size; y++)
         {
-            if (i % size < size - 1)
+            for (int i = y * size; i < (y + 1) * size; i++)
             {
-                Count(state.Territory[i], state.Territory[i + 1]);
-            }
-            if (i / size < size - 1)
-            {
-                Count(state.Territory[i], state.Territory[i + size]);
+                // Most cells lie inside a realm, so this is all that happens for them.
+                int own = territory[i];
+                if (i + 1 < (y + 1) * size && territory[i + 1] != own)
+                {
+                    Count(own, territory[i + 1]);
+                }
+                if (y + 1 < size && territory[i + size] != own)
+                {
+                    Count(own, territory[i + size]);
+                }
             }
         }
+        Note();
         return borders;
     }
 

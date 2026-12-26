@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Globalization;
 using System.Text;
 
@@ -10,6 +11,8 @@ namespace HistoryGen.Core.Schema;
 /// </summary>
 public static class CanonicalJson
 {
+    private static readonly SearchValues<char> Escaped = SearchValues.Create("\\\"\b\f\n\r\t\v");
+
     /// <summary>A short list as text, such as a name or the bounds of a region.</summary>
     public static string Row(params ReadOnlySpan<DbValue> values)
     {
@@ -89,6 +92,11 @@ public static class CanonicalJson
     public static void AppendString(StringBuilder output, string text)
     {
         output.Append('"');
+        if (text.AsSpan().IndexOfAny(Escaped) < 0)
+        {
+            output.Append(text).Append('"');
+            return;
+        }
         foreach (char c in text)
         {
             _ = c switch

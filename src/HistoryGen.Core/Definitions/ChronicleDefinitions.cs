@@ -129,8 +129,20 @@ public sealed record TechRules(
     public int CostOf(Technology technology) => Cost[$"{technology.Era}"];
 
     /// <summary>The age of someone who knows these: the highest one of which they know two.</summary>
-    public int AgeOf(IEnumerable<Technology> known) =>
-        known.CountBy(t => t.Era).Where(e => e.Value >= 2).Select(e => e.Key).DefaultIfEmpty(1).Max();
+    public int AgeOf(IEnumerable<Technology> known)
+    {
+        var counts = new List<int>();
+        foreach (Technology technology in known)
+        {
+            while (counts.Count <= technology.Era)
+            {
+                counts.Add(0);
+            }
+            counts[technology.Era]++;
+        }
+        int age = counts.FindLastIndex(c => c >= 2);
+        return age < 0 ? 1 : age;
+    }
 }
 
 public sealed record Age(string Key, int Era);

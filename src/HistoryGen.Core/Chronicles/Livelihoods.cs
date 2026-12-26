@@ -125,9 +125,9 @@ internal sealed class Livelihoods(Chronicle story) : Chapter(story)
                 .Select(c => map.Definitions.Biomes[map.Biome[c]].Key),
         ];
         bool hasRiver = Story.Land.NearRiver[Story.CellOf(site)];
-        return _yields[site] = Rules.Livelihoods.Livelihoods.ToDictionary(l => l, l =>
+        return _yields[site] = Rules.Livelihoods.Livelihoods.ToDictionary<Livelihood, Livelihood, int>(l => l, l =>
             (biomes.Sum(b => l.Land.GetValueOrDefault(b)) / biomes.Length + (hasRiver ? l.River : 0))
-                * l.Races.GetValueOrDefault(site.RaceKey, 100) / 100);
+                * l.Races.GetValueOrDefault(site.RaceKey, 100) / 100, ReferenceEqualityComparer.Instance);
     }
 
     /// <summary>The way of life that feeds the most people of a realm.</summary>
@@ -137,8 +137,19 @@ internal sealed class Livelihoods(Chronicle story) : Chapter(story)
         return Rules.Livelihoods.Livelihoods.Where(fed.ContainsKey).MaxBy(l => fed[l]);
     }
 
-    private Dictionary<Livelihood, int> PeopleFedBy(Realm realm) => Story.SitesOf(realm).Where(s => s.Livelihood is not null)
-        .GroupBy(s => s.Livelihood!).ToDictionary(g => g.Key, g => g.Sum(s => s.TotalPopulation));
+    private Dictionary<Livelihood, int> PeopleFedBy(Realm realm)
+    {
+        // Livelihoods are records, which would compare and hash all that they hold.
+        var fed = new Dictionary<Livelihood, int>(ReferenceEqualityComparer.Instance);
+        foreach (Site site in Story.SitesOf(realm))
+        {
+            if (site.Livelihood is { } way)
+            {
+                fed[way] = fed.GetValueOrDefault(way) + site.TotalPopulation;
+            }
+        }
+        return fed;
+    }
 
     /// <summary>A realm that grew or shrank may live in another way than before. Its customs stay.</summary>
     private void FollowThePeople(Realm realm)
