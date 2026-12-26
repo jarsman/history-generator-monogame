@@ -30,6 +30,7 @@ public sealed partial class LegendPages
                 [
                     .. _plain.FindNovels().Select(n => TaleRow(new LegendRef("novel", n.Strands[0].Hero), _plain.TitleOf(n), _plain.Summarize(n))),
                     .. _sagas.Value.Select(s => TaleRow(new LegendRef("saga", s.House), _plain.TitleOf(s), _plain.Summarize(s))),
+                    .. _oaths.Value.Select(o => TaleRow(RefOf(o), _plain.TitleOf(o), _plain.Summarize(o))),
                     .. _tales.Value.Select(t => TaleRow(new LegendRef("tale", t.Hero), _plain.TitleOf(t), _plain.Summarize(t))),
                 ],
                 Chapter.Origins => ListOrigins(),

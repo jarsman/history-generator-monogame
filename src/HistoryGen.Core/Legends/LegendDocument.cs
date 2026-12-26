@@ -33,7 +33,7 @@ public static class LegendDocument
         if (tales.Count > 0)
         {
             AddSection("legends.tales", []);
-            lines.Add(string.Join("\n\n", book.FindSagas(1).Select(book.Tell).Concat(tales.Select(book.Tell)).Select(Write)));
+            lines.Add(string.Join("\n\n", book.FindSagas(1).Select(book.Tell).Concat(book.FindOaths().Select(book.Tell)).Concat(tales.Select(book.Tell)).Select(Write)));
         }
         AddSection("ui.realms_end", book.TellRealms());
         AddSection("ui.courts", book.TellCourts());
@@ -73,7 +73,8 @@ public static class LegendDocument
     /// <summary>Only the tales of a world, but more of them, and the outlines of its novels first.</summary>
     /// <param name="seed">For the title.</param>
     public static string WriteTales(LegendBook book, long seed) =>
-        $"# {book.Phrases["legends.tales"]} {seed}\n\n{string.Join("\n\n", book.FindNovels().Select(book.Tell).Concat(book.FindSagas(AllSagas).Select(book.Tell)).Concat(book.FindTales(AllTales).Select(book.Tell)).Select(Write))}\n";
+        $"# {book.Phrases["legends.tales"]} {seed}\n\n{string.Join("\n\n", book.FindNovels().Select(book.Tell).Concat(book.FindSagas(AllSagas).Select(book.Tell))
+            .Concat(book.FindOaths().Select(book.Tell)).Concat(book.FindTales(AllTales).Select(book.Tell)).Select(Write))}\n";
 
     private static string Write(TaleText tale)
     {

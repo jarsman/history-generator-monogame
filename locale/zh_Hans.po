@@ -6307,3 +6307,63 @@ msgstr "末任会长"
 
 msgid "legends.learned_work"
 msgstr "所学行当"
+
+msgid "legends.oaths"
+msgstr "誓言的故事"
+
+msgid "oath.title"
+msgstr "{first}与{second}的誓言"
+
+msgid "oath.about"
+msgstr "{a}与{b}，{term}"
+
+msgid "oath.kept"
+msgstr "{year}：守誓"
+
+msgid "oath.broken"
+msgstr "{year}：背誓"
+
+msgid "oath.after"
+msgstr "后果"
+
+msgid "oath.today"
+msgstr "誓言今日"
+
+msgid "oath.was_fed"
+msgstr "{year}，正是这位{name}前来求粮，并因这誓言得到了粮食。"
+
+msgid "oath.no_war"
+msgstr "在此之前，{a}与{b}从未交战。"
+
+msgid "oath.wars"
+msgstr "从此以后，{a}与{b}交战{count}次，最后一次在{year}。"
+
+msgid "oath.fallen"
+msgstr "这些战争的战役中，共有{deaths}人阵亡。最惨烈的一战是："
+
+msgid "oath.hunger"
+msgstr "此后两国并存期间，{a}遭遇{count}次饥荒，{deaths}人死去。{b}至少送来过一次粮食："
+
+msgid "oath.hunger_alone"
+msgstr "此后两国并存期间，{a}遭遇{count}次饥荒，{deaths}人死去，{b}从未送来粮食。"
+
+msgid "oath.hunger_once"
+msgstr "此后两国并存期间，{a}在{year}遭遇一次饥荒，{deaths}人死去。{b}送来了粮食："
+
+msgid "oath.hunger_once_alone"
+msgstr "此后两国并存期间，{a}在{year}遭遇一次饥荒，{deaths}人死去，{b}没有送来粮食。"
+
+msgid "oath.holds"
+msgstr "誓言至今无人背弃，{a}与{b}都依然存在。"
+
+msgid "oath.is_broken"
+msgstr "{a}与{b}都依然存在，但至今无人重立誓言。"
+
+msgid "oath.one_left"
+msgstr "两国之中只剩下{a}，{b}已不复存在。"
+
+msgid "oath.both_gone"
+msgstr "{a}与{b}都已不复存在。"
+
+msgid "oath.was_keeper"
+msgstr "{year}守住这誓言的，也正是这位{name}。"

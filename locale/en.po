@@ -6307,3 +6307,63 @@ msgstr "Last master"
 
 msgid "legends.learned_work"
 msgstr "Learned the work of"
+
+msgid "legends.oaths"
+msgstr "Story of an oath"
+
+msgid "oath.title"
+msgstr "the oath of {first} and {second}"
+
+msgid "oath.about"
+msgstr "{a} and {b}, {term}"
+
+msgid "oath.kept"
+msgstr "Kept in {year}"
+
+msgid "oath.broken"
+msgstr "Broken in {year}"
+
+msgid "oath.after"
+msgstr "What came of it"
+
+msgid "oath.today"
+msgstr "The oath today"
+
+msgid "oath.was_fed"
+msgstr "It was the same {name} who had asked for food in {year}, and had been given it for the sake of this oath."
+
+msgid "oath.no_war"
+msgstr "Until then, {a} and {b} had never been at war."
+
+msgid "oath.wars"
+msgstr "From then on, {a} and {b} went to war {count} times, for the last time in {year}."
+
+msgid "oath.fallen"
+msgstr "{deaths} fell in the battles of these wars. The worst was this one:"
+
+msgid "oath.hunger"
+msgstr "After that, while both realms stood, hunger came to {a} {count} times and took {deaths} lives. At least once, food came from {b}:"
+
+msgid "oath.hunger_alone"
+msgstr "After that, while both realms stood, hunger came to {a} {count} times and took {deaths} lives, and no food ever came from {b}."
+
+msgid "oath.hunger_once"
+msgstr "After that, while both realms stood, hunger came to {a} once, in {year}, and took {deaths} lives. Food came from {b}:"
+
+msgid "oath.hunger_once_alone"
+msgstr "After that, while both realms stood, hunger came to {a} once, in {year}, and took {deaths} lives, and no food came from {b}."
+
+msgid "oath.holds"
+msgstr "Nobody has broken the oath, and both {a} and {b} are still there."
+
+msgid "oath.is_broken"
+msgstr "Both {a} and {b} are still there, but nobody has sworn the oath again."
+
+msgid "oath.one_left"
+msgstr "Of the two realms, only {a} is left, and {b} is no more."
+
+msgid "oath.both_gone"
+msgstr "Both {a} and {b} are gone."
+
+msgid "oath.was_keeper"
+msgstr "It was the same {name} who had held to it in {year}."

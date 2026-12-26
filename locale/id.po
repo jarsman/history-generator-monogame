@@ -6307,3 +6307,63 @@ msgstr "Ketua terakhir"
 
 msgid "legends.learned_work"
 msgstr "Belajar pekerjaan"
+
+msgid "legends.oaths"
+msgstr "Kisah sumpah"
+
+msgid "oath.title"
+msgstr "sumpah {first} dan {second}"
+
+msgid "oath.about"
+msgstr "{a} dan {b}, {term}"
+
+msgid "oath.kept"
+msgstr "Ditepati pada {year}"
+
+msgid "oath.broken"
+msgstr "Dikhianati pada {year}"
+
+msgid "oath.after"
+msgstr "Akibatnya"
+
+msgid "oath.today"
+msgstr "Sumpah itu sekarang"
+
+msgid "oath.was_fed"
+msgstr "{name} inilah yang dahulu, pada {year}, meminta makanan dan menerimanya berkat sumpah ini."
+
+msgid "oath.no_war"
+msgstr "Sebelum itu, {a} dan {b} belum pernah berperang."
+
+msgid "oath.wars"
+msgstr "Sejak saat itu {a} dan {b} berperang {count} kali, terakhir pada {year}."
+
+msgid "oath.fallen"
+msgstr "{deaths} orang gugur dalam pertempuran di perang-perang itu. Yang terburuk adalah ini:"
+
+msgid "oath.hunger"
+msgstr "Setelah itu, selama kedua negeri berdiri, kelaparan melanda {a} {count} kali dan merenggut {deaths} jiwa. Setidaknya sekali, makanan datang dari {b}:"
+
+msgid "oath.hunger_alone"
+msgstr "Setelah itu, selama kedua negeri berdiri, kelaparan melanda {a} {count} kali dan merenggut {deaths} jiwa, tetapi makanan tidak pernah datang dari {b}."
+
+msgid "oath.hunger_once"
+msgstr "Setelah itu, selama kedua negeri berdiri, kelaparan melanda {a} sekali, pada {year}, dan merenggut {deaths} jiwa. Makanan datang dari {b}:"
+
+msgid "oath.hunger_once_alone"
+msgstr "Setelah itu, selama kedua negeri berdiri, kelaparan melanda {a} sekali, pada {year}, dan merenggut {deaths} jiwa, tetapi makanan tidak datang dari {b}."
+
+msgid "oath.holds"
+msgstr "Sumpah itu belum dikhianati siapa pun, dan {a} serta {b} masih berdiri."
+
+msgid "oath.is_broken"
+msgstr "{a} dan {b} masih berdiri, tetapi belum ada yang mengucapkan sumpah itu lagi."
+
+msgid "oath.one_left"
+msgstr "Dari kedua negeri itu, hanya {a} yang tersisa, sedangkan {b} sudah tidak ada."
+
+msgid "oath.both_gone"
+msgstr "{a} dan {b} sudah tidak ada."
+
+msgid "oath.was_keeper"
+msgstr "{name} inilah yang dahulu, pada {year}, masih menepatinya."
