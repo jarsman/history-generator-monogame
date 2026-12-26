@@ -505,7 +505,7 @@ internal sealed class TaleFinder
         HashSet<Fact> kept = [.. weights.OrderByDescending(w => w.Key == death).ThenByDescending(w => w.Value).ThenBy(w => IdOf(w.Key)).Take(MostScenes + (divine.Count > 0 ? 4 : 0)).Select(w => w.Key)];
         // The start of it stays, however small it was.
         kept.Add(own[0]);
-        kept.UnionWith(kept.SelectMany(PremisesOf).ToArray());
+        AddPremises(kept);
         // Who is blamed for the deed of another is cast out, and may be cleared one day.
         kept.UnionWith(kept.Where(e => e.Text("type") == "event.wrongly_blamed").SelectMany(_facts.EffectsOf)
             .Where(e => e.Text("type") is "event.exiled" or "event.name_cleared").ToArray());
@@ -645,6 +645,18 @@ internal sealed class TaleFinder
     /// to rule. Empty if it stands by itself.
     /// </summary>
     public IEnumerable<Fact> PremisesOf(Fact e) => Premises.TryGetValue(e.Text("type"), out string[]? types) ? _facts.CausesOf(e).Where(c => types.Contains(c.Text("type"))) : [];
+
+    /// <summary>Adds what the scenes cannot be understood without. That has premises too: a judgement rests on a truth, and the truth on a deed.</summary>
+    public void AddPremises(HashSet<Fact> scenes)
+    {
+        int before;
+        do
+        {
+            before = scenes.Count;
+            scenes.UnionWith(scenes.SelectMany(PremisesOf).ToArray());
+        }
+        while (scenes.Count > before);
+    }
 
     /// <summary>How much an event means to someone in it. 0 if it is no scene.</summary>
     public int WeightOf(Fact e, int figure)

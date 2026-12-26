@@ -1,6 +1,6 @@
 {
   "comment": "Worlds with a backstory and no chronicle, named seed_size_landpercent_tempoffset. content_hash covers the grid and all 27 tables. The first worlds also have the first 16 hex digits of the hash of each table that has rows, to find what differs. Written by the tests with UPDATE_REFERENCE=1.",
-  "generator_version": "0.25.0",
+  "generator_version": "0.29.0",
   "worlds": {
     "-5_129_40_0": {"content_hash":"ca643e444ec6545e4107335d9b4b6320c44ea1e892f248b646a2610ba59c2af0"},
     "1_65_40_0": {"content_hash":"d9d0205727c90d7381342d45b6372cfe30bffc58356ed24339bd8c8b8f5c0ebf"},
