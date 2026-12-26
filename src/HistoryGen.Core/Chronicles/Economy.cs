@@ -157,6 +157,11 @@ internal sealed class Economy : Chapter
 
     // Markets.
 
+    /// <summary>Whether a good lies in the ground within reach of a site.</summary>
+    public bool LiesNear(Site site, string good) => Array.FindIndex(_goods, g => g.Key == good) is >= 0 and var index && LandOf(site)[index] > 0;
+
+    public bool HasInMarket(Realm realm, string good) => Array.FindIndex(_goods, g => g.Key == good) is >= 0 and var index && realm.Market[index].Supply > 0;
+
     /// <summary>A site lives off its land in another way now.</summary>
     public void ForgetLand(Site site) => _land.Remove(site);
 
@@ -341,7 +346,7 @@ internal sealed class Economy : Chapter
     {
         realm.LastTaxRise = Year;
         bool hasRuler = realm.Ruler.IsAlive;
-        Tell("event.taxes_raised", 40,
+        HistoryEvent taxes = Tell("event.taxes_raised", 40,
             hasRuler ? [("civ", realm), ("ruler", Regents.VoiceOf(realm))] : [("civ", realm)],
             hasRuler ? null : [("variant", "no_ruler")], [realm.BrokeEvent], realm.Capital);
         foreach (Site site in Story.SitesOf(realm))
@@ -350,6 +355,7 @@ internal sealed class Economy : Chapter
             Chronicle.AddPeople(site, -site.TotalPopulation / 50);
         }
         realm.Treasury = realm.Taxes;
+        Story.Occupations.OnTaxesRaised(realm, taxes);
     }
 
     /// <summary>A full treasury is spent on stone.</summary>

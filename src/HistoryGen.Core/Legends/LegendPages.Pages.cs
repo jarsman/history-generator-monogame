@@ -1,4 +1,5 @@
 using System.Text.Json;
+using HistoryGen.Core.Definitions;
 using HistoryGen.Core.History;
 
 namespace HistoryGen.Core.Legends;
@@ -25,7 +26,7 @@ public sealed partial class LegendPages
         }
         page.Add(LineKind.Heading, Phrases["ages.title"]);
         page.Add(LineKind.Body, _book.TellAges().First());
-        foreach (Age age in Facts.Ages)
+        foreach (Legends.Age age in Facts.Ages)
         {
             page.Add(LineKind.Row, $"{_plain.NameOf(age.Key)}\n{LegendBook.Capitalize(_plain.SpanOf(age))}", new LegendRef("age", (int)age.Key));
         }
@@ -90,7 +91,7 @@ public sealed partial class LegendPages
     /// <summary>What an age was, how long it lasted, and its major events.</summary>
     private LegendPage TellAge(LegendRef self)
     {
-        Age age = Facts.Ages.First(a => (int)a.Key == self.Id);
+        Legends.Age age = Facts.Ages.First(a => (int)a.Key == self.Id);
         var page = new Page(Phrases, self);
         page.Begin(Chapter.Timeline, NameOf(Chapter.Timeline), _plain.NameOf(age.Key));
         page.Add(LineKind.Body, Phrases[$"age.{age.Key.ToString().ToLowerInvariant()}_about"]);
@@ -178,6 +179,8 @@ public sealed partial class LegendPages
         if (!isBeast)
         {
             page.AddField("legends.raised_among", _plain.UpbringingOf(figure));
+            page.AddField("legends.learned_work", figure.TextOrNull("occupation_key") is { } learned
+                ? LinkedText.Mark(_plain.WorkOf(figure), RefOf(_plain.Occupations.First(o => o.Key == learned))) : "");
             page.AddField("legends.character", _plain.CharacterOf(figure));
             page.AddField("legends.skills", SkillsOf(figure));
             page.AddField("portrait.label", _plain.PortraitOf(figure));
@@ -231,7 +234,7 @@ public sealed partial class LegendPages
         Fact realm = Facts.Get("entity", self.Id);
         var page = new Page(Phrases, self);
         page.Begin(Chapter.Realms, NameOf(Chapter.Realms), _plain.Display("entity", self.Id));
-        foreach (string line in ((IEnumerable<string>)[.. _book.TellRealms(self.Id), .. _book.TellCourts(self.Id), .. _book.TellTreasuries(self.Id), .. _book.TellKnowledge(self.Id)]))
+        foreach (string line in ((IEnumerable<string>)[.. _book.TellRealms(self.Id), .. _book.TellCourts(self.Id), .. _book.TellTreasuries(self.Id), .. _book.TellWork(self.Id), .. _book.TellKnowledge(self.Id)]))
         {
             page.Add(LineKind.Body, line);
         }
@@ -261,6 +264,9 @@ public sealed partial class LegendPages
                 .Where(r => !Facts.Get("entity", r.Other).Has("ended_event_id")).OrderByDescending(r => r.Standing)
                 .Select(r => Phrases.Fill("legends.with_note", ("name", _book.Display("entity", r.Other)), ("note", FeelingOf(r.Standing)))));
         }
+        page.AddItems("legends.guilds", Facts["entity"].Where(g => IsGuild(g) && !g.Has("ended_event_id")
+                && Facts.Get("site", ValueOf(g, "site")!.Value).NumberOrNull("owner_entity_id") == self.Id)
+            .Select(TellGuildItem));
         page.AddItems("legends.wars", Facts["event_collection"].Where(w => SidesOf(w.Number("collection_id")).Contains(self.Id))
             .OrderBy(w => w.Number("start_year")).Select(TellWarItem));
         page.AddItems("legends.places", TownsOf(self.Id).OrderByDescending(LegendBook.PeopleOf)
@@ -336,6 +342,10 @@ public sealed partial class LegendPages
         page.Begin(Chapter.Places, NameOf(Chapter.Places), _plain.Display("site", self.Id));
         page.Add(LineKind.Body, _book.TellSite(site));
         page.AddField("legends.livelihood", site.TextOrNull("livelihood_key") is { } way ? Phrases[way] : "");
+        page.AddField("legends.work_here", Phrases.Join(Facts["site_occupation"].Where(w => w.Number("site_id") == self.Id).OrderByDescending(w => w.Number("workers"))
+            .Select(w => Phrases.Fill("legends.with_note",
+                ("name", LinkOf(_plain.Occupations.First(o => o.Key == w.Text("occupation_key")))), ("note", Phrases.Number(w.Number("workers")))))));
+        page.AddItems("legends.guilds", Facts["entity"].Where(g => IsGuild(g) && ValueOf(g, "site") == self.Id).Select(TellGuildItem));
         page.AddItems("legends.holy", Facts["holy_site"].Where(h => h.Number("site_id") == self.Id).Select(h => Phrases.Fill("legends.with_note",
             ("name", _book.Display("entity", h.Number("faith_entity_id"))), ("note", Phrases[h.Text("reason_key")]))));
         page.AddItems("legends.relics", Facts["artifact"]
@@ -393,7 +403,7 @@ public sealed partial class LegendPages
         var page = new Page(Phrases, self);
         page.Begin(Chapter.Timeline, NameOf(Chapter.Timeline), LegendBook.Capitalize(_plain.DateOf(e)));
         page.Add(LineKind.Body, _book.Tell(e));
-        Age age = Facts.AgeOf(e);
+        Legends.Age age = Facts.AgeOf(e);
         page.AddField("ages.age", LinkedText.Mark(_plain.NameOf(age.Key), new LegendRef("age", (int)age.Key)));
         // Only a year that is known exactly can be counted.
         page.AddField("ages.since_first_pair",
@@ -476,6 +486,48 @@ public sealed partial class LegendPages
             .Select(s => _book.Display("species", s.Number("species_id"))).Select(LegendBook.Capitalize));
         AddStory(page, Facts.EventsOf("forebear", self.Id), self);
         page.Cell = CellOf(species);
+        return page.Finish();
+    }
+
+    private string LinkOf(Occupation occupation) => LinkedText.Mark(Phrases[occupation.Key], RefOf(occupation));
+
+    private string TellGuildItem(Fact guild) => LegendBook.Capitalize(Phrases.Fill("legends.with_note",
+        ("name", _book.Display("entity", guild.Number("entity_id"))), ("note", AboutGuild(guild))));
+
+    /// <summary>What an occupation is, where it came from, what came of it, and who does it.</summary>
+    /// <param name="self">The id is the place in the definitions, from 1.</param>
+    private LegendPage TellOccupation(LegendRef self)
+    {
+        Occupation occupation = _plain.Occupations[self.Id - 1];
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Occupations, NameOf(Chapter.Occupations), Phrases[occupation.Key]);
+        page.Add(LineKind.Body, Phrases[occupation.Key + "_about"]);
+        page.AddField("legends.work_age", _plain.AgeOf(occupation));
+        page.AddField("legends.work_from", occupation.From is { } from ? LinkOf(_plain.Occupations.First(o => o.Key == from)) : "");
+        page.AddField("legends.work_tech", occupation.Tech is { } tech ? Phrases[tech] : "");
+        page.AddItems("legends.work_led_to", _plain.Occupations.Where(o => o.From == occupation.Key).Select(LinkOf).Select(LegendBook.Capitalize));
+        page.AddItems("legends.work_where", Facts["realm_occupation"].Where(w => w.Text("occupation_key") == occupation.Key && w.Number("workers") > 0)
+            .OrderByDescending(w => w.Number("workers"))
+            .Select(w => LegendBook.Capitalize(Phrases.Fill("legends.with_note", ("name", _book.Display("entity", w.Number("entity_id"))), ("note", CountOfWorkers(w.Number("workers")))))));
+        page.AddItems("legends.guilds", Facts["entity"].Where(g => IsGuild(g) && g.Text("race_key") == occupation.Key).Select(TellGuildItem));
+        AddStory(page, Facts["event"].Where(e => e.Text("type") is "event.work_began" or "event.first_worker" or "event.work_taken_up" or "event.work_given_up" or "event.tech_discovered"
+            && e.Json("params_json").GetProperty("work_key").GetString() == occupation.Key), self);
+        return page.Finish();
+    }
+
+    private LegendPage TellGuild(LegendRef self)
+    {
+        Fact guild = Facts.Get("entity", self.Id);
+        Fact seat = Facts.Get("site", ValueOf(guild, "site")!.Value);
+        var page = new Page(Phrases, self);
+        page.Begin(Chapter.Occupations, NameOf(Chapter.Occupations), _plain.Display("entity", self.Id));
+        page.Add(LineKind.Body, LegendBook.Capitalize(AboutGuild(guild)));
+        page.AddField("legends.occupation", LinkOf(_plain.Occupations.First(o => o.Key == guild.Text("race_key"))));
+        page.AddField("legends.home", _book.Display("site", seat.Number("site_id")));
+        page.AddField("legends.founder", _book.Display("figure", ValueOf(guild, "founder")!.Value));
+        page.AddField(guild.Has("ended_event_id") ? "legends.guild_last_master" : "legends.guild_master", _book.Display("figure", ValueOf(guild, "head")!.Value));
+        AddStory(page, Facts.EventsOf("entity", self.Id), self);
+        page.Cell = CellOf(seat);
         return page.Finish();
     }
 

@@ -6,7 +6,8 @@ using HistoryGen.Core.Schema;
 namespace HistoryGen.Core.Chronicles;
 
 /// <summary>
-/// Technology. Each year the scholars of a realm work on one thing they can learn.
+/// Technology. Each year the scholars of a realm work on one thing they can learn. It grows out of what
+/// people do every day: only a realm with bronze smiths finds out how to work iron.
 /// What others know spreads along trade routes and over peaceful borders.
 /// </summary>
 internal sealed class Scholars(Chronicle story) : Chapter(story)
@@ -78,14 +79,17 @@ internal sealed class Scholars(Chronicle story) : Chapter(story)
         && Array.TrueForAll(technology.Needs ?? [], good => IsInMarket(realm, good))
         && (technology.NeedsAny is not { Length: > 0 } any || Array.Exists(any, good => IsInMarket(realm, good)));
 
-    private bool IsInMarket(Realm realm, string good) =>
-        Array.FindIndex(Rules.Economy.Goods, g => g.Key == good) is >= 0 and var index && realm.Market[index].Supply > 0;
+    /// <summary>Nobody finds out what no one works at. They may still learn it from others.</summary>
+    private bool CanDiscover(Realm realm, Technology technology) =>
+        CanLearn(realm, technology) && Story.Occupations.PractisersOf(realm, technology).Workers > 0;
+
+    private bool IsInMarket(Realm realm, string good) => Story.Economy.HasInMarket(realm, good);
 
     // Research.
 
     private void DoResearch(Realm realm)
     {
-        if (realm.Project is null || !CanLearn(realm, realm.Project))
+        if (realm.Project is null || !CanDiscover(realm, realm.Project))
         {
             realm.Project = ChooseProject(realm);
         }
@@ -94,7 +98,8 @@ internal sealed class Scholars(Chronicle story) : Chapter(story)
             return;
         }
         Figure? sage = WisestOf(realm);
-        realm.Research += PointsOf(realm, sage);
+        (int workers, Occupation? work) = Story.Occupations.PractisersOf(realm, project);
+        realm.Research += PointsOf(realm, sage, workers);
         int cost = Rules.Tech.CostOf(project);
         if (realm.Research < cost)
         {
@@ -103,7 +108,7 @@ internal sealed class Scholars(Chronicle story) : Chapter(story)
         realm.Research -= cost;
         realm.Project = null;
         (string, Subject)[] who = [("civ", realm)];
-        (string, DbValue)[] details = [("tech_key", project.Key)];
+        (string, DbValue)[] details = [("tech_key", project.Key), ("work_key", work!.Key)];
         if (sage is not null && sage.Traits["skill_lore"] >= 50)
         {
             who = [.. who, ("figure", sage)];
@@ -113,13 +118,15 @@ internal sealed class Scholars(Chronicle story) : Chapter(story)
         {
             details = [.. details, ("variant", "no_sage")];
         }
-        HistoryEvent discovery = Tell("event.tech_discovered", 40 + 5 * project.Era, who, details, site: realm.Capital);
+        HistoryEvent discovery = Tell("event.tech_discovered", Math.Min(40 + 5 * project.Era, 55), who, details, [Story.Occupations.OriginOf(realm, work)], realm.Capital);
         Learn(realm, project, "means.discovered", discovery, null);
     }
 
-    private int PointsOf(Realm realm, Figure? sage)
+    /// <summary>Hands that need not win food have time to try things, above all those that do such work every day.</summary>
+    /// <param name="workers">How many practise what the scholars study.</param>
+    private int PointsOf(Realm realm, Figure? sage, int workers)
     {
-        int points = RealmPlacement.SquareRoot(Story.PeopleOf(realm)) / 6 + realm.ValueOf("craft") / 10;
+        int points = RealmPlacement.SquareRoot(realm.FreeHands) / 4 + RealmPlacement.SquareRoot(workers) / 4 + realm.ValueOf("craft") / 10;
         points += (sage?.Traits["skill_lore"] ?? 0) / 10;
         points += realm.Treasury > realm.Income * 3 ? 3 : 0; // patrons for the scholars
         points -= Story.War.InWar(realm) ? points / 3 : 0;
@@ -137,7 +144,7 @@ internal sealed class Scholars(Chronicle story) : Chapter(story)
     /// <summary>What the race values comes first, and so does the earlier age.</summary>
     private Technology? ChooseProject(Realm realm)
     {
-        (int Weight, Technology Technology)[] open = [.. Rules.Tech.Techs.Where(t => CanLearn(realm, t)).Select(t => (WeightOf(realm, t), t))];
+        (int Weight, Technology Technology)[] open = [.. Rules.Tech.Techs.Where(t => CanDiscover(realm, t)).Select(t => (WeightOf(realm, t), t))];
         if (open.Length == 0)
         {
             return null;

@@ -109,7 +109,7 @@ public sealed partial class LegendBook
             _ => null,
         };
         string name = fact.TextOrNull("name_slots") is { } slots ? NameOf(slots) : Phrases[fact.Text("race_key")];
-        string shown = form is null ? name : Phrases.Fill(form, ("name", name));
+        string shown = form is null ? name : Phrases.Fill(form, ("name", name), ("work", form == "guildform" ? Phrases[fact.Text("race_key")] : ""));
         return MarksNames ? LinkedText.Mark(shown, new LegendRef(kind, id)) : shown;
     }
 
@@ -235,6 +235,7 @@ public sealed partial class LegendBook
         "entity.deity" => null,
         "entity.band" => "bandform." + Site.WithoutPrefix(entity.Text("race_key")),
         "entity.canon" => "canonform",
+        "entity.guild" => "guildform",
         "entity.school" => "schoolform." + Site.WithoutPrefix(entity.Text("race_key")),
         _ => _definitions.FindRace(entity.Text("race_key"))?.CivForm ?? "civform.kingdom",
     };

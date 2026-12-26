@@ -45,7 +45,7 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
         [NovelTheme.Heresy] = 65,
         [NovelTheme.Curse] = 65,
         [NovelTheme.Relic] = 65,
-        [NovelTheme.Law] = 85,
+        [NovelTheme.Law] = 92,
         [NovelTheme.Oath] = 90,
     };
 

@@ -86,6 +86,16 @@ another way. Herds trample fields and farmers burn groves, and wars begin over i
 choose: open the granaries, shut them, ask a neighbour, or take food by force. None of it is forgotten
 (`Chronicles/Livelihoods.cs` and `Chronicles/Hunger.cs`, with the numbers in `data/defs/livelihoods.json`).
 
+Work is what moves a people forward (`Chronicles/Occupations.cs`, with the 45 occupations in `data/defs/occupations.json`).
+It begins hundreds of thousands of years ago with the gatherers and hunters of the first people (`History/FirstWorks.cs`)
+and goes through six ages: foraging, fields, bronze, iron, steel and invention, the age of printers, clockmakers and
+surgeons. Each occupation grew out of an older one. The better a realm wins its food, the more hands are free for
+other work. Free hands and practised ones find new knowledge, but only where someone does the work it comes from: no
+steel without smiths. New knowledge then makes new work possible, and someone is the first to do it. Which work a town
+has depends on its size, its land and its goods. Where many of one occupation live they found a guild, which helps its realm, and
+may lay down its tools when the taxes rise. The ruler gives in, or has the master hanged and makes an enemy
+of the family.
+
 Customs move people too (`Chronicles/Traditions.cs`). Someone breaks the law of the realm for a reason of their own,
 such as an old enemy, an empty treasury or a child who starved, and the ruler punishes
 them or lets a friend go, which the victim remembers. A guest who is killed can bring a war. A family with two

@@ -85,6 +85,7 @@ internal sealed class NewRealms(Chronicle story) : Chapter(story)
         Story.Tech.Inherit(realm, origin, founding);
         Religion.Enrol(realm);
         Story.Economy.Enrol(realm);
+        Story.Occupations.Enrol(realm);
         Story.Court.EnthroneFounder(realm, founder, isHeir, founding);
     }
 

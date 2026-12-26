@@ -54,6 +54,9 @@ public sealed class HistoryState
     /// <summary>The first two creatures, and after them the first hero of each people.</summary>
     public List<Forebear> Forebears { get; } = [];
 
+    /// <summary>When anyone first did a kind of work, by the key of the occupation. Only for those older than the chronicle.</summary>
+    internal Dictionary<string, HistoryEvent> FirstWorks { get; } = [];
+
     /// <summary>Those that nobody has broken.</summary>
     internal List<OldOath> OldOaths { get; } = [];
 

@@ -19,6 +19,10 @@ public sealed class ChronicleRecords
 
     public List<TechLearned> Technologies { get; } = [];
 
+    public List<WorkInRealm> Works { get; } = [];
+
+    public List<SiteWorkers> SiteWorkers { get; } = [];
+
     public List<FaithYear> Faiths { get; } = [];
 
     public List<HolySite> HolySites { get; } = [];
@@ -75,6 +79,27 @@ public sealed record SiteOutput(Site Site, string GoodKey, int Amount);
 /// <param name="Means">means.start, means.discovered, means.learned or means.captured.</param>
 /// <param name="Source">The realm it came from, if any.</param>
 public sealed record TechLearned(Realm Realm, string Key, int Year, string Means, HistoryEvent? Event, Realm? Source);
+
+/// <summary>An occupation in a realm.</summary>
+/// <param name="why">How it began there. If the realm had it from the start, how it began in the world, if anyone knows.</param>
+public sealed class WorkInRealm(Realm realm, Occupation occupation, int since, HistoryEvent? why)
+{
+    public Realm Realm { get; } = realm;
+
+    public Occupation Occupation { get; } = occupation;
+
+    public int Since { get; } = since;
+
+    public HistoryEvent? Event { get; } = why;
+
+    /// <summary>The year the last ones gave it up.</summary>
+    public int? EndYear { get; internal set; }
+
+    /// <summary>How many do it at the end.</summary>
+    public int Workers { get; internal set; }
+}
+
+public sealed record SiteWorkers(Site Site, string OccupationKey, int Workers);
 
 public sealed record FaithYear(Realm Realm, int Year, Faith Faith, int Devotion, int Favour);
 

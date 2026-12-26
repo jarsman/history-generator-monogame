@@ -145,4 +145,5 @@ internal sealed record ResourceFile(ResourceDefinition[] Resources);
 [JsonSerializable(typeof(AscensionRules))]
 [JsonSerializable(typeof(LivelihoodRules))]
 [JsonSerializable(typeof(MythRules))]
+[JsonSerializable(typeof(OccupationRules))]
 internal sealed partial class DefinitionJson : JsonSerializerContext;

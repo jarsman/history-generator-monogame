@@ -91,7 +91,7 @@ public sealed class PackageTests : IDisposable
         WorldPackage world = WorldPackageFolder.Read(Reference.World);
         WorldPackageFolder.Write(_folder, world);
         string manifest = Path.Combine(_folder, "manifest.json");
-        File.WriteAllText(manifest, File.ReadAllText(manifest).Replace("\"format_version\": \"0.15.0\"", "\"format_version\": \"0.99.0\""));
+        File.WriteAllText(manifest, File.ReadAllText(manifest).Replace("\"format_version\": \"0.16.0\"", "\"format_version\": \"0.99.0\""));
         var e = Assert.Throws<WorldPackageException>(() => WorldPackageFolder.Read(_folder));
         Assert.Contains("0.99.0", e.Message);
     }

@@ -62,6 +62,35 @@
       "band.trolls",
       "band.undead",
       "band.wolves",
+      "occupation.apothecary",
+      "occupation.armourer",
+      "occupation.banker",
+      "occupation.blacksmith",
+      "occupation.boatwright",
+      "occupation.bowyer",
+      "occupation.brewer",
+      "occupation.bronze_smith",
+      "occupation.carpenter",
+      "occupation.castle_builder",
+      "occupation.clockmaker",
+      "occupation.crossbow_maker",
+      "occupation.founder",
+      "occupation.goldsmith",
+      "occupation.lens_grinder",
+      "occupation.mason",
+      "occupation.miller",
+      "occupation.miner",
+      "occupation.moneyer",
+      "occupation.navigator",
+      "occupation.potter",
+      "occupation.printer",
+      "occupation.salter",
+      "occupation.scribe",
+      "occupation.steelmaker",
+      "occupation.surgeon",
+      "occupation.tanner",
+      "occupation.trader",
+      "occupation.weaver",
       "race.dwarf",
       "race.elf",
       "race.human",
@@ -76,6 +105,7 @@
       "entity.canon",
       "entity.civilization",
       "entity.deity",
+      "entity.guild",
       "entity.religion",
       "entity.school"
     ],
@@ -166,6 +196,7 @@
       "event.figure_slain",
       "event.figure_slain_by_band",
       "event.first_pair",
+      "event.first_worker",
       "event.fled_to",
       "event.flock_gathered",
       "event.flock_scattered",
@@ -179,6 +210,10 @@
       "event.granary_opened",
       "event.granary_shut",
       "event.guest_slain",
+      "event.guild_ended",
+      "event.guild_founded",
+      "event.guild_passed",
+      "event.guild_strike",
       "event.heaven_challenged",
       "event.hermit_found",
       "event.hero_deed",
@@ -293,6 +328,9 @@
       "event.war_joined",
       "event.way_of_life_changed",
       "event.won_favour",
+      "event.work_began",
+      "event.work_given_up",
+      "event.work_taken_up",
       "event.works_built",
       "event.wrongly_blamed"
     ],
@@ -345,6 +383,7 @@
       "giver",
       "god",
       "grave",
+      "guild",
       "hero",
       "killer",
       "left",
@@ -403,6 +442,52 @@
       "artifact",
       "entity",
       "figure"
+    ],
+    "figure.occupation_key": [
+      "occupation.apothecary",
+      "occupation.armourer",
+      "occupation.banker",
+      "occupation.blacksmith",
+      "occupation.boatwright",
+      "occupation.bowyer",
+      "occupation.brewer",
+      "occupation.bronze_smith",
+      "occupation.carpenter",
+      "occupation.castle_builder",
+      "occupation.clockmaker",
+      "occupation.crossbow_maker",
+      "occupation.farmer",
+      "occupation.fisher",
+      "occupation.flint_knapper",
+      "occupation.founder",
+      "occupation.gatherer",
+      "occupation.goldsmith",
+      "occupation.healer",
+      "occupation.herder",
+      "occupation.hunter",
+      "occupation.innkeeper",
+      "occupation.lens_grinder",
+      "occupation.lock_keeper",
+      "occupation.mason",
+      "occupation.miller",
+      "occupation.miner",
+      "occupation.moneyer",
+      "occupation.mushroom_grower",
+      "occupation.navigator",
+      "occupation.potter",
+      "occupation.printer",
+      "occupation.professor",
+      "occupation.salter",
+      "occupation.scribe",
+      "occupation.siege_engineer",
+      "occupation.singer",
+      "occupation.soldier",
+      "occupation.stargazer",
+      "occupation.steelmaker",
+      "occupation.surgeon",
+      "occupation.tanner",
+      "occupation.trader",
+      "occupation.weaver"
     ],
     "figure.race_key": [
       "creature.giant",
@@ -604,6 +689,52 @@
       "facet.law",
       "facet.livelihood"
     ],
+    "realm_occupation.occupation_key": [
+      "occupation.apothecary",
+      "occupation.armourer",
+      "occupation.banker",
+      "occupation.blacksmith",
+      "occupation.boatwright",
+      "occupation.bowyer",
+      "occupation.brewer",
+      "occupation.bronze_smith",
+      "occupation.carpenter",
+      "occupation.castle_builder",
+      "occupation.clockmaker",
+      "occupation.crossbow_maker",
+      "occupation.farmer",
+      "occupation.fisher",
+      "occupation.flint_knapper",
+      "occupation.founder",
+      "occupation.gatherer",
+      "occupation.goldsmith",
+      "occupation.healer",
+      "occupation.herder",
+      "occupation.hunter",
+      "occupation.innkeeper",
+      "occupation.lens_grinder",
+      "occupation.lock_keeper",
+      "occupation.mason",
+      "occupation.miller",
+      "occupation.miner",
+      "occupation.moneyer",
+      "occupation.mushroom_grower",
+      "occupation.navigator",
+      "occupation.potter",
+      "occupation.printer",
+      "occupation.professor",
+      "occupation.salter",
+      "occupation.scribe",
+      "occupation.siege_engineer",
+      "occupation.singer",
+      "occupation.soldier",
+      "occupation.stargazer",
+      "occupation.steelmaker",
+      "occupation.surgeon",
+      "occupation.tanner",
+      "occupation.trader",
+      "occupation.weaver"
+    ],
     "realm_tech.means_key": [
       "means.captured",
       "means.discovered",
@@ -612,22 +743,29 @@
       "means.start"
     ],
     "realm_tech.tech_key": [
+      "tech.academies",
       "tech.astronomy",
       "tech.banking",
       "tech.blast_furnace",
       "tech.bronze_casting",
+      "tech.canals",
       "tech.castles",
+      "tech.clockwork",
       "tech.coinage",
+      "tech.compass",
       "tech.crop_rotation",
       "tech.crossbow",
       "tech.deep_shafts",
+      "tech.fine_glass",
       "tech.herbal_lore",
       "tech.iron_working",
       "tech.longbow",
       "tech.plate_armour",
       "tech.plough",
+      "tech.printing",
       "tech.steel",
       "tech.stonework",
+      "tech.surgery",
       "tech.trebuchet",
       "tech.watermill",
       "tech.writing"
@@ -680,6 +818,52 @@
       "site.tower",
       "site.town",
       "site.village"
+    ],
+    "site_occupation.occupation_key": [
+      "occupation.apothecary",
+      "occupation.armourer",
+      "occupation.banker",
+      "occupation.blacksmith",
+      "occupation.boatwright",
+      "occupation.bowyer",
+      "occupation.brewer",
+      "occupation.bronze_smith",
+      "occupation.carpenter",
+      "occupation.castle_builder",
+      "occupation.clockmaker",
+      "occupation.crossbow_maker",
+      "occupation.farmer",
+      "occupation.fisher",
+      "occupation.flint_knapper",
+      "occupation.founder",
+      "occupation.gatherer",
+      "occupation.goldsmith",
+      "occupation.healer",
+      "occupation.herder",
+      "occupation.hunter",
+      "occupation.innkeeper",
+      "occupation.lens_grinder",
+      "occupation.lock_keeper",
+      "occupation.mason",
+      "occupation.miller",
+      "occupation.miner",
+      "occupation.moneyer",
+      "occupation.mushroom_grower",
+      "occupation.navigator",
+      "occupation.potter",
+      "occupation.printer",
+      "occupation.professor",
+      "occupation.salter",
+      "occupation.scribe",
+      "occupation.siege_engineer",
+      "occupation.singer",
+      "occupation.soldier",
+      "occupation.stargazer",
+      "occupation.steelmaker",
+      "occupation.surgeon",
+      "occupation.tanner",
+      "occupation.trader",
+      "occupation.weaver"
     ],
     "site_output.good_key": [
       "fuel.coal",
@@ -3175,6 +3359,7 @@
             "cause.murder",
             "cause.old_blood",
             "cause.old_rites",
+            "cause.strike",
             "cause.theft",
             "cause.treason"
           ]
@@ -3513,6 +3698,129 @@
         "region_id": {
           "kinds": [
             "number"
+          ]
+        }
+      }
+    },
+    "event.first_worker": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "about_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "occupation.apothecary_about",
+            "occupation.armourer_about",
+            "occupation.banker_about",
+            "occupation.blacksmith_about",
+            "occupation.castle_builder_about",
+            "occupation.clockmaker_about",
+            "occupation.crossbow_maker_about",
+            "occupation.farmer_about",
+            "occupation.fisher_about",
+            "occupation.founder_about",
+            "occupation.gatherer_about",
+            "occupation.goldsmith_about",
+            "occupation.hunter_about",
+            "occupation.innkeeper_about",
+            "occupation.lens_grinder_about",
+            "occupation.lock_keeper_about",
+            "occupation.miller_about",
+            "occupation.moneyer_about",
+            "occupation.mushroom_grower_about",
+            "occupation.navigator_about",
+            "occupation.printer_about",
+            "occupation.professor_about",
+            "occupation.siege_engineer_about",
+            "occupation.stargazer_about",
+            "occupation.steelmaker_about",
+            "occupation.surgeon_about"
+          ]
+        },
+        "work_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "occupation.apothecary",
+            "occupation.armourer",
+            "occupation.banker",
+            "occupation.blacksmith",
+            "occupation.castle_builder",
+            "occupation.clockmaker",
+            "occupation.crossbow_maker",
+            "occupation.farmer",
+            "occupation.fisher",
+            "occupation.founder",
+            "occupation.gatherer",
+            "occupation.goldsmith",
+            "occupation.hunter",
+            "occupation.innkeeper",
+            "occupation.lens_grinder",
+            "occupation.lock_keeper",
+            "occupation.miller",
+            "occupation.moneyer",
+            "occupation.mushroom_grower",
+            "occupation.navigator",
+            "occupation.printer",
+            "occupation.professor",
+            "occupation.siege_engineer",
+            "occupation.stargazer",
+            "occupation.steelmaker",
+            "occupation.surgeon"
+          ]
+        },
+        "worker_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "worker.apothecary",
+            "worker.armourer",
+            "worker.banker",
+            "worker.blacksmith",
+            "worker.castle_builder",
+            "worker.clockmaker",
+            "worker.crossbow_maker",
+            "worker.farmer",
+            "worker.fisher",
+            "worker.founder",
+            "worker.gatherer",
+            "worker.goldsmith",
+            "worker.hunter",
+            "worker.innkeeper",
+            "worker.lens_grinder",
+            "worker.lock_keeper",
+            "worker.miller",
+            "worker.moneyer",
+            "worker.mushroom_grower",
+            "worker.navigator",
+            "worker.printer",
+            "worker.professor",
+            "worker.siege_engineer",
+            "worker.stargazer",
+            "worker.steelmaker",
+            "worker.surgeon"
           ]
         }
       }
@@ -4054,6 +4362,196 @@
             "why.grudge",
             "why.scorn",
             "why.unknown"
+          ]
+        }
+      }
+    },
+    "event.guild_ended": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "guild": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "crushed",
+            "empty",
+            "ruined"
+          ]
+        }
+      }
+    },
+    "event.guild_founded": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "guild": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "work_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "occupation.apothecary",
+            "occupation.armourer",
+            "occupation.banker",
+            "occupation.blacksmith",
+            "occupation.boatwright",
+            "occupation.bowyer",
+            "occupation.brewer",
+            "occupation.bronze_smith",
+            "occupation.carpenter",
+            "occupation.castle_builder",
+            "occupation.clockmaker",
+            "occupation.crossbow_maker",
+            "occupation.founder",
+            "occupation.goldsmith",
+            "occupation.lens_grinder",
+            "occupation.mason",
+            "occupation.miller",
+            "occupation.miner",
+            "occupation.moneyer",
+            "occupation.navigator",
+            "occupation.potter",
+            "occupation.printer",
+            "occupation.salter",
+            "occupation.scribe",
+            "occupation.steelmaker",
+            "occupation.surgeon",
+            "occupation.tanner",
+            "occupation.trader",
+            "occupation.weaver"
+          ]
+        }
+      }
+    },
+    "event.guild_passed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "guild": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "old_head": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "died",
+            "left"
+          ]
+        }
+      }
+    },
+    "event.guild_strike": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "guild": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "crushed",
+            "yielded"
+          ]
+        },
+        "work_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "occupation.armourer",
+            "occupation.blacksmith",
+            "occupation.boatwright",
+            "occupation.brewer",
+            "occupation.bronze_smith",
+            "occupation.carpenter",
+            "occupation.castle_builder",
+            "occupation.goldsmith",
+            "occupation.mason",
+            "occupation.miller",
+            "occupation.miner",
+            "occupation.moneyer",
+            "occupation.potter",
+            "occupation.salter",
+            "occupation.scribe",
+            "occupation.tanner",
+            "occupation.trader",
+            "occupation.weaver"
           ]
         }
       }
@@ -4692,6 +5190,7 @@
             "key"
           ],
           "values": [
+            "age.invention",
             "age.iron",
             "age.steel"
           ]
@@ -7048,22 +7547,29 @@
             "key"
           ],
           "values": [
+            "tech.academies",
             "tech.astronomy",
             "tech.banking",
             "tech.blast_furnace",
             "tech.bronze_casting",
+            "tech.canals",
             "tech.castles",
+            "tech.clockwork",
             "tech.coinage",
+            "tech.compass",
             "tech.crop_rotation",
             "tech.crossbow",
             "tech.deep_shafts",
+            "tech.fine_glass",
             "tech.herbal_lore",
             "tech.iron_working",
             "tech.longbow",
             "tech.plate_armour",
             "tech.plough",
+            "tech.printing",
             "tech.steel",
             "tech.stonework",
+            "tech.surgery",
             "tech.trebuchet",
             "tech.watermill",
             "tech.writing"
@@ -7076,6 +7582,30 @@
           "optional": true,
           "values": [
             "no_sage"
+          ]
+        },
+        "work_key": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "occupation.apothecary",
+            "occupation.blacksmith",
+            "occupation.boatwright",
+            "occupation.bowyer",
+            "occupation.bronze_smith",
+            "occupation.carpenter",
+            "occupation.farmer",
+            "occupation.healer",
+            "occupation.hunter",
+            "occupation.mason",
+            "occupation.miner",
+            "occupation.potter",
+            "occupation.printer",
+            "occupation.scribe",
+            "occupation.steelmaker",
+            "occupation.trader"
           ]
         }
       }
@@ -7102,22 +7632,29 @@
             "key"
           ],
           "values": [
+            "tech.academies",
             "tech.astronomy",
             "tech.banking",
             "tech.blast_furnace",
             "tech.bronze_casting",
+            "tech.canals",
             "tech.castles",
+            "tech.clockwork",
             "tech.coinage",
+            "tech.compass",
             "tech.crop_rotation",
             "tech.crossbow",
             "tech.deep_shafts",
+            "tech.fine_glass",
             "tech.herbal_lore",
             "tech.iron_working",
             "tech.longbow",
             "tech.plate_armour",
             "tech.plough",
+            "tech.printing",
             "tech.steel",
             "tech.stonework",
+            "tech.surgery",
             "tech.trebuchet",
             "tech.watermill",
             "tech.writing"
@@ -7919,6 +8456,219 @@
         }
       },
       "details": {}
+    },
+    "event.work_began": {
+      "eras": [
+        2
+      ],
+      "roles": {
+        "species": {
+          "kinds": [
+            "species"
+          ]
+        }
+      },
+      "details": {
+        "biome_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "biome.desert",
+            "biome.grassland",
+            "biome.jungle",
+            "biome.mountain",
+            "biome.savanna",
+            "biome.shrubland",
+            "biome.taiga",
+            "biome.temperate_forest",
+            "biome.temperate_rainforest",
+            "biome.tundra"
+          ]
+        },
+        "region_id": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "boatwright",
+            "brewer",
+            "carpenter",
+            "fire_keeper",
+            "flint_knapper",
+            "gatherer",
+            "healer",
+            "hunter",
+            "potter",
+            "singer",
+            "tanner",
+            "trader",
+            "weaver"
+          ]
+        },
+        "work_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "occupation.boatwright",
+            "occupation.brewer",
+            "occupation.carpenter",
+            "occupation.fire_keeper",
+            "occupation.flint_knapper",
+            "occupation.gatherer",
+            "occupation.healer",
+            "occupation.hunter",
+            "occupation.potter",
+            "occupation.singer",
+            "occupation.tanner",
+            "occupation.trader",
+            "occupation.weaver"
+          ]
+        }
+      }
+    },
+    "event.work_given_up": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "new_work_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "occupation.bronze_smith"
+          ]
+        },
+        "work_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "occupation.flint_knapper"
+          ]
+        }
+      }
+    },
+    "event.work_taken_up": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "work_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "occupation.apothecary",
+            "occupation.armourer",
+            "occupation.banker",
+            "occupation.blacksmith",
+            "occupation.boatwright",
+            "occupation.bowyer",
+            "occupation.bronze_smith",
+            "occupation.castle_builder",
+            "occupation.clockmaker",
+            "occupation.crossbow_maker",
+            "occupation.farmer",
+            "occupation.fisher",
+            "occupation.flint_knapper",
+            "occupation.founder",
+            "occupation.gatherer",
+            "occupation.goldsmith",
+            "occupation.herder",
+            "occupation.hunter",
+            "occupation.innkeeper",
+            "occupation.lens_grinder",
+            "occupation.lock_keeper",
+            "occupation.mason",
+            "occupation.miller",
+            "occupation.miner",
+            "occupation.moneyer",
+            "occupation.mushroom_grower",
+            "occupation.navigator",
+            "occupation.printer",
+            "occupation.professor",
+            "occupation.salter",
+            "occupation.scribe",
+            "occupation.siege_engineer",
+            "occupation.soldier",
+            "occupation.stargazer",
+            "occupation.steelmaker",
+            "occupation.surgeon",
+            "occupation.trader"
+          ]
+        },
+        "worker_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "worker.apothecary",
+            "worker.armourer",
+            "worker.banker",
+            "worker.blacksmith",
+            "worker.boatwright",
+            "worker.bowyer",
+            "worker.bronze_smith",
+            "worker.castle_builder",
+            "worker.clockmaker",
+            "worker.crossbow_maker",
+            "worker.farmer",
+            "worker.fisher",
+            "worker.flint_knapper",
+            "worker.founder",
+            "worker.gatherer",
+            "worker.goldsmith",
+            "worker.herder",
+            "worker.hunter",
+            "worker.innkeeper",
+            "worker.lens_grinder",
+            "worker.lock_keeper",
+            "worker.mason",
+            "worker.miller",
+            "worker.miner",
+            "worker.moneyer",
+            "worker.mushroom_grower",
+            "worker.navigator",
+            "worker.printer",
+            "worker.professor",
+            "worker.salter",
+            "worker.scribe",
+            "worker.siege_engineer",
+            "worker.soldier",
+            "worker.stargazer",
+            "worker.steelmaker",
+            "worker.surgeon",
+            "worker.trader"
+          ]
+        }
+      }
     },
     "event.works_built": {
       "eras": [

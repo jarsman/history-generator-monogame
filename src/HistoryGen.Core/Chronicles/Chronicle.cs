@@ -65,6 +65,7 @@ public sealed class Chronicle
         Vows = new Vows(this);
         Secrets = new Secrets(this);
         Economy = new Economy(this);
+        Occupations = new Occupations(this);
         Tech = new Scholars(this);
         Faith = new Religion(this);
         Ascension = new Ascension(this);
@@ -133,6 +134,8 @@ public sealed class Chronicle
     internal Secrets Secrets { get; }
 
     internal Economy Economy { get; }
+
+    internal Occupations Occupations { get; }
 
     internal Scholars Tech { get; }
 
@@ -221,6 +224,7 @@ public sealed class Chronicle
             figure.Realm = null;
         }
         Economy.Finish();
+        Occupations.Finish();
         Ascension.Finish();
         foreach (Band band in Wild.Bands)
         {
@@ -268,9 +272,9 @@ public sealed class Chronicle
 
     // Realms.
 
-    /// <summary>The percent bonus a realm has from what it knows, from its gods and from fate.</summary>
+    /// <summary>The percent bonus a realm has from what it knows, from its guilds, from its gods and from fate.</summary>
     internal static int BonusOf(Realm realm, string effect) =>
-        realm.TechEffects.GetValueOrDefault(effect) + Religion.BonusOf(realm, effect) + (effect == "war" ? realm.HostBlessing : 0);
+        realm.TechEffects.GetValueOrDefault(effect) + realm.GuildEffects.GetValueOrDefault(effect) + Religion.BonusOf(realm, effect) + (effect == "war" ? realm.HostBlessing : 0);
 
     /// <summary>Null unless both are realms that lived at the same time in the chronicle.</summary>
     internal Relation? RelationOf(Realm? a, Realm? b) =>
@@ -501,6 +505,10 @@ public sealed class Chronicle
         Figure figure = State.AddPerson(race ?? realm.Race, Year - age, home, house, sex);
         figure.Realm = realm;
         Livelihoods.Raise(figure);
+        if (IsAdult(figure))
+        {
+            Occupations.Train(figure);
+        }
         Living.Add(figure);
         return figure;
     }
@@ -586,10 +594,12 @@ public sealed class Chronicle
         Faith.SetUp();
         Origins.Write(State);
         Myths.Write(State);
+        FirstWorks.Write(State);
         Oaths.SetUp();
         Disasters.SetUp();
         Tech.SetUp();
         Economy.SetUp();
+        Occupations.SetUp();
         NewRealms.SetUp();
         TakeSnapshots();
     }
@@ -645,12 +655,14 @@ public sealed class Chronicle
         Uprisings.EndYear();
         NewRealms.EndYear();
         Economy.EndYear();
+        Occupations.EndYear();
         Tech.EndYear();
         Disasters.EndYear();
         Wild.EndYear();
         Faith.EndYear();
         Ascension.EndYear();
         Economy.CloseLostRoutes();
+        Occupations.ReviewGuilds();
         StorySeeds.Review(this);
         TakeSnapshots();
         Living = [.. Living.Where(f => f.IsAlive)];

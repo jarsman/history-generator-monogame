@@ -238,6 +238,24 @@ public static class WorldCheck
             SELECT 'figure ' || c.figure_id FROM cultivator c JOIN entity e ON e.entity_id = c.canon_entity_id WHERE e.race_key <> c.way_key
             """),
 
+        // Work.
+        ("A guild has a dead master, or no town", """
+            SELECT 'entity ' || g.entity_id FROM entity g LEFT JOIN figure f ON f.figure_id = json_extract(g.values_json, '$.head')
+                LEFT JOIN site s ON s.site_id = json_extract(g.values_json, '$.site')
+            WHERE g.type = 'entity.guild' AND g.ended_event_id IS NULL AND (f.figure_id IS NULL OR f.death_year IS NOT NULL OR s.owner_entity_id IS NULL)
+            """),
+        ("Someone works in a ruin, or more people work than live there", """
+            SELECT 'site ' || w.site_id FROM (SELECT site_id, SUM(workers) AS workers FROM site_occupation GROUP BY site_id) w JOIN site s USING (site_id)
+            WHERE s.owner_entity_id IS NULL OR w.workers > (SELECT SUM(value) FROM json_each(s.population_json))
+            """),
+        ("Work is done in a realm that never learned it", """
+            SELECT w.occupation_key || ' at site ' || w.site_id FROM site_occupation w JOIN site s USING (site_id)
+            WHERE NOT EXISTS (SELECT 1 FROM realm_occupation r WHERE r.entity_id = s.owner_entity_id AND r.occupation_key = w.occupation_key AND r.end_year IS NULL)
+            """),
+        ("A fallen realm still has workers", """
+            SELECT 'entity ' || entity_id FROM realm_occupation JOIN realm USING (entity_id) WHERE workers > 0 AND ended_event_id IS NOT NULL
+            """),
+
         // Relics and story seeds.
         ("The dead hold an artifact", """
             SELECT 'artifact ' || artifact_id FROM artifact JOIN figure ON holder_kind = 'figure' AND holder_id = figure_id

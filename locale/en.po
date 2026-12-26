@@ -1788,10 +1788,10 @@ msgid "tech.herbal_lore"
 msgstr "herbal lore"
 
 msgid "event.tech_discovered"
-msgstr "{date}, {figure} of {civ} mastered {tech}."
+msgstr "{date}, {figure} of {civ} mastered {tech}, building on the skill of the {work}."
 
 msgid "event.tech_discovered.no_sage"
-msgstr "{date}, the scholars of {civ} mastered {tech}."
+msgstr "{date}, the {work} of {civ} found out the secret of {tech} by themselves."
 
 msgid "event.tech_spread"
 msgstr "{date}, {civ} learned {tech} from {from}."
@@ -5737,3 +5737,567 @@ msgstr "{civ} and {other} hate each other more than before."
 
 msgid "base.change_fall"
 msgstr "{civ} is no more."
+
+msgid "occupation.gatherer"
+msgstr "gatherers"
+
+msgid "worker.gatherer"
+msgstr "gatherer"
+
+msgid "occupation.gatherer_about"
+msgstr "They know every root, nut and berry, and where each can be found in a bad year."
+
+msgid "occupation.hunter"
+msgstr "hunters"
+
+msgid "worker.hunter"
+msgstr "hunter"
+
+msgid "occupation.hunter_about"
+msgstr "They follow tracks for days, and share what they bring home."
+
+msgid "occupation.fire_keeper"
+msgstr "fire keepers"
+
+msgid "worker.fire_keeper"
+msgstr "fire keeper"
+
+msgid "occupation.fire_keeper_about"
+msgstr "They carry embers from camp to camp, and never all sleep at once."
+
+msgid "occupation.flint_knapper"
+msgstr "flint knappers"
+
+msgid "worker.flint_knapper"
+msgstr "flint knapper"
+
+msgid "occupation.flint_knapper_about"
+msgstr "They strike blades from stone, and their hands are full of scars."
+
+msgid "occupation.tanner"
+msgstr "tanners"
+
+msgid "worker.tanner"
+msgstr "tanner"
+
+msgid "occupation.tanner_about"
+msgstr "They turn hides into leather. Nobody wants to live downwind of them."
+
+msgid "occupation.healer"
+msgstr "healers"
+
+msgid "worker.healer"
+msgstr "healer"
+
+msgid "occupation.healer_about"
+msgstr "They set bones, brew herbs and sit with the dying."
+
+msgid "occupation.singer"
+msgstr "singers"
+
+msgid "worker.singer"
+msgstr "singer"
+
+msgid "occupation.singer_about"
+msgstr "They remember the dead by name, for whoever will listen."
+
+msgid "occupation.farmer"
+msgstr "farmers"
+
+msgid "worker.farmer"
+msgstr "farmer"
+
+msgid "occupation.farmer_about"
+msgstr "They break the soil, sow it, and wait for rain."
+
+msgid "occupation.herder"
+msgstr "herders"
+
+msgid "worker.herder"
+msgstr "herder"
+
+msgid "occupation.herder_about"
+msgstr "They live where the grass is, and count their wealth in heads."
+
+msgid "occupation.fisher"
+msgstr "fishers"
+
+msgid "worker.fisher"
+msgstr "fisher"
+
+msgid "occupation.fisher_about"
+msgstr "They read the water, and mend nets when it is too rough."
+
+msgid "occupation.mushroom_grower"
+msgstr "mushroom growers"
+
+msgid "worker.mushroom_grower"
+msgstr "mushroom grower"
+
+msgid "occupation.mushroom_grower_about"
+msgstr "They grow food in the dark, far below any field."
+
+msgid "occupation.potter"
+msgstr "potters"
+
+msgid "worker.potter"
+msgstr "potter"
+
+msgid "occupation.potter_about"
+msgstr "They fire clay into jars, so that a harvest can outlast the winter."
+
+msgid "occupation.weaver"
+msgstr "weavers"
+
+msgid "worker.weaver"
+msgstr "weaver"
+
+msgid "occupation.weaver_about"
+msgstr "They spin wool and flax into cloth, and patterns into memory."
+
+msgid "occupation.carpenter"
+msgstr "carpenters"
+
+msgid "worker.carpenter"
+msgstr "carpenter"
+
+msgid "occupation.carpenter_about"
+msgstr "They raise roofs, build carts, and make the last bed of everyone."
+
+msgid "occupation.brewer"
+msgstr "brewers"
+
+msgid "worker.brewer"
+msgstr "brewer"
+
+msgid "occupation.brewer_about"
+msgstr "They turn spare grain into ale, and strangers into friends."
+
+msgid "occupation.boatwright"
+msgstr "boatwrights"
+
+msgid "worker.boatwright"
+msgstr "boatwright"
+
+msgid "occupation.boatwright_about"
+msgstr "They bend planks into hulls that others trust with their lives."
+
+msgid "occupation.trader"
+msgstr "traders"
+
+msgid "worker.trader"
+msgstr "trader"
+
+msgid "occupation.trader_about"
+msgstr "They carry what one village has too much of to another that lacks it."
+
+msgid "occupation.miner"
+msgstr "miners"
+
+msgid "worker.miner"
+msgstr "miner"
+
+msgid "occupation.miner_about"
+msgstr "They follow the ore into the dark, and listen to the rock."
+
+msgid "occupation.salter"
+msgstr "salters"
+
+msgid "worker.salter"
+msgstr "salter"
+
+msgid "occupation.salter_about"
+msgstr "They win salt from brine and rock, and food keeps because of them."
+
+msgid "occupation.bronze_smith"
+msgstr "bronze smiths"
+
+msgid "worker.bronze_smith"
+msgstr "bronze smith"
+
+msgid "occupation.bronze_smith_about"
+msgstr "They melt copper and tin into something harder than both."
+
+msgid "occupation.mason"
+msgstr "masons"
+
+msgid "worker.mason"
+msgstr "mason"
+
+msgid "occupation.mason_about"
+msgstr "They cut and lay the stone that will stand after everyone is gone."
+
+msgid "occupation.scribe"
+msgstr "scribes"
+
+msgid "worker.scribe"
+msgstr "scribe"
+
+msgid "occupation.scribe_about"
+msgstr "They write down debts, laws and lies with the same steady hand."
+
+msgid "occupation.soldier"
+msgstr "soldiers"
+
+msgid "worker.soldier"
+msgstr "soldier"
+
+msgid "occupation.soldier_about"
+msgstr "They are paid to stand where others would run."
+
+msgid "occupation.goldsmith"
+msgstr "goldsmiths"
+
+msgid "worker.goldsmith"
+msgstr "goldsmith"
+
+msgid "occupation.goldsmith_about"
+msgstr "They make crowns and rings, and weigh every grain of dust."
+
+msgid "occupation.blacksmith"
+msgstr "blacksmiths"
+
+msgid "worker.blacksmith"
+msgstr "blacksmith"
+
+msgid "occupation.blacksmith_about"
+msgstr "They beat iron into ploughs in good years and into swords in bad ones."
+
+msgid "occupation.miller"
+msgstr "millers"
+
+msgid "worker.miller"
+msgstr "miller"
+
+msgid "occupation.miller_about"
+msgstr "They let the river do the work of forty hands, and keep a share."
+
+msgid "occupation.moneyer"
+msgstr "moneyers"
+
+msgid "worker.moneyer"
+msgstr "moneyer"
+
+msgid "occupation.moneyer_about"
+msgstr "They strike the face of the ruler on every coin, and are watched closely."
+
+msgid "occupation.bowyer"
+msgstr "bowyers"
+
+msgid "worker.bowyer"
+msgstr "bowyer"
+
+msgid "occupation.bowyer_about"
+msgstr "They season yew for years before they bend it once."
+
+msgid "occupation.castle_builder"
+msgstr "castle builders"
+
+msgid "worker.castle_builder"
+msgstr "castle builder"
+
+msgid "occupation.castle_builder_about"
+msgstr "They think like a besieger, and build so that the besieger despairs."
+
+msgid "occupation.stargazer"
+msgstr "stargazers"
+
+msgid "worker.stargazer"
+msgstr "stargazer"
+
+msgid "occupation.stargazer_about"
+msgstr "They sleep by day, and tell the farmers when to sow."
+
+msgid "occupation.innkeeper"
+msgstr "innkeepers"
+
+msgid "worker.innkeeper"
+msgstr "innkeeper"
+
+msgid "occupation.innkeeper_about"
+msgstr "They sell a bed, a meal, and what the last guest talked about."
+
+msgid "occupation.steelmaker"
+msgstr "steelmakers"
+
+msgid "worker.steelmaker"
+msgstr "steelmaker"
+
+msgid "occupation.steelmaker_about"
+msgstr "They keep iron in the fire for days, and tell nobody for how long."
+
+msgid "occupation.armourer"
+msgstr "armourers"
+
+msgid "worker.armourer"
+msgstr "armourer"
+
+msgid "occupation.armourer_about"
+msgstr "They fit steel to the body like a tailor fits cloth."
+
+msgid "occupation.crossbow_maker"
+msgstr "crossbow makers"
+
+msgid "worker.crossbow_maker"
+msgstr "crossbow maker"
+
+msgid "occupation.crossbow_maker_about"
+msgstr "Their work lets a child bring down a knight."
+
+msgid "occupation.siege_engineer"
+msgstr "siege engineers"
+
+msgid "worker.siege_engineer"
+msgstr "siege engineer"
+
+msgid "occupation.siege_engineer_about"
+msgstr "They measure a wall for a week, and break it in a day."
+
+msgid "occupation.banker"
+msgstr "bankers"
+
+msgid "worker.banker"
+msgstr "banker"
+
+msgid "occupation.banker_about"
+msgstr "They lend to both sides of a war, and are paid by the winner."
+
+msgid "occupation.founder"
+msgstr "ironfounders"
+
+msgid "worker.founder"
+msgstr "ironfounder"
+
+msgid "occupation.founder_about"
+msgstr "They feed furnaces as tall as houses, which may never go out."
+
+msgid "occupation.apothecary"
+msgstr "apothecaries"
+
+msgid "worker.apothecary"
+msgstr "apothecary"
+
+msgid "occupation.apothecary_about"
+msgstr "They know the dose that cures, and the one that does not."
+
+msgid "occupation.printer"
+msgstr "printers"
+
+msgid "worker.printer"
+msgstr "printer"
+
+msgid "occupation.printer_about"
+msgstr "They make a thousand copies of what a ruler would rather forget."
+
+msgid "occupation.clockmaker"
+msgstr "clockmakers"
+
+msgid "worker.clockmaker"
+msgstr "clockmaker"
+
+msgid "occupation.clockmaker_about"
+msgstr "They cut the day into pieces, and sell it back to the town."
+
+msgid "occupation.lens_grinder"
+msgstr "lens grinders"
+
+msgid "worker.lens_grinder"
+msgstr "lens grinder"
+
+msgid "occupation.lens_grinder_about"
+msgstr "They give old eyes their books back, and bring the moon closer."
+
+msgid "occupation.navigator"
+msgstr "navigators"
+
+msgid "worker.navigator"
+msgstr "navigator"
+
+msgid "occupation.navigator_about"
+msgstr "They find the way home over water that has no roads."
+
+msgid "occupation.lock_keeper"
+msgstr "lock keepers"
+
+msgid "worker.lock_keeper"
+msgstr "lock keeper"
+
+msgid "occupation.lock_keeper_about"
+msgstr "They lift boats over hills with nothing but water and patience."
+
+msgid "occupation.professor"
+msgstr "professors"
+
+msgid "worker.professor"
+msgstr "professor"
+
+msgid "occupation.professor_about"
+msgstr "They are paid to doubt what everyone knows."
+
+msgid "occupation.surgeon"
+msgstr "surgeons"
+
+msgid "worker.surgeon"
+msgstr "surgeon"
+
+msgid "occupation.surgeon_about"
+msgstr "They cut the living to save them, and learned it from the dead."
+
+msgid "age.foraging"
+msgstr "Age of Gatherers"
+
+msgid "age.fields"
+msgstr "Age of the First Fields"
+
+msgid "age.invention"
+msgstr "Age of Invention"
+
+msgid "tech.printing"
+msgstr "the printing press"
+
+msgid "tech.fine_glass"
+msgstr "fine glass"
+
+msgid "tech.clockwork"
+msgstr "clockwork"
+
+msgid "tech.compass"
+msgstr "the compass"
+
+msgid "tech.canals"
+msgstr "canals"
+
+msgid "tech.academies"
+msgstr "academies"
+
+msgid "tech.surgery"
+msgstr "surgery"
+
+msgid "guildform"
+msgstr "the {name} guild of {work}"
+
+msgid "cause.strike"
+msgstr "leading a strike"
+
+msgid "event.work_taken_up"
+msgstr "{date}, the first {work} set to work in {site}, a trade that {civ} had not known before."
+
+msgid "event.first_worker"
+msgstr "{date}, {figure} of {site} in {civ} became the first {worker} anyone had heard of. {about}"
+
+msgid "event.work_given_up"
+msgstr "{date}, the last {work} of {civ} put down their tools. The {new_work} had taken their place."
+
+msgid "event.guild_founded"
+msgstr "{date}, {figure} brought the {work} of {site} together and founded {guild}."
+
+msgid "event.guild_passed.died"
+msgstr "{date}, {figure} became master of {guild} after the death of {old_head}."
+
+msgid "event.guild_passed.left"
+msgstr "{date}, {figure} became master of {guild} in the place of {old_head}."
+
+msgid "event.guild_strike.yielded"
+msgstr "{date}, {figure} led {guild} in a strike against the new taxes. No work was done in {site} until {ruler} gave half of the money back."
+
+msgid "event.guild_strike.crushed"
+msgstr "{date}, {figure} led {guild} in a strike against the new taxes. {ruler} answered with soldiers."
+
+msgid "event.guild_ended.crushed"
+msgstr "{date}, {guild} was forbidden, and its chest was seized."
+
+msgid "event.guild_ended.ruined"
+msgstr "{date}, {guild} came to an end with its town."
+
+msgid "event.guild_ended.empty"
+msgstr "{date}, {guild} closed its hall, because too few were left."
+
+msgid "event.work_began.gatherer"
+msgstr "{date}, {species} learned which roots and berries of the {biome} of {region} feed and which ones kill. It was the first work anyone did."
+
+msgid "event.work_began.hunter"
+msgstr "{date}, {species} sharpened sticks and went after the herds of {region} together. Those who had only gathered became hunters too."
+
+msgid "event.work_began.fire_keeper"
+msgstr "{date}, lightning set a tree of {region} on fire, and someone among {species} did not run away. From then on one of them always watched the flame."
+
+msgid "event.work_began.flint_knapper"
+msgstr "{date}, {species} found that a broken stone cuts, and some of them did nothing else but break stones well."
+
+msgid "event.work_began.tanner"
+msgstr "{date}, {species} learned to scrape and smoke hides, and could live where it is cold."
+
+msgid "event.work_began.healer"
+msgstr "{date}, someone among {species} set a broken leg instead of leaving the wounded behind. The bone grew together, and others came to learn it."
+
+msgid "event.work_began.singer"
+msgstr "{date}, {species} began to sing the names of the dead at the fire, and those who knew the most names no longer had to hunt."
+
+msgid "event.work_began.potter"
+msgstr "{date}, {species} left wet clay too near a fire, and found it hard as stone in the morning. Now food could be kept."
+
+msgid "event.work_began.weaver"
+msgstr "{date}, {species} twisted plant fibres into thread and thread into cloth, and hung the first loom from a branch."
+
+msgid "event.work_began.carpenter"
+msgstr "{date}, {species} joined two beams without a rope, and built the first house that outlived its builder."
+
+msgid "event.work_began.brewer"
+msgstr "{date}, a forgotten jar of wet grain began to foam. All the same {species} drank it, and asked for more."
+
+msgid "event.work_began.boatwright"
+msgstr "{date}, {species} no longer hollowed out trees but bent planks over ribs, and their boats came back from farther away."
+
+msgid "event.work_began.trader"
+msgstr "{date}, someone among {species} walked to a strange village with cloth on their back and came home alive, with salt. It was the first market."
+
+msgid "ui.work"
+msgstr "Work in year {year}"
+
+msgid "ui.work_line"
+msgstr "{civ}: {share} of 100 hands win food, most of them as {food}. The others are mostly {list}. The newest work is that of the {newest}."
+
+msgid "legends.occupations"
+msgstr "Occupations and guilds"
+
+msgid "legends.occupations_hint"
+msgstr "From gatherers to clockmakers, and what grew out of what"
+
+msgid "legends.occupation"
+msgstr "Work"
+
+msgid "legends.work_age"
+msgstr "Belongs to"
+
+msgid "legends.work_from"
+msgstr "Grew out of the work of"
+
+msgid "legends.work_led_to"
+msgstr "What grew out of it"
+
+msgid "legends.work_tech"
+msgstr "Needs the knowledge of"
+
+msgid "legends.work_where"
+msgstr "Who does it today"
+
+msgid "legends.work_here"
+msgstr "Who works here"
+
+msgid "legends.work_none"
+msgstr "Nobody does it any more"
+
+msgid "legends.workers_count"
+msgstr "{count} people"
+
+msgid "legends.guilds"
+msgstr "Guilds"
+
+msgid "legends.guild_master"
+msgstr "Master"
+
+msgid "legends.guild_last_master"
+msgstr "Last master"
+
+msgid "legends.learned_work"
+msgstr "Learned the work of"

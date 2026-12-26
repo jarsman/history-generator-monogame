@@ -45,6 +45,7 @@ public static class LegendDocument
         {
             AddSection("ui.cultivators", book.TellCultivators());
         }
+        AddSection("ui.work", book.TellWork());
         AddSection("ui.tech", book.TellKnowledge());
         AddSection("ui.trade_routes", book.TellTrade());
         if (book.Facts.OriginEvents.Any())

@@ -33,8 +33,8 @@ public sealed class BaseTests
         Game.Base.News news = game.Advance();
         Assert.Equal(year + BaseGame.YearsAtOnce, game.Year);
         Assert.NotEmpty(news.Events);
-        // The neighbours in world 7 have five quiet years: much happens, but none of them changes.
-        Assert.Equal(seed == 7, news.Changes.Count == 0);
+        // The neighbours in worlds 6 and 9 have five quiet years: much happens, but none of them changes.
+        Assert.Equal(seed is 6 or 9, news.Changes.Count == 0);
         Assert.All(news.Events, e => Assert.InRange(e.Number("year"), year, game.Year));
         AssertReadable(game, texts => texts.TellHome(spots[0]).Concat(texts.Tell(news)).Concat(texts.TellPlace(spots[0])));
     }

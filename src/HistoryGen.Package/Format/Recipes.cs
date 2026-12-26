@@ -19,6 +19,9 @@ public static class Recipes
             ORDER BY (cell_x - 60) * (cell_x - 60) + (cell_y - 60) * (cell_y - 60)
             LIMIT 5;
             """),
+        ("What do the people of a site do for a living?", """
+            SELECT occupation_key, workers FROM site_occupation WHERE site_id = 1 ORDER BY workers DESC;
+            """),
         ("Whose land is the cell 60, 60?", """
             SELECT entity_id FROM territory_run WHERE cell_y = 60 AND 60 BETWEEN x0 AND x1;
             """),

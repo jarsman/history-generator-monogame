@@ -11,7 +11,7 @@ public sealed class ChronicleDefinitions
 
     private ChronicleDefinitions(
         EconomyRules economy, TechRules tech, FaithRules faith, DisasterRules disasters, WildRules wild, AscensionRules ascension,
-        LivelihoodRules livelihoods, MythRules myths)
+        LivelihoodRules livelihoods, MythRules myths, OccupationRules occupations)
     {
         Economy = economy;
         Tech = tech;
@@ -21,6 +21,7 @@ public sealed class ChronicleDefinitions
         Ascension = ascension;
         Livelihoods = livelihoods;
         Myths = myths;
+        Occupations = occupations;
 
         foreach (Technology technology in tech.Techs)
         {
@@ -61,6 +62,7 @@ public sealed class ChronicleDefinitions
         {
             throw new DefinitionException($"There is no livelihood {unknown}.");
         }
+        occupations.Check(tech, livelihoods);
         if (myths.Oaths.Length == 0 || myths.Curses.Length == 0 || myths.Curses.Except(Curse.All).Any())
         {
             throw new DefinitionException("myths.json needs an oath and a curse, and knows no others than those of the chronicle.");
@@ -83,6 +85,8 @@ public sealed class ChronicleDefinitions
 
     public MythRules Myths { get; }
 
+    public OccupationRules Occupations { get; }
+
     public Technology Technology(string key) =>
         _technologies.GetValueOrDefault(key) ?? throw new DefinitionException($"There is no technology {key}.");
 
@@ -100,7 +104,8 @@ public sealed class ChronicleDefinitions
             DefinitionFile.Parse(files, "wild", json.WildRules),
             DefinitionFile.Parse(files, "ascension", json.AscensionRules),
             DefinitionFile.Parse(files, "livelihoods", json.LivelihoodRules),
-            DefinitionFile.Parse(files, "myths", json.MythRules));
+            DefinitionFile.Parse(files, "myths", json.MythRules),
+            DefinitionFile.Parse(files, "occupations", json.OccupationRules));
     }
 }
 
@@ -149,9 +154,10 @@ public sealed record Age(string Key, int Era);
 
 /// <param name="Needs">Goods that must all be in the market of the realm.</param>
 /// <param name="NeedsAny">Goods of which one must be in the market.</param>
-/// <param name="Effects">Percent bonuses: food, mine, tax, trade, war, attack, defense, research.</param>
+/// <param name="Effects">Percent bonuses: food, mine, tax, trade, war, attack, defense, research, and growth in permille.</param>
+/// <param name="PractisedBy">The occupations whose skill leads to it. Where nobody has one of them, it can only be learned from others.</param>
 public sealed record Technology(
-    string Key, int Era, string Field, string[] Requires, Dictionary<string, int> Effects,
+    string Key, int Era, string Field, string[] Requires, string[] PractisedBy, Dictionary<string, int> Effects,
     string[]? Needs = null, string[]? NeedsAny = null);
 
 /// <param name="RaceDomains">For each race the weights of the domains its gods can have.</param>

@@ -125,14 +125,14 @@ public class NovelTests
         Assert.True(news > Worlds);
     }
 
-    /// <summary>In world 20 Grimulf drives out Brynunn, who is married to a sibling of the ruler.</summary>
+    /// <summary>In world 20 Grimulf drives out Ormgest, who is married to a sibling of the ruler.</summary>
     [Fact]
     public void A_chapter_tells_who_judged_their_own_family()
     {
         (LegendBook book, Novel novel) = NovelOf(20);
-        TalePart chapter = book.Tell(novel).Parts.First(p => p.Heading.StartsWith("Chapter 5:", StringComparison.Ordinal));
-        Assert.Contains(chapter.Lines, l => l.Text.Contains("Brynunn was driven out", StringComparison.Ordinal)
-            && l.Text.Contains("It was Grimulf who gave the order. Brynunn had married Halstein, the sibling of Grimulf.", StringComparison.Ordinal));
+        TalePart chapter = book.Tell(novel).Parts.First(p => p.Heading.StartsWith("Chapter 7:", StringComparison.Ordinal));
+        Assert.Contains(chapter.Lines, l => l.Text.Contains("Ormgest was driven out", StringComparison.Ordinal)
+            && l.Text.Contains("It was Grimulf who gave the order. Ormgest had married Sighild, the sibling of Grimulf.", StringComparison.Ordinal));
     }
 
     /// <summary>A writer who marries two people has to know what one of them will do to the other.</summary>
@@ -205,30 +205,30 @@ public class NovelTests
     [Fact]
     public void An_oath_over_the_starved_is_no_climax() => Assert.All(All, n => Assert.NotEqual("event.hunger_oath", n.Novel.Climax.Text("type")));
 
-    /// <summary>Whoever takes the throne for a starved child does it because of the hunger. In world 15 Asa does.</summary>
+    /// <summary>Whoever takes the throne for a starved child does it because of the hunger. In world 4 Ifan does.</summary>
     [Fact]
     public void A_throne_taken_for_the_starved_is_about_hunger()
     {
-        Novel novel = NovelOf(15).Novel;
+        Novel novel = NovelOf(4).Novel;
         Assert.Equal("event.usurpation", novel.Climax.Text("type"));
         Assert.Equal(NovelTheme.Hunger, novel.Theme);
         Assert.Contains(novel.Chapters.SelectMany(c => c.Scenes), s => s.Text("type") == "event.hunger_oath");
     }
 
-    /// <summary>In world 33 Sibyl is at home in Lorland at the marriage, and flees to the Harkar Clans many years later.</summary>
+    /// <summary>In world 14 Tharush is at home in Elmia at first, and lives among the Sharar Clans many years later.</summary>
     [Fact]
     public void A_chapter_is_set_where_its_voice_lived_then()
     {
-        (LegendBook book, Novel novel) = NovelOf(33);
+        (LegendBook book, Novel novel) = NovelOf(14);
         TalePart[] parts = [.. book.Tell(novel).Parts];
         string SettingOf(string chapter) => parts.First(p => p.Heading.StartsWith(chapter, StringComparison.Ordinal)).Lines[0].Text;
-        Assert.StartsWith("The setting is the Kingdom of Lorland.", SettingOf("Chapter 2: Sibyl"), StringComparison.Ordinal);
-        Assert.StartsWith("The setting is the Harkar Clans.", SettingOf("Chapter 11: Sibyl"), StringComparison.Ordinal);
+        Assert.StartsWith("The setting is the Grove of Elmia.", SettingOf("Chapter 1: Tharush"), StringComparison.Ordinal);
+        Assert.StartsWith("The setting is the Sharar Clans.", SettingOf("Chapter 11: Tharush"), StringComparison.Ordinal);
     }
 
-    /// <summary>A relic is told of by the realm that lost it. In world 12 it is taken from the Sharoz Clans.</summary>
+    /// <summary>A relic is told of by the realm that lost it. In world 23 it is taken from the Hold of Gundrike.</summary>
     [Fact]
-    public void A_relic_belongs_to_those_who_were_robbed() => Assert.Equal("The relic of the Sharoz Clans", LazyBooks.Value[11].TitleOf(NovelOf(12).Novel));
+    public void A_relic_belongs_to_those_who_were_robbed() => Assert.Equal("The relic of the Hold of Gundrike", LazyBooks.Value[22].TitleOf(NovelOf(23).Novel));
 
     /// <summary>Each theme has a title of its own, in every language.</summary>
     [Fact]
@@ -259,7 +259,7 @@ public class NovelTests
         Assert.DoesNotContain(fights, f => f.Contains("had won 0"));
     }
 
-    /// <summary>A writer has to know who a voice has to do with. In world 2 the smith Brynhild would be only a name.</summary>
+    /// <summary>A writer has to know who a voice has to do with. In world 7 the smith Asha would be only a name.</summary>
     [Fact]
     public void Newcomers_are_introduced_once()
     {
@@ -268,8 +268,8 @@ public class NovelTests
             string[] names = [.. n.Book.Tell(n.Novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text).Where(l => l.StartsWith("New here: ", StringComparison.Ordinal))];
             Assert.Equal(names.Length, names.Distinct().Count());
         });
-        (LegendBook book, Novel novel) = NovelOf(2);
-        Assert.Contains(book.Tell(novel).Parts.SelectMany(p => p.Lines), l => l.Text.StartsWith("New here: Brynhild (", StringComparison.Ordinal) && l.Text.EndsWith("; once made Blackwind", StringComparison.Ordinal));
+        (LegendBook book, Novel novel) = NovelOf(7);
+        Assert.Contains(book.Tell(novel).Parts.SelectMany(p => p.Lines), l => l.Text.StartsWith("New here: Asha (", StringComparison.Ordinal) && l.Text.EndsWith("; once made Blooddawn", StringComparison.Ordinal));
     }
 
     /// <summary>A newcomer comes before the scene they enter with, and shares no look, habit or keepsake with someone who was introduced.</summary>
@@ -278,22 +278,22 @@ public class NovelTests
     {
         (LegendBook book, Novel novel) = NovelOf(6);
         TalePart[] parts = [.. book.Tell(novel).Parts];
-        string[] chapter = [.. parts.First(p => p.Heading.StartsWith("Chapter 8:", StringComparison.Ordinal)).Lines.Select(l => l.Text)];
-        int entrance = Array.FindIndex(chapter, l => l.StartsWith("New here: Wyward (", StringComparison.Ordinal));
+        string[] chapter = [.. parts.First(p => p.Heading.StartsWith("Chapter 1:", StringComparison.Ordinal)).Lines.Select(l => l.Text)];
+        int entrance = Array.FindIndex(chapter, l => l.StartsWith("New here: Yrsa (", StringComparison.Ordinal));
         Assert.True(entrance >= 0);
-        Assert.Equal(entrance + 1, Array.FindIndex(chapter, l => l.Contains("Thurward slandered Wyward", StringComparison.Ordinal)));
-        Assert.Single(parts.SelectMany(p => p.Lines), l => l.Text.Contains("sickle blade worn thin", StringComparison.Ordinal));
+        Assert.Equal(entrance + 1, Array.FindIndex(chapter, l => l.Contains("Yrsa made Solveig champion", StringComparison.Ordinal)));
+        Assert.Single(parts.SelectMany(p => p.Lines), l => l.Text.Contains("key to a door that was walled up", StringComparison.Ordinal));
         Assert.DoesNotContain(parts.SelectMany(p => p.Lines), l => l.Text.StartsWith("Meanwhile: Then,", StringComparison.Ordinal));
     }
 
-    /// <summary>In world 13 Embla talks Halgest out of an office and gets it.</summary>
+    /// <summary>In world 10 Neleth talks Mairan out of an office and gets it.</summary>
     [Fact]
     public void A_lost_office_goes_to_someone()
     {
-        (LegendBook book, Novel novel) = NovelOf(13);
+        (LegendBook book, Novel novel) = NovelOf(10);
         string[] lines = [.. book.Tell(novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text)];
-        Assert.Contains(lines, l => l.Contains("stripped Halgest of the office", StringComparison.Ordinal) && l.Contains("The office went to Embla.", StringComparison.Ordinal));
-        Assert.Contains(lines, l => l.Contains("Embla had hoped to be steward, but Halgest was chosen.", StringComparison.Ordinal));
+        Assert.Contains(lines, l => l.Contains("stripped Mairan of the office", StringComparison.Ordinal) && l.Contains("The office went to Neleth.", StringComparison.Ordinal));
+        Assert.Contains(lines, l => l.Contains("Neleth had hoped to be marshal, but Mairan was chosen.", StringComparison.Ordinal));
     }
 
     /// <summary>What someone does is not news to them.</summary>
