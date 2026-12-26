@@ -9,6 +9,11 @@ public abstract class Screen
 {
     public abstract Widget Root { get; }
 
+    /// <summary>Draws the maps and plans on this screen as pictures. Called before anything is on the screen, as some devices would lose that.</summary>
+    public virtual void DrawAside()
+    {
+    }
+
     /// <summary>The least height in units that an upright window needs. In a lower one everything is drawn smaller.</summary>
     public virtual int UprightHeight => 760;
 

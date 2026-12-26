@@ -52,7 +52,7 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
         _phrases = Phrasebook.Languages.ToDictionary(l => l, files.ReadPhrases);
         _graphics = new GraphicsDeviceManager(this)
         {
-            GraphicsProfile = GraphicsProfile.HiDef, // a Large world needs a big texture
+            GraphicsProfile = GraphicsProfile.HiDef, // the map of a Large world has very many corners
             PreferredBackBufferWidth = Design.X,
             PreferredBackBufferHeight = Design.Y,
         };
@@ -129,6 +129,7 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
 
     protected override void Draw(GameTime gameTime)
     {
+        _screen?.DrawAside();
         GraphicsDevice.Clear(Theme.Night);
         _desktop?.Render();
         base.Draw(gameTime);

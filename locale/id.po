@@ -951,7 +951,7 @@ msgid "slot.banner"
 msgstr "Panji"
 
 msgid "ui.map_key"
-msgstr "Peta: kotak putih adalah tempat, kotak kuning pusat negeri, silang kelabu reruntuhan, silang merah sarang binatang raksasa."
+msgstr "Peta: rumah adalah kota, lingkaran tempat yang lebih kecil, kastel biru pusat negeri, tembok kelabu reruntuhan, dan gua merah sarang binatang raksasa."
 
 msgid "event.came_of_age"
 msgstr "{date}, {figure} dari {dynasty} beranjak dewasa."
@@ -6373,6 +6373,15 @@ msgstr "Salin"
 
 msgid "legends.copied"
 msgstr "Tersalin"
+
+msgid "city.plan"
+msgstr "Denah tempat ini"
+
+msgid "city.plan_about"
+msgstr "Ketuk untuk melihat lebih dekat dan membaca kisah setiap bangunan."
+
+msgid "city.history"
+msgstr "Seluruh sejarah tempat ini"
 
 msgid "city.capital"
 msgstr "Ibu kota {realm}"

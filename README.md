@@ -132,7 +132,7 @@ A city plan follows from the history (`Cities/`). The city grows ward by ward as
 of the time when their ward was built. A wall stands where the city ended in the year a ruler paid for it, and a city that
 outgrows it gets another. Temples, halls, guilds, tombs of saints, plagues and battles are those of the chronicle, trades live where
 their work is best done, and the river, the shore and the roads are those of the map. The plan is worked out from a finished
-world and the `layout_seed` of the site, so it changes no history, and old worlds have plans too. Only cities, towns, villages, hamlets
+world and the `layout_seed` of the site, so it changes no history, and old worlds have plans too. The viewer shows it on the page of a place. Only cities, towns, villages, hamlets
 and fortresses have one so far; the halls of dwarves, the groves of elves and the camps of orcs will need plans of their own.
 
 It also runs in a web browser, on a phone too:

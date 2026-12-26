@@ -221,7 +221,7 @@ public sealed partial class LegendBook
         return type;
     }
 
-    internal static string Capitalize(string text)
+    public static string Capitalize(string text)
     {
         int first = LinkedText.StartOf(text);
         return first >= text.Length ? text : text[..first] + char.ToUpperInvariant(text[first]) + text[(first + 1)..];

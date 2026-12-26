@@ -33,6 +33,10 @@ public sealed class CityTests
         {
             string svg = CityDrawing.Draw(plan, BookOf(world, facts, language));
             Assert.Equal(svg, CityDrawing.Draw(Draw(world, facts, largest), BookOf(world, facts, language)));
+            // The viewer shows the same words, and its names lead to pages.
+            LegendBook book = BookOf(world, facts, language);
+            IReadOnlyList<CityEntry> marked = new CityLegend(plan, book, marksNames: true).Entries;
+            Assert.Equal(new CityLegend(plan, book).Entries.SelectMany(e => e.Lines), marked.SelectMany(e => e.Lines).Select(l => LinkedText.Parse(l).Text));
             string text = string.Join('\n', XDocument.Parse(svg).Descendants().Where(e => e.Name.LocalName == "text").Select(e => e.Value));
             Assert.DoesNotContain("{", text);
             Assert.DoesNotContain("?", text);

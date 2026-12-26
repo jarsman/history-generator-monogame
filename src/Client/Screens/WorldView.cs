@@ -1,5 +1,6 @@
 using Client.Maps;
 using HistoryGen.Core.Chronicles;
+using HistoryGen.Core.Cities;
 using HistoryGen.Core.Definitions;
 using HistoryGen.Core.Legends;
 using HistoryGen.Core.World;
@@ -10,6 +11,8 @@ namespace Client.Screens;
 /// <summary>A world with everything that showing it needs. It has no texts, so it serves every language.</summary>
 public sealed class WorldView
 {
+    private CityPlan? _plan;
+
     public WorldView(WorldPackage package)
     {
         Package = package;
@@ -28,6 +31,20 @@ public sealed class WorldView
     public Facts Facts { get; }
 
     public MapData Map { get; }
+
+    /// <summary>The plan of a place, or null if places of its kind have none. The last one is kept.</summary>
+    public CityPlan? PlanOf(int site)
+    {
+        if (!CityStory.HasPlan(Facts.Get("site", site)))
+        {
+            return null;
+        }
+        if (_plan?.Story.Id != site)
+        {
+            _plan = CityPlanner.Draw(Facts, site, Package.Cells, Map.Size, [.. Land.Biomes.Select(b => b.Key)]);
+        }
+        return _plan;
+    }
 
     /// <summary>Makes a world away from the thread that draws, so the window stays alive.</summary>
     /// <param name="years">How long the chronicle is.</param>

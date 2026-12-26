@@ -17,11 +17,36 @@ public enum MapView
     Regions,
 }
 
-/// <summary>Gives every cell of a world its colour. What it paints is only looked at, so it may use fractions.</summary>
+/// <summary>Gives every cell of a world its colour, in few and calm tones, so that cells of one kind make one area on the map.</summary>
 public sealed class MapPainter
 {
-    private static readonly Color DeepSea = Rgb(0.04f, 0.12f, 0.3f);
-    private static readonly Color DarkWater = Rgb(0.12f, 0.2f, 0.35f);
+    // The colours of the plans of cities, which CityDrawing draws.
+    public static readonly Color Shallows = new(0x9c, 0xc3, 0xcf);
+    public static readonly Color Paper = new(0xfb, 0xf8, 0xf1);
+
+    private static readonly Color Sea = new(0x90, 0xba, 0xc8);
+    private static readonly Color Deep = new(0x83, 0xb0, 0xc1);
+    private static readonly Color Plain = new(0xe9, 0xe3, 0xd0);
+
+    private static readonly Dictionary<string, Color> Biomes = new()
+    {
+        ["biome.lake"] = Shallows,
+        ["biome.glacier"] = new(0xf4, 0xf6, 0xf4),
+        ["biome.tundra"] = new(0xdf, 0xe2, 0xda),
+        ["biome.taiga"] = new(0xb9, 0xcb, 0xb0),
+        ["biome.temperate_forest"] = new(0xbf, 0xd0, 0x98),
+        ["biome.temperate_rainforest"] = new(0xa9, 0xc6, 0x9c),
+        ["biome.grassland"] = new(0xd6, 0xdf, 0xb0),
+        ["biome.shrubland"] = new(0xde, 0xd9, 0xab),
+        ["biome.desert"] = new(0xef, 0xe3, 0xbd),
+        ["biome.savanna"] = new(0xe6, 0xd8, 0x9d),
+        ["biome.jungle"] = new(0x9f, 0xc2, 0x86),
+        ["biome.swamp"] = new(0xb8, 0xc5, 0xa4),
+        ["biome.mountain"] = new(0xd8, 0xce, 0xbb),
+    };
+
+    private static readonly Color[] Heights =
+        [new(0xd3, 0xdc, 0xb4), new(0xe0, 0xe0, 0xb3), new(0xec, 0xdc, 0xab), new(0xdf, 0xc2, 0x8f), new(0xc9, 0xa2, 0x78), new(0xb0, 0x8a, 0x70), new(0xf4, 0xf1, 0xec)];
 
     private readonly MapData _map;
     private readonly Color[] _biomes;
@@ -29,14 +54,14 @@ public sealed class MapPainter
     public MapPainter(MapData map)
     {
         _map = map;
-        _biomes = [.. map.Land.Biomes.Select(b => FromHex(b.Color))];
+        _biomes = [.. map.Land.Biomes.Select(b => Biomes.TryGetValue(b.Key, out Color color) ? color : Color.Lerp(FromHex(b.Color), Paper, 0.5f))];
     }
 
     /// <summary>The colour of a realm, by its place in the list of realms. Neighbours in the list differ much.</summary>
     public static Color RealmColor(int number) => FromHsv(
         (0.02f + number * 0.618034f) % 1f,
-        number % 2 == 0 ? 0.75f : 0.55f,
-        number % 3 == 2 ? 0.75f : 0.95f);
+        number % 2 == 0 ? 0.62f : 0.45f,
+        number % 3 == 2 ? 0.68f : 0.86f);
 
     /// <summary>One colour for each cell, row by row.</summary>
     public Color[] Paint(MapView view)
@@ -49,138 +74,72 @@ public sealed class MapPainter
     private Color ColorOf(MapView view, int i)
     {
         GridCell cell = _map.Cells[i];
-        Water water = _map.WaterOf(i);
+        bool isLand = _map.WaterOf(i) == Water.Land;
         switch (view)
         {
-            case MapView.Realms:
-                return RealmsAt(i, water);
-            case MapView.Elevation:
-                return ElevationColor(cell.Elevation);
-            case MapView.Temperature:
-                return Blend((cell.Temperature + 25) / 60f, Rgb(0.15f, 0.3f, 0.9f), Rgb(0.95f, 0.95f, 0.85f), Rgb(0.85f, 0.15f, 0.1f));
-            case MapView.Rainfall:
-                return Blend(cell.Rainfall / 2500f, Rgb(0.85f, 0.75f, 0.5f), Rgb(0.3f, 0.7f, 0.3f), Rgb(0.1f, 0.3f, 0.75f));
-            case MapView.Rivers when water == Water.Ocean:
-                return Rgb(0.1f, 0.15f, 0.3f);
-            case MapView.Rivers when water == Water.Lake:
-                return Rgb(0.35f, 0.65f, 1f);
-            case MapView.Rivers when cell.RiverFlow > 0:
-                return Color.Lerp(Rgb(0.3f, 0.6f, 1f), Rgb(0.7f, 0.9f, 1f), WidthOf(cell));
-            case MapView.Rivers:
-                return Shade(Rgb(0.2f, 0.2f, 0.2f), i);
-            case MapView.Fertility or MapView.Resources when water != Water.Land:
-                return DarkWater;
-            case MapView.Fertility:
-                return Color.Lerp(Rgb(0.55f, 0.45f, 0.35f), Rgb(0.2f, 0.75f, 0.15f), cell.Fertility / 100f);
-            case MapView.Resources:
-                return ResourceColor(cell, i);
             case MapView.Regions:
                 long hash = IntNoise.Hash2((int)cell.RegionId, 17, 99);
-                var region = new Color(80 + (int)(hash & 0x7F), 80 + (int)((hash >> 8) & 0x7F), 80 + (int)((hash >> 16) & 0x7F));
-                return water == Water.Land ? region : Scale(region, 0.4f);
+                var region = new Color((int)(hash & 0xFF), (int)((hash >> 8) & 0xFF), (int)((hash >> 16) & 0xFF));
+                return Color.Lerp(region, isLand ? Paper : Sea, isLand ? 0.62f : 0.85f);
+            case var _ when !isLand:
+                return WaterAt(i);
+            case MapView.Temperature:
+                return Blend(Step((cell.Temperature + 25) / 60f, 12), new(0x7f, 0xa3, 0xc9), new(0xf3, 0xee, 0xda), new(0xc9, 0x6a, 0x50));
+            case MapView.Rainfall:
+                return Blend(Step(cell.Rainfall / 2500f, 10), new(0xec, 0xdd, 0xb5), new(0xa9, 0xc9, 0x9a), new(0x5f, 0x8f, 0xb8));
+            case MapView.Realms:
+                return RealmsAt(i);
+            case MapView.Elevation:
+                return Heights[cell.Elevation switch { < 150 => 0, < 400 => 1, < 800 => 2, < 1400 => 3, < 2100 => 4, < 3000 => 5, _ => 6 }];
+            case MapView.Rivers:
+                return Plain;
+            case MapView.Fertility:
+                return Color.Lerp(new(0xe8, 0xdc, 0xc4), new(0x7f, 0xa8, 0x5c), Step(cell.Fertility / 100f, 8));
+            case MapView.Resources:
+                return ResourceColor(cell);
             default:
-                return BiomeAt(i, water);
+                return _biomes[cell.BiomeId];
         }
     }
 
-    private Color BiomeAt(int i, Water water)
+    private Color WaterAt(int i) => _map.WaterOf(i) == Water.Lake ? Shallows : _map.Cells[i].Elevation switch
     {
-        GridCell cell = _map.Cells[i];
-        if (water == Water.Land && cell.RiverFlow > 0)
-        {
-            return Color.Lerp(Rgb(0.2f, 0.45f, 0.85f), Rgb(0.1f, 0.3f, 0.75f), WidthOf(cell));
-        }
-        Color color = _biomes[cell.BiomeId];
-        return water == Water.Ocean ? Color.Lerp(color, DeepSea, -cell.Elevation / 4000f) : Shade(color, i);
-    }
+        > -250 => Shallows,
+        > -1500 => Sea,
+        _ => Deep,
+    };
 
-    /// <summary>The land of each realm in its colour, with a dark border.</summary>
-    private Color RealmsAt(int i, Water water)
+    /// <summary>The land of each realm in its colour. What nobody owns is pale.</summary>
+    private Color RealmsAt(int i)
     {
-        Color land = BiomeAt(i, water);
-        if (water != Water.Land)
-        {
-            return land;
-        }
+        Color land = _biomes[_map.Cells[i].BiomeId];
         int owner = _map.OwnerOf(i);
-        if (owner == 0)
-        {
-            return Color.Lerp(land, Color.Gray, 0.35f);
-        }
-        Color realm = RealmColor(_map.NumberOf(owner));
-        return IsBorder(i, owner) ? Scale(realm, 0.55f) : Color.Lerp(land, realm, 0.55f);
+        return owner == 0 ? Color.Lerp(land, Paper, 0.45f) : Color.Lerp(land, RealmColor(_map.NumberOf(owner)), 0.45f);
     }
 
-    private bool IsBorder(int i, int owner)
+    private static Color ResourceColor(GridCell cell) => cell.ResourceMask switch
     {
-        int x = i % _map.Size;
-        int y = i / _map.Size;
-        bool IsForeign(int nx, int ny)
+        uint found when (found & 0xF00) != 0 => new(0xa8, 0x5c, 0x9c), // gems
+        uint found when (found & 0x18) != 0 => new(0xe2, 0xb8, 0x3c), // silver and gold
+        uint found when (found & 0x7) != 0 => new(0xc0, 0x6a, 0x42), // iron, copper and tin
+        uint found when (found & 0x20) != 0 => new(0x4a, 0x47, 0x50), // coal
+        _ => (cell.GeologyId % 4) switch
         {
-            int n = ny * _map.Size + nx;
-            return _map.Contains(nx, ny) && _map.OwnerOf(n) != owner && _map.WaterOf(n) == Water.Land;
-        }
-        return IsForeign(x + 1, y) || IsForeign(x - 1, y) || IsForeign(x, y + 1) || IsForeign(x, y - 1);
-    }
+            0 => new(0xea, 0xe2, 0xcd),
+            1 => new(0xdf, 0xd8, 0xda),
+            2 => new(0xd2, 0xcc, 0xc6),
+            _ => new(0xe2, 0xdc, 0xe6),
+        },
+    };
 
-    private Color ResourceColor(GridCell cell, int i)
-    {
-        uint found = cell.ResourceMask;
-        return found switch
-        {
-            _ when (found & 0xF00) != 0 => Rgb(0.9f, 0.2f, 0.8f), // gems
-            _ when (found & 0x18) != 0 => Rgb(1f, 0.85f, 0.1f), // silver and gold
-            _ when (found & 0x7) != 0 => Rgb(0.85f, 0.4f, 0.2f), // iron, copper and tin
-            _ when (found & 0x20) != 0 => Rgb(0.1f, 0.1f, 0.1f), // coal
-            _ => Shade((cell.GeologyId % 4) switch
-            {
-                0 => Rgb(0.75f, 0.7f, 0.6f),
-                1 => Rgb(0.6f, 0.55f, 0.6f),
-                2 => Rgb(0.45f, 0.4f, 0.4f),
-                _ => Rgb(0.65f, 0.6f, 0.7f),
-            }, i),
-        };
-    }
-
-    /// <summary>Lighter on slopes that rise away from the upper left, and darker on those that fall.</summary>
-    private Color Shade(Color color, int i)
-    {
-        int x = i % _map.Size;
-        if (_map.WaterOf(i) != Water.Land || x == 0 || i < _map.Size)
-        {
-            return color;
-        }
-        int rise = _map.Cells[i].Elevation - Math.Max((short)0, _map.Cells[i - _map.Size - 1].Elevation);
-        return Scale(color, Math.Clamp(1f + rise / 900f, 0.7f, 1.25f));
-    }
-
-    private static Color ElevationColor(int metres)
-    {
-        Color plain = Rgb(0.35f, 0.62f, 0.3f);
-        Color hill = Rgb(0.55f, 0.6f, 0.32f);
-        Color mountain = Rgb(0.48f, 0.38f, 0.28f);
-        return metres switch
-        {
-            < 0 => Color.Lerp(Rgb(0.18f, 0.45f, 0.75f), Rgb(0.04f, 0.12f, 0.35f), -metres / 4000f),
-            < 60 => Rgb(0.86f, 0.8f, 0.58f),
-            < 1200 => Color.Lerp(plain, hill, metres / 1200f),
-            < 2800 => Color.Lerp(hill, mountain, (metres - 1200) / 1600f),
-            _ => Color.Lerp(mountain, Rgb(0.95f, 0.95f, 0.97f), (metres - 2800) / 1200f),
-        };
-    }
-
-    /// <summary>0 for a brook and 1 for the widest rivers.</summary>
-    private static float WidthOf(GridCell cell) => MathF.Log(cell.RiverFlow) / 9f;
+    /// <summary>The nearest of so many even steps from 0 to 1.</summary>
+    private static float Step(float amount, int steps) => MathF.Round(Math.Clamp(amount, 0f, 1f) * steps) / steps;
 
     /// <summary>From the first colour at 0 over the second to the third at 1.</summary>
     private static Color Blend(float amount, Color low, Color middle, Color high) =>
         amount < 0.5f ? Color.Lerp(low, middle, amount * 2f) : Color.Lerp(middle, high, amount * 2f - 1f);
 
-    private static Color Rgb(float red, float green, float blue) => new(red, green, blue);
-
-    private static Color Scale(Color color, float amount) => new(color.ToVector3() * amount);
-
-    private static Color FromHex(string hex)
+    public static Color FromHex(string hex)
     {
         int value = int.Parse(hex.AsSpan(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         return new Color((value >> 16) & 255, (value >> 8) & 255, value & 255);

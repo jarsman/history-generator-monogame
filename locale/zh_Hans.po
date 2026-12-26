@@ -951,7 +951,7 @@ msgid "slot.banner"
 msgstr "旗"
 
 msgid "ui.map_key"
-msgstr "地图：白色方块是地点，黄色方块是国度的都城，灰色叉是废墟，红色叉是巨兽的巢穴。"
+msgstr "地图：房屋是城镇，圆点是较小的地点，蓝色城堡是国度的都城，灰色断墙是废墟，红色山洞是巨兽的巢穴。"
 
 msgid "event.came_of_age"
 msgstr "{date}，{dynasty}的{figure}成年了。"
@@ -6373,6 +6373,15 @@ msgstr "复制"
 
 msgid "legends.copied"
 msgstr "已复制"
+
+msgid "city.plan"
+msgstr "此地的平面图"
+
+msgid "city.plan_about"
+msgstr "点一下，近看并阅读每座建筑的故事。"
+
+msgid "city.history"
+msgstr "此地的全部历史"
 
 msgid "city.capital"
 msgstr "{realm}都城"

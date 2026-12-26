@@ -951,7 +951,7 @@ msgid "slot.banner"
 msgstr "Banner"
 
 msgid "ui.map_key"
-msgstr "Map: white squares are sites, yellow squares the seats of realms, grey crosses ruins, red crosses the lairs of great beasts."
+msgstr "Map: houses are towns, circles smaller places, blue castles the seats of realms, grey walls ruins, and red caves the lairs of great beasts."
 
 msgid "event.came_of_age"
 msgstr "{date}, {figure} of {dynasty} came of age."
@@ -6373,6 +6373,15 @@ msgstr "Copy"
 
 msgid "legends.copied"
 msgstr "Copied"
+
+msgid "city.plan"
+msgstr "Plan of the place"
+
+msgid "city.plan_about"
+msgstr "Tap to look closer, and to read what each building tells."
+
+msgid "city.history"
+msgstr "The whole history of this place"
 
 msgid "city.capital"
 msgstr "Capital of {realm}"

@@ -56,6 +56,8 @@ public sealed class BaseScreen : Screen
 
     public override Widget Root => _root;
 
+    public override void DrawAside() => _map.DrawAside();
+
     private bool IsBusy => _framesToWait is not null || _advancing is not null;
 
     public override void Translate(Phrasebook phrases)
