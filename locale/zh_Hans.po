@@ -6367,3 +6367,9 @@ msgstr "{a}与{b}都已不复存在。"
 
 msgid "oath.was_keeper"
 msgstr "{year}守住这誓言的，也正是这位{name}。"
+
+msgid "legends.copy"
+msgstr "复制"
+
+msgid "legends.copied"
+msgstr "已复制"

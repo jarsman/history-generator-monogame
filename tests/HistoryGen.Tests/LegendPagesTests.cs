@@ -156,6 +156,25 @@ public class LegendPagesTests
     private static LegendPages Open(WorldPackage world, string language) => new(new LegendBook(
         new Facts(world.Tables), HistoryDefinitions.Parse(world.Definitions), Phrasebook.Parse(Reference.ReadLocale(language))));
 
+    /// <summary>What a reader takes along has the title first, every sentence of the story, and no marks.</summary>
+    [Fact]
+    public void A_story_can_be_written_as_plain_text()
+    {
+        LegendPages pages = Open(Worlds[0], "en");
+        LegendRef[] stories = [.. pages.List(Chapter.Tales, new LegendFilter(FilterKind.All)).Lines.Select(l => l.Target).OfType<LegendRef>()];
+        Assert.NotEmpty(stories);
+        Assert.All(stories, s =>
+        {
+            Assert.True(s.IsStory);
+            LegendPage page = pages.Open(s);
+            string text = page.Write();
+            Assert.StartsWith(page.Lines.First(l => l.Kind == LineKind.Title).Text.Text + "\n", text, StringComparison.Ordinal);
+            Assert.All(page.Lines.Where(l => l.Kind is LineKind.Item or LineKind.Body).Skip(1), l => Assert.Contains(l.Text.Text, text, StringComparison.Ordinal));
+            Assert.DoesNotMatch("[\uE000-\uE002]", text);
+        });
+        Assert.False(new LegendRef("figure", 1).IsStory);
+    }
+
     private static LegendPage PageOf(LegendPages pages, LegendRef target) => target.Chapter is { } chapter
         ? pages.List(chapter, chapter == Chapter.Timeline ? new LegendFilter(FilterKind.All) : pages.FiltersOf(chapter)[0])
         : pages.Open(target);

@@ -6367,3 +6367,9 @@ msgstr "{a} dan {b} sudah tidak ada."
 
 msgid "oath.was_keeper"
 msgstr "{name} inilah yang dahulu, pada {year}, masih menepatinya."
+
+msgid "legends.copy"
+msgstr "Salin"
+
+msgid "legends.copied"
+msgstr "Tersalin"

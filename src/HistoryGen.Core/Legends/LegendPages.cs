@@ -77,7 +77,16 @@ public enum LineKind
 public sealed record LegendLine(LineKind Kind, LinkedText Text, LegendRef? Target = null, int Level = 0);
 
 /// <param name="Cell">Where on the map it is, if it has one place.</param>
-public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)? Cell = null);
+public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)? Cell = null)
+{
+    /// <summary>The page as plain text from its title on, to take elsewhere.</summary>
+    public string Write() => string.Join('\n', Lines.SkipWhile(l => l.Kind != LineKind.Title).Select(l => l.Kind switch
+    {
+        LineKind.PartHeading or LineKind.Heading => "\n" + l.Text.Text,
+        LineKind.Item => "- " + l.Text.Text,
+        _ => l.Text.Text,
+    })) + "\n";
+}
 
 /// <summary>
 /// The legends of a world as pages that point to one another: a page for each person, realm, house,

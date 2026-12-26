@@ -17,7 +17,7 @@ foreach (string name in program.GetManifestResourceNames().Where(n => n.Contains
     from.CopyTo(to);
 }
 
-await BrowserGame.RunAsync(new GameClient(new GameFiles(Root), new BrowserSaves(), opensViewer: Page.Opens == "viewer", Page.GetPixelDensity, Page.GetLanguage()));
+await BrowserGame.RunAsync(new GameClient(new GameFiles(Root), new BrowserSaves(), opensViewer: Page.Opens == "viewer", Page.GetPixelDensity, Page.GetLanguage(), Page.CopyAsync));
 
 /// <summary>What index.html asks for.</summary>
 internal static partial class Page
@@ -32,6 +32,11 @@ internal static partial class Page
     /// <summary>The language of the loading screen: the one picked last, or else the browser's.</summary>
     [JSImport("globalThis.getPageLanguage")]
     public static partial string GetLanguage();
+
+    /// <summary>Copies a text, or shows it to the reader to copy by hand. Says whether it was copied.</summary>
+    [JSImport("globalThis.copyText")]
+    [return: JSMarshalAs<JSType.Promise<JSType.Boolean>>]
+    public static partial Task<bool> CopyAsync(string text);
 
     [JSImport("globalThis.document.documentElement.getAttribute")]
     private static partial string? GetAttribute(string name);
