@@ -6373,3 +6373,114 @@ msgstr "Salin"
 
 msgid "legends.copied"
 msgstr "Tersalin"
+
+msgid "city.capital"
+msgstr "Ibu kota {realm}"
+
+msgid "city.belongs"
+msgstr "Milik {realm}"
+
+msgid "city.people"
+msgstr "{people} jiwa pada tahun {year}"
+
+msgid "city.growth"
+msgstr "Cara kota ini tumbuh"
+
+msgid "city.growth_about"
+msgstr "Warna rumah menunjukkan masa ketika distriknya pertama dibangun."
+
+msgid "city.era_first"
+msgstr "sampai {year}"
+
+msgid "city.era"
+msgstr "{from} sampai {to}"
+
+msgid "city.era_last"
+msgstr "sejak {year}"
+
+msgid "city.empty"
+msgstr "rumah kosong"
+
+msgid "city.market"
+msgstr "Pasar"
+
+msgid "city.market_about"
+msgstr "Didirikan {ago}."
+
+msgid "city.sacked"
+msgstr "Dijarah {attacker} {ago}."
+
+msgid "city.castle"
+msgstr "Kastel"
+
+msgid "city.castle_about"
+msgstr "Pusat {realm} sejak tahun {year}."
+
+msgid "city.castle_old"
+msgstr "Pusat {realm} sejak sebelum tahun 1."
+
+msgid "city.temple"
+msgstr "Kuil"
+
+msgid "city.temple_of"
+msgstr "Kuil {faith}"
+
+msgid "city.hall"
+msgstr "Balairung"
+
+msgid "city.built_by"
+msgstr "Dibangun tahun {year} oleh {name}."
+
+msgid "city.built"
+msgstr "Dibangun tahun {year}."
+
+msgid "city.guild_about"
+msgstr "Didirikan tahun {year} oleh {name}."
+
+msgid "city.university"
+msgstr "Universitas"
+
+msgid "city.university_about"
+msgstr "{number} guru besar mengajar di sini."
+
+msgid "city.shrine"
+msgstr "Makam {name}"
+
+msgid "city.shrine_about"
+msgstr "Dihormati sebagai orang suci sejak tahun {year}."
+
+msgid "city.harbour"
+msgstr "Pelabuhan"
+
+msgid "city.harbour_about"
+msgstr "{number} orang membuat perahu, berlayar, atau menangkap ikan."
+
+msgid "city.plague"
+msgstr "Ladang wabah"
+
+msgid "city.plague_about"
+msgstr "{count} wabah melanda tempat ini, yang terakhir tahun {year}."
+
+msgid "city.battlefield"
+msgstr "Medan perang"
+
+msgid "city.battlefield_about"
+msgstr "Tahun {year} {victor} mengalahkan {loser}; {number} orang gugur."
+
+msgid "city.old_wall"
+msgstr "Tembok lama"
+
+msgid "city.wall"
+msgstr "Tembok kota"
+
+msgid "city.wall_about"
+msgstr "Dibangun tahun {year}, melindungi {people} jiwa."
+
+msgid "city.road"
+msgstr "ke {name}"
+
+msgid "city.metres"
+msgstr "{number} meter"
+
+msgid "city.no_plan"
+msgstr "Belum ada denah untuk {name}. Denah dibuat untuk kota, desa, dusun, dan benteng yang masih dihuni."

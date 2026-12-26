@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Text;
 using Game.Fate;
 using HistoryGen.Core.Chronicles;
+using HistoryGen.Core.Cities;
 using HistoryGen.Core.Definitions;
 using HistoryGen.Core.History;
 using HistoryGen.Core.Legends;
@@ -21,6 +22,9 @@ const string Usage = """
         Prints the history of a world as Markdown, in en, zh_Hans or id (en unless given).
     historygen tales <world folder> [language]
         Prints only the best stories that lie in that history, as Markdown.
+    historygen city <world folder> <image.svg> [site] [language]
+        Draws the plan of a city as its history made it. The site is its number in the table "site",
+        and the largest capital unless given.
     historygen verify <world folder>
         Reads a world package and checks its data against its content hash.
     historygen check [worlds] [years]
@@ -60,6 +64,13 @@ switch (args)
         return Print(folder, Phrasebook.Languages[0], LegendDocument.WriteTales);
     case ["tales", string folder, string language] when Phrasebook.Languages.Contains(language):
         return Print(folder, language, LegendDocument.WriteTales);
+    case ["city", string folder, string file]:
+        return DrawCity(folder, file, null, Phrasebook.Languages[0]);
+    case ["city", string folder, string file, string number] when int.TryParse(number, CultureInfo.InvariantCulture, out int site):
+        return DrawCity(folder, file, site, Phrasebook.Languages[0]);
+    case ["city", string folder, string file, string number, string language]
+        when int.TryParse(number, CultureInfo.InvariantCulture, out int site) && Phrasebook.Languages.Contains(language):
+        return DrawCity(folder, file, site, language);
     case ["verify", string folder]:
         return Verify(folder);
     case ["check", .. string[] rest] when ReadCounts(rest, Chronicle.DefaultYears, Chronicle.MostYears) is var (worlds, years):
@@ -131,6 +142,37 @@ static int WriteFormat(string folder, int worlds, int years)
         FormatDocument.Write(vocabulary, WorldBuilder.Build(new WorldSettings(12345), definitions), phrases));
     Console.WriteLine($"{vocabulary.Events.Count} types of events and {vocabulary.StorySeeds.Count} of story seeds written to {folder}");
     return 0;
+}
+
+static int DrawCity(string folder, string file, int? site, string language)
+{
+    try
+    {
+        WorldPackage world = WorldPackageFolder.Read(folder);
+        Phrasebook phrases = Phrasebook.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "locale", language + ".po")));
+        var facts = new Facts(world.Tables);
+        var book = new LegendBook(facts, HistoryDefinitions.Parse(world.Definitions), phrases);
+        if ((site ?? CityStory.MostNotable(facts)) is not { } id || facts.Find("site", id) is not { } place)
+        {
+            Console.Error.WriteLine("This world has no such place.");
+            return 1;
+        }
+        if (!CityStory.HasPlan(place))
+        {
+            Console.Error.WriteLine(phrases.Fill("city.no_plan", ("name", book.Display("site", id))));
+            return 1;
+        }
+        string[] biomes = [.. WorldDefinitions.Parse(world.Definitions).Biomes.Select(b => b.Key)];
+        CityPlan plan = CityPlanner.Draw(facts, id, world.Cells, world.Manifest.WorldSize[0], biomes);
+        File.WriteAllText(file, CityDrawing.Draw(plan, book));
+        Console.WriteLine($"{book.Display("site", id)}: {plan.Wards.Count} wards, {plan.Houses.Count} houses, written to {file}");
+        return 0;
+    }
+    catch (WorldPackageException e)
+    {
+        Console.Error.WriteLine(e.Message);
+        return 1;
+    }
 }
 
 static int Print(string folder, string language, Func<LegendBook, long, string> write)

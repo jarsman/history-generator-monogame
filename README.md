@@ -18,6 +18,7 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
     dotnet run --project src/App.Cli -- generate 12345 worlds/12345
     dotnet run --project src/App.Cli -- legends worlds/12345
     dotnet run --project src/App.Cli -- tales worlds/12345
+    dotnet run --project src/App.Cli -- city worlds/12345 city.svg
     dotnet run --project src/App.Cli -- verify worlds/12345
     dotnet run --project src/App.Cli -- check 100
     dotnet run --project src/App.Cli -- generate 12345 worlds/long 129 1000
@@ -127,6 +128,13 @@ about once in a hundred years a mortal takes a throne.
 
 The others are the command line tool.
 
+A city plan follows from the history (`Cities/`). The city grows ward by ward as its people did, and houses have the colour
+of the time when their ward was built. A wall stands where the city ended in the year a ruler paid for it, and a city that
+outgrows it gets another. Temples, halls, guilds, tombs of saints, plagues and battles are those of the chronicle, trades live where
+their work is best done, and the river, the shore and the roads are those of the map. The plan is worked out from a finished
+world and the `layout_seed` of the site, so it changes no history, and old worlds have plans too. Only cities, towns, villages, hamlets
+and fortresses have one so far; the halls of dwarves, the groves of elves and the camps of orcs will need plans of their own.
+
 It also runs in a web browser, on a phone too:
 
     dotnet workload install wasm-tools
@@ -137,7 +145,8 @@ It also runs in a web browser, on a phone too:
 
 `generate` makes a whole world and writes it to a folder. `legends` tells its history as
 Markdown; add `zh_Hans` or `id` for Chinese or Indonesian. `tales` tells only the best stories in it,
-in the same languages. `verify` checks a world against
+in the same languages. `city` draws the plan of a city as an SVG image, the largest capital unless you
+give the number of another site. `verify` checks a world against
 its content hash. `continue` makes the same world some years later. `check` makes many worlds and looks for contradictions in their history, such
 as the dead who act or a realm without a town. `terrain`, `backstory` and `chronicle` print the hashes of each layer and
 table of a seed, to find where two versions differ.
