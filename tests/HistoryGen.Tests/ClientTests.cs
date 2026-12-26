@@ -29,6 +29,16 @@ public class ClientTests
 
     /// <summary>A character that the font lacks would be shown as nothing.</summary>
     [Fact]
+    public void Names_at_the_edge_of_a_map_are_whole()
+    {
+        var area = new Rectangle(10, 20, 300, 400);
+        Assert.Equal(new Rectangle(230, 100, 80, 18), CameraPane.KeepWhole(new Rectangle(260, 100, 80, 18), area));
+        Assert.Equal(new Rectangle(10, 402, 80, 18), CameraPane.KeepWhole(new Rectangle(-20, 415, 80, 18), area));
+        // A name whose place is out of sight does not stick to the edge.
+        Assert.Equal(new Rectangle(280, 100, 80, 18), CameraPane.KeepWhole(new Rectangle(280, 100, 80, 18), area));
+    }
+
+    [Fact]
     public void The_font_has_every_character_of_our_texts()
     {
         HashSet<int> font = CharactersOf(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "assets", "fonts", "NotoSansSC-Regular.ttf")));
