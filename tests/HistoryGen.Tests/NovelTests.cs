@@ -8,7 +8,7 @@ namespace HistoryGen.Tests;
 /// <summary>The outline of a novel is one plot with several voices, and says nothing that is not in the history.</summary>
 public class NovelTests
 {
-    private const int Worlds = 40;
+    private const int Worlds = 48;
 
     /// <summary>Lazy, because the threads that build the worlds need this class to be initialised already.</summary>
     private static readonly Lazy<LegendBook[]> LazyBooks = new(() =>
@@ -171,6 +171,25 @@ public class NovelTests
         Assert.True(themes.Distinct().Count() >= 10);
         Assert.All(themes.GroupBy(t => t), g => Assert.True(g.Count() <= themes.Length / 4, g.Key.ToString()));
     }
+
+    /// <summary>They are in most histories, but murders and thrones weigh more.</summary>
+    [Fact]
+    public void Old_oaths_curses_and_relics_lead_some_novels()
+    {
+        NovelTheme[] themes = [.. All.Select(n => n.Novel.Theme)];
+        Assert.All([NovelTheme.Oath, NovelTheme.Curse, NovelTheme.Relic], t => Assert.Contains(t, themes));
+    }
+
+    /// <summary>A novel about a relic tells whose hands it went through, in the order of time, up to its last scene.</summary>
+    [Fact]
+    public void A_relic_has_a_way_of_its_own() => Assert.All(All.Where(n => n.Novel.Theme == NovelTheme.Relic), n =>
+    {
+        int relic = n.Book.Facts.ParticipantsOf(n.Novel.Climax).First(p => p.Text("kind") == "artifact").Number("ref_id");
+        int last = n.Novel.Chapters.SelectMany(c => c.Scenes).Max(IdOf);
+        int[] way = [.. n.Book.Facts.EventsOf("artifact", relic).Select(IdOf).Where(e => e <= last)];
+        Assert.Contains(IdOf(n.Novel.Climax), way);
+        Assert.Contains(n.Book.Tell(n.Novel).Parts, p => p.Lines.Select(l => l.Event ?? 0).SequenceEqual(way));
+    });
 
     /// <summary>Someone who swears after a famine has only begun. What they do about it comes later.</summary>
     [Fact]

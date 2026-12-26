@@ -64,7 +64,8 @@ one of them, and says what they want by then, what the reader knows and they do 
 comes back. It also names the family ties between those in it, describes the customs of a realm when the story first comes there,
 and tells what else happened in those years, in the order of time. Everything runs towards one scene, and the title names the
 conflict in it: a throne, a secret, a lie, a murder, a duel, an oath, a law, a curse, heaven, a relic, the price of power, a heresy or
-hunger (`Legends/NovelTheme.cs`). The outline is the first entry of the chapter "Tales", and nothing in it is invented
+hunger (`Legends/NovelTheme.cs`). Oaths, curses and relics weigh less than murders and thrones, so a novel about one of them is told if it is nearly
+as good as the best, and a relic gets the list of all the hands it went through. The outline is the first entry of the chapter "Tales", and nothing in it is invented
 (`Legends/NovelFinder.cs`).
 
 Everyone has a portrait for writers: a look, a habit, a way to speak and a thing they always carry. Habits and speech

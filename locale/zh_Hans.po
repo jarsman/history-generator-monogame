@@ -4838,6 +4838,9 @@ msgstr "{a}与{b}在{count}个场景中相遇。最沉重的一幕：{event}"
 msgid "novel.meet_once"
 msgstr "{a}与{b}只相遇一次：{event}"
 
+msgid "novel.relic"
+msgstr "{artifact}的流传"
+
 msgid "novel.prologue"
 msgstr "序幕"
 

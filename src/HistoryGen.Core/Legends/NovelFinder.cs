@@ -34,6 +34,15 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     /// </summary>
     private const int Rare = 5;
 
+    /// <summary>
+    /// Murders, thrones and secrets are in nearly every history. A novel about an oath, a curse or a relic is told
+    /// instead of the best one if it is worth at least so many percent of it.
+    /// </summary>
+    private const int Close = 80;
+
+    /// <summary>So many other scenes are about the same oath, curse or relic.</summary>
+    private const int LeastEchoes = 1;
+
     /// <summary>Someone younger cannot carry a chapter.</summary>
     private const int LeastAge = 6;
 
@@ -74,18 +83,30 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     public Novel? Find()
     {
         IReadOnlyList<Tale> all = tales.All;
-        Tale[]? best = null;
-        int most = 0;
-        foreach (Tale lead in all.Take(Leads))
+        (Tale[] Strands, int Score)[] found = [.. all.Take(Leads).Select(lead => Gather(lead, all)).Where(g => g.Strands.Length >= LeastVoices)
+            .OrderByDescending(g => g.Score)];
+        if (found.Length == 0 || Weave(found[0].Strands) is not { } best)
         {
-            (Tale[] strands, int score) = Gather(lead, all);
-            if (strands.Length >= LeastVoices && score > most)
-            {
-                (best, most) = (strands, score);
-            }
+            return null;
         }
-        return best is null ? null : Weave(best);
+        return IsRare(best) ? best
+            : found.Skip(1).TakeWhile(g => g.Score * 100 >= found[0].Score * Close).Select(g => Weave(g.Strands)).FirstOrDefault(n => n is not null && IsRare(n)) ?? best;
     }
+
+    /// <summary>Whether a novel is about an oath, a curse or a relic from early on, and not only in its last great scene.</summary>
+    private bool IsRare(Novel novel)
+    {
+        if (novel.Theme is not (NovelTheme.Oath or NovelTheme.Curse or NovelTheme.Relic))
+        {
+            return false;
+        }
+        HashSet<(string, int)> matter = MatterOf(novel.Climax, novel.Theme);
+        return novel.Chapters.SelectMany(c => c.Scenes).Count(s => s != novel.Climax && NovelThemes.Of(s, facts) == novel.Theme && MatterOf(s, novel.Theme).Overlaps(matter)) >= LeastEchoes;
+    }
+
+    /// <summary>What a scene has to share with another to be about the same thing: the relic, the cursed house, or those who swore.</summary>
+    private HashSet<(string, int)> MatterOf(Fact scene, NovelTheme theme) => [.. facts.ParticipantsOf(scene)
+        .Where(p => theme == NovelTheme.Relic ? p.Text("kind") == "artifact" : p.Text("kind") is "figure" or "dynasty").Select(p => (p.Text("kind"), p.Number("ref_id")))];
 
     /// <summary>Adds the tale that brings the most to those that are there, until none brings enough.</summary>
     private (Tale[] Strands, int Score) Gather(Tale lead, IReadOnlyList<Tale> all)

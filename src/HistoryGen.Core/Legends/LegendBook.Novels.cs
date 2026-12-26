@@ -75,6 +75,7 @@ public sealed partial class LegendBook
             new(Phrases["novel.voices"], [.. novel.Strands.SelectMany(s => (string[])[IntroduceVoice(s), Portray(Facts.Get("figure", s.Hero))]).Select(t => (t, (int?)null))]),
             new(Phrases["novel.others"], [.. FindOthers(novel).Select(o => (IntroduceOther(Facts.Get("figure", o), reader), (int?)null))]),
             new(Phrases["novel.ties"], [.. TellMeetings(novel)]),
+            .. TellRelic(novel),
         ];
         parts.RemoveAll(p => p.Lines.Count == 0);
         var wanted = new Dictionary<int, string>();
@@ -158,6 +159,20 @@ public sealed partial class LegendBook
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// The way of the relic that a novel is about, from hand to hand. Some of it happens to people who are in no chapter.
+    /// </summary>
+    private IEnumerable<TalePart> TellRelic(Novel novel)
+    {
+        if (novel.Theme != NovelTheme.Relic || Facts.ParticipantsOf(novel.Climax).FirstOrDefault(p => p.Text("kind") == "artifact")?.Number("ref_id") is not { } relic)
+        {
+            yield break;
+        }
+        int last = novel.Chapters.SelectMany(c => c.Scenes).Max(s => s.Number("event_id"));
+        yield return new(Phrases.Fill("novel.relic", ("artifact", WithMarks(false).Display("artifact", relic))),
+            [.. Facts.EventsOf("artifact", relic).Where(e => e.Number("event_id") <= last).Select(e => (Tell(e), (int?)e.Number("event_id")))]);
     }
 
     private string HeadingOf(NovelChapter chapter, int number)

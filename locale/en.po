@@ -4838,6 +4838,9 @@ msgstr "{a} and {b} meet in {count} scenes. What weighs the most: {event}"
 msgid "novel.meet_once"
 msgstr "{a} and {b} meet once: {event}"
 
+msgid "novel.relic"
+msgstr "The way of {artifact}"
+
 msgid "novel.prologue"
 msgstr "Prologue"
 

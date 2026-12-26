@@ -4838,6 +4838,9 @@ msgstr "{a} dan {b} bertemu dalam {count} adegan. Yang paling berat: {event}"
 msgid "novel.meet_once"
 msgstr "{a} dan {b} bertemu sekali: {event}"
 
+msgid "novel.relic"
+msgstr "Perjalanan {artifact}"
+
 msgid "novel.prologue"
 msgstr "Prolog"
 
