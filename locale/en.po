@@ -5557,3 +5557,162 @@ msgstr "always carries {keepsake}"
 
 msgid "tale.office_went_to"
 msgstr "The office went to {name}."
+
+msgid "base.title"
+msgstr "Found a base"
+
+msgid "base.intro"
+msgstr "Pick a place, or tap the map. You will have to live with its neighbours."
+
+msgid "base.no_spot"
+msgstr "This world has no room for a base."
+
+msgid "base.cannot"
+msgstr "Nobody can settle there: it is water, or too close to another site."
+
+msgid "base.settle"
+msgstr "Settle here"
+
+msgid "base.advance"
+msgstr "Let {years} years pass"
+
+msgid "base.advancing"
+msgstr "{years} years go by…"
+
+msgid "base.founded"
+msgstr "Your base in {region}, year {year}"
+
+msgid "base.unseen"
+msgstr "The history does not know of your base yet: the realms around it act as if nobody lived here."
+
+msgid "base.kind_fertile"
+msgstr "Good soil"
+
+msgid "base.kind_rich"
+msgstr "Ore in the ground"
+
+msgid "base.kind_border"
+msgstr "Between two enemies"
+
+msgid "base.kind_ruin"
+msgstr "Beside a ruin"
+
+msgid "base.kind_picked"
+msgstr "Your own choice"
+
+msgid "base.here"
+msgstr "The place"
+
+msgid "base.place"
+msgstr "{region}: {biome}. Fertility {fertility} of 100, {temperature} °C, {rainfall} mm of rain a year."
+
+msgid "base.river"
+msgstr "A river runs here."
+
+msgid "base.digs"
+msgstr "In the ground nearby: {goods}."
+
+msgid "base.land_of"
+msgstr "The land belongs to {civ}."
+
+msgid "base.land_free"
+msgstr "The land belongs to nobody."
+
+msgid "base.neighbours"
+msgstr "The neighbours"
+
+msgid "base.neighbour"
+msgstr "{civ}: {people} people, living by {livelihood}. The nearest of their places is {site}, {way}."
+
+msgid "base.ruler"
+msgstr "{ruler} rules, aged {age}."
+
+msgid "base.gods"
+msgstr "They pray to {gods}."
+
+msgid "base.grudge"
+msgstr "They are {feeling} towards {other}."
+
+msgid "base.reason"
+msgstr "The last quarrel: {event}"
+
+msgid "base.ruin"
+msgstr "The nearest ruin"
+
+msgid "base.ruin_way"
+msgstr "{site}, {way}."
+
+msgid "base.relics"
+msgstr "Still lying there: {relics}."
+
+msgid "base.beast"
+msgstr "The nearest great beast"
+
+msgid "base.beast_way"
+msgstr "{beast} lives in {site}, {way}."
+
+msgid "base.rumours"
+msgstr "What people talk about"
+
+msgid "base.way"
+msgstr "{cells} cells to the {direction}"
+
+msgid "base.way_one"
+msgstr "one cell to the {direction}"
+
+msgid "base.dir_0"
+msgstr "north"
+
+msgid "base.dir_1"
+msgstr "north-east"
+
+msgid "base.dir_2"
+msgstr "east"
+
+msgid "base.dir_3"
+msgstr "south-east"
+
+msgid "base.dir_4"
+msgstr "south"
+
+msgid "base.dir_5"
+msgstr "south-west"
+
+msgid "base.dir_6"
+msgstr "west"
+
+msgid "base.dir_7"
+msgstr "north-west"
+
+msgid "base.changed"
+msgstr "What changed from year {from} to {to}"
+
+msgid "base.changed_nothing"
+msgstr "Your neighbours are as they were."
+
+msgid "base.happened"
+msgstr "What happened"
+
+msgid "base.change_land"
+msgstr "The land around the base belongs to {to} now."
+
+msgid "base.change_land_free"
+msgstr "The land around the base belongs to nobody any more."
+
+msgid "base.change_ruler"
+msgstr "{to} rules {civ} now, in the place of {from}."
+
+msgid "base.change_grown"
+msgstr "{civ} grew from {from} to {to} people."
+
+msgid "base.change_shrunk"
+msgstr "{civ} shrank from {from} to {to} people."
+
+msgid "base.change_warmer"
+msgstr "{civ} and {other} get on better than before."
+
+msgid "base.change_colder"
+msgstr "{civ} and {other} hate each other more than before."
+
+msgid "base.change_fall"
+msgstr "{civ} is no more."

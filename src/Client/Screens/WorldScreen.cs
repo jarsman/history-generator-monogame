@@ -36,6 +36,8 @@ public sealed class WorldScreen : Screen
     private readonly TextBox _seed = Theme.TextBox("12345");
     private readonly Button _back;
     private readonly Label _backText;
+    private readonly Button _base;
+    private readonly Label _baseText;
     private readonly Button _generate;
     private readonly Label _generateText;
     private readonly Picker _language;
@@ -65,6 +67,7 @@ public sealed class WorldScreen : Screen
         _game = game;
         _definitions = definitions;
         _back = Theme.Button(() => _game.Show(new FateStartScreen(_game)), out _backText);
+        _base = Theme.Button(() => _game.Show(new BaseScreen(_game, this, _world!)), out _baseText);
         _generate = Theme.Button(Generate, out _generateText);
         _language = new Picker(() => _game.Language = Phrasebook.Languages[_language!.Index]);
         _size = new Picker(() => { });
@@ -110,6 +113,7 @@ public sealed class WorldScreen : Screen
             text.Write(phrases[tab switch { Tab.Legends => "ui.legends", Tab.Map => "legends.map", _ => "ui.world" }]);
         }
         _backText.Write(phrases["ui.back"]);
+        _baseText.Write(phrases["base.title"]);
         _generateText.Write(phrases["ui.generate"]);
         _language.Fill(phrases["ui.language"], Picker.LanguageNames, Phrasebook.Languages.ToList().IndexOf(_game.Language));
         _size.Fill(phrases["ui.size"], Sizes.Select(s => phrases[s.Key]), _size.Index);
@@ -152,6 +156,7 @@ public sealed class WorldScreen : Screen
             if (done.IsCompletedSuccessfully)
             {
                 ShowWorld(done.Result);
+                _base.Enabled = true;
             }
             else
             {
@@ -171,7 +176,7 @@ public sealed class WorldScreen : Screen
     private Grid BuildWide()
     {
         Grid left = Rows([ProportionType.Auto, ProportionType.Fill],
-            Stack(_title, _language.Root, SeedField(), _size.Root, _climate.Root, _years.Root, _generate, _view.Root, _names.Root, _back), _info).AsPanel();
+            Stack(_title, _language.Root, SeedField(), _size.Root, _climate.Root, _years.Root, _generate, _view.Root, _names.Root, _base, _back), _info).AsPanel();
         left.Width = 310;
         _info.Height = null;
         _legends.Root.AsPanel();
@@ -199,7 +204,7 @@ public sealed class WorldScreen : Screen
                     Columns(halves, _size.Root, _climate.Root),
                     Columns(halves, _view.Root, _names.Root),
                     Columns(halves, _years.Root, _language.Root),
-                    _back),
+                    Columns(halves, _back, _base)),
                 _info),
         };
         if (_tab != Tab.Map)
@@ -282,7 +287,7 @@ public sealed class WorldScreen : Screen
             return;
         }
         _problem = null;
-        _generate.Enabled = false;
+        _generate.Enabled = _base.Enabled = false;
         _framesToWait = FramesToShowWait;
         _legends.Say(WorkingText);
         ShowInfo();

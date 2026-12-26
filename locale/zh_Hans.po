@@ -5557,3 +5557,162 @@ msgstr "随身带着{keepsake}"
 
 msgid "tale.office_went_to"
 msgstr "这个职位归了{name}。"
+
+msgid "base.title"
+msgstr "建立据点"
+
+msgid "base.intro"
+msgstr "选一个地方，或点一下地图。你得和那里的邻居一起生活。"
+
+msgid "base.no_spot"
+msgstr "这个世界没有地方可以建立据点。"
+
+msgid "base.cannot"
+msgstr "那里不能落脚：是水面，或离别的地点太近。"
+
+msgid "base.settle"
+msgstr "在此落脚"
+
+msgid "base.advance"
+msgstr "度过{years}年"
+
+msgid "base.advancing"
+msgstr "{years}年过去了……"
+
+msgid "base.founded"
+msgstr "你在{region}的据点，第{year}年"
+
+msgid "base.unseen"
+msgstr "历史还不知道你的据点：周围的国度就当这里没有人住。"
+
+msgid "base.kind_fertile"
+msgstr "沃土"
+
+msgid "base.kind_rich"
+msgstr "地下有矿"
+
+msgid "base.kind_border"
+msgstr "两敌之间"
+
+msgid "base.kind_ruin"
+msgstr "废墟旁边"
+
+msgid "base.kind_picked"
+msgstr "你自己选的地方"
+
+msgid "base.here"
+msgstr "这个地方"
+
+msgid "base.place"
+msgstr "{region}：{biome}。肥沃度{fertility}（满分100），{temperature} °C，年降雨{rainfall}毫米。"
+
+msgid "base.river"
+msgstr "这里有河流经过。"
+
+msgid "base.digs"
+msgstr "附近地下有：{goods}。"
+
+msgid "base.land_of"
+msgstr "这片土地属于{civ}。"
+
+msgid "base.land_free"
+msgstr "这片土地不属于任何人。"
+
+msgid "base.neighbours"
+msgstr "邻居"
+
+msgid "base.neighbour"
+msgstr "{civ}：人口{people}，以{livelihood}为生。离你最近的是{site}，{way}。"
+
+msgid "base.ruler"
+msgstr "统治者是{ruler}，{age}岁。"
+
+msgid "base.gods"
+msgstr "他们敬拜{gods}。"
+
+msgid "base.grudge"
+msgstr "他们与{other}{feeling}。"
+
+msgid "base.reason"
+msgstr "最近的过节：{event}"
+
+msgid "base.ruin"
+msgstr "最近的废墟"
+
+msgid "base.ruin_way"
+msgstr "{site}，{way}。"
+
+msgid "base.relics"
+msgstr "那里还留着：{relics}。"
+
+msgid "base.beast"
+msgstr "最近的巨兽"
+
+msgid "base.beast_way"
+msgstr "{beast}住在{site}，{way}。"
+
+msgid "base.rumours"
+msgstr "人们的谈论"
+
+msgid "base.way"
+msgstr "{direction}{cells}格"
+
+msgid "base.way_one"
+msgstr "{direction}一格"
+
+msgid "base.dir_0"
+msgstr "北边"
+
+msgid "base.dir_1"
+msgstr "东北边"
+
+msgid "base.dir_2"
+msgstr "东边"
+
+msgid "base.dir_3"
+msgstr "东南边"
+
+msgid "base.dir_4"
+msgstr "南边"
+
+msgid "base.dir_5"
+msgstr "西南边"
+
+msgid "base.dir_6"
+msgstr "西边"
+
+msgid "base.dir_7"
+msgstr "西北边"
+
+msgid "base.changed"
+msgstr "第{from}年到第{to}年的变化"
+
+msgid "base.changed_nothing"
+msgstr "邻居们一如从前。"
+
+msgid "base.happened"
+msgstr "发生的事"
+
+msgid "base.change_land"
+msgstr "据点周围的土地现在属于{to}。"
+
+msgid "base.change_land_free"
+msgstr "据点周围的土地不再属于任何人。"
+
+msgid "base.change_ruler"
+msgstr "{to}取代{from}，成为{civ}的统治者。"
+
+msgid "base.change_grown"
+msgstr "{civ}的人口从{from}增加到{to}。"
+
+msgid "base.change_shrunk"
+msgstr "{civ}的人口从{from}减少到{to}。"
+
+msgid "base.change_warmer"
+msgstr "{civ}与{other}的关系比从前好了。"
+
+msgid "base.change_colder"
+msgstr "{civ}与{other}比从前更加仇视对方。"
+
+msgid "base.change_fall"
+msgstr "{civ}已不复存在。"

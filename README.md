@@ -133,6 +133,11 @@ event becomes a sentence in each language, how a history goes on, and how to ask
 [docs/world-format.json](docs/world-format.json) lists all keys for tools. Both are written by `historygen format docs`,
 and the tests fail if they miss something.
 
+A small base-building game shows that this is enough: choose "Found a base" beside a world. It proposes places (good soil, ore,
+a border between enemies, a ruin), tells who lives around them, whom they hate and why, and lets the history go on for five years at
+a time. `Game.Base` takes every fact from the world package. The history does not know of the base yet, so its neighbours do not
+react to it.
+
 ## What it will do
 
 - Build a world: terrain, climate, rivers, biomes, regions and resources.
@@ -158,7 +163,7 @@ and the tests fail if they miss something.
 
 ## Structure
 
-`Game.Delve`, `Game.Base` and `App.Android` are planned; the others exist.
+`Game.Delve` and `App.Android` are planned; the others exist. `Game.Base` is a proof so far, not a whole game.
 
 | Project | Purpose |
 |---|---|

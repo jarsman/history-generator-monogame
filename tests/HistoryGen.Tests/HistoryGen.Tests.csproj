@@ -7,6 +7,7 @@
     <PackageReference Include="xunit.v3" />
     <PackageReference Include="MonoGame.Framework.DesktopGL" />
     <ProjectReference Include="../../src/HistoryGen.Package/HistoryGen.Package.csproj" />
+    <ProjectReference Include="../../src/Game.Base/Game.Base.csproj" />
     <ProjectReference Include="../../src/Game.Fate/Game.Fate.csproj" />
     <ProjectReference Include="../../src/Client/Client.csproj" />
     <Using Include="Xunit" />

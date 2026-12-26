@@ -14,7 +14,8 @@
     <PackageReference Include="MonoGame.Runtime.Browser.WebGL2" />
     <TrimmerRootAssembly Include="Myra" />
     <ProjectReference Include="../Client/Client.csproj" />
-    <!-- The alias hides its namespace, "Game", from the code of MonoGame, which means its own class by that name. -->
+    <!-- An alias hides their namespace, "Game", from the code of MonoGame, which means its own class by that name. -->
+    <ProjectReference Include="../Game.Base/Game.Base.csproj" Aliases="base" />
     <ProjectReference Include="../Game.Fate/Game.Fate.csproj" Aliases="fate" />
   </ItemGroup>
   <ItemGroup>
