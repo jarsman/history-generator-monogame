@@ -139,7 +139,7 @@ public sealed class MapPainter
     private static Color Blend(float amount, Color low, Color middle, Color high) =>
         amount < 0.5f ? Color.Lerp(low, middle, amount * 2f) : Color.Lerp(middle, high, amount * 2f - 1f);
 
-    private static Color FromHex(string hex)
+    public static Color FromHex(string hex)
     {
         int value = int.Parse(hex.AsSpan(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         return new Color((value >> 16) & 255, (value >> 8) & 255, value & 255);

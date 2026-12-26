@@ -6374,6 +6374,15 @@ msgstr "复制"
 msgid "legends.copied"
 msgstr "已复制"
 
+msgid "city.plan"
+msgstr "此地的平面图"
+
+msgid "city.plan_about"
+msgstr "点一下，近看并阅读每座建筑的故事。"
+
+msgid "city.history"
+msgstr "此地的全部历史"
+
 msgid "city.capital"
 msgstr "{realm}都城"
 

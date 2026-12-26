@@ -15,14 +15,12 @@ public sealed class CityDrawing
     private const string Paper = "#fbf8f1";
     private const string Accent = "#1f4e79";
 
-    /// <summary>The houses of each era, the oldest darkest.</summary>
-    private static readonly string[] EraColors = ["#7d2f2b", "#b5533c", "#d98a55", "#ebb98a", "#f3dcc0"];
-
     private readonly CityPlan _plan;
     private readonly LegendBook _book;
+    private readonly CityLegend _legend;
     private readonly StringBuilder _svg = new();
 
-    private CityDrawing(CityPlan plan, LegendBook book) => (_plan, _book) = (plan, book);
+    private CityDrawing(CityPlan plan, LegendBook book) => (_plan, _book, _legend) = (plan, book, new CityLegend(plan, book));
 
     private Facts Facts => _book.Facts;
 
@@ -155,30 +153,13 @@ public sealed class CityDrawing
             numbers.Add((x, y, entries.Count));
             used.Add((x - 18, y - 18, x + 18, y + 18));
         }
-        foreach (Landmark landmark in _plan.Landmarks)
+        foreach (CityEntry entry in _legend.Entries)
         {
-            (string title, string[] lines) = Describe(landmark);
-            // Above the building, not on it.
-            int top = landmark.Kind is LandmarkKind.Market or LandmarkKind.Castle || landmark.Shapes.Count == 0 ? landmark.Place.Y
-                : landmark.Shapes.Min(s => s.Min(p => p.Y)) - 19 * _plan.Half * 2 / MapSize;
-            Number(landmark.Place with { Y = landmark.Kind == LandmarkKind.Castle ? top - 300 : top }, title, lines);
+            Number(entry.Place, entry.Title, [.. entry.Lines]);
         }
-        foreach (Wall wall in _plan.Walls.Where(w => w.Sides.Count > 0))
+        foreach (CityLabel label in _legend.Labels)
         {
-            // On the longest piece, away from the gates.
-            (Spot a, Spot b) = wall.Sides.MaxBy(s => (s.To - s.From).SquaredLength);
-            Number(new Spot((a.X + b.X) / 2, (a.Y + b.Y) / 2), Phrases[wall.IsOutgrown ? "city.old_wall" : "city.wall"],
-                [Phrases.Fill("city.wall_about", ("year", wall.Year), ("people", Phrases.Number(_plan.Story.PeopleIn(wall.Year))))]);
-        }
-        foreach (Road road in _plan.Roads)
-        {
-            string text = Phrases.Fill("city.road", ("name", _book.NameOf(Facts.Get("site", road.Site).Text("name_slots"))));
-            Spot end = road.Line.First(p => Math.Max(Math.Abs(p.X), Math.Abs(p.Y)) < _plan.Half * 93 / 100);
-            Label(end, text, 21, "font-style=\"italic\"", used);
-        }
-        foreach (Quarter quarter in _plan.Quarters.OrderByDescending(q => q.Wards).ThenByDescending(q => q.People))
-        {
-            Label(quarter.Place, LegendBook.Capitalize(Phrases[quarter.Key]), 19, "font-weight=\"600\"", used);
+            Label(label.Place, label.Text, label.IsRoad ? 21 : 19, label.IsRoad ? "font-style=\"italic\"" : "font-weight=\"600\"", used);
         }
         foreach ((int x, int y, int number) in numbers)
         {
@@ -306,11 +287,7 @@ public sealed class CityDrawing
         int x = left;
         for (int era = 0; era < _plan.Eras.Count; era++)
         {
-            string text = _plan.Eras.Count == 1 ? Phrases.Fill("city.era", ("from", people[0].Year), ("to", people[^1].Year))
-                : era == 0 ? Phrases.Fill("city.era_first", ("year", _plan.Eras[1]))
-                : era + 1 == _plan.Eras.Count ? Phrases.Fill("city.era_last", ("year", _plan.Eras[era]))
-                : Phrases.Fill("city.era", ("from", _plan.Eras[era]), ("to", _plan.Eras[era + 1]));
-            Key(text, $"fill=\"{ColorOf(era)}\" stroke=\"#4a2f28\"");
+            Key(_legend.NameOfEra(era), $"fill=\"{ColorOf(era)}\" stroke=\"#4a2f28\"");
         }
         if (_plan.Houses.Any(h => h.IsEmpty))
         {
@@ -332,69 +309,9 @@ public sealed class CityDrawing
         }
     }
 
-    // What history says about each landmark.
-
-    private (string Title, string[] Lines) Describe(Landmark landmark)
-    {
-        CityStory story = _plan.Story;
-        Fact? cause = landmark.Event == 0 ? null : Facts.Get("event", landmark.Event);
-        string Party(string role, string kind) => cause is not null && story.PartyOf(cause, role) is { } id ? _book.Display(kind, id) : "";
-        string realm = story.Realm is { } owner ? _book.Display("entity", owner.Number("entity_id")) : "";
-        int year = cause?.Number("year") ?? 0;
-        switch (landmark.Kind)
-        {
-            case LandmarkKind.Market:
-                var lines = new List<string>();
-                if (cause is not null)
-                {
-                    lines.Add(Phrases.Fill("city.market_about", ("ago", When(cause))));
-                }
-                if (story.Events("event.site_sacked").LastOrDefault() is { } sack && story.PartyOf(sack, "attacker") is { } attacker)
-                {
-                    lines.Add(LegendBook.Capitalize(Phrases.Fill("city.sacked", ("attacker", _book.Display("entity", attacker)), ("ago", When(sack)))));
-                }
-                return (Phrases["city.market"], [.. lines]);
-            case LandmarkKind.Castle:
-                return (Phrases["city.castle"], [story.CapitalSince is > 0 and var since
-                    ? Phrases.Fill("city.castle_about", ("realm", realm), ("year", since)) : Phrases.Fill("city.castle_old", ("realm", realm))]);
-            case LandmarkKind.Temple or LandmarkKind.Hall:
-                string builder = Party("ruler", "figure");
-                Fact? faith = Facts["realm_faith"].LastOrDefault(f => story.Realm is { } r && f.Number("entity_id") == r.Number("entity_id") && f.Number("year") <= year);
-                return (landmark.Kind == LandmarkKind.Hall ? Phrases["city.hall"] : faith is null ? Phrases["city.temple"]
-                    : Phrases.Fill("city.temple_of", ("faith", _book.Display("entity", faith.Number("faith_entity_id")))),
-                    [builder == "" ? Phrases.Fill("city.built", ("year", year)) : Phrases.Fill("city.built_by", ("year", year), ("name", builder))]);
-            case LandmarkKind.Guild:
-                return (LegendBook.Capitalize(_book.Display("entity", landmark.Entity)),
-                    cause is null ? [] : [Phrases.Fill("city.guild_about", ("year", year), ("name", Party("figure", "figure")))]);
-            case LandmarkKind.University:
-                return (Phrases["city.university"], [Phrases.Fill("city.university_about", ("number", WorkersOf("occupation.professor")))]);
-            case LandmarkKind.Shrine:
-                return (Phrases.Fill("city.shrine", ("name", Party("figure", "figure"))), [Phrases.Fill("city.shrine_about", ("year", year))]);
-            case LandmarkKind.Harbour:
-                return (Phrases["city.harbour"], [Phrases.Fill("city.harbour_about",
-                    ("number", WorkersOf("occupation.boatwright", "occupation.navigator", "occupation.fisher")))]);
-            case LandmarkKind.PlagueField:
-                Fact[] plagues = [.. story.Events("event.plague").Where(e => e.Number("year") > 0)];
-                return (Phrases["city.plague"], [Phrases.Fill("city.plague_about", ("count", plagues.Length), ("year", year))]);
-            default:
-                return (Phrases["city.battlefield"], [Phrases.Fill("city.battlefield_about", ("year", year), ("victor", Party("victor", "entity")),
-                    ("loser", Party("loser", "entity")), ("number", Phrases.Number(cause!.Json("params_json").GetProperty("casualties").GetInt32())))]);
-        }
-    }
-
-    private string When(Fact e) => _book.DateOf(e);
-
-    private string WorkersOf(params string[] trades) => Phrases.Number(_plan.Story.Trades.Where(t => trades.Contains(t.Key)).Sum(t => t.Workers));
-
     // SVG.
 
-    private string ColorOf(int era) => _plan.Eras.Count switch
-    {
-        1 => EraColors[1],
-        2 => EraColors[era * 2 + 1],
-        3 => EraColors[era + 1],
-        _ => EraColors[era],
-    };
+    private string ColorOf(int era) => _plan.ColorOf(era);
 
     private void Line(string text) => _svg.Append(text).Append('\n');
 

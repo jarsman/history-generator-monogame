@@ -45,6 +45,9 @@ public sealed record Field(Spot[] Shape, int Tint);
 /// </summary>
 public sealed class CityPlan
 {
+    /// <summary>The houses of each era, the oldest darkest.</summary>
+    private static readonly string[] EraColors = ["#7d2f2b", "#b5533c", "#d98a55", "#ebb98a", "#f3dcc0"];
+
     public required CityStory Story { get; init; }
 
     /// <summary>From the middle to each side of the plan.</summary>
@@ -83,4 +86,13 @@ public sealed class CityPlan
     public required int RiverWidth { get; init; }
 
     public required IReadOnlyList<Spot[]> Piers { get; init; }
+
+    /// <summary>The colour of the houses of an era, as in "#7d2f2b".</summary>
+    public string ColorOf(int era) => Eras.Count switch
+    {
+        1 => EraColors[1],
+        2 => EraColors[era * 2 + 1],
+        3 => EraColors[era + 1],
+        _ => EraColors[era],
+    };
 }

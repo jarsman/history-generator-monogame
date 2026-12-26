@@ -6374,6 +6374,15 @@ msgstr "Copy"
 msgid "legends.copied"
 msgstr "Copied"
 
+msgid "city.plan"
+msgstr "Plan of the place"
+
+msgid "city.plan_about"
+msgstr "Tap to look closer, and to read what each building tells."
+
+msgid "city.history"
+msgstr "The whole history of this place"
+
 msgid "city.capital"
 msgstr "Capital of {realm}"
 

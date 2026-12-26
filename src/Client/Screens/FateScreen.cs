@@ -140,7 +140,7 @@ public sealed class FateScreen : Screen
 
     public override Widget Root => _root;
 
-    public override MapPane? Map => _map;
+    public override void DrawAside() => _map.DrawAside();
 
     private FateGame Game => _story.Game;
 

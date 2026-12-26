@@ -6374,6 +6374,15 @@ msgstr "Salin"
 msgid "legends.copied"
 msgstr "Tersalin"
 
+msgid "city.plan"
+msgstr "Denah tempat ini"
+
+msgid "city.plan_about"
+msgstr "Ketuk untuk melihat lebih dekat dan membaca kisah setiap bangunan."
+
+msgid "city.history"
+msgstr "Seluruh sejarah tempat ini"
+
 msgid "city.capital"
 msgstr "Ibu kota {realm}"
 

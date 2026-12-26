@@ -2,6 +2,7 @@ using System.Buffers.Binary;
 using Client.Maps;
 using Client.Screens;
 using Client.Ui;
+using HistoryGen.Core.Cities;
 using HistoryGen.Core.Legends;
 using HistoryGen.Core.World;
 using HistoryGen.Package;
@@ -94,6 +95,27 @@ public class ClientTests
         Assert.Equal(size * size, covered, 1.0);
         Assert.True(hidden < size * size / 1000.0, $"{hidden} cells are folded over");
         Assert.Equal(colors, painted);
+    }
+
+    /// <summary>Streets bend some wards inward, which a fan of triangles would paint over.</summary>
+    [Fact]
+    public void Plans_are_cut_into_triangles_without_a_gap()
+    {
+        CityPlan[] plans = [.. World.Facts["site"].Select(s => World.PlanOf(s.Number("site_id"))).OfType<CityPlan>()];
+        Assert.NotEmpty(plans);
+        foreach (Spot[] shape in plans.SelectMany(p => p.Wards.Concat(p.Water).Concat(p.Houses.Select(h => h.Shape))))
+        {
+            Vector2[] corners = [.. shape.Select(s => new Vector2(s.X, s.Y))];
+            var pen = new MapPen();
+            pen.Area(corners, Color.White);
+            Assert.Equal(AreaOf(corners), pen.ToArray().Chunk(3).Sum(t => AreaOf([.. t.Select(c => new Vector2(c.Position.X, c.Position.Y))])), 200.0);
+        }
+
+        static double AreaOf(Vector2[] shape) => Math.Abs(Enumerable.Range(0, shape.Length).Sum(i =>
+        {
+            (Vector2 a, Vector2 b) = (shape[i], shape[(i + 1) % shape.Length]);
+            return (double)a.X * b.Y - (double)a.Y * b.X;
+        })) / 2;
     }
 
     [Fact]

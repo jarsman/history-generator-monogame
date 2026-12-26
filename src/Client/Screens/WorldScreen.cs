@@ -78,7 +78,7 @@ public sealed class WorldScreen : Screen
         _view = new Picker(() => _map!.SetView((MapView)_view!.Index));
         _names = new Picker(() => Translate(_game.Phrases));
         _map = new MapPane(game.GraphicsDevice);
-        _legends = new LegendBrowser(game.Copier);
+        _legends = new LegendBrowser(game.GraphicsDevice, game.Copier);
         _map.CellPointed += _ => ShowInfo();
         _map.CellPicked += PickSite;
         _legends.Opened += _map.PointOut;
@@ -104,7 +104,11 @@ public sealed class WorldScreen : Screen
 
     public override Widget Root => _root;
 
-    public override MapPane? Map => _map;
+    public override void DrawAside()
+    {
+        _map.DrawAside();
+        _legends.DrawAside();
+    }
 
     public override int UprightHeight => 560;
 
@@ -190,7 +194,9 @@ public sealed class WorldScreen : Screen
                 _legends.Say(_problem);
             }
         }
-        _map.UpdateFingers(TouchPanel.GetState());
+        TouchCollection touches = TouchPanel.GetState();
+        _map.UpdateFingers(touches);
+        _legends.OpenPlan?.UpdateFingers(touches);
         if (areKeysFree)
         {
             _map.UpdateKeys(Keyboard.GetState(), (float)time.ElapsedGameTime.TotalSeconds);
@@ -352,6 +358,7 @@ public sealed class WorldScreen : Screen
         _world = world;
         _map.Show(world.Map, (MapView)_view.Index);
         OpenBook();
+        _legends.PlanOf = world.PlanOf;
         _legends.Read(_book!);
         _clock.Stop();
         ShowInfo();

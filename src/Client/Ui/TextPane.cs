@@ -1,3 +1,4 @@
+using Client.Maps;
 using FontStashSharp;
 using HistoryGen.Core.Legends;
 using Microsoft.Xna.Framework;
@@ -35,6 +36,18 @@ public sealed record TextBlock(TextStyle Style, string Text)
 
     /// <summary>How deep it stands in a tree.</summary>
     public int Level { get; init; }
+
+    /// <summary>What stands before the first line of an item in place of a dot.</summary>
+    public string? Sign { get; init; }
+
+    /// <summary>The colour of a small square in place of the dot, for a key to a picture.</summary>
+    public Color? Swatch { get; init; }
+
+    /// <summary>The plan of a city, in place of a text.</summary>
+    public PlanSheet? Plan { get; init; }
+
+    /// <summary>How many cells the plan has each way.</summary>
+    public int PlanSize { get; init; }
 }
 
 /// <summary>
@@ -48,6 +61,12 @@ public sealed class TextPane : Widget
     private const int DeepestLevel = 7; // deeper ones are not moved further, or a phone has no room for them
     private const int BarWidth = 4;
     private const int RowPadding = 8;
+
+    /// <summary>The room for a number before an item.</summary>
+    private const int SignIndent = 28;
+
+    /// <summary>The height of a picture for each unit of its width.</summary>
+    private const float PictureHeight = 0.6f;
 
     /// <summary>Between two of a list, so that a finger can tell the names in them apart.</summary>
     private const int ItemGap = 6;
@@ -110,6 +129,33 @@ public sealed class TextPane : Widget
         {
             _scroll = scroll;
             _speed = 0f;
+        }
+    }
+
+    /// <summary>Goes to where a block begins.</summary>
+    public void ScrollTo(int block) => _scroll = _lines.FirstOrDefault(l => l.Block >= block)?.Top ?? _scroll;
+
+    /// <summary>Draws the pictures in the text. Call it before anything is drawn on the screen.</summary>
+    public void DrawAside()
+    {
+        if (Desktop is not { } desktop || !_blocks.Any(b => b.Plan is not null))
+        {
+            return;
+        }
+        WrapTo(ActualBounds.Width - BarWidth - 6);
+        foreach (TextBlock block in _blocks.Where(b => b.Plan is not null))
+        {
+            var size = new Point(_wrappedWidth, HeightOfPicture(_wrappedWidth));
+            if (size.X < 1)
+            {
+                continue;
+            }
+            var camera = new MapCamera();
+            camera.Resize(size);
+            camera.Show(block.PlanSize);
+            camera.ZoomAt(size.ToVector2() / 2f, 1f / PictureHeight); // as wide as the text, without its upper and lower end
+            float scale = desktop.Scale.X;
+            block.Plan!.Draw(camera, new Point((int)(size.X * scale), (int)(size.Y * scale)), scale, []);
         }
     }
 
@@ -203,7 +249,7 @@ public sealed class TextPane : Widget
     }
 
     private static int IndentOf(TextBlock block) =>
-        (block.Style is TextStyle.Item or TextStyle.MarkedItem ? Indent : 0) + Math.Min(block.Level, DeepestLevel) * LevelIndent;
+        (block.Sign is not null || block.Swatch is not null ? SignIndent : block.Style is TextStyle.Item or TextStyle.MarkedItem ? Indent : 0) + Math.Min(block.Level, DeepestLevel) * LevelIndent;
 
     private SpriteFontBase FontOf(TextStyle style) => style switch
     {
@@ -243,11 +289,33 @@ public sealed class TextPane : Widget
         {
             context.FillRectangle(left, y + line.Height - 1, width, 1, Theme.Field);
         }
+        if (block.Plan is { } plan)
+        {
+            if (plan.Picture is { IsDisposed: false } picture)
+            {
+                context.Draw(picture, new Vector2(left, y), null, Color.White, 0f, new Vector2(width / (float)picture.Width), 0f, TextureFiltering.Linear);
+            }
+            return;
+        }
         if (block.Style == TextStyle.PartHeading && line.IsFirst)
         {
             context.FillRectangle(left, y - RowPadding, width, 1, Theme.Line);
         }
-        if (block.Style == TextStyle.Item && line.IsFirst)
+        if (block.Swatch is { } swatch)
+        {
+            if (line.IsFirst)
+            {
+                context.FillRectangle(left + 4, y + line.Height / 2f - 7f, 14, 14, swatch);
+            }
+        }
+        else if (block.Sign is { } sign)
+        {
+            if (line.IsFirst)
+            {
+                context.DrawString(_body, sign, new Vector2(left + SignIndent - 8 - _body.MeasureString(sign).X, y), Theme.Gold, 0f);
+            }
+        }
+        else if (block.Style == TextStyle.Item && line.IsFirst)
         {
             context.DrawString(_body, "•", new Vector2(left + IndentOf(block) - Indent + 2, y), Theme.Gold, 0f);
         }
@@ -304,6 +372,8 @@ public sealed class TextPane : Widget
         return Math.Max(0, low - 1);
     }
 
+    private static int HeightOfPicture(int width) => (int)(width * PictureHeight);
+
     private void WrapTo(int width)
     {
         if (width == _wrappedWidth || width <= 0)
@@ -322,6 +392,14 @@ public sealed class TextPane : Widget
             if (block.Style is TextStyle.PartHeading or TextStyle.Heading && _lines.Count > 0)
             {
                 _height += lineHeight;
+            }
+            if (block.Plan is not null)
+            {
+                int height = HeightOfPicture(width);
+                _height += ItemGap;
+                _lines.Add(new Line(i, font, true, true, false, _height, height, 0, []));
+                _height += height + ItemGap;
+                continue;
             }
             string[] texts = [.. TextWrapper.Wrap(block.Text, width - indent, t => font.MeasureString(t).X)];
             int from = 0;

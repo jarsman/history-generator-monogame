@@ -17,16 +17,12 @@ public sealed class MapSheet : IDisposable
     private const float PartWidth = 400f;
     private const float SignWidth = 11f;
 
-    /// <summary>How often each pixel is looked at, for smooth edges. Fewer where the device cannot do as many.</summary>
-    private const int Samples = 4;
-
     private static readonly Color Around = new(18, 15, 24);
     private static readonly Color Coast = new(0x4d, 0x7d, 0x92);
     private static readonly Color River = new(0x5c, 0x94, 0xab);
     private static readonly Color Border = new(0x6a, 0x3f, 0x38);
 
-    private readonly GraphicsDevice _device;
-    private readonly BasicEffect _effect;
+    private readonly Canvas _canvas;
     private readonly MapData _map;
     private readonly MapPainter _painter;
     private readonly Dictionary<Point, Part> _parts = [];
@@ -35,15 +31,13 @@ public sealed class MapSheet : IDisposable
     private MapOutlines? _outlines;
     private VertexBuffer? _areas;
     private int _step = int.MinValue;
-    private RenderTarget2D? _picture;
     private (Vector2 Center, float Zoom, Point Size)? _drawn;
 
     public MapSheet(GraphicsDevice device, MapData map)
     {
-        _device = device;
+        _canvas = new Canvas(device);
         _map = map;
         _painter = new MapPainter(map);
-        _effect = new BasicEffect(device) { VertexColorEnabled = true };
     }
 
     private bool HasSigns => _view is MapView.Realms or MapView.Biome;
@@ -58,48 +52,36 @@ public sealed class MapSheet : IDisposable
         _pen.Clear();
         _outlines = new MapOutlines(_painter.Paint(view), _map.Size, _pen);
         _areas?.Dispose();
-        _areas = Store(_pen);
+        _areas = _canvas.Store(_pen);
         ForgetParts();
     }
 
     /// <summary>What the camera sees. Null as long as nothing was drawn.</summary>
-    public Texture2D? Picture => _picture;
+    public Texture2D? Picture => _canvas.Picture;
 
     /// <summary>Draws the picture anew if anything changed since the last time.</summary>
     /// <param name="size">The size of the picture in pixels of the screen.</param>
     /// <param name="scale">Pixels of the screen for each one of the camera.</param>
     public void Draw(MapCamera camera, Point size, float scale)
     {
-        if (_areas is null || size.X < 1 || size.Y < 1 || (_drawn == (camera.Center, camera.Zoom, size) && _picture is not null))
+        if (_areas is null || size.X < 1 || size.Y < 1 || (_drawn == (camera.Center, camera.Zoom, size)))
         {
             return;
         }
         _drawn = (camera.Center, camera.Zoom, size);
-        if (_picture is null || _picture.IsDisposed || _picture.Bounds.Size != size)
-        {
-            _picture?.Dispose();
-            _picture = new RenderTarget2D(_device, size.X, size.Y, false, SurfaceFormat.Color, DepthFormat.None, Samples, RenderTargetUsage.DiscardContents);
-        }
-        _device.SetRenderTarget(_picture);
-        _device.Clear(Around);
-        _device.BlendState = BlendState.AlphaBlend;
-        _device.DepthStencilState = DepthStencilState.None;
-        _device.RasterizerState = RasterizerState.CullNone;
-        _effect.Projection = Matrix.CreateOrthographicOffCenter(0f, size.X, size.Y, 0f, -1f, 1f);
-
-        Vector2 corner = camera.ToView(Vector2.Zero) * scale;
-        _effect.World = Matrix.CreateScale(camera.Zoom * scale, camera.Zoom * scale, 1f) * Matrix.CreateTranslation(corner.X, corner.Y, 0f);
-        Draw(_areas, 0, _areas.VertexCount);
+        _canvas.Begin(size, Around);
+        _canvas.Place(camera.ToView(Vector2.Zero) * scale, camera.Zoom * scale);
+        _canvas.Draw(_areas, 0, _areas.VertexCount);
 
         Part[] parts = [.. PartsInSight(camera, size.ToVector2() / scale)];
         foreach (Part part in parts)
         {
-            Draw(part.Shapes, 0, part.Lines);
+            _canvas.Draw(part.Shapes, 0, part.Lines);
         }
         // All signs come after all lines, as they may reach into the next part.
         foreach (Part part in parts)
         {
-            Draw(part.Shapes, part.Lines, (part.Shapes?.VertexCount ?? 0) - part.Lines);
+            _canvas.Draw(part.Shapes, part.Lines, (part.Shapes?.VertexCount ?? 0) - part.Lines);
         }
 
         _pen.Clear();
@@ -113,24 +95,16 @@ public sealed class MapSheet : IDisposable
                 MapSigns.DrawMarker(_pen, marker, place, markerSize);
             }
         }
-        if (_pen.Count > 0)
-        {
-            _effect.World = Matrix.CreateScale(scale, scale, 1f);
-            foreach (EffectPass pass in _effect.CurrentTechnique.Passes)
-            {
-                pass.Apply();
-                _device.DrawUserPrimitives(PrimitiveType.TriangleList, _pen.ToArray(), 0, _pen.Count / 3);
-            }
-        }
-        _device.SetRenderTarget(null);
+        _canvas.Place(Vector2.Zero, scale);
+        _canvas.Draw(_pen);
+        _canvas.End();
     }
 
     public void Dispose()
     {
         ForgetParts();
         _areas?.Dispose();
-        _effect.Dispose();
-        _picture?.Dispose();
+        _canvas.Dispose();
     }
 
     private void ForgetParts()
@@ -140,31 +114,6 @@ public sealed class MapSheet : IDisposable
             part.Shapes?.Dispose();
         }
         _parts.Clear();
-    }
-
-    private void Draw(VertexBuffer? shapes, int from, int count)
-    {
-        if (shapes is null || count < 3)
-        {
-            return;
-        }
-        _device.SetVertexBuffer(shapes);
-        foreach (EffectPass pass in _effect.CurrentTechnique.Passes)
-        {
-            pass.Apply();
-            _device.DrawPrimitives(PrimitiveType.TriangleList, from, count / 3);
-        }
-    }
-
-    private VertexBuffer? Store(MapPen pen)
-    {
-        if (pen.Count == 0)
-        {
-            return null;
-        }
-        var buffer = new VertexBuffer(_device, VertexPositionColor.VertexDeclaration, pen.Count, BufferUsage.WriteOnly);
-        buffer.SetData(pen.ToArray());
-        return buffer;
     }
 
     /// <summary>The parts of the map in sight, from top to bottom.</summary>
@@ -218,7 +167,7 @@ public sealed class MapSheet : IDisposable
         {
             DrawLandSigns(cells, zoom);
         }
-        return new Part(Store(_pen), lines);
+        return new Part(_canvas.Store(_pen), lines);
     }
 
     private bool IsLand(int cell) => _map.WaterOf(cell) == Water.Land;

@@ -56,7 +56,7 @@ public sealed class BaseScreen : Screen
 
     public override Widget Root => _root;
 
-    public override MapPane? Map => _map;
+    public override void DrawAside() => _map.DrawAside();
 
     private bool IsBusy => _framesToWait is not null || _advancing is not null;
 

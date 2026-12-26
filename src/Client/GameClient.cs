@@ -129,7 +129,7 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
 
     protected override void Draw(GameTime gameTime)
     {
-        _screen?.Map?.DrawAside(); // before anything is on the screen, as some devices would lose that
+        _screen?.DrawAside();
         GraphicsDevice.Clear(Theme.Night);
         _desktop?.Render();
         base.Draw(gameTime);

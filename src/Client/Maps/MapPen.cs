@@ -33,6 +33,42 @@ public sealed class MapPen
         }
     }
 
+    /// <summary>A shape of any kind whose sides do not cross, with its corners in either order.</summary>
+    public void Area(ReadOnlySpan<Vector2> corners, Color color)
+    {
+        List<Vector2> left = [.. corners];
+        float whole = 0f;
+        for (int i = 0; i < left.Count; i++)
+        {
+            whole += Cross(left[i], left[(i + 1) % left.Count], Vector2.Zero);
+        }
+        // Cuts off one corner after another, each time one with nothing else of the shape in it.
+        while (left.Count > 3)
+        {
+            int ear = left.FindIndex(at => IsEar(left, left.IndexOf(at), MathF.Sign(whole)));
+            if (ear < 0)
+            {
+                break; // what is left has no width
+            }
+            Triangle(left[(ear + left.Count - 1) % left.Count], left[ear], left[(ear + 1) % left.Count], color);
+            left.RemoveAt(ear);
+        }
+        if (left.Count == 3)
+        {
+            Triangle(left[0], left[1], left[2], color);
+        }
+    }
+
+    private static bool IsEar(List<Vector2> shape, int corner, int turn)
+    {
+        Vector2 a = shape[(corner + shape.Count - 1) % shape.Count], b = shape[corner], c = shape[(corner + 1) % shape.Count];
+        return Cross(a, b, c) * turn >= 0f && !shape.Exists(p => p != a && p != b && p != c
+            && Cross(a, b, p) * turn >= 0f && Cross(b, c, p) * turn >= 0f && Cross(c, a, p) * turn >= 0f);
+    }
+
+    /// <summary>More than 0 if one turns right at b, on the way from a to c.</summary>
+    private static float Cross(Vector2 a, Vector2 b, Vector2 c) => (b.X - a.X) * (c.Y - a.Y) - (b.Y - a.Y) * (c.X - a.X);
+
     public void Line(Vector2 from, Vector2 to, float width, Color color)
     {
         Vector2 way = to - from;
