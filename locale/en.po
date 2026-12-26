@@ -179,6 +179,15 @@ msgstr "Geology and resources"
 msgid "map.regions"
 msgstr "Regions"
 
+msgid "ui.made_in"
+msgstr "{years} years of history, made in {time}."
+
+msgid "ui.seconds"
+msgstr "{seconds} s"
+
+msgid "ui.minutes"
+msgstr "{minutes} min {seconds} s"
+
 msgid "ui.world_summary"
 msgstr "{regions} regions, {lakes} lakes, {rivers} river cells, {deposits} deposits."
 

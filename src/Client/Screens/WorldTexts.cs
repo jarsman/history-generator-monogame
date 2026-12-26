@@ -8,6 +8,16 @@ namespace Client.Screens;
 /// <summary>The texts beside the map, in the language of a book.</summary>
 public static class WorldTexts
 {
+    /// <summary>How long it took to make the world, for whoever looked away meanwhile.</summary>
+    public static string MadeIn(int years, TimeSpan time, Phrasebook phrases)
+    {
+        int seconds = Math.Max(1, (int)Math.Round(time.TotalSeconds));
+        string length = seconds < 60
+            ? phrases.Fill("ui.seconds", ("seconds", seconds))
+            : phrases.Fill("ui.minutes", ("minutes", seconds / 60), ("seconds", seconds % 60));
+        return phrases.Fill("ui.made_in", ("years", years), ("time", length));
+    }
+
     /// <summary>How large the world is, in land and in history.</summary>
     public static string Summary(WorldView world, Phrasebook phrases)
     {

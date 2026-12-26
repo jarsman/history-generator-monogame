@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Client.Maps;
 using Client.Ui;
 using HistoryGen.Core.Chronicles;
@@ -52,7 +53,9 @@ public sealed class WorldScreen : Screen
     private bool _isUpright;
     private Tab _tab = Tab.Legends;
     private int? _framesToWait;
+    private readonly Stopwatch _clock = new();
     private Task<WorldView>? _making;
+    private int _yearsMade;
     private WorldView? _world;
     private LegendBook? _book;
     private string? _problem;
@@ -138,6 +141,8 @@ public sealed class WorldScreen : Screen
         else if (_framesToWait == 0)
         {
             _framesToWait = null;
+            _yearsMade = Years;
+            _clock.Restart();
             _making = WorldView.MakeAsync(Settings, _definitions, Years);
         }
         else if (_making is { IsCompleted: true } done)
@@ -293,6 +298,7 @@ public sealed class WorldScreen : Screen
         _map.Show(world.Map, (MapView)_view.Index);
         OpenBook();
         _legends.Read(_book!);
+        _clock.Stop();
         ShowInfo();
     }
 
@@ -339,7 +345,7 @@ public sealed class WorldScreen : Screen
             ?? (IsBusy ? WorkingText
             : _world is null || _book is null ? ""
             : _map.PointedCell is { } cell ? WorldTexts.Cell(_world, _book, cell)
-            : $"{WorldTexts.Summary(_world, phrases)}\n\n{WorldTexts.Hint(phrases)}");
+            : $"{WorldTexts.MadeIn(_yearsMade, _clock.Elapsed, phrases)}\n\n{WorldTexts.Summary(_world, phrases)}\n\n{WorldTexts.Hint(phrases)}");
         _info.Show([new TextBlock(TextStyle.Body, text)]);
     }
 }
