@@ -999,7 +999,7 @@ msgid "event.site_ceded"
 msgstr "{date}, under the peace {loser} gave {site} to {civ}."
 
 msgid "event.capital_moved"
-msgstr "{date}, {civ} made {site} its new seat."
+msgstr "{date}, {civ} moved the seat of the realm to {site}."
 
 msgid "event.refugees_arrived"
 msgstr "{date}, {refugees} people fled from {from_site} to {site}."
@@ -1683,22 +1683,22 @@ msgid "event.trade_route_opened"
 msgstr "{date}, merchants began carrying {good} from {site} in {from} to {market} in {civ}."
 
 msgid "event.trade_route_opened.steward"
-msgstr "{date}, {figure}, steward of {from}, opened a trade carrying {good} from {site} to {market} in {civ}."
+msgstr "{date}, {figure}, steward of {from}, opened a route for {good} from {site} to {market} in {civ}."
 
 msgid "event.trade_route_closed"
 msgstr "{date}, the {good} trade from {site} in {from} to {civ} ended because of {cause}."
 
 msgid "event.treasury_empty"
-msgstr "{date}, the treasury of {civ} ran dry, and its soldiers went unpaid."
+msgstr "{date}, the treasury of {civ} ran dry, and the soldiers went unpaid."
 
 msgid "event.treasury_restored"
-msgstr "{date}, {civ} paid its debts and filled its treasury again."
+msgstr "{date}, {civ} paid off all debts and filled the treasury again."
 
 msgid "event.taxes_raised"
 msgstr "{date}, {ruler} of {civ} squeezed the towns with heavy new taxes."
 
 msgid "event.taxes_raised.no_ruler"
-msgstr "{date}, {civ} squeezed its towns with heavy new taxes."
+msgstr "{date}, {civ} squeezed the towns with heavy new taxes."
 
 msgid "event.works_built"
 msgstr "{date}, {ruler} of {civ} spent a fortune from the treasury on {work} in {site}."
@@ -1878,7 +1878,7 @@ msgid "event.desecrated"
 msgstr "{date}, {attacker} desecrated {site}, holy to {faith}, and its gods were angered."
 
 msgid "event.saint_venerated"
-msgstr "{date}, {faith} venerated {figure} as a saint; their tomb at {site} became a holy place."
+msgstr "{date}, {faith} venerated {figure} as a saint, and the tomb at {site} became a holy place."
 
 msgid "event.fervour"
 msgstr "{date}, a great fervour for {faith} swept {civ}."
@@ -2037,10 +2037,10 @@ msgid "event.band_raid"
 msgstr "{date}, {band} raided {site} of {civ} and killed {dead}."
 
 msgid "event.band_destroyed"
-msgstr "{date}, {figure} led {civ} against {band} and destroyed it."
+msgstr "{date}, {figure} led {civ} against {band} and wiped them out."
 
 msgid "event.band_destroyed.no_leader"
-msgstr "{date}, {civ} hunted down {band} and destroyed it."
+msgstr "{date}, {civ} hunted down {band} and wiped them out."
 
 msgid "event.band_hunt_failed"
 msgstr "{date}, {figure} led {civ} against {band} but was driven back."
@@ -2804,6 +2804,24 @@ msgstr "Nothing here fits the search."
 msgid "legends.search"
 msgstr "Search"
 
+msgid "legends.welcome"
+msgstr "This world has {years} years of written history. These realms are alive today: {realms}."
+
+msgid "legends.how_to_read"
+msgstr "Nobody wrote this history: it was played out month by month. Pick a coloured name to read about it, and « to go back."
+
+msgid "legends.begin"
+msgstr "Where to begin"
+
+msgid "legends.first_story"
+msgstr "A first story to read"
+
+msgid "legends.first_person"
+msgstr "Someone who rules today, and how it came to that"
+
+msgid "legends.first_war"
+msgstr "The latest war, and who won it"
+
 msgid "legends.contents"
 msgstr "Contents"
 
@@ -3359,6 +3377,9 @@ msgstr "{a} and {b} were married to each other."
 msgid "tale.were_parent"
 msgstr "{b} was the child of {a}."
 
+msgid "tale.were_childofboth"
+msgstr "{a} was the child of {b} and {c}."
+
 msgid "tale.were_child"
 msgstr "{a} was the child of {b}."
 
@@ -3624,7 +3645,7 @@ msgid "event.school_passed.ascended"
 msgstr "{date}, {figure} became the head of {school}, whose last head, {old_head}, now sat on a throne in heaven."
 
 msgid "event.school_passed.mad"
-msgstr "{date}, {old_head} had gone mad, and {figure} became the head of {school}."
+msgstr "{date}, {figure} took the place of the mad {old_head} at the head of {school}."
 
 msgid "event.school_split"
 msgstr "{date}, {figure} would not bow to {rival}, left {old_school} and founded {school}."
@@ -4404,7 +4425,7 @@ msgid "legends.curse_lifted"
 msgstr "{curse} Lifted in {year}."
 
 msgid "saga.before"
-msgstr "{dynasty} already held the throne before {name}. The last to sit there was {other}."
+msgstr "Before {name}, {other} of {dynasty} held the throne."
 
 msgid "position.regent"
 msgstr "regent"
@@ -5541,7 +5562,7 @@ msgid "tale.fought_turned"
 msgstr "Until then it had always been {b} who won."
 
 msgid "tale.fought_both"
-msgstr "Of their {fights} fights before, {a} had won {won}."
+msgstr "They had fought {fights} times before, and {a} had won {won} of those fights."
 
 msgid "novel.newcomer"
 msgstr "New here"

@@ -1556,7 +1556,7 @@ msgid "event.pilgrimage"
 msgstr "{date}, {figure} berziarah ke {site}, tempat suci {faith}."
 
 msgid "event.preached"
-msgstr "{date}, {figure} menyebarkan ajaran {faith} di {civ}."
+msgstr "{date}, {figure} menyebarkan {faith} di {civ}."
 
 msgid "event.martyred"
 msgstr "{date}, {ruler} dari {civ} menghukum mati {figure} karena menyebarkan agama asing."
@@ -2019,7 +2019,7 @@ msgid "bandform.trolls"
 msgstr "para troll {name}"
 
 msgid "bandform.spiders"
-msgstr "sarang laba-laba raksasa {name}"
+msgstr "kawanan laba-laba raksasa {name}"
 
 msgid "bandform.undead"
 msgstr "pasukan mayat hidup {name}"
@@ -2804,6 +2804,24 @@ msgstr "Tidak ada yang cocok dengan pencarian ini."
 msgid "legends.search"
 msgstr "Cari"
 
+msgid "legends.welcome"
+msgstr "Dunia ini punya {years} tahun sejarah tertulis. Negeri yang masih berdiri hari ini: {realms}."
+
+msgid "legends.how_to_read"
+msgstr "Sejarah ini tidak ditulis siapa pun: semuanya dijalankan bulan demi bulan. Pilih nama yang berwarna untuk membacanya, dan « untuk kembali."
+
+msgid "legends.begin"
+msgstr "Mulai dari sini"
+
+msgid "legends.first_story"
+msgstr "Cerita pertama untuk dibaca"
+
+msgid "legends.first_person"
+msgstr "Seseorang yang berkuasa hari ini, dan bagaimana sampai ke sana"
+
+msgid "legends.first_war"
+msgstr "Perang terbaru, dan siapa pemenangnya"
+
 msgid "legends.contents"
 msgstr "Daftar isi"
 
@@ -3358,6 +3376,9 @@ msgstr "{a} dan {b} adalah suami istri."
 
 msgid "tale.were_parent"
 msgstr "{b} adalah anak {a}."
+
+msgid "tale.were_childofboth"
+msgstr "{a} adalah anak {b} dan {c}."
 
 msgid "tale.were_child"
 msgstr "{a} adalah anak {b}."
@@ -4404,7 +4425,7 @@ msgid "legends.curse_lifted"
 msgstr "{curse} Terangkat pada {year}."
 
 msgid "saga.before"
-msgstr "{dynasty} sudah bertakhta sebelum {name}. Yang terakhir duduk di sana adalah {other}."
+msgstr "Sebelum {name}, takhta dipegang {other} dari {dynasty}."
 
 msgid "position.regent"
 msgstr "wali penguasa"
@@ -5550,7 +5571,7 @@ msgid "novel.maker"
 msgstr "{who}; pernah membuat {artifact}"
 
 msgid "tale.same_month"
-msgstr "di bulan yang sama"
+msgstr "pada bulan yang sama"
 
 msgid "portrait.carries"
 msgstr "selalu membawa {keepsake}"

@@ -127,9 +127,9 @@ public sealed partial class LegendBook
         switch (precision)
         {
             case DatePrecision.Decade:
-                return Phrases.Fill("date.about_ago", ("years", Math.Max(10, (ago + 5) / 10 * 10)));
+                return Phrases.Fill("date.about_ago", ("years", Phrases.Number(Math.Max(10, (ago + 5) / 10 * 10))));
             case DatePrecision.Century:
-                return Phrases.Fill("date.about_ago", ("years", Math.Max(50, (ago + 25) / 50 * 50)));
+                return Phrases.Fill("date.about_ago", ("years", Phrases.Number(Math.Max(50, (ago + 25) / 50 * 50))));
             case DatePrecision.Millennium:
                 return Phrases.Fill("date.thousands_ago", ("thousands", (ago + 500) / 1000));
             default:
@@ -143,6 +143,9 @@ public sealed partial class LegendBook
     }
 
     public string Tell(Fact e) => Tell(e, DateOf(e));
+
+    /// <summary>The details of events that can be large numbers. A year is not one: nobody writes "year 1,000".</summary>
+    private static readonly HashSet<string> Counts = ["amount", "casualties", "deaths", "refugees"];
 
     /// <param name="when">Stands in the place of the date, such as "two years later".</param>
     private string Tell(Fact e, string when)
@@ -166,7 +169,7 @@ public sealed partial class LegendBook
         JsonProperty[] details = [.. e.Json("params_json").EnumerateObject()];
         foreach (JsonProperty detail in details.Where(d => !IsKey(d)))
         {
-            values[detail.Name] = detail.Value.ToString();
+            values[detail.Name] = Counts.Contains(detail.Name) && detail.Value.TryGetInt32(out int count) ? Phrases.Number(count) : detail.Value.ToString();
         }
         if (Array.Find(details, d => d.Name == "region_id") is { Value.ValueKind: JsonValueKind.Number } region)
         {

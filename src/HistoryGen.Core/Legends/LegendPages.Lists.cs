@@ -201,7 +201,7 @@ public sealed partial class LegendPages
             Phrases[realm.Text("race_key")],
             realm.NumberOrNull("ended_event_id") is { } end
                 ? Phrases.Fill("legends.fell", ("when", _plain.YearOf(Facts.Get("event", end).Number("year"))))
-                : Phrases.Fill("legends.towns_people", ("sites", TownsOf(id).Count()), ("population", PeopleOf(id))),
+                : Phrases.Fill("legends.towns_people", ("sites", TownsOf(id).Count()), ("population", Phrases.Number(PeopleOf(id)))),
         ]);
     }
 
@@ -211,7 +211,7 @@ public sealed partial class LegendPages
         return Phrases.Join(((string[])
         [
             Phrases[site.Text("type")], Phrases[site.Text("state")],
-            people > 0 ? Phrases.Fill("legends.people_count", ("population", people)) : "",
+            people > 0 ? Phrases.Fill("legends.people_count", ("population", Phrases.Number(people))) : "",
             site.NumberOrNull("owner_entity_id") is { } owner ? _plain.Display("entity", owner) : "",
         ]).Where(p => p != ""));
     }

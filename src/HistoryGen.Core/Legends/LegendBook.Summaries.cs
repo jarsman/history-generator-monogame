@@ -54,7 +54,7 @@ public sealed partial class LegendBook
                     ("ruler", Display("figure", rulers.GetValueOrDefault(id))),
                     ("dynasty", Display("dynasty", houses.GetValueOrDefault(id))),
                     ("sites", sites[id].Count()),
-                    ("population", sites[id].Sum(PeopleOf)));
+                    ("population", Phrases.Number(sites[id].Sum(PeopleOf))));
         }
     }
 
@@ -90,9 +90,9 @@ public sealed partial class LegendBook
                 [.. markets[id].Select(m => (m.Text("good_key"), m.Number("supply"), m.Number("demand"))).Where(m => m.Item3 > 0)];
             yield return Sentence("ui.economy_line",
                 ("civ", Display("entity", id)),
-                ("treasury", books[id].Number("treasury")),
-                ("income", books[id].Number("income")),
-                ("expenses", books[id].Number("expenses")),
+                ("treasury", Phrases.Number(books[id].Number("treasury"))),
+                ("income", Phrases.Number(books[id].Number("income"))),
+                ("expenses", Phrases.Number(books[id].Number("expenses"))),
                 ("spare", MostOf(goods.Where(g => g.Supply > g.Demand).Select(g => (g.Good, g.Supply - g.Demand)))),
                 ("short", MostOf(goods.Where(g => g.Supply < g.Demand && g.Supply * 2 <= g.Demand).Select(g => (g.Good, g.Demand - g.Supply)))));
         }
@@ -321,7 +321,7 @@ public sealed partial class LegendBook
         ("site", Display("site", site.Number("site_id"))),
         ("type", Phrases[site.Text("type")]),
         ("state", Phrases[site.Text("state")]),
-        ("population", PeopleOf(site)),
+        ("population", Phrases.Number(PeopleOf(site))),
         ("owner", site.NumberOrNull("owner_entity_id") is { } owner ? Display("entity", owner) : Phrases["ui.no_owner"]));
 
     private IEnumerable<int> LivingRealmIds(int? only) =>

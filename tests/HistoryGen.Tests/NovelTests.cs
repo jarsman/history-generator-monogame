@@ -254,7 +254,7 @@ public class NovelTests
     public void A_fight_after_other_fights_says_how_those_went()
     {
         string[] fights = [.. All.SelectMany(n => n.Book.Tell(n.Novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text)).Where(l => l.Contains(" in single combat"))];
-        Assert.All((string[])["once before.", "times before, and never lost.", "Until then it had always been", "fights before, "],
+        Assert.All((string[])["once before.", "times before, and never lost.", "Until then it had always been", " of those fights"],
             how => Assert.Contains(fights, f => f.Contains(how)));
         Assert.DoesNotContain(fights, f => f.Contains("had won 0"));
     }

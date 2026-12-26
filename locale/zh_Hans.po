@@ -2804,6 +2804,24 @@ msgstr "没有符合搜索的内容。"
 msgid "legends.search"
 msgstr "搜索"
 
+msgid "legends.welcome"
+msgstr "这个世界有{years}年的史书。如今尚存的国度：{realms}。"
+
+msgid "legends.how_to_read"
+msgstr "这段历史不是谁写的，而是一月一月推演出来的。点有颜色的名字可以细读，点«返回。"
+
+msgid "legends.begin"
+msgstr "从这里开始"
+
+msgid "legends.first_story"
+msgstr "先读这个故事"
+
+msgid "legends.first_person"
+msgstr "一位在位的统治者，以及其来历"
+
+msgid "legends.first_war"
+msgstr "最近的一场战争，以及胜负"
+
 msgid "legends.contents"
 msgstr "目录"
 
@@ -3358,6 +3376,9 @@ msgstr "{a}与{b}是夫妻。"
 
 msgid "tale.were_parent"
 msgstr "{b}是{a}的孩子。"
+
+msgid "tale.were_childofboth"
+msgstr "{a}是{b}与{c}的孩子。"
 
 msgid "tale.were_child"
 msgstr "{a}是{b}的孩子。"
@@ -4404,7 +4425,7 @@ msgid "legends.curse_lifted"
 msgstr "{curse}{year}解除。"
 
 msgid "saga.before"
-msgstr "在{name}之前，{dynasty}已经坐在王位上，最后一位是{other}。"
+msgstr "在{name}之前，坐在王位上的是{dynasty}的{other}。"
 
 msgid "position.regent"
 msgstr "摄政"
