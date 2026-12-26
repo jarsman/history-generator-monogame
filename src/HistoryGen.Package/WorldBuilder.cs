@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -20,7 +21,7 @@ public static class WorldBuilder
 
     private const string CalendarNote =
         "Years before the chronicle are 0 or negative (-250 = 250 years before it starts). The backstory (event.era 0) ends at "
-        + "year 0; the chronicle (event.era 1) runs from year 1 to simulated_to_year, month by month. "
+        + "year 0; the chronicle (event.era 1) runs from year 1 to now_year, month by month. "
         + "The origins of the peoples (event.era 2) lie hundreds of thousands of years before both. Every table holds the "
         + "world as it stands at the end.";
 
@@ -61,8 +62,7 @@ public static class WorldBuilder
                     BackstoryYears = state.Scale.Depth,
                     ChronicleStartYear = 1,
                     ChronicleYears = years,
-                    SimulatedToYear = years,
-                    NowYear = 0,
+                    NowYear = years,
                     Note = CalendarNote,
                 },
                 Grid = GridFile.Describe(),
@@ -70,6 +70,31 @@ public static class WorldBuilder
                 WorldStats = statistics,
             },
         };
+    }
+
+    /// <summary>
+    /// The same world some years later. A package does not hold the dice, so its history is played again from the seed.
+    /// What happened before stays as it was, and so do the ids of events, figures, sites, entities, artifacts and dynasties.
+    /// </summary>
+    /// <exception cref="WorldPackageException">Other rules made the world, or someone changed it, so it cannot go on.</exception>
+    public static WorldPackage Continue(WorldPackage world, int years)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(years);
+        Manifest manifest = world.Manifest;
+        if (manifest.GeneratorVersion != GeneratorVersion)
+        {
+            throw new WorldPackageException(
+                $"The world was made by generator {manifest.GeneratorVersion}, and only that version can go on with it. This is {GeneratorVersion}.");
+        }
+        var settings = new WorldSettings(
+            long.Parse(manifest.Seed, CultureInfo.InvariantCulture), manifest.Parameters.WorldSize, manifest.Parameters.LandPercent, manifest.Parameters.TempOffset);
+        WorldPackage later = Build(settings, world.Definitions, manifest.Calendar.ChronicleYears + years);
+        IReadOnlyList<DbValue[]> events = world.Tables["event"];
+        if (later.Tables["event"].Count < events.Count || !events.Zip(later.Tables["event"]).All(e => e.First.AsSpan().SequenceEqual(e.Second)))
+        {
+            throw new WorldPackageException("The history of the world is not the one that its seed gives, so it cannot go on.");
+        }
+        return later;
     }
 
     private static SortedDictionary<string, int> VersionsOf(IReadOnlyDictionary<string, string> definitions) =>

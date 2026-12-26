@@ -116,9 +116,6 @@ msgstr "{date}, {figure} meninggal karena {cause}."
 msgid "event.took_position"
 msgstr "{date}, {figure} menjadi {position} {civ}."
 
-msgid "event.rivalry_formed"
-msgstr "{date}, {figure} dan {rival} menjadi musuh karena {cause}."
-
 msgid "ui.size"
 msgstr "Ukuran dunia"
 
@@ -997,9 +994,6 @@ msgstr "{date}, perampok dari {attacker} menjarah {site} milik {defender}; {deat
 
 msgid "event.war_joined"
 msgstr "{date}, {ally} ikut dalam {war} di pihak {side}."
-
-msgid "event.took_command"
-msgstr "{date}, {figure} memimpin pasukan {civ}."
 
 msgid "event.site_ceded"
 msgstr "{date}, sesuai perjanjian damai, {loser} menyerahkan {site} kepada {civ}."
@@ -1888,9 +1882,6 @@ msgstr "{date}, {faith} memuliakan {figure} sebagai orang suci; makamnya di {sit
 
 msgid "event.fervour"
 msgstr "{date}, gelombang semangat besar terhadap {faith} melanda {civ}."
-
-msgid "event.faith_waned"
-msgstr "{date}, {civ} mulai lalai terhadap {faith}; kuil-kuilnya setengah kosong."
 
 msgid "event.new_god"
 msgstr "{date}, para nabi {faith} mewartakan dewa baru, {god}, dewa {domain}."

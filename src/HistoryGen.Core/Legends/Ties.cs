@@ -33,8 +33,8 @@ internal sealed class Ties
 
     public Ties(Facts facts)
     {
-        _links = facts["figure_link"].ToLookup(l => (l.Number("figure_id"), l.Number("other_id")));
-        _parents = facts["figure_link"].Where(l => l.Text("link_type") == "link.parent").ToLookup(l => l.Number("figure_id"), l => l.Number("other_id"));
+        _links = facts["figure_link"].ToLookup(l => (l.Number("figure_id"), l.Number("other_figure_id")));
+        _parents = facts["figure_link"].Where(l => l.Text("link_type") == "link.parent").ToLookup(l => l.Number("figure_id"), l => l.Number("other_figure_id"));
         _spouses = facts["figure_link"].Where(l => l.Text("link_type") == "link.spouse").ToLookup(l => l.Number("figure_id"));
         _offices = facts["position_held"].ToLookup(p => (p.Number("entity_id"), p.Text("position_key")));
         _reigns = facts["position_held"].Where(p => !Offices.IsBelowThrone(p.Text("position_key"))).ToLookup(p => p.Number("entity_id"));
@@ -92,7 +92,7 @@ internal sealed class Ties
     }
 
     /// <summary>Whom someone married up to a year, whether they still live or not.</summary>
-    public IEnumerable<int> SpousesOf(int figure, int year) => _spouses[figure].Where(l => l.Number("start_year") <= year).Select(l => l.Number("other_id"));
+    public IEnumerable<int> SpousesOf(int figure, int year) => _spouses[figure].Where(l => l.Number("start_year") <= year).Select(l => l.Number("other_figure_id"));
 
     /// <summary>Those who have a parent in common with someone.</summary>
     public IEnumerable<int> SiblingsOf(int figure) => _parents.Where(p => p.Key != figure && p.Intersect(_parents[figure]).Any()).Select(p => p.Key);

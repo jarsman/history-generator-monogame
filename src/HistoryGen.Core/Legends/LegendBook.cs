@@ -102,13 +102,13 @@ public sealed partial class LegendBook
         {
             "entity" => FormOfEntity(fact),
             "site" => _definitions.SiteType(fact.Text("type")).Form,
-            "figure" => _creatureForms.GetValueOrDefault(fact.Text("race_id")),
+            "figure" => _creatureForms.GetValueOrDefault(fact.Text("race_key")),
             "dynasty" => "houseform",
             "collection" => "warform",
-            "species" when !fact.Has("race_id") => "speciesform",
+            "species" when !fact.Has("race_key") => "speciesform",
             _ => null,
         };
-        string name = fact.TextOrNull("name_slots") is { } slots ? NameOf(slots) : Phrases[fact.Text("race_id")];
+        string name = fact.TextOrNull("name_slots") is { } slots ? NameOf(slots) : Phrases[fact.Text("race_key")];
         string shown = form is null ? name : Phrases.Fill(form, ("name", name));
         return MarksNames ? LinkedText.Mark(shown, new LegendRef(kind, id)) : shown;
     }
@@ -230,10 +230,10 @@ public sealed partial class LegendBook
     {
         "entity.religion" => "faithform",
         "entity.deity" => null,
-        "entity.band" => "bandform." + Site.WithoutPrefix(entity.Text("race_id")),
+        "entity.band" => "bandform." + Site.WithoutPrefix(entity.Text("race_key")),
         "entity.canon" => "canonform",
-        "entity.school" => "schoolform." + Site.WithoutPrefix(entity.Text("race_id")),
-        _ => _definitions.FindRace(entity.Text("race_id"))?.CivForm ?? "civform.kingdom",
+        "entity.school" => "schoolform." + Site.WithoutPrefix(entity.Text("race_key")),
+        _ => _definitions.FindRace(entity.Text("race_key"))?.CivForm ?? "civform.kingdom",
     };
 
     private string Sentence(string key, params (string Name, Word Value)[] values) => Capitalize(Phrases.Fill(key, values));

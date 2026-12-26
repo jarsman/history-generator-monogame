@@ -11,6 +11,7 @@
     <ProjectReference Include="../../src/Client/Client.csproj" />
     <Using Include="Xunit" />
     <None Include="../reference/**" LinkBase="reference" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../docs/world-format.*" LinkBase="docs" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../data/**" LinkBase="data" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../assets/**" LinkBase="assets" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../locale/*.po" LinkBase="locale" CopyToOutputDirectory="PreserveNewest" />

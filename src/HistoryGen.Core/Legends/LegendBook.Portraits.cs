@@ -110,7 +110,7 @@ public sealed partial class LegendBook
 
     private (string Look, string Habit, string Speech, string Keepsake) DrawAlone(Fact figure)
     {
-        string race = Site.WithoutPrefix(figure.Text("race_id"));
+        string race = Site.WithoutPrefix(figure.Text("race_key"));
         Pcg32 dice = DiceFor(figure);
         string Pick(string group, int count) => Phrases[$"{group}_{dice.Range(1, count)}"];
 
@@ -162,7 +162,7 @@ public sealed partial class LegendBook
     {
         HashSet<int> known = [.. Facts["position_held"].Select(p => p.Number("figure_id"))];
         var places = new Dictionary<int, int>();
-        foreach (IGrouping<(int?, string), Fact> people in Facts["figure"].Where(f => !Facts.IsBeast(f)).GroupBy(f => (f.NumberOrNull("entity_id"), f.Text("race_id"))))
+        foreach (IGrouping<(int?, string), Fact> people in Facts["figure"].Where(f => !Facts.IsBeast(f)).GroupBy(f => (f.NumberOrNull("entity_id"), f.Text("race_key"))))
         {
             var holders = new Fact[first];
             (int dealt, int extra) = (0, 0);

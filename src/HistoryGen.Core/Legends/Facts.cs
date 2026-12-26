@@ -132,7 +132,7 @@ public sealed class Facts
             .MinBy(s => X(s) * X(s) + Y(s) * Y(s));
     }
 
-    public static bool IsBeast(Fact figure) => figure.Text("race_id").StartsWith("creature.", StringComparison.Ordinal);
+    public static bool IsBeast(Fact figure) => figure.Text("race_key").StartsWith("creature.", StringComparison.Ordinal);
 
     /// <summary>The age that an event belongs to.</summary>
     public Age AgeOf(Fact e) => Ages.LastOrDefault(a => e.Number("year") >= a.Start + (a.Key == AgeKey.Chronicles ? 1 : 0)) ?? Ages[0];
@@ -143,7 +143,7 @@ public sealed class Facts
         (AgeKey Key, int? Start)[] starts =
         [
             (AgeKey.FirstPair, FirstYear(OriginEvents.Select(e => e.Number("year")))),
-            (AgeKey.Peoples, FirstYear(this["species"].Where(s => s.Has("race_id")).Select(s => s.Number("emerged_year")))),
+            (AgeKey.Peoples, FirstYear(this["species"].Where(s => s.Has("race_key")).Select(s => s.Number("emerged_year")))),
             (AgeKey.Heroes, FirstYear(OriginEvents.Where(e => e.Text("type") == "event.hero_deed").Select(e => e.Number("year")))),
             (AgeKey.Realms, FirstYear(this["event"].Where(e => e.Number("era") == (int)Era.Backstory).Select(e => e.Number("year")))),
             (AgeKey.Chronicles, EndYear > 0 ? 0 : null),

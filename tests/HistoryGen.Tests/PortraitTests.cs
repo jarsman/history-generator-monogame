@@ -38,7 +38,7 @@ public class PortraitTests
     public void Those_who_serve_a_realm_do_not_look_alike()
     {
         HashSet<int> known = [.. Book.Facts["position_held"].Select(p => p.Number("figure_id"))];
-        Assert.All(People.Where(f => known.Contains(f.Number("figure_id"))).GroupBy(f => (f.NumberOrNull("entity_id"), f.Text("race_id"))), court =>
+        Assert.All(People.Where(f => known.Contains(f.Number("figure_id"))).GroupBy(f => (f.NumberOrNull("entity_id"), f.Text("race_key"))), court =>
         {
             Fact[] first = [.. court.OrderBy(f => f.Number("figure_id")).Take(12)];
             Assert.Equal(first.Length, first.Select(f => Book.PortraitOf(f).Split("; ")[0]).Distinct().Count());

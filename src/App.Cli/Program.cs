@@ -10,10 +10,13 @@ using HistoryGen.Core.Random;
 using HistoryGen.Core.Schema;
 using HistoryGen.Core.World;
 using HistoryGen.Package;
+using HistoryGen.Package.Format;
 
 const string Usage = """
     historygen generate <seed> <world folder> [size] [years]
         Makes a whole world with its history, and writes it to a folder.
+    historygen continue <world folder> <new world folder> <years>
+        Makes the same world some years later. What happened before stays as it was.
     historygen legends <world folder> [language]
         Prints the history of a world as Markdown, in en, zh_Hans or id (en unless given).
     historygen tales <world folder> [language]
@@ -32,6 +35,9 @@ const string Usage = """
     historygen fate [worlds] [crossroads per visit]
         Plays the idle game in many worlds with simulated players, and prints how often each
         ending comes true. 100 worlds, and an answer to every crossroads at once, unless given.
+    historygen format <docs folder> [worlds] [years]
+        Writes the reference of the world format: world-format.md for people and world-format.json
+        for tools. It adds the keys and events it finds in some worlds, 20 with 50 years unless given.
 
     The seed is a number or any text. The size is 129 (Small), 257 (Medium) or 513 (Large)
     or anything from 65 to 1025, and 129 unless given. A history has 50 to 1000 years, and 50
@@ -42,6 +48,10 @@ switch (args)
 {
     case ["generate", string seed, string folder, .. string[] rest] when ReadSizeAndYears(rest) is var (size, years):
         return Generate(seed, folder, size, years);
+    case ["continue", string folder, string newFolder, string text] when int.TryParse(text, CultureInfo.InvariantCulture, out int more) && more is >= 1 and <= Chronicle.MostYears:
+        return Continue(folder, newFolder, more);
+    case ["format", string folder, .. string[] rest] when ReadCounts(rest.Length == 0 ? ["20"] : rest, Chronicle.DefaultYears, Chronicle.MostYears) is var (worlds, years):
+        return WriteFormat(folder, worlds, years);
     case ["legends", string folder]:
         return Print(folder, Phrasebook.Languages[0], LegendDocument.Write);
     case ["legends", string folder, string language] when Phrasebook.Languages.Contains(language):
@@ -74,6 +84,52 @@ static int Generate(string seed, string folder, int size, int years)
     WorldPackageFolder.Write(folder, world);
     Console.WriteLine($"Seed {world.Manifest.Seed} written to {folder} in {clock.ElapsedMilliseconds} ms");
     Console.WriteLine($"Content hash {world.Manifest.ContentHash}");
+    return 0;
+}
+
+static int Continue(string folder, string newFolder, int years)
+{
+    try
+    {
+        WorldPackage world = WorldBuilder.Continue(WorldPackageFolder.Read(folder), years);
+        WorldPackageFolder.Write(newFolder, world);
+        Console.WriteLine($"Seed {world.Manifest.Seed} written to {newFolder}, now in year {world.Manifest.Calendar.NowYear}");
+        return 0;
+    }
+    catch (WorldPackageException e)
+    {
+        Console.Error.WriteLine(e.Message);
+        return 1;
+    }
+}
+
+static int WriteFormat(string folder, int worlds, int years)
+{
+    Dictionary<string, string> definitions = ReadDefinitions();
+    WorldDefinitions land = WorldDefinitions.Parse(definitions);
+    HistoryDefinitions history = HistoryDefinitions.Parse(definitions);
+    string file = Path.Combine(folder, "world-format.json");
+    Vocabulary vocabulary = File.Exists(file) ? Vocabulary.Parse(File.ReadAllText(file)) : new Vocabulary();
+    // A few worlds at a time, as long histories take much memory.
+    foreach (int[] seeds in Enumerable.Range(1, worlds).Chunk(Environment.ProcessorCount))
+    {
+        foreach (IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>>[] made in seeds.AsParallel().AsOrdered().Select(seed =>
+        {
+            // The hand of fate has events of its own.
+            var game = new FateGame(Backstory.Write(WorldGenerator.Generate(new WorldSettings(seed), land), history), Destiny.OneCrown);
+            SimulatedPlayer.Play(game, PlayStyle.Random);
+            return new[] { WorldBuilder.Build(new WorldSettings(seed), definitions, years).Tables, HistoryRows.Build(game.World.State) };
+        }))
+        {
+            Array.ForEach(made, vocabulary.Learn);
+        }
+    }
+    File.WriteAllText(file, vocabulary.ToJson());
+    Dictionary<string, Phrasebook> phrases = Phrasebook.Languages.ToDictionary(
+        l => l, l => Phrasebook.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "locale", l + ".po"))));
+    File.WriteAllText(Path.Combine(folder, "world-format.md"),
+        FormatDocument.Write(vocabulary, WorldBuilder.Build(new WorldSettings(12345), definitions), phrases));
+    Console.WriteLine($"{vocabulary.Events.Count} types of events and {vocabulary.StorySeeds.Count} of story seeds written to {folder}");
     return 0;
 }
 

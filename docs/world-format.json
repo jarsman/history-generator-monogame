@@ -1,0 +1,8269 @@
+{
+  "columns": {
+    "artifact.holder_kind": [
+      "entity",
+      "figure",
+      "site"
+    ],
+    "artifact.type": [
+      "artifact.banner",
+      "artifact.bow",
+      "artifact.chalice",
+      "artifact.circlet",
+      "artifact.crown",
+      "artifact.drum",
+      "artifact.hammer",
+      "artifact.helm",
+      "artifact.horn",
+      "artifact.mask",
+      "artifact.shield",
+      "artifact.spear",
+      "artifact.staff",
+      "artifact.sword",
+      "artifact.tome"
+    ],
+    "cell_resource.resource_key": [
+      "fuel.coal",
+      "gem.emerald",
+      "gem.quartz",
+      "gem.ruby",
+      "gem.sapphire",
+      "mineral.clay",
+      "mineral.obsidian",
+      "mineral.salt",
+      "ore.copper",
+      "ore.gold",
+      "ore.iron",
+      "ore.silver",
+      "ore.tin"
+    ],
+    "cultivator.stage_key": [
+      "stage.breath",
+      "stage.core",
+      "stage.foundation",
+      "stage.soul",
+      "stage.threshold"
+    ],
+    "cultivator.state_key": [
+      "cultivation.ascended",
+      "cultivation.dead",
+      "cultivation.mad",
+      "cultivation.walking"
+    ],
+    "cultivator.way_key": [
+      "way.blood",
+      "way.incense",
+      "way.stillness",
+      "way.sword"
+    ],
+    "entity.race_key": [
+      "band.goblins",
+      "band.spiders",
+      "band.trolls",
+      "band.undead",
+      "band.wolves",
+      "race.dwarf",
+      "race.elf",
+      "race.human",
+      "race.orc",
+      "way.blood",
+      "way.incense",
+      "way.stillness",
+      "way.sword"
+    ],
+    "entity.type": [
+      "entity.band",
+      "entity.canon",
+      "entity.civilization",
+      "entity.deity",
+      "entity.religion",
+      "entity.school"
+    ],
+    "event.type": [
+      "event.alliance_broken",
+      "event.alliance_formed",
+      "event.alliance_sworn",
+      "event.ambition",
+      "event.appointed",
+      "event.artifact_buried",
+      "event.artifact_created",
+      "event.artifact_found",
+      "event.artifact_gifted",
+      "event.artifact_inherited",
+      "event.artifact_lost",
+      "event.artifact_lost_battle",
+      "event.artifact_recovered",
+      "event.artifact_stolen",
+      "event.ascended",
+      "event.assassinated",
+      "event.band_destroyed",
+      "event.band_gathered",
+      "event.band_hunt_failed",
+      "event.band_raid",
+      "event.battle",
+      "event.beast_arrived",
+      "event.beast_attack",
+      "event.beast_awakened",
+      "event.beast_slain",
+      "event.befriended",
+      "event.blackmail",
+      "event.blackmail_ended",
+      "event.blood_cultivator_slain",
+      "event.blood_harvest",
+      "event.breakthrough",
+      "event.breakthrough_failed",
+      "event.burial_quarrel",
+      "event.came_of_age",
+      "event.canon_found",
+      "event.canon_lost",
+      "event.canon_remembered",
+      "event.canon_taught",
+      "event.canon_written",
+      "event.capital_moved",
+      "event.cast_down",
+      "event.challenged",
+      "event.civ_collapsed",
+      "event.civ_conquered",
+      "event.civ_founded",
+      "event.civ_seceded",
+      "event.civ_settled",
+      "event.claim_renounced",
+      "event.colony_founded",
+      "event.confessed",
+      "event.conversion",
+      "event.cultivator_mad",
+      "event.cultivator_rampage",
+      "event.curse_borne",
+      "event.curse_death",
+      "event.curse_defied",
+      "event.curse_ended",
+      "event.curse_hunger",
+      "event.curse_returned",
+      "event.curse_whisper",
+      "event.cursed",
+      "event.deed_in_battle",
+      "event.defected",
+      "event.deposed",
+      "event.desecrated",
+      "event.died_in_battle",
+      "event.disaster",
+      "event.disciple_taken",
+      "event.dismissed",
+      "event.divine_wrath",
+      "event.duel_fought",
+      "event.dynasty_founded",
+      "event.embezzled",
+      "event.embezzlement_discovered",
+      "event.executed",
+      "event.exiled",
+      "event.faith_prevailed",
+      "event.famine",
+      "event.fate",
+      "event.feast",
+      "event.fervour",
+      "event.figure_born",
+      "event.figure_died",
+      "event.figure_slain",
+      "event.figure_slain_by_band",
+      "event.first_pair",
+      "event.fled_to",
+      "event.flock_gathered",
+      "event.flock_scattered",
+      "event.food_raid",
+      "event.god_accepted",
+      "event.god_fallen",
+      "event.god_remembers",
+      "event.god_welcomed",
+      "event.grain_given",
+      "event.grain_refused",
+      "event.granary_opened",
+      "event.granary_shut",
+      "event.guest_slain",
+      "event.heaven_challenged",
+      "event.hermit_found",
+      "event.hero_deed",
+      "event.hunger_oath",
+      "event.law_broken",
+      "event.law_enforced",
+      "event.law_pardoned",
+      "event.livelihood_changed",
+      "event.livelihood_quarrel",
+      "event.mad_cultivator_slain",
+      "event.married",
+      "event.martyred",
+      "event.miracle",
+      "event.murder_discovered",
+      "event.murder_failed",
+      "event.murdered",
+      "event.name_cleared",
+      "event.new_age",
+      "event.new_god",
+      "event.oath_betrayed",
+      "event.oath_broken",
+      "event.oath_kept",
+      "event.oath_of_vengeance",
+      "event.oath_renewed",
+      "event.oath_spurned",
+      "event.old_oath",
+      "event.old_rite",
+      "event.path_taken",
+      "event.peace_treaty",
+      "event.pilgrimage",
+      "event.plague",
+      "event.plot_discovered",
+      "event.plot_formed",
+      "event.preached",
+      "event.proof_sought",
+      "event.purge_repelled",
+      "event.quarrel",
+      "event.quest_begun",
+      "event.quest_failed",
+      "event.raid",
+      "event.rebel_defeat",
+      "event.rebel_victory",
+      "event.rebellion",
+      "event.rebellion_crushed",
+      "event.refugees_arrived",
+      "event.regency_ended",
+      "event.regency_kept",
+      "event.regent_named",
+      "event.regent_ousted",
+      "event.religion_founded",
+      "event.rite_banned",
+      "event.rite_defied",
+      "event.saint_venerated",
+      "event.schism",
+      "event.school_banned",
+      "event.school_clash",
+      "event.school_ended",
+      "event.school_feud",
+      "event.school_founded",
+      "event.school_passed",
+      "event.school_split",
+      "event.secret_kept",
+      "event.secret_learned",
+      "event.secret_passed",
+      "event.secret_told",
+      "event.seized_throne",
+      "event.silence_weighed",
+      "event.site_abandoned",
+      "event.site_captured",
+      "event.site_ceded",
+      "event.site_destroyed",
+      "event.site_destroyed_by_beast",
+      "event.site_founded",
+      "event.site_grew",
+      "event.site_resettled",
+      "event.site_sacked",
+      "event.slain_by_blood_cultivator",
+      "event.slain_by_mad_cultivator",
+      "event.slain_in_duel",
+      "event.slain_in_feud",
+      "event.slain_in_purge",
+      "event.slander_exposed",
+      "event.slandered",
+      "event.species_faded",
+      "event.species_shaped",
+      "event.starved",
+      "event.struck_from_heaven",
+      "event.succeeded",
+      "event.succession_disputed",
+      "event.taxes_raised",
+      "event.tech_discovered",
+      "event.tech_spread",
+      "event.theft_foiled",
+      "event.took_position",
+      "event.trade_route_closed",
+      "event.trade_route_opened",
+      "event.treasury_empty",
+      "event.treasury_restored",
+      "event.tribulation_death",
+      "event.truth_told",
+      "event.uprising",
+      "event.uprising_crushed",
+      "event.usurpation",
+      "event.vision",
+      "event.vow",
+      "event.vow_kept",
+      "event.vow_left",
+      "event.vow_lost",
+      "event.vow_price",
+      "event.vow_refused",
+      "event.war_declared",
+      "event.war_joined",
+      "event.way_of_life_changed",
+      "event.won_favour",
+      "event.works_built",
+      "event.wrongly_blamed"
+    ],
+    "event_collection.outcome_key": [
+      "",
+      "outcome.attacker_won",
+      "outcome.conquest",
+      "outcome.defender_won",
+      "outcome.ongoing",
+      "outcome.realm_fell",
+      "outcome.rebels_lost",
+      "outcome.rebels_won",
+      "outcome.stalemate"
+    ],
+    "event_collection.type": [
+      "collection.civil_war",
+      "collection.war"
+    ],
+    "event_participant.kind": [
+      "artifact",
+      "dynasty",
+      "entity",
+      "figure",
+      "forebear",
+      "site",
+      "species"
+    ],
+    "event_participant.role": [
+      "ally",
+      "artifact",
+      "asker",
+      "attacker",
+      "band",
+      "beast",
+      "canon",
+      "child",
+      "civ",
+      "conqueror",
+      "culprit",
+      "dead",
+      "defender",
+      "disciple",
+      "dynasty",
+      "enemy",
+      "faith",
+      "figure",
+      "first",
+      "from",
+      "from_site",
+      "giver",
+      "god",
+      "grave",
+      "hero",
+      "killer",
+      "left",
+      "loser",
+      "lost",
+      "market",
+      "master",
+      "murderer",
+      "old",
+      "old_canon",
+      "old_civ",
+      "old_faith",
+      "old_god",
+      "old_head",
+      "old_school",
+      "other",
+      "other_species",
+      "parent",
+      "parent2",
+      "party_a",
+      "party_b",
+      "predecessor",
+      "receiver",
+      "rival",
+      "ruler",
+      "school",
+      "second",
+      "side",
+      "site",
+      "slain",
+      "slayer",
+      "species",
+      "spouse",
+      "target",
+      "thief",
+      "to",
+      "traitor",
+      "usurper",
+      "victim",
+      "victor"
+    ],
+    "figure.goal_key": [
+      "goal.ascend",
+      "goal.avenge",
+      "goal.faith",
+      "goal.find_relic",
+      "goal.glory",
+      "goal.masterwork",
+      "goal.office",
+      "goal.reclaim_relic",
+      "goal.rule",
+      "goal.slay_beast",
+      "goal.wealth"
+    ],
+    "figure.goal_ref_kind": [
+      "artifact",
+      "entity",
+      "figure"
+    ],
+    "figure.race_key": [
+      "creature.giant",
+      "creature.horror",
+      "creature.roc",
+      "creature.serpent",
+      "creature.wyrm",
+      "race.dwarf",
+      "race.elf",
+      "race.human",
+      "race.orc"
+    ],
+    "figure.sex": [
+      "sex.female",
+      "sex.male",
+      "sex.none"
+    ],
+    "figure.upbringing_key": [
+      "livelihood.deep_farming",
+      "livelihood.farming",
+      "livelihood.fishing",
+      "livelihood.gathering",
+      "livelihood.herding",
+      "livelihood.hunting"
+    ],
+    "figure_link.link_type": [
+      "link.avenging",
+      "link.child",
+      "link.disciple",
+      "link.friend",
+      "link.master",
+      "link.parent",
+      "link.rival",
+      "link.spouse"
+    ],
+    "forebear.sex": [
+      "sex.female",
+      "sex.male"
+    ],
+    "holy_site.reason_key": [
+      "holy.ascension",
+      "holy.founding",
+      "holy.miracle",
+      "holy.saint"
+    ],
+    "lang_word.lang_key": [
+      "lang.creature",
+      "lang.dwarf",
+      "lang.elf",
+      "lang.human",
+      "lang.orc"
+    ],
+    "lang_word.slot_key": [
+      "slot.anvil",
+      "slot.ash",
+      "slot.axe",
+      "slot.banner",
+      "slot.bear",
+      "slot.beard",
+      "slot.black",
+      "slot.blood",
+      "slot.bone",
+      "slot.bow",
+      "slot.bright",
+      "slot.broken",
+      "slot.claw",
+      "slot.crown",
+      "slot.dawn",
+      "slot.deep",
+      "slot.eagle",
+      "slot.fang",
+      "slot.field",
+      "slot.fire",
+      "slot.fist",
+      "slot.forge",
+      "slot.frost",
+      "slot.gate",
+      "slot.glade",
+      "slot.gold",
+      "slot.green",
+      "slot.grey",
+      "slot.hall",
+      "slot.hammer",
+      "slot.helm",
+      "slot.high",
+      "slot.hill",
+      "slot.horn",
+      "slot.iron",
+      "slot.leaf",
+      "slot.mist",
+      "slot.moon",
+      "slot.oak",
+      "slot.old",
+      "slot.peak",
+      "slot.pine",
+      "slot.raven",
+      "slot.red",
+      "slot.river",
+      "slot.rose",
+      "slot.salt",
+      "slot.serpent",
+      "slot.shadow",
+      "slot.shield",
+      "slot.shore",
+      "slot.silent",
+      "slot.silver",
+      "slot.skull",
+      "slot.snow",
+      "slot.song",
+      "slot.spear",
+      "slot.stag",
+      "slot.star",
+      "slot.stone",
+      "slot.storm",
+      "slot.sun",
+      "slot.sword",
+      "slot.thorn",
+      "slot.tusk",
+      "slot.vale",
+      "slot.white",
+      "slot.willow",
+      "slot.wind",
+      "slot.wolf"
+    ],
+    "market.good_key": [
+      "fuel.coal",
+      "gem.emerald",
+      "gem.quartz",
+      "gem.ruby",
+      "gem.sapphire",
+      "good.food",
+      "mineral.clay",
+      "mineral.obsidian",
+      "mineral.salt",
+      "ore.copper",
+      "ore.gold",
+      "ore.iron",
+      "ore.silver",
+      "ore.tin"
+    ],
+    "position_held.position_key": [
+      "position.champion",
+      "position.high_priest",
+      "position.hold_lord",
+      "position.marshal",
+      "position.monarch",
+      "position.regent",
+      "position.steward",
+      "position.warchief",
+      "position.warden"
+    ],
+    "realm_custom.custom_key": [
+      "custom.burial_boat",
+      "custom.burial_field",
+      "custom.burial_forest",
+      "custom.burial_horse",
+      "custom.burial_leaves",
+      "custom.burial_mound",
+      "custom.burial_seed",
+      "custom.burial_sky",
+      "custom.burial_spores",
+      "custom.burial_stone",
+      "custom.burial_tide",
+      "custom.burial_tree",
+      "custom.feast_blossom",
+      "custom.feast_boats",
+      "custom.feast_deep_ale",
+      "custom.feast_first_catch",
+      "custom.feast_first_furrow",
+      "custom.feast_great_hunt",
+      "custom.feast_honey",
+      "custom.feast_lamps",
+      "custom.feast_last_sheaf",
+      "custom.feast_long_night",
+      "custom.feast_races",
+      "custom.feast_shearing",
+      "custom.law_axe",
+      "custom.law_boundary",
+      "custom.law_castaway",
+      "custom.law_debt",
+      "custom.law_granary",
+      "custom.law_guest",
+      "custom.law_sealed_store",
+      "custom.law_share",
+      "custom.law_stolen_herd",
+      "custom.law_third_fruit",
+      "custom.law_trespass",
+      "custom.law_wreck",
+      "livelihood.deep_farming",
+      "livelihood.farming",
+      "livelihood.fishing",
+      "livelihood.gathering",
+      "livelihood.herding",
+      "livelihood.hunting"
+    ],
+    "realm_custom.facet": [
+      "facet.burial",
+      "facet.feast",
+      "facet.law",
+      "facet.livelihood"
+    ],
+    "realm_tech.means_key": [
+      "means.captured",
+      "means.discovered",
+      "means.inherited",
+      "means.learned",
+      "means.start"
+    ],
+    "realm_tech.tech_key": [
+      "tech.astronomy",
+      "tech.banking",
+      "tech.blast_furnace",
+      "tech.bronze_casting",
+      "tech.castles",
+      "tech.coinage",
+      "tech.crop_rotation",
+      "tech.crossbow",
+      "tech.deep_shafts",
+      "tech.herbal_lore",
+      "tech.iron_working",
+      "tech.longbow",
+      "tech.plate_armour",
+      "tech.plough",
+      "tech.steel",
+      "tech.stonework",
+      "tech.trebuchet",
+      "tech.watermill",
+      "tech.writing"
+    ],
+    "site.livelihood_key": [
+      "livelihood.deep_farming",
+      "livelihood.farming",
+      "livelihood.fishing",
+      "livelihood.gathering",
+      "livelihood.herding",
+      "livelihood.hunting"
+    ],
+    "site.state": [
+      "state.abandoned",
+      "state.declining",
+      "state.occupied",
+      "state.ruined",
+      "state.thriving"
+    ],
+    "site.theme_key": [
+      "theme.camp",
+      "theme.city",
+      "theme.forest_retreat",
+      "theme.fortress",
+      "theme.hamlet",
+      "theme.lair_giant",
+      "theme.lair_horror",
+      "theme.lair_roc",
+      "theme.lair_serpent",
+      "theme.lair_wyrm",
+      "theme.mine_hall",
+      "theme.monastery",
+      "theme.ruin_dwarf",
+      "theme.ruin_elf",
+      "theme.ruin_human",
+      "theme.ruin_orc",
+      "theme.tower",
+      "theme.town",
+      "theme.village"
+    ],
+    "site.type": [
+      "site.camp",
+      "site.city",
+      "site.forest_retreat",
+      "site.fortress",
+      "site.hamlet",
+      "site.lair",
+      "site.mine_hall",
+      "site.monastery",
+      "site.tower",
+      "site.town",
+      "site.village"
+    ],
+    "site_output.good_key": [
+      "fuel.coal",
+      "gem.emerald",
+      "gem.quartz",
+      "gem.ruby",
+      "gem.sapphire",
+      "good.food",
+      "mineral.clay",
+      "mineral.obsidian",
+      "mineral.salt",
+      "ore.copper",
+      "ore.gold",
+      "ore.iron",
+      "ore.silver",
+      "ore.tin"
+    ],
+    "species.biome_key": [
+      "biome.desert",
+      "biome.glacier",
+      "biome.grassland",
+      "biome.jungle",
+      "biome.mountain",
+      "biome.savanna",
+      "biome.shrubland",
+      "biome.swamp",
+      "biome.taiga",
+      "biome.temperate_forest",
+      "biome.temperate_rainforest",
+      "biome.tundra"
+    ],
+    "species.change_key": [
+      "change.biome.desert",
+      "change.biome.glacier",
+      "change.biome.grassland",
+      "change.biome.jungle",
+      "change.biome.mountain",
+      "change.biome.savanna",
+      "change.biome.shrubland",
+      "change.biome.swamp",
+      "change.biome.taiga",
+      "change.biome.temperate_forest",
+      "change.biome.temperate_rainforest",
+      "change.biome.tundra",
+      "change.race.dwarf",
+      "change.race.elf",
+      "change.race.human",
+      "change.race.orc"
+    ],
+    "species.race_key": [
+      "race.dwarf",
+      "race.elf",
+      "race.human",
+      "race.orc"
+    ],
+    "story_seed.outcome_key": [
+      "outcome.beast_slain",
+      "outcome.claim_renounced",
+      "outcome.claimant_crowned",
+      "outcome.claimant_died",
+      "outcome.new_faith_prevailed",
+      "outcome.old_faith_restored",
+      "outcome.realm_fell",
+      "outcome.relic_found",
+      "outcome.relic_returned",
+      "outcome.site_lost",
+      "outcome.site_returned"
+    ],
+    "story_seed.status": [
+      "seed_status.open",
+      "seed_status.resolved"
+    ],
+    "story_seed.type": [
+      "seed.beast_hoard",
+      "seed.beast_threat",
+      "seed.blood_feud",
+      "seed.border_dispute",
+      "seed.heaven_challenger",
+      "seed.lost_relic",
+      "seed.mad_cultivator",
+      "seed.ongoing_war",
+      "seed.personal_feud",
+      "seed.religious_split",
+      "seed.rival_claimant",
+      "seed.stolen_relic"
+    ],
+    "story_seed_party.kind": [
+      "artifact",
+      "collection",
+      "entity",
+      "figure",
+      "site"
+    ],
+    "story_seed_party.role": [
+      "artifact",
+      "attacker",
+      "avenger",
+      "beast",
+      "challenger",
+      "civ",
+      "claimant",
+      "defender",
+      "enemy",
+      "faith",
+      "figure",
+      "god",
+      "holder",
+      "old_faith",
+      "rival",
+      "ruler",
+      "site",
+      "slain",
+      "war"
+    ],
+    "trade_route.good_key": [
+      "fuel.coal",
+      "gem.emerald",
+      "gem.quartz",
+      "gem.ruby",
+      "gem.sapphire",
+      "good.food",
+      "mineral.clay",
+      "mineral.obsidian",
+      "mineral.salt",
+      "ore.copper",
+      "ore.gold",
+      "ore.iron",
+      "ore.silver",
+      "ore.tin"
+    ]
+  },
+  "events": {
+    "event.alliance_broken": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "party_a": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "party_b": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.alliance_formed": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "party_a": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "party_b": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "spouse": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.alliance_sworn": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "party_a": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "party_b": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.ambition": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "goal_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "goal.faith",
+            "goal.glory",
+            "goal.masterwork",
+            "goal.office",
+            "goal.wealth"
+          ]
+        }
+      }
+    },
+    "event.appointed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "position_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "position.champion",
+            "position.high_priest",
+            "position.marshal",
+            "position.steward"
+          ]
+        }
+      }
+    },
+    "event.artifact_buried": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.artifact_created": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "artifact_type_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "artifact.banner",
+            "artifact.bow",
+            "artifact.chalice",
+            "artifact.circlet",
+            "artifact.crown",
+            "artifact.drum",
+            "artifact.hammer",
+            "artifact.helm",
+            "artifact.horn",
+            "artifact.mask",
+            "artifact.shield",
+            "artifact.spear",
+            "artifact.staff",
+            "artifact.sword",
+            "artifact.tome"
+          ]
+        },
+        "material_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "material.bone",
+            "material.gold",
+            "material.hide",
+            "material.iron",
+            "material.silk",
+            "material.silver",
+            "material.stone",
+            "material.wood"
+          ]
+        }
+      }
+    },
+    "event.artifact_found": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "civ": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "settlers",
+            "wilds"
+          ]
+        }
+      }
+    },
+    "event.artifact_gifted": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "giver": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "receiver": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.artifact_inherited": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "civ": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "from": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "realm"
+          ]
+        }
+      }
+    },
+    "event.artifact_lost": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.artifact_lost_battle": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.artifact_recovered": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "victim": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        }
+      },
+      "details": {}
+    },
+    "event.artifact_stolen": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "thief": {
+          "kinds": [
+            "entity",
+            "figure"
+          ]
+        },
+        "victim": {
+          "kinds": [
+            "entity",
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.ascended": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "old_god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "domain_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "domain.death",
+            "domain.forge",
+            "domain.harvest",
+            "domain.healing",
+            "domain.hearth",
+            "domain.stars",
+            "domain.storm",
+            "domain.war",
+            "domain.wild"
+          ]
+        }
+      }
+    },
+    "event.assassinated": {
+      "eras": [
+        0
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.band_destroyed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "band": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "civ": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "cultivator",
+            "no_leader"
+          ]
+        }
+      }
+    },
+    "event.band_gathered": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "band": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "nest",
+            "wild"
+          ]
+        }
+      }
+    },
+    "event.band_hunt_failed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "band": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "repulsed",
+            "repulsed_no_leader"
+          ]
+        }
+      }
+    },
+    "event.band_raid": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "band": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "dead": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.battle": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "loser": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        },
+        "victor": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "casualties": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.beast_arrived": {
+      "eras": [
+        0
+      ],
+      "roles": {
+        "beast": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "creature_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "creature.giant",
+            "creature.horror",
+            "creature.roc",
+            "creature.serpent",
+            "creature.wyrm"
+          ]
+        }
+      }
+    },
+    "event.beast_attack": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "beast": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "deaths": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.beast_awakened": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "beast": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "creature_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "creature.giant",
+            "creature.horror",
+            "creature.roc",
+            "creature.serpent",
+            "creature.wyrm"
+          ]
+        }
+      }
+    },
+    "event.beast_slain": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "hero": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.befriended": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "other": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.blackmail": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "target": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "position_key": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "position.champion",
+            "position.high_priest",
+            "position.marshal",
+            "position.steward"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "office",
+            "seat",
+            "silver"
+          ]
+        }
+      }
+    },
+    "event.blackmail_ended": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "target": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.blood_cultivator_slain": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "slayer": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.blood_harvest": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "dead": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.breakthrough": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "left": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "price_key": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "price.faith",
+            "price.joy",
+            "price.mercy",
+            "price.tie"
+          ]
+        },
+        "stage_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "stage.core",
+            "stage.foundation",
+            "stage.soul",
+            "stage.threshold"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "price"
+          ]
+        }
+      }
+    },
+    "event.breakthrough_failed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "stage_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "stage.core",
+            "stage.foundation",
+            "stage.soul",
+            "stage.threshold"
+          ]
+        }
+      }
+    },
+    "event.burial_quarrel": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "dead": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "other": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "custom_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "custom.burial_boat",
+            "custom.burial_field",
+            "custom.burial_forest",
+            "custom.burial_horse",
+            "custom.burial_leaves",
+            "custom.burial_mound",
+            "custom.burial_seed",
+            "custom.burial_sky",
+            "custom.burial_spores",
+            "custom.burial_stone",
+            "custom.burial_tide",
+            "custom.burial_tree"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "forbidden",
+            "stolen"
+          ]
+        }
+      }
+    },
+    "event.came_of_age": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "dynasty": {
+          "kinds": [
+            "dynasty"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.canon_found": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "canon": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "ancient",
+            "lost"
+          ]
+        },
+        "way_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "way.blood",
+            "way.incense",
+            "way.stillness",
+            "way.sword"
+          ]
+        },
+        "years": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.canon_lost": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "canon": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.canon_remembered": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "canon": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "gift_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "gift.fierce",
+            "gift.steady",
+            "gift.swift"
+          ]
+        },
+        "second_key": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "way.blood",
+            "way.incense",
+            "way.sword"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "joined",
+            "single"
+          ]
+        },
+        "way_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "way.blood",
+            "way.incense",
+            "way.stillness",
+            "way.sword"
+          ]
+        }
+      }
+    },
+    "event.canon_taught": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "canon": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "school": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.canon_written": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "canon": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "old_canon": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "gift_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "gift.fierce",
+            "gift.steady",
+            "gift.swift"
+          ]
+        },
+        "second_key": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "way.blood",
+            "way.incense",
+            "way.sword"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "joined",
+            "single"
+          ]
+        },
+        "way_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "way.blood",
+            "way.incense",
+            "way.stillness",
+            "way.sword"
+          ]
+        }
+      }
+    },
+    "event.capital_moved": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.cast_down": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.challenged": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "target": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "champion"
+          ]
+        }
+      }
+    },
+    "event.civ_collapsed": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "cause_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "cause.collapse_beast",
+            "cause.collapse_civil_war",
+            "cause.collapse_famine",
+            "cause.collapse_plague",
+            "cause.decline"
+          ]
+        }
+      }
+    },
+    "event.civ_conquered": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "conqueror": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.civ_founded": {
+      "eras": [
+        0
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "race_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "race.dwarf",
+            "race.elf",
+            "race.human",
+            "race.orc"
+          ]
+        }
+      }
+    },
+    "event.civ_seceded": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "from": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "new",
+            "province",
+            "restored"
+          ]
+        }
+      }
+    },
+    "event.civ_settled": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "from": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "ruin",
+            "wild"
+          ]
+        }
+      }
+    },
+    "event.claim_renounced": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.colony_founded": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "from_site": {
+          "kinds": [
+            "site"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.confessed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "victim": {
+          "kinds": [
+            "entity",
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "lie",
+            "theft"
+          ]
+        }
+      }
+    },
+    "event.conversion": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "old_faith": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.cultivator_mad": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "stage_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "stage.core",
+            "stage.soul",
+            "stage.threshold"
+          ]
+        }
+      }
+    },
+    "event.cultivator_rampage": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "dead": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.curse_borne": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "dynasty": {
+          "kinds": [
+            "dynasty"
+          ]
+        },
+        "traitor": {
+          "kinds": [
+            "forebear"
+          ]
+        }
+      },
+      "details": {
+        "curse_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "curse.hunger",
+            "curse.no_bed",
+            "curse.own_kin"
+          ]
+        }
+      }
+    },
+    "event.curse_death": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "dynasty": {
+          "kinds": [
+            "dynasty"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "horse",
+            "hunt",
+            "lightning",
+            "river",
+            "stair"
+          ]
+        }
+      }
+    },
+    "event.curse_defied": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "dynasty": {
+          "kinds": [
+            "dynasty"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "hero": {
+          "kinds": [
+            "forebear"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.curse_ended": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "dynasty": {
+          "kinds": [
+            "dynasty"
+          ]
+        },
+        "hero": {
+          "kinds": [
+            "forebear"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.curse_hunger": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "traitor": {
+          "kinds": [
+            "forebear"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.curse_returned": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "dynasty": {
+          "kinds": [
+            "dynasty"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "hero": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "traitor": {
+          "kinds": [
+            "forebear"
+          ]
+        }
+      },
+      "details": {
+        "curse_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "curse.hunger",
+            "curse.no_bed",
+            "curse.own_kin"
+          ]
+        }
+      }
+    },
+    "event.curse_whisper": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "dynasty": {
+          "kinds": [
+            "dynasty"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.cursed": {
+      "eras": [
+        2
+      ],
+      "roles": {
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "hero": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "traitor": {
+          "kinds": [
+            "forebear"
+          ]
+        }
+      },
+      "details": {
+        "curse_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "curse.hunger",
+            "curse.no_bed",
+            "curse.own_kin"
+          ]
+        }
+      }
+    },
+    "event.deed_in_battle": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.defected": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "from": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.deposed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "usurper": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.desecrated": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "attacker": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.died_in_battle": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "enemy": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.disaster": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "deaths": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "severity_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "severity.great",
+            "severity.small",
+            "severity.terrible"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "drought",
+            "earthquake",
+            "eruption",
+            "flood",
+            "storm",
+            "wildfire"
+          ]
+        }
+      }
+    },
+    "event.disciple_taken": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "lost": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "master": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "school": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "motive_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "motive.devotion",
+            "motive.doubt",
+            "motive.fear",
+            "motive.grief",
+            "motive.knowledge",
+            "motive.misfortune",
+            "motive.power",
+            "motive.shame",
+            "motive.vision",
+            "motive.wonder",
+            "motive.wrong"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "school",
+            "why"
+          ]
+        }
+      }
+    },
+    "event.dismissed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "position_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "position.champion",
+            "position.high_priest",
+            "position.marshal",
+            "position.steward"
+          ]
+        }
+      }
+    },
+    "event.divine_wrath": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "blight",
+            "sickness",
+            "storm",
+            "struck_down"
+          ]
+        }
+      }
+    },
+    "event.duel_fought": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "loser": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "champions"
+          ]
+        }
+      }
+    },
+    "event.dynasty_founded": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "dynasty": {
+          "kinds": [
+            "dynasty"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "how_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "how.line_ended",
+            "how.restored",
+            "how.usurped",
+            "how.with_realm"
+          ]
+        }
+      }
+    },
+    "event.embezzled": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "position_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "position.champion",
+            "position.high_priest",
+            "position.marshal",
+            "position.steward"
+          ]
+        }
+      }
+    },
+    "event.embezzlement_discovered": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "amount": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "position_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "position.champion",
+            "position.high_priest",
+            "position.marshal",
+            "position.steward"
+          ]
+        }
+      }
+    },
+    "event.executed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "cause_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "cause.broken_law",
+            "cause.came_back",
+            "cause.conquest",
+            "cause.murder",
+            "cause.old_blood",
+            "cause.old_rites",
+            "cause.theft",
+            "cause.treason"
+          ]
+        }
+      }
+    },
+    "event.exiled": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.faith_prevailed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "old_faith": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.famine": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "deaths": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "deep_farming",
+            "farming",
+            "fishing",
+            "gathering",
+            "herding",
+            "hunting"
+          ]
+        }
+      }
+    },
+    "event.fate": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "band": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "civ": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "other": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "altar",
+            "call",
+            "earth",
+            "guide",
+            "host",
+            "peace",
+            "plague",
+            "rain",
+            "war",
+            "wild"
+          ]
+        }
+      }
+    },
+    "event.feast": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "other": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "blossom",
+            "boats",
+            "deep_ale",
+            "first_catch",
+            "first_furrow",
+            "great_hunt",
+            "honey",
+            "lamps",
+            "last_sheaf",
+            "long_night",
+            "races",
+            "shearing"
+          ]
+        }
+      }
+    },
+    "event.fervour": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.figure_born": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "parent": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "parent2": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        }
+      },
+      "details": {}
+    },
+    "event.figure_died": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "cause_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "cause.illness",
+            "cause.lost_in_wilds",
+            "cause.old_age",
+            "cause.pilgrimage",
+            "cause.plague"
+          ]
+        }
+      }
+    },
+    "event.figure_slain": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "slayer": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.figure_slain_by_band": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "band": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.first_pair": {
+      "eras": [
+        2
+      ],
+      "roles": {
+        "first": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "second": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "species": {
+          "kinds": [
+            "species"
+          ]
+        }
+      },
+      "details": {
+        "biome_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "biome.desert",
+            "biome.grassland",
+            "biome.jungle",
+            "biome.savanna",
+            "biome.shrubland",
+            "biome.taiga",
+            "biome.temperate_forest",
+            "biome.temperate_rainforest",
+            "biome.tundra"
+          ]
+        },
+        "region_id": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.fled_to": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "from": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "exile"
+          ]
+        }
+      }
+    },
+    "event.flock_gathered": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "crowd",
+            "first"
+          ]
+        }
+      }
+    },
+    "event.flock_scattered": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.food_raid": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        },
+        "victim": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "deaths": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.god_accepted": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "domain_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "domain.death",
+            "domain.forge",
+            "domain.harvest",
+            "domain.healing",
+            "domain.hearth",
+            "domain.stars",
+            "domain.storm",
+            "domain.war",
+            "domain.wild"
+          ]
+        }
+      }
+    },
+    "event.god_fallen": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ],
+          "optional": true
+        },
+        "beast": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "old_god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "artifact_type_key": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "artifact.banner",
+            "artifact.bow",
+            "artifact.chalice",
+            "artifact.circlet",
+            "artifact.crown",
+            "artifact.drum",
+            "artifact.hammer",
+            "artifact.helm",
+            "artifact.horn",
+            "artifact.mask",
+            "artifact.shield",
+            "artifact.spear",
+            "artifact.staff",
+            "artifact.sword",
+            "artifact.tome"
+          ]
+        },
+        "creature_key": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "creature.giant",
+            "creature.horror",
+            "creature.roc",
+            "creature.serpent",
+            "creature.wyrm"
+          ]
+        },
+        "domain_key": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "domain.death",
+            "domain.forge",
+            "domain.harvest",
+            "domain.healing",
+            "domain.hearth",
+            "domain.stars",
+            "domain.storm",
+            "domain.war",
+            "domain.wild"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "beast",
+            "faded",
+            "relic",
+            "relic_wilds"
+          ]
+        }
+      }
+    },
+    "event.god_remembers": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "killer": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "lost": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "tie_key": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "tie.child",
+            "tie.disciple",
+            "tie.forgotten",
+            "tie.friend",
+            "tie.master",
+            "tie.parent",
+            "tie.rival",
+            "tie.spouse"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "blood_debt",
+            "forgotten",
+            "gift",
+            "mercy",
+            "old_enemy",
+            "too_late",
+            "vengeance"
+          ]
+        }
+      }
+    },
+    "event.god_welcomed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "domain_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "domain.death",
+            "domain.forge",
+            "domain.harvest",
+            "domain.healing",
+            "domain.hearth",
+            "domain.stars",
+            "domain.storm",
+            "domain.war",
+            "domain.wild"
+          ]
+        }
+      }
+    },
+    "event.grain_given": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "asker": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "first": {
+          "kinds": [
+            "forebear"
+          ],
+          "optional": true
+        },
+        "second": {
+          "kinds": [
+            "forebear"
+          ],
+          "optional": true
+        },
+        "to": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "oath"
+          ]
+        }
+      }
+    },
+    "event.grain_refused": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "asker": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "to": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.granary_opened": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.granary_shut": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "deaths": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.guest_slain": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "from": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "slayer": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "custom_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "custom.law_guest"
+          ]
+        },
+        "why_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "why.cruelty",
+            "why.disgrace",
+            "why.enemy",
+            "why.grudge",
+            "why.scorn",
+            "why.unknown"
+          ]
+        }
+      }
+    },
+    "event.heaven_challenged": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "domain_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "domain.death",
+            "domain.forge",
+            "domain.harvest",
+            "domain.healing",
+            "domain.hearth",
+            "domain.stars",
+            "domain.storm",
+            "domain.war",
+            "domain.wild"
+          ]
+        }
+      }
+    },
+    "event.hermit_found": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "age": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "stage_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "stage.core",
+            "stage.foundation",
+            "stage.soul"
+          ]
+        },
+        "way_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "way.blood",
+            "way.incense",
+            "way.stillness",
+            "way.sword"
+          ]
+        }
+      }
+    },
+    "event.hero_deed": {
+      "eras": [
+        2
+      ],
+      "roles": {
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "hero": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "species": {
+          "kinds": [
+            "species"
+          ]
+        }
+      },
+      "details": {
+        "biome_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "biome.grassland",
+            "biome.jungle",
+            "biome.mountain",
+            "biome.savanna",
+            "biome.shrubland",
+            "biome.taiga",
+            "biome.temperate_forest",
+            "biome.temperate_rainforest",
+            "biome.tundra"
+          ]
+        },
+        "region_id": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "deep_farming",
+            "farming",
+            "fishing",
+            "gathering",
+            "herding",
+            "hunting"
+          ]
+        }
+      }
+    },
+    "event.hunger_oath": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "child": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.law_broken": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "grave": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "victim": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "custom_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "custom.law_axe",
+            "custom.law_boundary",
+            "custom.law_castaway",
+            "custom.law_debt",
+            "custom.law_granary",
+            "custom.law_sealed_store",
+            "custom.law_share",
+            "custom.law_stolen_herd",
+            "custom.law_third_fruit",
+            "custom.law_trespass",
+            "custom.law_wreck"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "axe",
+            "boundary",
+            "castaway",
+            "debt",
+            "granary",
+            "sealed_store",
+            "share",
+            "stolen_herd",
+            "third_fruit",
+            "trespass",
+            "wreck"
+          ]
+        },
+        "why_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "why.cruelty",
+            "why.disgrace",
+            "why.empty_treasury",
+            "why.enemy",
+            "why.grave",
+            "why.greed",
+            "why.hunger",
+            "why.scorn",
+            "why.starved_child",
+            "why.unknown"
+          ]
+        }
+      }
+    },
+    "event.law_enforced": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "hand",
+            "labour",
+            "last_hand"
+          ]
+        }
+      }
+    },
+    "event.law_pardoned": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "victim": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "forgiven",
+            "slain",
+            "wronged"
+          ]
+        }
+      }
+    },
+    "event.livelihood_changed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "new_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "livelihood.deep_farming",
+            "livelihood.farming",
+            "livelihood.fishing",
+            "livelihood.gathering",
+            "livelihood.herding",
+            "livelihood.hunting"
+          ]
+        },
+        "old_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "livelihood.deep_farming",
+            "livelihood.farming",
+            "livelihood.fishing",
+            "livelihood.gathering",
+            "livelihood.herding",
+            "livelihood.hunting"
+          ]
+        }
+      }
+    },
+    "event.livelihood_quarrel": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        },
+        "victim": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "fields",
+            "groves",
+            "pasture",
+            "waters",
+            "woods"
+          ]
+        }
+      }
+    },
+    "event.mad_cultivator_slain": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "slayer": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.married": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "spouse": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.martyred": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.miracle": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "disaster_key": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "disaster.drought",
+            "disaster.earthquake",
+            "disaster.eruption",
+            "disaster.flood",
+            "disaster.storm",
+            "disaster.wildfire"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "battle_turned",
+            "disaster_spared",
+            "famine_ended",
+            "plague_stayed",
+            "ruler_healed",
+            "spring"
+          ]
+        }
+      }
+    },
+    "event.murder_discovered": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "victim": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.murder_failed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "target": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.murdered": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "murderer": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.name_cleared": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "away",
+            "home"
+          ]
+        }
+      }
+    },
+    "event.new_age": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "age_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "age.iron",
+            "age.steel"
+          ]
+        }
+      }
+    },
+    "event.new_god": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "domain_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "domain.death",
+            "domain.forge",
+            "domain.harvest",
+            "domain.healing",
+            "domain.hearth",
+            "domain.stars",
+            "domain.storm",
+            "domain.war",
+            "domain.wild"
+          ]
+        }
+      }
+    },
+    "event.oath_betrayed": {
+      "eras": [
+        2
+      ],
+      "roles": {
+        "hero": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "other_species": {
+          "kinds": [
+            "species"
+          ]
+        },
+        "species": {
+          "kinds": [
+            "species"
+          ]
+        },
+        "traitor": {
+          "kinds": [
+            "forebear"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "craft",
+            "grain",
+            "peace"
+          ]
+        }
+      }
+    },
+    "event.oath_broken": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "first": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "second": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "to": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "grain",
+            "stone",
+            "war"
+          ]
+        }
+      }
+    },
+    "event.oath_kept": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "first": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "other": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "second": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "to": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "alone",
+            "marshal",
+            "stone"
+          ]
+        }
+      }
+    },
+    "event.oath_of_vengeance": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "enemy": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "slain": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.oath_renewed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "dynasty": {
+          "kinds": [
+            "dynasty"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "hero": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "other": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "to": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "grave",
+            "ruins",
+            "together"
+          ]
+        }
+      }
+    },
+    "event.oath_spurned": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "dynasty": {
+          "kinds": [
+            "dynasty"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "hero": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "other": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "to": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.old_oath": {
+      "eras": [
+        2
+      ],
+      "roles": {
+        "first": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "other_species": {
+          "kinds": [
+            "species"
+          ]
+        },
+        "second": {
+          "kinds": [
+            "forebear"
+          ]
+        },
+        "species": {
+          "kinds": [
+            "species"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "craft",
+            "grain",
+            "peace"
+          ]
+        }
+      }
+    },
+    "event.old_rite": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "old_faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "old_god": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.path_taken": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "lost": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "motive_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "motive.book",
+            "motive.devotion",
+            "motive.doubt",
+            "motive.fear",
+            "motive.grief",
+            "motive.knowledge",
+            "motive.misfortune",
+            "motive.power",
+            "motive.shame",
+            "motive.vision",
+            "motive.wonder",
+            "motive.wrong"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "why"
+          ]
+        },
+        "way_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "way.blood",
+            "way.incense",
+            "way.stillness",
+            "way.sword"
+          ]
+        }
+      }
+    },
+    "event.peace_treaty": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "party_a": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "party_b": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "outcome_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "outcome.attacker_won",
+            "outcome.defender_won",
+            "outcome.stalemate"
+          ]
+        }
+      }
+    },
+    "event.pilgrimage": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.plague": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "from": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "deaths": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "plague_adj_key": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "plague.black",
+            "plague.burning",
+            "plague.grey",
+            "plague.red",
+            "plague.sleeping",
+            "plague.weeping"
+          ]
+        },
+        "plague_noun_key": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "plague.cough",
+            "plague.fever",
+            "plague.pox",
+            "plague.rot",
+            "plague.sweat"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "named",
+            "spread"
+          ]
+        }
+      }
+    },
+    "event.plot_discovered": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "betrayed",
+            "lured",
+            "returned"
+          ]
+        }
+      }
+    },
+    "event.plot_formed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "target": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "position_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "position.hold_lord",
+            "position.monarch",
+            "position.warchief",
+            "position.warden"
+          ]
+        }
+      }
+    },
+    "event.preached": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.proof_sought": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "old": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "found",
+            "missed"
+          ]
+        }
+      }
+    },
+    "event.purge_repelled": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "school": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.quarrel": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "other": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.quest_begun": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ],
+          "optional": true
+        },
+        "beast": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "quest_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "quest.find_relic",
+            "quest.reclaim_relic",
+            "quest.slay_beast"
+          ]
+        }
+      }
+    },
+    "event.quest_failed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "quest_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "quest.find_relic",
+            "quest.reclaim_relic"
+          ]
+        }
+      }
+    },
+    "event.raid": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "attacker": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "defender": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "deaths": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.rebel_defeat": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "casualties": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.rebel_victory": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "casualties": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.rebellion": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.rebellion_crushed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.refugees_arrived": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "from_site": {
+          "kinds": [
+            "site"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "refugees": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.regency_ended": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.regency_kept": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.regent_named": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "age": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "court",
+            "kin",
+            "parent"
+          ]
+        }
+      }
+    },
+    "event.regent_ousted": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.religion_founded": {
+      "eras": [
+        0
+      ],
+      "roles": {
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.rite_banned": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "old_civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "custom_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "custom.burial_boat",
+            "custom.burial_field",
+            "custom.burial_forest",
+            "custom.burial_horse",
+            "custom.burial_leaves",
+            "custom.burial_mound",
+            "custom.burial_seed",
+            "custom.burial_sky",
+            "custom.burial_spores",
+            "custom.burial_stone",
+            "custom.burial_tide",
+            "custom.burial_tree"
+          ]
+        }
+      }
+    },
+    "event.rite_defied": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "old_civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "custom_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "custom.burial_boat",
+            "custom.burial_field",
+            "custom.burial_forest",
+            "custom.burial_horse",
+            "custom.burial_leaves",
+            "custom.burial_mound",
+            "custom.burial_seed",
+            "custom.burial_sky",
+            "custom.burial_spores",
+            "custom.burial_stone",
+            "custom.burial_tide",
+            "custom.burial_tree"
+          ]
+        }
+      }
+    },
+    "event.saint_venerated": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.schism": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "old_faith": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.school_banned": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "school": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.school_clash": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "loser": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "other": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "school": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.school_ended": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "school": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "empty",
+            "purged"
+          ]
+        }
+      }
+    },
+    "event.school_feud": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "other": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "school": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "reason_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "feud.blood",
+            "feud.disciples",
+            "feud.killing"
+          ]
+        }
+      }
+    },
+    "event.school_founded": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "canon": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "disciple": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "school": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "way_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "way.blood",
+            "way.incense",
+            "way.stillness",
+            "way.sword"
+          ]
+        }
+      }
+    },
+    "event.school_passed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "old_head": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "school": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "ascended",
+            "died",
+            "mad"
+          ]
+        }
+      }
+    },
+    "event.school_split": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "canon": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "old_school": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "rival": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "school": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "heresy"
+          ]
+        },
+        "way_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "way.blood",
+            "way.incense",
+            "way.stillness",
+            "way.sword"
+          ]
+        }
+      }
+    },
+    "event.secret_kept": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "other": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "afraid",
+            "friend",
+            "kin"
+          ]
+        }
+      }
+    },
+    "event.secret_learned": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "old": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "other": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "victim": {
+          "kinds": [
+            "entity",
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "lie",
+            "lie_close",
+            "lie_own",
+            "lie_papers",
+            "murder",
+            "murder_again",
+            "murder_close",
+            "murder_papers",
+            "theft",
+            "theft_close",
+            "theft_papers"
+          ]
+        }
+      }
+    },
+    "event.secret_passed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "old": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "other": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "deathbed",
+            "letter"
+          ]
+        }
+      }
+    },
+    "event.secret_told": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "target": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "victim": {
+          "kinds": [
+            "entity",
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "lie",
+            "lie_late",
+            "lie_own",
+            "lie_sorry",
+            "murder",
+            "murder_late",
+            "murder_sorry",
+            "theft",
+            "theft_late",
+            "theft_sorry"
+          ]
+        }
+      }
+    },
+    "event.seized_throne": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "position_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "position.hold_lord",
+            "position.monarch",
+            "position.warchief",
+            "position.warden"
+          ]
+        }
+      }
+    },
+    "event.silence_weighed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "other": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "victim": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "blame",
+            "death",
+            "exile",
+            "lie"
+          ]
+        }
+      }
+    },
+    "event.site_abandoned": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "cause_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "cause.decline",
+            "cause.plague",
+            "cause.realm_fell"
+          ]
+        }
+      }
+    },
+    "event.site_captured": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "loser": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.site_ceded": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "loser": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.site_destroyed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "cause_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "cause.earthquake",
+            "cause.eruption",
+            "cause.wildfire"
+          ]
+        }
+      }
+    },
+    "event.site_destroyed_by_beast": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "beast": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.site_founded": {
+      "eras": [
+        0
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.site_grew": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "new_type_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "site.city",
+            "site.town",
+            "site.village"
+          ]
+        },
+        "old_type_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "site.hamlet",
+            "site.town",
+            "site.village"
+          ]
+        }
+      }
+    },
+    "event.site_resettled": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.site_sacked": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "attacker": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.slain_by_blood_cultivator": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "slayer": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.slain_by_mad_cultivator": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "slayer": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.slain_in_duel": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "slayer": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "champions"
+          ]
+        }
+      }
+    },
+    "event.slain_in_feud": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "other": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "school": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "slayer": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.slain_in_purge": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "school": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.slander_exposed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "target": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.slandered": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "target": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "position_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "position.champion",
+            "position.high_priest",
+            "position.marshal",
+            "position.steward"
+          ]
+        }
+      }
+    },
+    "event.species_faded": {
+      "eras": [
+        2
+      ],
+      "roles": {
+        "species": {
+          "kinds": [
+            "species"
+          ]
+        }
+      },
+      "details": {
+        "cause_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "fade.cold",
+            "fade.descendants",
+            "fade.forsaken",
+            "fade.hunger",
+            "fade.kin"
+          ]
+        }
+      }
+    },
+    "event.species_shaped": {
+      "eras": [
+        2
+      ],
+      "roles": {
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "parent": {
+          "kinds": [
+            "species"
+          ]
+        },
+        "species": {
+          "kinds": [
+            "species"
+          ]
+        }
+      },
+      "details": {
+        "biome_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "biome.desert",
+            "biome.glacier",
+            "biome.grassland",
+            "biome.jungle",
+            "biome.mountain",
+            "biome.savanna",
+            "biome.shrubland",
+            "biome.swamp",
+            "biome.taiga",
+            "biome.temperate_forest",
+            "biome.temperate_rainforest",
+            "biome.tundra"
+          ]
+        },
+        "change_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "change.biome.desert",
+            "change.biome.glacier",
+            "change.biome.grassland",
+            "change.biome.jungle",
+            "change.biome.mountain",
+            "change.biome.savanna",
+            "change.biome.shrubland",
+            "change.biome.swamp",
+            "change.biome.taiga",
+            "change.biome.temperate_forest",
+            "change.biome.temperate_rainforest",
+            "change.biome.tundra",
+            "change.race.dwarf",
+            "change.race.elf",
+            "change.race.human",
+            "change.race.orc"
+          ]
+        },
+        "domain_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "domain.death",
+            "domain.forge",
+            "domain.harvest",
+            "domain.healing",
+            "domain.hearth",
+            "domain.stars",
+            "domain.storm",
+            "domain.war",
+            "domain.wild"
+          ]
+        },
+        "region_id": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "home",
+            "land",
+            "sea"
+          ]
+        },
+        "wish_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "wish.domain.death",
+            "wish.domain.forge",
+            "wish.domain.harvest",
+            "wish.domain.healing",
+            "wish.domain.hearth",
+            "wish.domain.stars",
+            "wish.domain.storm",
+            "wish.domain.war",
+            "wish.domain.wild"
+          ]
+        }
+      }
+    },
+    "event.starved": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.struck_from_heaven": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.succeeded": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "predecessor": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "position_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "position.hold_lord",
+            "position.monarch",
+            "position.warchief",
+            "position.warden"
+          ]
+        }
+      }
+    },
+    "event.succession_disputed": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "rival": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.taxes_raised": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.tech_discovered": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "tech_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "tech.astronomy",
+            "tech.banking",
+            "tech.blast_furnace",
+            "tech.bronze_casting",
+            "tech.castles",
+            "tech.coinage",
+            "tech.crop_rotation",
+            "tech.crossbow",
+            "tech.deep_shafts",
+            "tech.herbal_lore",
+            "tech.iron_working",
+            "tech.longbow",
+            "tech.plate_armour",
+            "tech.plough",
+            "tech.steel",
+            "tech.stonework",
+            "tech.trebuchet",
+            "tech.watermill",
+            "tech.writing"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "no_sage"
+          ]
+        }
+      }
+    },
+    "event.tech_spread": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "from": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "tech_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "tech.astronomy",
+            "tech.banking",
+            "tech.blast_furnace",
+            "tech.bronze_casting",
+            "tech.castles",
+            "tech.coinage",
+            "tech.crop_rotation",
+            "tech.crossbow",
+            "tech.deep_shafts",
+            "tech.herbal_lore",
+            "tech.iron_working",
+            "tech.longbow",
+            "tech.plate_armour",
+            "tech.plough",
+            "tech.steel",
+            "tech.stonework",
+            "tech.trebuchet",
+            "tech.watermill",
+            "tech.writing"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "captured"
+          ]
+        }
+      }
+    },
+    "event.theft_foiled": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "victim": {
+          "kinds": [
+            "entity",
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.took_position": {
+      "eras": [
+        0
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "position_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "position.hold_lord",
+            "position.monarch",
+            "position.warchief",
+            "position.warden"
+          ]
+        }
+      }
+    },
+    "event.trade_route_closed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "from": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "cause_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "cause.hostility",
+            "cause.no_profit",
+            "cause.realm_fell",
+            "cause.site_lost",
+            "cause.war"
+          ]
+        },
+        "good_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "fuel.coal",
+            "gem.emerald",
+            "gem.quartz",
+            "gem.ruby",
+            "gem.sapphire",
+            "good.food",
+            "mineral.clay",
+            "mineral.obsidian",
+            "mineral.salt",
+            "ore.copper",
+            "ore.gold",
+            "ore.iron",
+            "ore.silver",
+            "ore.tin"
+          ]
+        }
+      }
+    },
+    "event.trade_route_opened": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "from": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "market": {
+          "kinds": [
+            "site"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "good_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "fuel.coal",
+            "gem.emerald",
+            "gem.quartz",
+            "gem.ruby",
+            "gem.sapphire",
+            "good.food",
+            "mineral.clay",
+            "mineral.obsidian",
+            "mineral.salt",
+            "ore.copper",
+            "ore.gold",
+            "ore.iron",
+            "ore.silver",
+            "ore.tin"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "steward"
+          ]
+        }
+      }
+    },
+    "event.treasury_empty": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.treasury_restored": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.tribulation_death": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "stage_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "stage.core",
+            "stage.foundation",
+            "stage.soul",
+            "stage.threshold"
+          ]
+        }
+      }
+    },
+    "event.truth_told": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "culprit": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "victim": {
+          "kinds": [
+            "entity",
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "lie",
+            "lie_own",
+            "murder",
+            "theft"
+          ]
+        }
+      }
+    },
+    "event.uprising": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "old_civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.uprising_crushed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "deaths": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "event.usurpation": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "usurper": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.vision": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "domain_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "domain.death",
+            "domain.forge",
+            "domain.harvest",
+            "domain.healing",
+            "domain.hearth",
+            "domain.stars",
+            "domain.storm",
+            "domain.war",
+            "domain.wild"
+          ]
+        }
+      }
+    },
+    "event.vow": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "slain": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "target": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "to": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "goal_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "goal.avenge",
+            "goal.peace",
+            "goal.return"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "avenge",
+            "avenge_child",
+            "peace",
+            "return",
+            "return_proud"
+          ]
+        }
+      }
+    },
+    "event.vow_kept": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "target": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "to": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "avenge",
+            "peace",
+            "return",
+            "return_forgiven",
+            "return_proud"
+          ]
+        }
+      }
+    },
+    "event.vow_left": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "child": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "civ": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "from": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "target": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        },
+        "to": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "child",
+            "old",
+            "settled",
+            "settled_proud",
+            "spared",
+            "weary"
+          ]
+        }
+      }
+    },
+    "event.vow_lost": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "target": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "fallen",
+            "no_peace",
+            "robbed"
+          ]
+        }
+      }
+    },
+    "event.vow_price": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ],
+          "optional": true
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "other": {
+          "kinds": [
+            "figure"
+          ],
+          "optional": true
+        }
+      },
+      "details": {
+        "position_key": {
+          "kinds": [
+            "key"
+          ],
+          "optional": true,
+          "values": [
+            "position.champion",
+            "position.high_priest",
+            "position.marshal",
+            "position.steward"
+          ]
+        },
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "child",
+            "friend",
+            "office",
+            "spouse"
+          ]
+        }
+      }
+    },
+    "event.vow_refused": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.war_declared": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "attacker": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "defender": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "cause_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "cause.border",
+            "cause.broken_oath",
+            "cause.claim",
+            "cause.envy",
+            "cause.faith",
+            "cause.false_god",
+            "cause.fields",
+            "cause.food_raid",
+            "cause.groves",
+            "cause.holy_site",
+            "cause.old_betrayal",
+            "cause.pasture",
+            "cause.plunder",
+            "cause.refused_grain",
+            "cause.resource",
+            "cause.revenge",
+            "cause.slain_guest",
+            "cause.waters",
+            "cause.woods"
+          ]
+        }
+      }
+    },
+    "event.war_joined": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "ally": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "side": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.way_of_life_changed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {
+        "new_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "livelihood.deep_farming",
+            "livelihood.farming",
+            "livelihood.fishing",
+            "livelihood.gathering",
+            "livelihood.herding",
+            "livelihood.hunting"
+          ]
+        },
+        "old_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "livelihood.deep_farming",
+            "livelihood.farming",
+            "livelihood.fishing",
+            "livelihood.gathering",
+            "livelihood.herding",
+            "livelihood.hunting"
+          ]
+        }
+      }
+    },
+    "event.won_favour": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "event.works_built": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "work_key": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "work.hall",
+            "work.road",
+            "work.temple",
+            "work.walls"
+          ]
+        }
+      }
+    },
+    "event.wrongly_blamed": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "victim": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {
+        "variant": {
+          "kinds": [
+            "key"
+          ],
+          "values": [
+            "enemy",
+            "ruler"
+          ]
+        }
+      }
+    }
+  },
+  "story_seeds": {
+    "seed.beast_hoard": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "seed.beast_threat": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "beast": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "seed.blood_feud": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "avenger": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "enemy": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "slain": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "seed.border_dispute": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "claimant": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "holder": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "seed.heaven_challenger": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "challenger": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "god": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "seed.lost_relic": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {
+        "cell_x": {
+          "kinds": [
+            "number"
+          ]
+        },
+        "cell_y": {
+          "kinds": [
+            "number"
+          ]
+        }
+      }
+    },
+    "seed.mad_cultivator": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "site": {
+          "kinds": [
+            "site"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "seed.ongoing_war": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "attacker": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "defender": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "war": {
+          "kinds": [
+            "collection"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "seed.personal_feud": {
+      "eras": [
+        1
+      ],
+      "roles": {
+        "figure": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "rival": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "seed.religious_split": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "faith": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "old_faith": {
+          "kinds": [
+            "entity"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "seed.rival_claimant": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "civ": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "claimant": {
+          "kinds": [
+            "figure"
+          ]
+        },
+        "ruler": {
+          "kinds": [
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    },
+    "seed.stolen_relic": {
+      "eras": [
+        0,
+        1
+      ],
+      "roles": {
+        "artifact": {
+          "kinds": [
+            "artifact"
+          ]
+        },
+        "claimant": {
+          "kinds": [
+            "entity"
+          ]
+        },
+        "holder": {
+          "kinds": [
+            "entity",
+            "figure"
+          ]
+        }
+      },
+      "details": {}
+    }
+  }
+}

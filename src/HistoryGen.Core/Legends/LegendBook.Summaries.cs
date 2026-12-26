@@ -46,7 +46,7 @@ public sealed partial class LegendBook
         {
             int id = realm.Number("entity_id");
             (string, Word) name = ("civ", Display("entity", id));
-            (string, Word) race = ("race", Phrases[realm.Text("race_id")]);
+            (string, Word) race = ("race", Phrases[realm.Text("race_key")]);
             yield return realm.NumberOrNull("ended_event_id") is { } end
                 ? Sentence("ui.fallen_summary", name, race, ("date", DateOf(Facts.Get("event", end))))
                 : Sentence("ui.realm_summary", name, race,
@@ -139,8 +139,8 @@ public sealed partial class LegendBook
     {
         Dictionary<int, Fact> last = LastYearOf("realm_faith");
         ILookup<int, Fact> followers = Facts.LivingRealms.Select(r => last.GetValueOrDefault(r.Number("entity_id"))).OfType<Fact>()
-            .ToLookup(f => f.Number("faith_id"));
-        ILookup<int, Fact> holySites = Facts["holy_site"].ToLookup(h => h.Number("faith_id"));
+            .ToLookup(f => f.Number("faith_entity_id"));
+        ILookup<int, Fact> holySites = Facts["holy_site"].ToLookup(h => h.Number("faith_entity_id"));
         foreach (Fact faith in Facts["entity"].Where(e => e.Text("type") == "entity.religion"))
         {
             int id = faith.Number("entity_id");
@@ -206,10 +206,10 @@ public sealed partial class LegendBook
     public IEnumerable<string> TellTrade() => Facts["trade_route"].Select(r => Sentence(
         r.Has("end_year") ? "ui.trade_closed" : "ui.trade_open",
         ("good", Phrases[r.Text("good_key")]),
-        ("from", Display("entity", r.Number("entity_from"))),
-        ("civ", Display("entity", r.Number("entity_to"))),
-        ("site", Display("site", r.Number("site_from"))),
-        ("market", Display("site", r.Number("site_to"))),
+        ("from", Display("entity", r.Number("from_entity_id"))),
+        ("civ", Display("entity", r.Number("to_entity_id"))),
+        ("site", Display("site", r.Number("from_site_id"))),
+        ("market", Display("site", r.Number("to_site_id"))),
         ("volume", r.Number("volume")),
         ("start", r.Number("start_year")),
         ("end", r.NumberOrNull("end_year") ?? 0)));
@@ -305,7 +305,7 @@ public sealed partial class LegendBook
         {
             AddList(lines, heading, Facts["figure_link"].Where(l => l.Number("figure_id") == id && l.Text("link_type") == type).Select(l =>
                 Phrases.Fill(l.Has("end_year") ? "ui.bond_item_ended" : "ui.bond_item",
-                    ("name", Display("figure", l.Number("other_id"))),
+                    ("name", Display("figure", l.Number("other_figure_id"))),
                     ("year", Math.Max(0, l.Number("start_year"))),
                     ("end", l.NumberOrNull("end_year") ?? 0))));
         }
@@ -377,7 +377,7 @@ public sealed partial class LegendBook
     internal string TitleOf(Fact figure)
     {
         (string, Word) name = ("name", Display("figure", figure.Number("figure_id")));
-        (string, Word) race = ("race", Phrases[figure.Text("race_id")]);
+        (string, Word) race = ("race", Phrases[figure.Text("race_key")]);
         int? house = figure.NumberOrNull("dynasty_id");
         int? realm = figure.NumberOrNull("entity_id") ?? (house is { } h ? Facts.Get("dynasty", h).Number("entity_id") : null);
         if (realm is null)

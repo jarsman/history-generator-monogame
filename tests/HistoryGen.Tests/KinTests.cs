@@ -42,7 +42,7 @@ public class KinTests
             Assert.True(dead.Number("death_year") <= crime.Number("year"));
             Assert.Equal(dead.Number("dynasty_id"), book.Facts.Get("figure", Who(book, crime, "victim")!.Value).Number("dynasty_id"));
             Assert.Contains(book.Facts["figure_link"], l => l.Text("link_type") == "link.spouse"
-                && l.Number("figure_id") == Who(book, crime, "figure") && l.Number("other_id") == dead.Number("figure_id"));
+                && l.Number("figure_id") == Who(book, crime, "figure") && l.Number("other_figure_id") == dead.Number("figure_id"));
         });
     }
 

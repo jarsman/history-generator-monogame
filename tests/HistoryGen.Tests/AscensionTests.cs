@@ -95,8 +95,8 @@ public class AscensionTests
         Assert.Equal(["empty", "purged"], EventsOf("event.school_ended").Select(e => DetailOf(e.Event, "variant")!).Distinct().Order(StringComparer.Ordinal));
         // A branch teaches the way of the school it left.
         Assert.All(EventsOf("event.school_split"), e =>
-            Assert.Equal(e.Book.Facts.Get("entity", SubjectIn(e.Book, e.Event, "old_school")).Text("race_id"),
-                e.Book.Facts.Get("entity", SubjectIn(e.Book, e.Event, "school")).Text("race_id")));
+            Assert.Equal(e.Book.Facts.Get("entity", SubjectIn(e.Book, e.Event, "old_school")).Text("race_key"),
+                e.Book.Facts.Get("entity", SubjectIn(e.Book, e.Event, "school")).Text("race_key")));
     }
 
     [Fact]
