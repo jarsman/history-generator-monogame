@@ -235,6 +235,8 @@ public sealed partial class LegendBook
 
     internal IReadOnlyList<Occupation> Occupations => _definitions.Chronicle.Occupations.Occupations;
 
+    internal AscensionRules Ascension => _definitions.Chronicle.Ascension;
+
     /// <summary>The name of the age an occupation belongs to.</summary>
     internal string AgeOf(Occupation occupation) => Phrases[_definitions.Chronicle.Occupations.Ages[occupation.Era]];
 

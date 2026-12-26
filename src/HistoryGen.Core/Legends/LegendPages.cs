@@ -11,6 +11,9 @@ public enum Chapter
     /// <summary>The stories that lie in the history.</summary>
     Tales,
 
+    /// <summary>The gods, the ways and stages to become one, and everyone who tried.</summary>
+    Heaven,
+
     /// <summary>The first pair, and the tree of all that came from it.</summary>
     Origins,
     Timeline,
@@ -48,6 +51,9 @@ public enum FilterKind
 
     /// <summary>Only people who have ruled a realm.</summary>
     Rulers,
+
+    /// <summary>Only gods.</summary>
+    Gods,
 
     /// <summary>Only what belongs to one realm.</summary>
     Realm,
@@ -90,7 +96,7 @@ public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)?
 
 /// <summary>
 /// The legends of a world as pages that point to one another: a page for each person, realm, house,
-/// place, war, relic, faith, occupation, guild, school, monster and event, and lists to find them in. In one language, as the book is.
+/// place, war, relic, faith, god, way to ascend and stage of it, occupation, guild, school, monster and event, and lists to find them in. In one language, as the book is.
 /// </summary>
 public sealed partial class LegendPages
 {
@@ -131,6 +137,7 @@ public sealed partial class LegendPages
         FilterKind[] kinds = chapter switch
         {
             Chapter.Timeline => [FilterKind.Major, FilterKind.All],
+            Chapter.Heaven => [FilterKind.All, FilterKind.Gods, FilterKind.Living],
             Chapter.People => [FilterKind.All, FilterKind.Living, FilterKind.Rulers],
             _ => [FilterKind.All],
         };
@@ -193,7 +200,18 @@ public sealed partial class LegendPages
         }
         else
         {
-            page.Lines.AddRange(found.Select(e => e.Line));
+            if (chapter == Chapter.Heaven && filter.Kind == FilterKind.All && words.Length == 0)
+            {
+                page.Add(LineKind.Body, Phrases["legends.heaven_about"]);
+            }
+            foreach (IGrouping<string, Entry> section in found.GroupBy(e => e.Section))
+            {
+                if (section.Key != "")
+                {
+                    page.Add(LineKind.Heading, Phrases[section.Key]);
+                }
+                page.Lines.AddRange(section.Select(e => e.Line));
+            }
         }
         return page.Finish();
     }
@@ -216,6 +234,8 @@ public sealed partial class LegendPages
         "species" => TellSpecies(target),
         "forebear" => TellForebear(target),
         "occupation" => TellOccupation(target),
+        "way" => TellWay(target),
+        "stage" => TellStage(target),
         "entity" => Facts.Get("entity", target.Id).Text("type") switch
         {
             "entity.civilization" => TellRealm(target),
