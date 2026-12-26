@@ -16,6 +16,9 @@ public sealed class Fact
 
     public int Number(string column) => (int)_values[_columns[column]].Number;
 
+    /// <summary>A number that may need 64 bits, such as a seed.</summary>
+    public long LongNumber(string column) => _values[_columns[column]].Number;
+
     public int? NumberOrNull(string column) => Has(column) ? Number(column) : null;
 
     public string Text(string column) => TextOrNull(column) ?? throw new InvalidOperationException($"There is no text in {column}.");

@@ -1,0 +1,86 @@
+namespace HistoryGen.Core.Cities;
+
+/// <summary>What stands or lies in a city that a traveller would ask about.</summary>
+public enum LandmarkKind
+{
+    Market,
+    Castle,
+    Temple,
+    Hall,
+    Guild,
+    University,
+    Shrine,
+    Harbour,
+    PlagueField,
+    Battlefield,
+}
+
+/// <param name="Shapes">Its buildings. Those that touch are one building.</param>
+/// <param name="Event">The event it comes from, or 0.</param>
+/// <param name="Entity">The guild, or 0.</param>
+public sealed record Landmark(LandmarkKind Kind, Spot Place, IReadOnlyList<Spot[]> Shapes, int Event = 0, int Entity = 0);
+
+/// <summary>Where most people of one trade live, or most people of one race that is not that of the city.</summary>
+/// <param name="Key">An occupation or a race.</param>
+public sealed record Quarter(string Key, int People, Spot Place, int Wards);
+
+/// <param name="Era">In which part of the city's life its ward was first built, an index in <see cref="CityPlan.Eras"/>.</param>
+/// <param name="IsEmpty">Whether nobody lives there any more.</param>
+public sealed record House(Spot[] Shape, int Era, bool IsEmpty);
+
+/// <param name="Year">When it was built.</param>
+/// <param name="IsOutgrown">Whether the city has a newer wall further out.</param>
+public sealed record Wall(int Year, int Event, bool IsOutgrown, IReadOnlyList<(Spot From, Spot To)> Sides, IReadOnlyList<Spot> Towers, IReadOnlyList<(Spot Place, Spot Way)> Gates);
+
+/// <param name="Site">Where it goes to.</param>
+/// <param name="Bridges">The places where it crosses the river, with its direction there.</param>
+public sealed record Road(int Site, Spot[] Line, IReadOnlyList<(Spot Place, Spot Way)> Bridges);
+
+/// <param name="Tint">0 to 3, for the crop.</param>
+public sealed record Field(Spot[] Shape, int Tint);
+
+/// <summary>
+/// The plan of a city as its history made it. It is worked out from a finished world and changes nothing in it.
+/// All lengths are in tenths of a metre.
+/// </summary>
+public sealed class CityPlan
+{
+    public required CityStory Story { get; init; }
+
+    /// <summary>From the middle to each side of the plan.</summary>
+    public required int Half { get; init; }
+
+    /// <summary>The year in which each part of the city's life began, the first of them 0 or earlier.</summary>
+    public required IReadOnlyList<int> Eras { get; init; }
+
+    public required string BiomeKey { get; init; }
+
+    /// <summary>The ground of each ward, with its streets.</summary>
+    public required IReadOnlyList<Spot[]> Wards { get; init; }
+
+    public required IReadOnlyList<House> Houses { get; init; }
+
+    public required IReadOnlyList<Landmark> Landmarks { get; init; }
+
+    public required IReadOnlyList<Quarter> Quarters { get; init; }
+
+    /// <summary>The oldest first.</summary>
+    public required IReadOnlyList<Wall> Walls { get; init; }
+
+    public required IReadOnlyList<Road> Roads { get; init; }
+
+    public required IReadOnlyList<Field> Fields { get; init; }
+
+    public required IReadOnlyList<Spot> Trees { get; init; }
+
+    /// <summary>The sea or a lake, in pieces.</summary>
+    public required IReadOnlyList<Spot[]> Water { get; init; }
+
+    public required IReadOnlyList<(Spot From, Spot To)> Shore { get; init; }
+
+    public required IReadOnlyList<(Spot From, Spot To)> River { get; init; }
+
+    public required int RiverWidth { get; init; }
+
+    public required IReadOnlyList<Spot[]> Piers { get; init; }
+}

@@ -6373,3 +6373,114 @@ msgstr "Copy"
 
 msgid "legends.copied"
 msgstr "Copied"
+
+msgid "city.capital"
+msgstr "Capital of {realm}"
+
+msgid "city.belongs"
+msgstr "Belongs to {realm}"
+
+msgid "city.people"
+msgstr "{people} people in year {year}"
+
+msgid "city.growth"
+msgstr "How it grew"
+
+msgid "city.growth_about"
+msgstr "Houses have the colour of the time when their ward was first built."
+
+msgid "city.era_first"
+msgstr "until {year}"
+
+msgid "city.era"
+msgstr "{from} to {to}"
+
+msgid "city.era_last"
+msgstr "since {year}"
+
+msgid "city.empty"
+msgstr "empty house"
+
+msgid "city.market"
+msgstr "Market"
+
+msgid "city.market_about"
+msgstr "Founded {ago}."
+
+msgid "city.sacked"
+msgstr "{attacker} sacked it {ago}."
+
+msgid "city.castle"
+msgstr "Castle"
+
+msgid "city.castle_about"
+msgstr "The seat of {realm} since year {year}."
+
+msgid "city.castle_old"
+msgstr "The seat of {realm} since before year 1."
+
+msgid "city.temple"
+msgstr "Temple"
+
+msgid "city.temple_of"
+msgstr "Temple of {faith}"
+
+msgid "city.hall"
+msgstr "Great hall"
+
+msgid "city.built_by"
+msgstr "Built in year {year} by {name}."
+
+msgid "city.built"
+msgstr "Built in year {year}."
+
+msgid "city.guild_about"
+msgstr "Founded in year {year} by {name}."
+
+msgid "city.university"
+msgstr "University"
+
+msgid "city.university_about"
+msgstr "{number} professors teach here."
+
+msgid "city.shrine"
+msgstr "Tomb of {name}"
+
+msgid "city.shrine_about"
+msgstr "Honoured as a saint since year {year}."
+
+msgid "city.harbour"
+msgstr "Harbour"
+
+msgid "city.harbour_about"
+msgstr "{number} people build boats, sail or fish."
+
+msgid "city.plague"
+msgstr "Plague field"
+
+msgid "city.plague_about"
+msgstr "{count} plagues broke out here, the last in year {year}."
+
+msgid "city.battlefield"
+msgstr "Battlefield"
+
+msgid "city.battlefield_about"
+msgstr "In year {year} {victor} defeated {loser}; {number} fell."
+
+msgid "city.old_wall"
+msgstr "Old wall"
+
+msgid "city.wall"
+msgstr "City wall"
+
+msgid "city.wall_about"
+msgstr "Built in year {year}, around {people} people."
+
+msgid "city.road"
+msgstr "to {name}"
+
+msgid "city.metres"
+msgstr "{number} metres"
+
+msgid "city.no_plan"
+msgstr "There is no plan for {name} yet. Plans show cities, towns, villages, hamlets and fortresses that people live in."

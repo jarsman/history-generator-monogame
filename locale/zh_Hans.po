@@ -6373,3 +6373,114 @@ msgstr "复制"
 
 msgid "legends.copied"
 msgstr "已复制"
+
+msgid "city.capital"
+msgstr "{realm}都城"
+
+msgid "city.belongs"
+msgstr "属于{realm}"
+
+msgid "city.people"
+msgstr "第{year}年有{people}人"
+
+msgid "city.growth"
+msgstr "城市的成长"
+
+msgid "city.growth_about"
+msgstr "房屋的颜色表示所在街区最初建成的时代。"
+
+msgid "city.era_first"
+msgstr "至{year}年"
+
+msgid "city.era"
+msgstr "{from}至{to}年"
+
+msgid "city.era_last"
+msgstr "{year}年起"
+
+msgid "city.empty"
+msgstr "空屋"
+
+msgid "city.market"
+msgstr "集市"
+
+msgid "city.market_about"
+msgstr "建于{ago}。"
+
+msgid "city.sacked"
+msgstr "{ago}遭{attacker}洗劫。"
+
+msgid "city.castle"
+msgstr "城堡"
+
+msgid "city.castle_about"
+msgstr "自第{year}年起为{realm}的王座所在。"
+
+msgid "city.castle_old"
+msgstr "第1年之前便是{realm}的王座所在。"
+
+msgid "city.temple"
+msgstr "神殿"
+
+msgid "city.temple_of"
+msgstr "{faith}神殿"
+
+msgid "city.hall"
+msgstr "大殿"
+
+msgid "city.built_by"
+msgstr "第{year}年由{name}修建。"
+
+msgid "city.built"
+msgstr "建于第{year}年。"
+
+msgid "city.guild_about"
+msgstr "第{year}年由{name}创立。"
+
+msgid "city.university"
+msgstr "大学"
+
+msgid "city.university_about"
+msgstr "有{number}位教授在此讲学。"
+
+msgid "city.shrine"
+msgstr "{name}之墓"
+
+msgid "city.shrine_about"
+msgstr "自第{year}年起被尊为圣人。"
+
+msgid "city.harbour"
+msgstr "港口"
+
+msgid "city.harbour_about"
+msgstr "有{number}人造船、航行或捕鱼。"
+
+msgid "city.plague"
+msgstr "瘟疫葬地"
+
+msgid "city.plague_about"
+msgstr "这里经历过{count}次瘟疫，最近一次在第{year}年。"
+
+msgid "city.battlefield"
+msgstr "战场"
+
+msgid "city.battlefield_about"
+msgstr "第{year}年{victor}击败{loser}，{number}人阵亡。"
+
+msgid "city.old_wall"
+msgstr "旧城墙"
+
+msgid "city.wall"
+msgstr "城墙"
+
+msgid "city.wall_about"
+msgstr "建于第{year}年，当时城中有{people}人。"
+
+msgid "city.road"
+msgstr "通往{name}"
+
+msgid "city.metres"
+msgstr "{number}米"
+
+msgid "city.no_plan"
+msgstr "目前还没有{name}的平面图。平面图只有仍有人居住的城市、城镇、村庄、小村与要塞。"
