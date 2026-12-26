@@ -62,7 +62,9 @@ The longest form is the outline of a novel. It takes three or four tales whose h
 weaves them into one plot: a beginning, a knot, a reckoning and what remained. Each chapter is seen through the eyes of
 one of them, and says what they want by then, what the reader knows and they do not, and in which later chapter it
 comes back. It also names the family ties between those in it, describes the customs of a realm when the story first comes there,
-and tells what else happened in those years, in the order of time. The outline is the first entry of the chapter "Tales", and nothing in it is invented
+and tells what else happened in those years, in the order of time. Everything runs towards one scene, and the title names the
+conflict in it: a throne, a secret, a lie, a murder, a duel, an oath, a law, a curse, heaven, a relic, the price of power, a heresy or
+hunger (`Legends/NovelTheme.cs`). The outline is the first entry of the chapter "Tales", and nothing in it is invented
 (`Legends/NovelFinder.cs`).
 
 Everyone has a portrait for writers: a look, a habit, a way to speak and a thing they always carry. Habits and speech

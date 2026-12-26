@@ -4799,6 +4799,21 @@ msgstr "{civ} dan gerbang langit"
 msgid "novel.title_relic"
 msgstr "Pusaka {civ}"
 
+msgid "novel.title_lie"
+msgstr "Sebuah dusta di {civ}"
+
+msgid "novel.title_duel"
+msgstr "Dua bilah pedang di {civ}"
+
+msgid "novel.title_power"
+msgstr "Harga kekuatan di {civ}"
+
+msgid "novel.title_heresy"
+msgstr "Ajaran sesat di {civ}"
+
+msgid "novel.title_hunger"
+msgstr "Tahun-tahun lapar {civ}"
+
 msgid "novel.title_people"
 msgstr "Orang-orang {civ}"
 

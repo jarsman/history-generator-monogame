@@ -4799,6 +4799,21 @@ msgstr "{civ}与天门"
 msgid "novel.title_relic"
 msgstr "{civ}的圣物"
 
+msgid "novel.title_lie"
+msgstr "{civ}的谎言"
+
+msgid "novel.title_duel"
+msgstr "{civ}的双刃"
+
+msgid "novel.title_power"
+msgstr "{civ}的力量之价"
+
+msgid "novel.title_heresy"
+msgstr "{civ}的异端"
+
+msgid "novel.title_hunger"
+msgstr "{civ}的饥荒之年"
+
 msgid "novel.title_people"
 msgstr "{civ}的人们"
 

@@ -28,6 +28,12 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     /// <summary>What everything runs towards has to mean this much to someone, if there is such a scene.</summary>
     private const int Grave = 6;
 
+    /// <summary>
+    /// A murder or a duel weighs more than an old oath, and nearly every history has one. This much is added for what
+    /// settles an oath, a curse or a theft, so that it wins if the stakes are close.
+    /// </summary>
+    private const int Rare = 5;
+
     /// <summary>Someone younger cannot carry a chapter.</summary>
     private const int LeastAge = 6;
 
@@ -50,8 +56,15 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     /// <summary>What begins something can hurt a lot, but nothing runs towards it.</summary>
     private static readonly string[] Openings =
     [
-        "event.ambition", "event.artifact_inherited", "event.befriended", "event.blackmail", "event.married", "event.path_taken", "event.plot_formed",
+        "event.ambition", "event.artifact_inherited", "event.befriended", "event.blackmail", "event.hunger_oath", "event.married", "event.path_taken", "event.plot_formed",
         "event.quarrel", "event.quest_begun", "event.fled_to", "event.secret_learned", "event.secret_passed", "event.vow", "event.vow_left",
+    ];
+
+    /// <summary>What an old oath, a curse or a stolen treasure comes to in the end.</summary>
+    private static readonly string[] Settling =
+    [
+        "event.artifact_recovered", "event.curse_death", "event.curse_defied", "event.curse_returned", "event.oath_broken", "event.oath_kept",
+        "event.oath_renewed", "event.vow_kept", "event.vow_lost",
     ];
 
     private static readonly string[] Truths = ["event.murder_discovered", "event.secret_told", "event.confessed", "event.truth_told"];
@@ -160,7 +173,7 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
             told.Add(new(kind, chapters.GetRange(first, some.Count)));
             first += some.Count;
         }
-        return new Novel(strands, told, plot[climax]);
+        return new Novel(strands, told, plot[climax], NovelThemes.Of(plot[climax], facts));
     }
 
     /// <summary>What the voices do and suffer, and what it follows from. The fates of others are left to their own tales.</summary>
@@ -184,7 +197,7 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     private int FindClimax(Fact[] plot, Tale[] strands, int[] voices)
     {
         int StakesOf(Fact e) => voices.Sum(v => tales.WeightOf(e, v)) + (strands.Any(s => s.Scenes[s.Turn] == e) ? Heavy : 0)
-            + (Meeting * (voices.Count(v => tales.WeightOf(e, v) >= Shared) - 1));
+            + (Meeting * (voices.Count(v => tales.WeightOf(e, v) >= Shared) - 1)) + (Settling.Contains(e.Text("type")) ? Rare : 0);
         int from = plot.Length * 3 / 5;
         return Enumerable.Range(from, plot.Length - from - 2).OrderBy(i => Openings.Contains(plot[i].Text("type")))
             .ThenByDescending(i => voices.Max(v => tales.WeightOf(plot[i], v)) >= Grave).ThenByDescending(i => StakesOf(plot[i])).First();

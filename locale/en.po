@@ -4799,6 +4799,21 @@ msgstr "{civ} and the gate of heaven"
 msgid "novel.title_relic"
 msgstr "The relic of {civ}"
 
+msgid "novel.title_lie"
+msgstr "A lie in {civ}"
+
+msgid "novel.title_duel"
+msgstr "Two blades in {civ}"
+
+msgid "novel.title_power"
+msgstr "The price of power in {civ}"
+
+msgid "novel.title_heresy"
+msgstr "Heresy in {civ}"
+
+msgid "novel.title_hunger"
+msgstr "The hungry years of {civ}"
+
 msgid "novel.title_people"
 msgstr "The people of {civ}"
 
