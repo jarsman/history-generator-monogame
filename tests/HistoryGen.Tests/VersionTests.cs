@@ -27,6 +27,18 @@ public class VersionTests
     public void Older_worlds_can_go_on_from_1_0_on(string generator, string maker, bool canContinue) =>
         Assert.Equal(canContinue, WorldVersions.CanContinue(generator, maker));
 
+    /// <summary>The reference world was made by the first release candidate. If this fails, the promise of 1.0 is broken.</summary>
+    [Fact]
+    public void The_world_of_1_0_opens_and_goes_on_in_every_1_x()
+    {
+        WorldPackage world = WorldPackageFolder.Read(Reference.World);
+        Assert.Equal(("1.0.0", "1.0.0"), (world.Manifest.FormatVersion, world.Manifest.GeneratorVersion));
+
+        WorldPackage later = WorldBuilder.Continue(world, 10);
+        Assert.Equal(60, later.Manifest.Calendar.NowYear);
+        Assert.Equal("sha256:7f7f769dd321fcbf0c9cddacbdd76ccd22c9a952794ae50c3056a105b2eb5e26", later.Manifest.ContentHash);
+    }
+
     [Fact]
     public void What_a_later_version_adds_is_empty_in_an_older_world_and_leaves_its_hash_alone()
     {

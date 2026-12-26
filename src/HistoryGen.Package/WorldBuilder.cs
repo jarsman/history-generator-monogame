@@ -14,10 +14,10 @@ namespace HistoryGen.Package;
 public static class WorldBuilder
 {
     /// <summary>
-    /// The version of the rules. It changes whenever a seed gives another world than
-    /// before. 0.10.0 gave the worlds of the Godot version; those since have the same land.
+    /// The version of the rules. Every 1.x gives the same worlds, so a change that gives a seed another one is for 2.0
+    /// (see the README). 0.10.0 gave the worlds of the Godot version; those since have the same land.
     /// </summary>
-    public const string GeneratorVersion = "0.33.0";
+    public const string GeneratorVersion = "1.0.0";
 
     private const string CalendarNote =
         "Years before the chronicle are 0 or negative (-250 = 250 years before it starts). The backstory (event.era 0) ends at "

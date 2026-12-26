@@ -13,7 +13,7 @@ public sealed record Table(string Name, IReadOnlyList<Column> Columns, IReadOnly
 }
 
 /// <summary>
-/// The tables of world.histdb, format 0.16.0. The column order is also the order
+/// The tables of world.histdb, format 1.0.0. The column order is also the order
 /// used for the content hash, so changing it changes every world's hash.
 /// </summary>
 /// <remarks>
@@ -22,7 +22,7 @@ public sealed record Table(string Name, IReadOnlyList<Column> Columns, IReadOnly
 /// </remarks>
 public static class WorldSchema
 {
-    public const string FormatVersion = "0.16.0";
+    public const string FormatVersion = "1.0.0";
 
     /// <summary>Every table, sorted by name. This is the order they are hashed and written in.</summary>
     public static IReadOnlyList<Table> Tables { get; } =
