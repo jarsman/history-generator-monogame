@@ -138,7 +138,7 @@ internal sealed class Ways(Chronicle story, Schools schools) : Chapter(story)
         }
         int before = cultivator.Flock;
         cultivator.Flock = Math.Min(MostFlock, before + dice.Range(10, 25));
-        cultivator.Progress += cultivator.Flock / 4;
+        cultivator.Progress += cultivator.Flock / 6;
         // Only the first who come and the day they become a crowd are worth a line.
         bool isFirst = !cultivator.HasPreached;
         cultivator.HasPreached = true;

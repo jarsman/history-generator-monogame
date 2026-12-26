@@ -82,11 +82,11 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
     /// passed over may resent it.
     /// </summary>
     /// <param name="chosen">Gets the office without a contest.</param>
-    /// <returns>Null if there is no ruler to appoint anyone, if the chosen one rules already, or if they cannot hold a sword any more.</returns>
+    /// <returns>Null if there is no ruler to appoint anyone, if the chosen one rules already or is in arms against the realm, or if they cannot hold a sword any more.</returns>
     public Figure? Appoint(Realm realm, string office, HistoryEvent? cause, Figure? chosen = null)
     {
         Figure ruler = Regents.VoiceOf(realm);
-        if (!ruler.IsAlive || chosen == ruler || (chosen is not null && !CanServeAs(chosen, office)))
+        if (!ruler.IsAlive || chosen == ruler || (chosen is not null && (!CanServeAs(chosen, office) || Story.War.IsRebel(chosen))))
         {
             return null;
         }
@@ -185,7 +185,7 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
         int secondScore = -1000;
         foreach (Figure figure in MembersOf(realm))
         {
-            if (figure == ruler || figure.Office is not null || figure.IsBusy || figure.IsConsumed)
+            if (figure == ruler || figure.Office is not null || figure.IsBusy || figure.IsConsumed || !CanServeAs(figure, office))
             {
                 continue;
             }

@@ -87,6 +87,29 @@ public class AscensionTests
     }
 
     [Fact]
+    public void In_a_thousand_years_no_way_dies_out_and_heaven_stays_open()
+    {
+        const int Long = 1000;
+        Facts[] worlds =
+        [
+            .. Enumerable.Range(1, 12).AsParallel().AsOrdered().Select(seed =>
+                new Facts(WorldBuilder.Build(new WorldSettings(seed), Reference.ReadDefinitions(), Long).Tables)),
+        ];
+        // The last centuries are where one way or the found books used to crowd out the rest.
+        Fact[] late = [.. worlds.SelectMany(w => w["cultivator"]).Where(c => c.Number("since_year") > Long / 2)];
+        Assert.All(late.GroupBy(c => c.Text("way_key")), way => Assert.InRange(way.Count() * 100 / late.Length, 10, 45));
+        Assert.Equal(4, late.Select(c => c.Text("way_key")).Distinct().Count());
+
+        Fact[] events = [.. worlds.SelectMany(w => w.ChronicleEvents)];
+        Fact[] leaving = [.. events.Where(e => e.Text("type") == "event.path_taken" && e.Number("year") > Long / 2)];
+        Assert.InRange(leaving.Count(e => DetailOf(e, "motive_key") == "motive.book") * 100 / leaving.Length, 10, 45);
+
+        int[] thrones = [.. events.Where(e => e.Text("type") == "event.ascended").Select(e => e.Number("year"))];
+        Assert.InRange(thrones.Length / worlds.Length, 5, 16);
+        Assert.InRange(thrones.Count(y => y > Long / 2) * 100 / thrones.Length, 35, 65);
+    }
+
+    [Fact]
     public void Schools_have_a_whole_life()
     {
         Assert.All((string[])["event.school_founded", "event.school_split", "event.school_banned", "event.school_feud", "event.slain_in_feud", "event.purge_repelled"],

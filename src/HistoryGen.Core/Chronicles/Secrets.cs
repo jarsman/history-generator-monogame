@@ -289,7 +289,7 @@ internal sealed class Secrets(Chronicle story) : Chapter(story)
     {
         Realm realm = culprit.Realm!;
         bool canServe = knower is { Office: null, IsExiled: false } && knower.Realm == realm && !IsRuler(knower)
-            && knower != realm.Regent && realm.Ruler.IsAlive;
+            && knower != realm.Regent && realm.Ruler.IsAlive && !Story.War.IsRebel(knower);
         string? office = !canServe ? null : IsRuler(culprit) ? Offices.Steward : culprit.Office is { } own && Offices.CanServeAs(knower, own) ? own : null;
         HistoryEvent demand = Tell("event.blackmail", 45, [("figure", knower), ("target", culprit), ("civ", realm)],
             office is null ? [("variant", "silver")] : [("variant", IsRuler(culprit) ? "seat" : "office"), ("position_key", office)],

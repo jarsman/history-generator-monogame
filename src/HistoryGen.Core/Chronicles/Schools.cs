@@ -11,6 +11,9 @@ namespace HistoryGen.Core.Chronicles;
 /// </summary>
 internal sealed class Schools : Chapter
 {
+    /// <summary>Nobody joins a school whose way fits them this much worse than another.</summary>
+    private const int Reluctance = 15;
+
     private readonly SchoolRules _rules;
     private readonly Pcg32 _dice;
     private readonly List<School> _schools = [];
@@ -27,15 +30,16 @@ internal sealed class Schools : Chapter
     private IEnumerable<Cultivator> MembersOf(School school) =>
         Story.Ascension.Walking.Where(c => c.School == school && c.Figure.IsAlive);
 
-    /// <summary>The school someone who sets out would ask to join, if any.</summary>
+    /// <summary>The school someone who sets out would ask to join, if any. In a small one the head has more time for them.</summary>
     public School? FindFor(Figure figure, Pcg32 dice)
     {
         if (!dice.ChancePermille(_rules.JoinPermille))
         {
             return null;
         }
-        return Living.Where(s => IsLed(s) && s.Head.Figure != figure && (figure.Realm is null || !s.Bans.Contains(figure.Realm)))
-            .MaxBy(s => Ways.FitOf(figure, s.Way) + (s.Head.Figure.Realm == figure.Realm ? 40 : 0));
+        int best = Rules.Ascension.Ways.Max(w => Ways.FitOf(figure, w));
+        return Living.Where(s => IsLed(s) && Ways.FitOf(figure, s.Way) >= best - Reluctance && s.Head.Figure != figure && (figure.Realm is null || !s.Bans.Contains(figure.Realm)))
+            .MaxBy(s => Ways.FitOf(figure, s.Way) + (s.Head.Figure.Realm == figure.Realm ? 40 : 0) - 10 * MembersOf(s).Count());
     }
 
     public void Found(Cultivator master, Cultivator disciple)
