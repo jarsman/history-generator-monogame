@@ -117,6 +117,15 @@ public sealed partial class LegendPages
         return TellStory(self, _plain.TitleOf(saga), _book.Tell(saga), Facts.Get("entity", realm).NumberOrNull("capital_site_id"));
     }
 
+    private static LegendRef RefOf(OathStory story) => new("oath", story.Oath.Number("event_id"));
+
+    /// <param name="self">The id is that of the event in which it was sworn.</param>
+    private LegendPage TellOath(LegendRef self)
+    {
+        OathStory story = _oaths.Value.First(o => RefOf(o) == self);
+        return TellStory(self, _plain.TitleOf(story), _book.Tell(story), Facts.Get("entity", story.Realms.Keeper).NumberOrNull("capital_site_id"));
+    }
+
     /// <param name="self">The id is that of the main voice.</param>
     private LegendPage TellNovel(LegendRef self)
     {
@@ -484,6 +493,8 @@ public sealed partial class LegendPages
         page.AddField("legends.made_by", _book.TellGod(species.Number("shaper_entity_id")));
         page.AddItems("legends.peoples_today", Facts["species"].Where(s => s.Has("race_key") && !IsHero(forebear))
             .Select(s => _book.Display("species", s.Number("species_id"))).Select(LegendBook.Capitalize));
+        page.AddItems("legends.oaths", _oaths.Value.Where(o => o.Origin.Any(e => Facts.ParticipantsOf(e).Any(p => p.Text("kind") == "forebear" && p.Number("ref_id") == self.Id)))
+            .Select(o => LinkedText.Mark(_plain.TitleOf(o), RefOf(o))));
         AddStory(page, Facts.EventsOf("forebear", self.Id), self);
         page.Cell = CellOf(species);
         return page.Finish();

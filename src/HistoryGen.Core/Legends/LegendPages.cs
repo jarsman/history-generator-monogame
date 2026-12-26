@@ -99,6 +99,7 @@ public sealed partial class LegendPages
     private readonly Dictionary<Chapter, Entry[]> _entries = [];
     private readonly Lazy<IReadOnlyList<Tale>> _tales;
     private readonly Lazy<IReadOnlyList<Saga>> _sagas;
+    private readonly Lazy<IReadOnlyList<OathStory>> _oaths;
     private Dictionary<int, Fact>? _faithNow;
 
     /// <param name="book">Tells the world. Whether it marks names makes no difference.</param>
@@ -108,6 +109,7 @@ public sealed partial class LegendPages
         _book = book.WithMarks(true);
         _tales = new(() => _plain.FindTales(MostTales));
         _sagas = new(() => _plain.FindSagas(MostSagas));
+        _oaths = new(_plain.FindOaths);
     }
 
     private Facts Facts => _book.Facts;
@@ -200,6 +202,7 @@ public sealed partial class LegendPages
         "age" => TellAge(target),
         "tale" => TellTale(target),
         "saga" => TellSaga(target),
+        "oath" => TellOath(target),
         "novel" => TellNovel(target),
         "species" => TellSpecies(target),
         "forebear" => TellForebear(target),

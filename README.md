@@ -64,7 +64,11 @@ it says who they were to the one before, what happened, and whether they suffere
 worse, ended it or brought it back (`Legends/SagaFinder.cs`). It also
 follows one person who never ruled in it, but whose life ran through more than one reign. Not every world has one.
 
-The longest form is the outline of a novel. It takes three or four tales whose heroes stand in each other's way, and
+The story of an oath is longer still. It follows a promise that the first heroes of two peoples made to each other: who
+remembered it centuries later and sent food or held back an army, who broke it, and the wars and famines of the two realms after that
+(`Legends/OathFinder.cs`). It takes a century at least, so short histories have none.
+
+The most detailed form is the outline of a novel. It takes three or four tales whose heroes stand in each other's way, and
 weaves them into one plot: a beginning, a knot, a reckoning and what remained. Each chapter is seen through the eyes of
 one of them, and says what they want by then, what the reader knows and they do not, and in which later chapter it
 comes back. It also names the family ties between those in it, describes the customs of a realm when the story first comes there,
