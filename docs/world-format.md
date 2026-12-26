@@ -1401,7 +1401,7 @@ Era: 1.
 
 ### event.guild_ended
 
-- `crushed`: {date}, {guild} was forbidden, and its chest was seized.
+- `crushed`: {date}, {guild} was forbidden, and its money chest was seized.
 - `ruined`: {date}, {guild} came to an end with its town.
 - `empty`: {date}, {guild} closed its hall, because too few were left.
 

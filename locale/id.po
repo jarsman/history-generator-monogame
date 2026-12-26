@@ -540,7 +540,7 @@ msgid "cause.plague"
 msgstr "wabah"
 
 msgid "cause.realm_fell"
-msgstr "runtuhnya negerinya"
+msgstr "keruntuhan negerinya"
 
 msgid "cause.border"
 msgstr "sengketa perbatasan"
@@ -1182,7 +1182,7 @@ msgid "ui.seeds_end"
 msgstr "Ketegangan yang belum selesai di tahun {year}"
 
 msgid "ui.seed_resolved"
-msgstr "{seed} Selesai pada tahun {year}: {event}"
+msgstr "{seed} Sudah selesai. {event}"
 
 msgid "ui.seed_open"
 msgstr "{seed} Masih belum selesai di tahun {year}."
@@ -1535,10 +1535,10 @@ msgid "event.slain_in_duel.champions"
 msgstr "{date}, sebelum kedua pasukan bertempur, {slayer} membunuh jawara musuh, {figure}, dalam duel."
 
 msgid "event.embezzled"
-msgstr "{date}, {figure}, {position} {civ}, mulai menggelapkan uang kas kerajaan."
+msgstr "{date}, {figure}, {position} {civ}, mulai menggelapkan uang kas negeri."
 
 msgid "event.embezzlement_discovered"
-msgstr "{date}, {ruler} mendapati {figure}, {position} {civ}, telah menggelapkan {amount} keping emas dari kas kerajaan."
+msgstr "{date}, {ruler} mendapati {figure}, {position} {civ}, telah menggelapkan {amount} keping emas dari kas negeri."
 
 msgid "event.theft_foiled"
 msgstr "{date}, {figure} tertangkap saat hendak mencuri {artifact} dari {victim}."
@@ -1701,10 +1701,10 @@ msgid "event.taxes_raised.no_ruler"
 msgstr "{date}, {civ} memeras kota-kotanya dengan pajak baru yang berat."
 
 msgid "event.works_built"
-msgstr "{date}, {ruler} dari {civ} menghabiskan harta besar dari kas kerajaan untuk membangun {work} di {site}."
+msgstr "{date}, {ruler} dari {civ} menghabiskan harta besar dari kas negeri untuk membangun {work} di {site}."
 
 msgid "event.works_built.no_ruler"
-msgstr "{date}, {civ} menghabiskan harta besar dari kas kerajaan untuk membangun {work} di {site}."
+msgstr "{date}, {civ} menghabiskan harta besar dari kas negeri untuk membangun {work} di {site}."
 
 msgid "ui.economy"
 msgstr "Kas kerajaan di tahun {year}"
@@ -1986,7 +1986,7 @@ msgid "event.disaster.earthquake"
 msgstr "{date}, gempa bumi {severity} mengguncang {site} di {civ}; {deaths} jiwa tewas."
 
 msgid "event.disaster.eruption"
-msgstr "{date}, letusan {severity} gunung api di atas {site}, {civ}; abu dan api menewaskan {deaths} jiwa."
+msgstr "{date}, terjadi letusan {severity} gunung api di atas {site} di {civ}; abu dan api menewaskan {deaths} jiwa."
 
 msgid "event.disaster.flood"
 msgstr "{date}, banjir {severity} menerjang {site} di {civ}; {deaths} orang tenggelam."
@@ -3576,7 +3576,7 @@ msgid "event.god_remembers.too_late"
 msgstr "{date}, {god} turun untuk membalaskan kematian {lost}, tetapi hanya menemukan makam {killer}."
 
 msgid "event.embezzlement_discovered.in_time"
-msgstr "{date}, {ruler} memergoki {figure}, {position} {civ}, tepat sebelum menggelapkan uang kas kerajaan."
+msgstr "{date}, {ruler} memergoki {figure}, {position} {civ}, tepat sebelum menggelapkan uang kas negeri."
 
 msgid "way.stillness"
 msgstr "jalan keheningan"
@@ -3846,7 +3846,7 @@ msgid "custom.feast_last_sheaf"
 msgstr "siapa yang memotong ikatan gandum terakhir menjadi raja atau ratu pesta selama satu malam"
 
 msgid "custom.feast_first_furrow"
-msgstr "sebelum alur pertama dibajak, petani tertua menuang bir ke ladang"
+msgstr "sebelum alur pertama dibajak, petani tertua menuangkan bir ke ladang"
 
 msgid "custom.feast_shearing"
 msgstr "setelah bulu domba dicukur, pertengkaran lama diselesaikan dengan gulat"
@@ -4098,7 +4098,7 @@ msgid "event.feast.last_sheaf"
 msgstr "{date}, {figure} memotong ikatan gandum terakhir di {civ}, memerintah pesta selama satu malam, dan memakainya untuk mengejek {other} di depan semua orang."
 
 msgid "event.feast.first_furrow"
-msgstr "{date}, {figure} dan {other} bersama-sama menuang bir di ladang pertama {civ}, lalu menjadi sahabat."
+msgstr "{date}, {figure} dan {other} bersama-sama menuangkan bir di ladang pertama {civ}, lalu menjadi sahabat."
 
 msgid "event.feast.shearing"
 msgstr "{date}, {figure} dan {other} bergulat setelah pencukuran bulu domba di {civ}, dan permusuhan mereka berakhir."
@@ -4170,7 +4170,7 @@ msgid "why.disgrace"
 msgstr "Setelah aib itu, tidak banyak lagi yang bisa hilang."
 
 msgid "why.greed"
-msgstr "Itu karena serakah, tidak ada alasan lain."
+msgstr "Itu semata-mata karena serakah."
 
 msgid "why.cruelty"
 msgstr "Itu tidak perlu dilakukan, hanya menyenangkan bagi pelakunya."
@@ -4755,7 +4755,7 @@ msgid "event.secret_told.murder_sorry"
 msgstr "{date}, {figure} mengatakan di hadapan seluruh {civ} apa yang seharusnya dikatakan sejak dulu: {target} telah membunuh {victim}."
 
 msgid "event.secret_told.theft_sorry"
-msgstr "{date}, {figure} mengatakan di hadapan seluruh {civ} apa yang seharusnya dikatakan sejak dulu: {target} telah merampok kas kerajaan."
+msgstr "{date}, {figure} mengatakan di hadapan seluruh {civ} apa yang seharusnya dikatakan sejak dulu: {target} telah merampok kas negeri."
 
 msgid "event.secret_told.lie_sorry"
 msgstr "{date}, {figure} mengatakan di hadapan seluruh {civ} apa yang seharusnya dikatakan sejak dulu: {target} telah berbohong tentang {victim}."
@@ -4776,7 +4776,7 @@ msgid "event.proof_sought.missed"
 msgstr "{date}, {figure} menggeledah kamar {old} sampai pagi untuk mencari pisau itu, dan tidak menemukannya."
 
 msgid "event.wrongly_blamed.enemy"
-msgstr "{date}, {civ} menginginkan seorang pembunuh, dan menyalahkan {figure} atas kematian {victim}. Keduanya pernah bermusuhan, dan itu sudah dianggap cukup sebagai bukti."
+msgstr "{date}, {civ} membutuhkan seorang pelaku, dan menyalahkan {figure} atas kematian {victim}. Keduanya pernah bermusuhan, dan itu sudah dianggap cukup sebagai bukti."
 
 msgid "event.name_cleared.home"
 msgstr "{date}, {civ} mengetahui bahwa {figure} tidak bersalah, dan membuka gerbang. Tidak ada yang menemukan kata yang tepat."
@@ -4794,7 +4794,7 @@ msgid "tale.still_blamed"
 msgstr "Nama {name} tidak pernah dibersihkan dari tuduhan membunuh {victim}."
 
 msgid "event.wrongly_blamed.ruler"
-msgstr "{date}, {civ} menginginkan seorang pembunuh, dan menyalahkan {figure} atas kematian {victim}. Tidak ada bukti, tetapi {ruler} memang sedang mencari alasan."
+msgstr "{date}, {civ} membutuhkan seorang pelaku, dan menyalahkan {figure} atas kematian {victim}. Tidak ada bukti, tetapi {ruler} memang sedang mencari alasan."
 
 msgid "event.silence_weighed.exile"
 msgstr "{date}, {figure} teringat pada {victim}, yang diusir karena perbuatan {other}, dan tidak bisa tidur."
@@ -5271,7 +5271,7 @@ msgid "keepsake.farming_2"
 msgstr "mata sabit yang sudah setipis kertas"
 
 msgid "keepsake.farming_3"
-msgstr "simpul jerami dari ikatan padi terakhir pada tahun yang baik"
+msgstr "simpul jerami dari ikatan gandum terakhir pada tahun yang baik"
 
 msgid "keepsake.herding_1"
 msgstr "lonceng seekor kuda betina yang sudah lama mati"
@@ -5781,7 +5781,7 @@ msgid "worker.tanner"
 msgstr "penyamak kulit"
 
 msgid "occupation.tanner_about"
-msgstr "Mereka mengubah kulit mentah menjadi bahan yang awet. Tidak ada yang mau tinggal di dekat baunya."
+msgstr "Mereka mengubah kulit mentah menjadi bahan yang awet. Karena baunya, tidak ada yang mau tinggal di dekat mereka."
 
 msgid "occupation.healer"
 msgstr "tabib"
@@ -6204,13 +6204,13 @@ msgid "event.guild_strike.crushed"
 msgstr "{date}, {figure} memimpin {guild} mogok menentang pajak baru. {ruler} menjawabnya dengan tentara."
 
 msgid "event.guild_ended.crushed"
-msgstr "{date}, {guild} dilarang, dan petinya disita."
+msgstr "{date}, {guild} dilarang, dan peti uangnya disita."
 
 msgid "event.guild_ended.ruined"
 msgstr "{date}, {guild} berakhir bersama kotanya."
 
 msgid "event.guild_ended.empty"
-msgstr "{date}, {guild} menutup balainya karena anggotanya tinggal terlalu sedikit."
+msgstr "{date}, {guild} menutup balainya karena anggotanya sudah terlalu sedikit."
 
 msgid "event.work_began.gatherer"
 msgstr "{date}, {species} belajar mana akar dan buah di {biome} {region} yang mengenyangkan dan mana yang mematikan. Itulah pekerjaan pertama di dunia."
@@ -6222,7 +6222,7 @@ msgid "event.work_began.fire_keeper"
 msgstr "{date}, petir membakar sebatang pohon di {region}, dan seseorang di antara {species} tidak lari. Sejak itu selalu ada yang menjaga apinya."
 
 msgid "event.work_began.flint_knapper"
-msgstr "{date}, {species} menemukan bahwa batu pecah bisa memotong, dan sebagian dari mereka hanya bekerja memecah batu dengan baik."
+msgstr "{date}, {species} menemukan bahwa batu pecah bisa memotong, dan sebagian dari mereka tidak mengerjakan apa pun selain memecah batu dengan baik."
 
 msgid "event.work_began.tanner"
 msgstr "{date}, {species} belajar mengerik dan mengasapi kulit hewan, sehingga bisa hidup di tempat dingin."
@@ -6255,7 +6255,7 @@ msgid "ui.work"
 msgstr "Pekerjaan di tahun {year}"
 
 msgid "ui.work_line"
-msgstr "{civ}: {share} dari 100 tangan bekerja mencari pangan, kebanyakan sebagai {food}. Selebihnya terutama {list}. Pekerjaan terbaru adalah {newest}."
+msgstr "{civ}: {share} dari 100 pekerja mencari pangan, kebanyakan sebagai {food}. Selebihnya terutama {list}. Pekerjaan terbaru adalah {newest}."
 
 msgid "legends.occupations"
 msgstr "Pekerjaan dan serikat"

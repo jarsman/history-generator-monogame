@@ -1182,7 +1182,7 @@ msgid "ui.seeds_end"
 msgstr "第{year}年仍未解的纷争"
 
 msgid "ui.seed_resolved"
-msgstr "{seed}第{year}年解决：{event}"
+msgstr "{seed}已解决。{event}"
 
 msgid "ui.seed_open"
 msgstr "{seed}至第{year}年仍未解决。"
@@ -3576,7 +3576,7 @@ msgid "event.god_remembers.too_late"
 msgstr "{date}，{god}降临人间，要为{lost}复仇，却只找到{killer}的坟墓。"
 
 msgid "event.embezzlement_discovered.in_time"
-msgstr "{date}，{civ}的{position}{figure}正要侵吞国库，便被{ruler}当场识破。"
+msgstr "{date}，{civ}的{position}{figure}正要侵吞国库时，被{ruler}当场识破。"
 
 msgid "way.stillness"
 msgstr "静修之道"
@@ -4035,7 +4035,7 @@ msgid "tale.kind_accuser"
 msgstr "{name}的誓言"
 
 msgid "event.law_broken.granary"
-msgstr "{date}，{figure}偷了{site}的公共粮仓，被{victim}看见。{civ}的规矩：{custom}。{why}"
+msgstr "{date}，{figure}从{site}的公共粮仓里偷粮，被{victim}看见。{civ}的规矩：{custom}。{why}"
 
 msgid "event.law_broken.boundary"
 msgstr "{date}，{figure}在{site}附近移动界石，占了{victim}的一条地。{civ}的规矩：{custom}。{why}"
@@ -4518,13 +4518,13 @@ msgid "tale.inlaw_child"
 msgstr "{a}曾与{b}的孩子{kin}成婚。"
 
 msgid "tale.inlaw_parent"
-msgstr "{a}曾与{b}的父母{kin}成婚。"
+msgstr "{a}曾与{b}的双亲之一{kin}成婚。"
 
 msgid "tale.office_spouse"
 msgstr "这个职位从前属于{a}的伴侣{kin}。"
 
 msgid "tale.office_parent"
-msgstr "这个职位从前属于{a}的父母{kin}。"
+msgstr "这个职位从前属于{a}的双亲之一{kin}。"
 
 msgid "tale.office_sibling"
 msgstr "这个职位从前属于{a}的同胞手足{kin}。"
@@ -5415,7 +5415,7 @@ msgid "keepsake.deep_farming_4"
 msgstr "一把柄上修补过的小锤"
 
 msgid "keepsake.deep_farming_5"
-msgstr "一小盒蘑菇种"
+msgstr "一小盒蘑菇菌种"
 
 msgid "keepsake.deep_farming_6"
 msgstr "一块刻着别人名字的石牌"
@@ -6222,7 +6222,7 @@ msgid "event.work_began.fire_keeper"
 msgstr "{date}，闪电点燃了{region}的一棵树，{species}中有人没有逃开。从此，总有一人守着火焰。"
 
 msgid "event.work_began.flint_knapper"
-msgstr "{date}，{species}发现碎石能割开东西，于是有些人专门琢磨如何把石头敲好。"
+msgstr "{date}，{species}发现敲碎的石头能割开东西，于是有些人专门琢磨如何把石头敲好。"
 
 msgid "event.work_began.tanner"
 msgstr "{date}，{species}学会刮净并熏制兽皮，从此能在寒冷之地生活。"
@@ -6246,7 +6246,7 @@ msgid "event.work_began.brewer"
 msgstr "{date}，一罐被遗忘的湿谷物冒起泡沫。{species}照样喝了下去，还想再来一些。"
 
 msgid "event.work_began.boatwright"
-msgstr "{date}，{species}不再掏空树干，而是把木板弯在肋骨上，他们的船能从更远的地方归来。"
+msgstr "{date}，{species}不再掏空树干，而是把木板弯在船肋上，他们的船能从更远的地方归来。"
 
 msgid "event.work_began.trader"
 msgstr "{date}，{species}中有人背着布匹走进陌生的村庄，活着回了家，还带回了盐。那便是最早的集市。"

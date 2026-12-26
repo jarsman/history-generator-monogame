@@ -291,7 +291,7 @@ public sealed partial class LegendBook
             return Phrases.Fill("ui.seed_open", text, ("year", Facts.EndYear));
         }
         Fact e = Facts.Get("event", id);
-        return Phrases.Fill("ui.seed_resolved", text, ("year", e.Number("year")), ("event", Tell(e)));
+        return Phrases.Fill("ui.seed_resolved", text, ("event", Tell(e)));
     });
 
     /// <summary>The tensions nobody has settled yet.</summary>
