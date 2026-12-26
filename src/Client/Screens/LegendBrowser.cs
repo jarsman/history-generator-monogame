@@ -35,6 +35,7 @@ public sealed class LegendBrowser
         _back = Theme.TallButton(() => Travel(_past, _future), out _backText);
         _forward = Theme.TallButton(() => Travel(_future, _past), out _forwardText);
         Button contents = Theme.TallButton(() => Open(Start), out _contentsText);
+        _backText.Font = _forwardText.Font = Theme.Font(26);
         _backText.Text = "«";
         _forwardText.Text = "»";
         _back.Width = _forward.Width = Theme.FingerSize;

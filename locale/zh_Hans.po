@@ -189,7 +189,7 @@ msgid "ui.world_summary"
 msgstr "{regions}个地区，{lakes}个湖泊，{rivers}个河流格，{deposits}处矿藏。"
 
 msgid "ui.cell_hint"
-msgstr "将鼠标指向地图以查看格子数据。"
+msgstr "在地图上选一处，查看那里的土地。"
 
 msgid "ui.cell_info"
 msgstr "格子（{x}, {y}）：{biome}\n地区：{region}\n海拔{elevation}米，{temperature}°C，年降雨{rainfall}毫米\n河流{river}立方米/秒，肥力{fertility}，排水{drainage}\n岩层：{geology}\n矿藏：{resources}\n野性{savagery}，奇异{strangeness}"
@@ -366,7 +366,7 @@ msgid "ui.site_history"
 msgstr "{site}的历史"
 
 msgid "ui.click_site"
-msgstr "点击地图上的地点即可阅读它的历史。"
+msgstr "选一个地点，阅读它的历史。用双指或滚轮缩放。"
 
 msgid "ui.cell_site"
 msgstr "地点：{site}"

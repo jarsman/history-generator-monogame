@@ -8,6 +8,7 @@ using HistoryGen.Core.World;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Input.Touch;
+using Myra.Graphics2D;
 using Myra.Graphics2D.UI;
 
 namespace Client.Screens;
@@ -52,7 +53,8 @@ public sealed class WorldScreen : Screen
     private readonly Panel _root = new();
     private readonly List<Container> _boxes = [];
     private readonly (Tab Tab, Button Button, Label Text)[] _tabs;
-    private bool _isUpright;
+    private bool _isPaged;
+    private bool _isLow;
     private Tab _tab = Tab.Legends;
     private int? _framesToWait;
     private readonly Stopwatch _clock = new();
@@ -91,7 +93,7 @@ public sealed class WorldScreen : Screen
         Generate();
     }
 
-    /// <summary>The pages of a window that is taller than wide.</summary>
+    /// <summary>The pages on a phone.</summary>
     private enum Tab
     {
         Legends,
@@ -100,6 +102,10 @@ public sealed class WorldScreen : Screen
     }
 
     public override Widget Root => _root;
+
+    public override int UprightHeight => 560;
+
+    public override bool HasLowLayout => true;
 
     /// <summary>Whether a world is being made.</summary>
     public bool IsBusy => _making is not null || _framesToWait is not null;
@@ -124,16 +130,32 @@ public sealed class WorldScreen : Screen
         TellAnew();
     }
 
-    public override void Arrange(bool isUpright)
+    public override void Arrange(bool isUpright) => Arrange(isPaged: isUpright, isLow: false);
+
+    public override void ArrangeLow() => Arrange(isPaged: true, isLow: true);
+
+    private void Arrange(bool isPaged, bool isLow)
     {
-        _isUpright = isUpright;
+        _isPaged = isPaged;
+        _isLow = isLow;
         foreach (Container box in _boxes)
         {
             box.Widgets.Clear();
         }
         _boxes.Clear();
         _root.Widgets.Clear();
-        _root.Widgets.Add(isUpright ? BuildUpright() : BuildWide());
+        foreach (Picker picker in (Picker[])[_language, _size, _climate, _years, _view, _names])
+        {
+            picker.AsTall(isPaged);
+        }
+        foreach (Button button in (Button[])[_generate, _base, _back])
+        {
+            button.Height = isPaged ? Theme.FingerSize : null;
+        }
+        _seed.Height = isPaged ? Theme.FingerSize : null;
+        _seed.Padding = isPaged ? new Thickness(8, 12) : new Thickness(8, 6);
+        _root.Widgets.Add(isPaged ? BuildPaged() : BuildWide());
+        ShowInfo();
     }
 
     public override void Update(GameTime time, bool areKeysFree)
@@ -176,56 +198,81 @@ public sealed class WorldScreen : Screen
     private Grid BuildWide()
     {
         Grid left = Rows([ProportionType.Auto, ProportionType.Fill],
-            Stack(_title, _language.Root, SeedField(), _size.Root, _climate.Root, _years.Root, _generate, _view.Root, _names.Root, _base, _back), _info).AsPanel();
+            Stack(_title, _language.Root, SeedField(), _size.Root, _climate.Root, _years.Root, _generate, _view.Root, _names.Root, Leave), _info).AsPanel();
         left.Width = 310;
-        _info.Height = null;
+        _info.Height = _info.Width = null;
         _legends.Root.AsPanel();
         _legends.Root.Width = 430;
         return Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto], left, _map, _legends.Root);
     }
 
-    /// <summary>One page at a time, with the tabs below it, where a thumb reaches them.</summary>
-    private Grid BuildUpright()
+    /// <summary>One page at a time, with the tabs where a thumb reaches them: below it, or on the left of a low window.</summary>
+    private Grid BuildPaged()
     {
         ProportionType[] halves = [ProportionType.Part, ProportionType.Part];
         foreach ((Tab tab, Button button, Label text) in _tabs)
         {
             Theme.MarkTab(button, text, tab == _tab);
         }
-        _info.Height = _tab == Tab.Map ? 190 : null;
+        _info.Height = _tab == Tab.Map && !_isLow ? 150 : null;
         _legends.Root.Width = null;
         Widget page = _tab switch
         {
             Tab.Legends => _legends.Root,
-            Tab.Map => Rows([ProportionType.Fill, ProportionType.Auto], _map, Fill(new Panel(), [_info]).AsPanel()),
+            Tab.Map when _isLow => Columns([ProportionType.Fill, ProportionType.Auto], _map, MapSide(width: 270)),
+            Tab.Map => Rows([ProportionType.Fill, ProportionType.Auto], _map, MapSide(width: null)),
+            _ when _isLow => Rows([ProportionType.Auto, ProportionType.Fill],
+                Stack(
+                    Columns([.. halves, ProportionType.Part], SeedField(), _size.Root, _climate.Root),
+                    Columns([.. halves, ProportionType.Part], _years.Root, _names.Root, _language.Root),
+                    Columns(halves, _generate, Leave)),
+                _info),
             _ => Rows([ProportionType.Auto, ProportionType.Fill],
                 Stack(
-                    Columns(halves, SeedField(), Bottom(_generate)),
                     Columns(halves, _size.Root, _climate.Root),
-                    Columns(halves, _view.Root, _names.Root),
-                    Columns(halves, _years.Root, _language.Root),
-                    Columns(halves, _back, _base)),
+                    Columns(halves, SeedField(), _years.Root),
+                    _generate,
+                    Columns(halves, _names.Root, _language.Root),
+                    Leave),
                 _info),
         };
         if (_tab != Tab.Map)
         {
             page.AsPanel();
         }
+        if (_isLow)
+        {
+            Grid side = Rows([.. _tabs.Select(_ => ProportionType.Auto)], [.. _tabs.Select(t => t.Button)]);
+            side.Width = 96;
+            return Columns([ProportionType.Auto, ProportionType.Fill], side, page);
+        }
         return Rows([ProportionType.Fill, ProportionType.Auto], page,
             Columns([.. _tabs.Select(_ => ProportionType.Part)], [.. _tabs.Select(t => t.Button)]));
     }
 
-    private VerticalStackPanel SeedField() => Stack(3, _seedCaption, _seed);
-
-    private static Button Bottom(Button button)
+    /// <summary>What belongs to the map: how it is painted, and what was picked on it.</summary>
+    private Grid MapSide(int? width)
     {
-        button.VerticalAlignment = VerticalAlignment.Bottom;
-        return button;
+        Grid side = Rows([ProportionType.Auto, ProportionType.Fill], _view.Root, _info).AsPanel();
+        side.Width = width;
+        return side;
     }
+
+    /// <summary>The ways to other screens. The viewer that stands alone has no idle game to go back to.</summary>
+    private Widget Leave => _game.OpensViewer ? _base : Columns([ProportionType.Part, ProportionType.Part], _back, _base);
+
+    private VerticalStackPanel SeedField() => Stack(3, _seedCaption, _seed);
 
     private VerticalStackPanel Stack(params Widget[] widgets) => Stack(8, widgets);
 
-    private VerticalStackPanel Stack(int spacing, params Widget[] widgets) => Fill(new VerticalStackPanel { Spacing = spacing }, widgets);
+    private VerticalStackPanel Stack(int spacing, params Widget[] widgets)
+    {
+        foreach (Widget widget in widgets)
+        {
+            Grid.SetColumn(widget, 0); // a stack heeds it too, and in the last arrangement the widget may have stood in another column
+        }
+        return Fill(new VerticalStackPanel { Spacing = spacing }, widgets);
+    }
 
     private Grid Rows(ProportionType[] heights, params Widget[] widgets)
     {
@@ -270,7 +317,7 @@ public sealed class WorldScreen : Screen
     private void Open(Tab tab)
     {
         _tab = tab;
-        Arrange(_isUpright);
+        Arrange(_isPaged, _isLow);
     }
 
     private WorldSettings Settings => new(
@@ -291,7 +338,7 @@ public sealed class WorldScreen : Screen
         _framesToWait = FramesToShowWait;
         _legends.Say(WorkingText);
         ShowInfo();
-        if (_isUpright)
+        if (_isPaged)
         {
             Open(Tab.Legends);
         }
@@ -336,7 +383,7 @@ public sealed class WorldScreen : Screen
         if (_world?.Facts.SiteNear(cell.X, cell.Y, Reach) is { } site)
         {
             _legends.Open(new LegendRef("site", site.Number("site_id")));
-            if (_isUpright)
+            if (_isPaged)
             {
                 Open(Tab.Legends);
             }
@@ -349,7 +396,9 @@ public sealed class WorldScreen : Screen
         string text = _problem
             ?? (IsBusy ? WorkingText
             : _world is null || _book is null ? ""
-            : _map.PointedCell is { } cell ? WorldTexts.Cell(_world, _book, cell)
+            : _map.PointedCell is { } cell && !(_isPaged && _tab == Tab.World) ? WorldTexts.Cell(_world, _book, cell)
+            : _isPaged && _tab == Tab.Map ? WorldTexts.Hint(phrases)
+            : _isPaged ? $"{WorldTexts.MadeIn(_yearsMade, _clock.Elapsed, phrases)}\n\n{WorldTexts.Summary(_world, phrases)}"
             : $"{WorldTexts.MadeIn(_yearsMade, _clock.Elapsed, phrases)}\n\n{WorldTexts.Summary(_world, phrases)}\n\n{WorldTexts.Hint(phrases)}");
         _info.Show([new TextBlock(TextStyle.Body, text)]);
     }

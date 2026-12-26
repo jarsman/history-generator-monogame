@@ -48,10 +48,13 @@ checksum = hashlib.sha256((args.out / "framework/dotnet.js").read_bytes()).hexdi
 no_build = '"./framework/", ""]'
 assert no_build in html
 html = html.replace(no_build, f'"./framework/", "{checksum}"]')
+assert "const SIZE = 0;" in html
+html = html.replace("const SIZE = 0;", f"const SIZE = {sum(f.stat().st_size for f in args.out.glob('framework/*.wasm'))};")
 if args.viewer:
     for old, new in {
         '<html lang="en">': '<html lang="en" data-opens="viewer">',
         "<title>History Generator</title>": "<title>Legends Viewer</title>",
+        'aria-label="History Generator"': 'aria-label="Legends Viewer"',
         "<strong>History Generator</strong>": "<strong>Legends Viewer</strong>",
         'content="An idle game in a fantasy world, for a phone or a computer. The world runs by itself on a pixel map, with wars, plagues and gods, and the player chooses which ending to push it toward. A world viewer shows the map and the history of any seed.':
             'content="Reads the whole history of a generated fantasy world: a page for every person, realm, town, war, relic and god, all linked to one another, with a timeline, family trees, search and a map.',

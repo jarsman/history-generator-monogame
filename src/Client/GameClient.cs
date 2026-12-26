@@ -15,25 +15,35 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
     /// <summary>The size in pixels that the user interface is made for.</summary>
     private static readonly Point Design = new(1360, 800);
 
-    /// <summary>The same for a window that is taller than wide, as on a phone.</summary>
-    private static readonly Point UprightDesign = new(360, 760);
+    /// <summary>The narrowest upright window, as on a phone. Its height is up to the screen.</summary>
+    private const int UprightWidth = 360;
+
+    /// <summary>The size for a phone on its side.</summary>
+    private static readonly Point LowDesign = new(640, 360);
+
+    /// <summary>Below this height, in pixels of a screen that is not dense, a wide window is that of a phone on its side.</summary>
+    private const int LowHeight = 520;
 
     private const string LanguageSave = "language";
 
     private readonly GameFiles _files;
-    private readonly bool _opensViewer;
+    private readonly Func<float> _pixelDensity;
     private readonly GraphicsDeviceManager _graphics;
     private readonly Dictionary<string, Phrasebook> _phrases;
     private Desktop? _desktop;
     private Screen? _screen;
     private Point _windowSize;
+    private WindowShape _shape;
     private Point? _finger;
     private Point _mouse;
 
     /// <param name="opensViewer">Whether the first screen is the world viewer, and not the idle game.</param>
-    public GameClient(GameFiles files, ISaves saves, bool opensViewer = false)
+    /// <param name="pixelDensity">How many pixels of the screen stand for one, as phones have small ones. 1 if it is not given.</param>
+    /// <param name="language">One of Phrasebook.Languages, for a player who never picked one.</param>
+    public GameClient(GameFiles files, ISaves saves, bool opensViewer = false, Func<float>? pixelDensity = null, string? language = null)
     {
-        _opensViewer = opensViewer;
+        OpensViewer = opensViewer;
+        _pixelDensity = pixelDensity ?? (() => 1f);
         _files = files;
         Saves = saves;
         _phrases = Phrasebook.Languages.ToDictionary(l => l, files.ReadPhrases);
@@ -45,7 +55,7 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
         };
         Window.AllowUserResizing = true;
         IsMouseVisible = true;
-        Language = saves.Read(LanguageSave) is { } last && Phrasebook.Languages.Contains(last) ? last : Phrasebook.Languages[0];
+        Language = saves.Read(LanguageSave) is { } last && Phrasebook.Languages.Contains(last) ? last : language ?? Phrasebook.Languages[0];
     }
 
     /// <summary>One of Phrasebook.Languages. Every text on the screen follows it.</summary>
@@ -70,16 +80,25 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
 
     public ISaves Saves { get; }
 
+    /// <summary>Whether the world viewer stands alone, and does not belong to the idle game.</summary>
+    public bool OpensViewer { get; }
+
     /// <summary>The definition files by name. Ready when the first screen is made.</summary>
     public IReadOnlyDictionary<string, string> Definitions { get; private set; } = new Dictionary<string, string>();
 
-    private bool IsUpright => _windowSize.Y > _windowSize.X;
+    private enum WindowShape
+    {
+        Wide,
+        Upright,
+        Low,
+    }
 
     public void Show(Screen screen)
     {
         _screen = screen;
         _desktop!.Root = screen.Root;
-        screen.Arrange(IsUpright);
+        _shape = Fit(screen);
+        Arrange(screen);
         screen.Translate(Phrases);
     }
 
@@ -91,7 +110,7 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
         _desktop = new Desktop { TransformOrigin = Vector2.Zero, BoundsFetcher = ScreenArea };
         FitWindow();
         Definitions = _files.ReadDefinitions();
-        Show(_opensViewer ? new WorldScreen(this, Definitions) : new FateStartScreen(this));
+        Show(OpensViewer ? new WorldScreen(this, Definitions) : new FateStartScreen(this));
     }
 
     protected override void Update(GameTime gameTime)
@@ -154,16 +173,45 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
         {
             return;
         }
-        bool wasUpright = IsUpright;
         _windowSize = size;
-        // On a phone the width counts most, so it is filled exactly. Other windows go in steps of a quarter.
-        float scale = IsUpright
-            ? Math.Min(size.X / (float)UprightDesign.X, size.Y / (float)UprightDesign.Y)
-            : MathF.Floor(4f * size.Y / Design.Y) / 4f;
-        _desktop!.Scale = new Vector2(Math.Max(1f, scale));
-        if (IsUpright != wasUpright)
+        if (_screen is not null)
         {
-            _screen?.Arrange(IsUpright);
+            WindowShape last = _shape;
+            _shape = Fit(_screen);
+            if (_shape != last)
+            {
+                Arrange(_screen);
+            }
+        }
+    }
+
+    /// <summary>Finds the shape of the window for a screen, and enlarges everything to fill it.</summary>
+    private WindowShape Fit(Screen screen)
+    {
+        Point size = _windowSize;
+        WindowShape shape = size.Y > size.X ? WindowShape.Upright
+            : screen.HasLowLayout && size.Y < LowHeight * _pixelDensity() ? WindowShape.Low
+            : WindowShape.Wide;
+        // On a phone the narrow side counts most, so it is filled exactly. Other windows go in steps of a quarter.
+        float scale = shape switch
+        {
+            WindowShape.Upright => Math.Min(size.X / (float)UprightWidth, size.Y / (float)screen.UprightHeight),
+            WindowShape.Low => Math.Min(size.X / (float)LowDesign.X, size.Y / (float)LowDesign.Y),
+            _ => MathF.Floor(4f * size.Y / Design.Y) / 4f,
+        };
+        _desktop!.Scale = new Vector2(Math.Max(1f, scale));
+        return shape;
+    }
+
+    private void Arrange(Screen screen)
+    {
+        if (_shape == WindowShape.Low)
+        {
+            screen.ArrangeLow();
+        }
+        else
+        {
+            screen.Arrange(_shape == WindowShape.Upright);
         }
     }
 }

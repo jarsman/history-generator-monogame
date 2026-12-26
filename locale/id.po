@@ -189,7 +189,7 @@ msgid "ui.world_summary"
 msgstr "{regions} wilayah, {lakes} danau, {rivers} sel sungai, {deposits} deposit."
 
 msgid "ui.cell_hint"
-msgstr "Arahkan kursor ke peta untuk melihat data sel."
+msgstr "Pilih satu titik di peta untuk melihat keadaan tanahnya."
 
 msgid "ui.cell_info"
 msgstr "Sel ({x}, {y}): {biome}\nWilayah: {region}\nKetinggian {elevation} m, {temperature} °C, hujan {rainfall} mm/tahun\nSungai {river} m³/detik, kesuburan {fertility}, drainase {drainage}\nBatuan: {geology}\nDeposit: {resources}\nKeliaran {savagery}, keanehan {strangeness}"
@@ -366,7 +366,7 @@ msgid "ui.site_history"
 msgstr "Sejarah {site}"
 
 msgid "ui.click_site"
-msgstr "Klik sebuah tempat di peta untuk membaca sejarahnya."
+msgstr "Pilih sebuah tempat untuk membaca sejarahnya. Perbesar peta dengan dua jari atau roda tetikus."
 
 msgid "ui.cell_site"
 msgstr "Tempat: {site}"

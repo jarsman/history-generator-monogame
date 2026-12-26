@@ -189,7 +189,7 @@ msgid "ui.world_summary"
 msgstr "{regions} regions, {lakes} lakes, {rivers} river cells, {deposits} deposits."
 
 msgid "ui.cell_hint"
-msgstr "Point at the map to see a cell's data."
+msgstr "Pick a spot on the map to see what the land is like."
 
 msgid "ui.cell_info"
 msgstr "Cell ({x}, {y}): {biome}\nRegion: {region}\nElevation {elevation} m, {temperature} °C, rain {rainfall} mm/yr\nRiver {river} m³/s, fertility {fertility}, drainage {drainage}\nRock: {geology}\nDeposits: {resources}\nSavagery {savagery}, strangeness {strangeness}"
@@ -366,7 +366,7 @@ msgid "ui.site_history"
 msgstr "History of {site}"
 
 msgid "ui.click_site"
-msgstr "Click a site on the map to read its history."
+msgstr "Pick a site to read its history. Zoom with two fingers or the wheel."
 
 msgid "ui.cell_site"
 msgstr "Site: {site}"
