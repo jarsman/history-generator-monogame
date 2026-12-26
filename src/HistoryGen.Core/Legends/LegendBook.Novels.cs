@@ -40,44 +40,6 @@ public sealed partial class LegendBook
 
     private static readonly string[] SettingFacets = ["facet.feast", "facet.burial", "facet.law"];
 
-    private static readonly Dictionary<string, string> TitlesOfNovels = new()
-    {
-        ["event.ascended"] = "heaven",
-        ["event.artifact_stolen"] = "relic",
-        ["event.artifact_recovered"] = "relic",
-        ["event.blackmail"] = "secret",
-        ["event.blackmail_ended"] = "secret",
-        ["event.burial_quarrel"] = "law",
-        ["event.canon_written"] = "heaven",
-        ["event.confessed"] = "secret",
-        ["event.curse_death"] = "curse",
-        ["event.curse_defied"] = "curse",
-        ["event.curse_returned"] = "curse",
-        ["event.curse_whisper"] = "curse",
-        ["event.deposed"] = "throne",
-        ["event.guest_slain"] = "law",
-        ["event.heaven_challenged"] = "heaven",
-        ["event.law_broken"] = "law",
-        ["event.murdered"] = "blood",
-        ["event.oath_broken"] = "oath",
-        ["event.oath_renewed"] = "oath",
-        ["event.rebellion"] = "throne",
-        ["event.regency_kept"] = "throne",
-        ["event.regent_ousted"] = "throne",
-        ["event.rite_defied"] = "law",
-        ["event.secret_told"] = "secret",
-        ["event.seized_throne"] = "throne",
-        ["event.slain_in_duel"] = "blood",
-        ["event.slain_in_feud"] = "blood",
-        ["event.truth_told"] = "secret",
-        ["event.usurpation"] = "throne",
-        ["event.vow"] = "oath",
-        ["event.vow_kept"] = "oath",
-        ["event.vow_left"] = "oath",
-        ["event.vow_lost"] = "oath",
-        ["event.wrongly_blamed"] = "secret",
-    };
-
     private Novel? _novel;
     private bool _hasSoughtNovel;
 
@@ -91,12 +53,11 @@ public sealed partial class LegendBook
         return _novel;
     }
 
-    /// <summary>Named after what it runs towards, and after the realm where most of its chapters happen.</summary>
+    /// <summary>Named after its theme, and after the realm where most of its chapters happen.</summary>
     public string TitleOf(Novel novel)
     {
-        string what = TitlesOfNovels.GetValueOrDefault(novel.Climax.Text("type"), "people");
         int? realm = novel.Chapters.Select(RealmOf).OfType<int>().GroupBy(r => r).MaxBy(g => g.Count())?.Key;
-        return realm is null ? Phrases["novel.title"] : Sentence("novel.title_" + what, ("civ", Display("entity", realm.Value)));
+        return realm is null ? Phrases["novel.title"] : Sentence("novel.title_" + novel.Theme.ToString().ToLowerInvariant(), ("civ", Display("entity", realm.Value)));
     }
 
     /// <summary>How long it is, whose eyes it is told through and when, in one line.</summary>
@@ -249,8 +210,10 @@ public sealed partial class LegendBook
             if (losses.TryGetValue(all[i], out (int Dead, Tie Tie) loss))
             {
                 reader.Known.Add((Math.Min(loss.Dead, hero), Math.Max(loss.Dead, hero), Known.Tie));
-                string whose = Sentence("novel.lost_" + loss.Tie.ToString().ToLowerInvariant(), ("voice", Display("figure", hero)));
-                yield return (Phrases.Fill("legends.field", ("label", Phrases["novel.loss"]), ("value", Phrases.Fill("tale.two_sentences", ("a", texts[i]), ("b", whose)))), all[i].Number("event_id"));
+                // Who it was comes first, for the story of a death can be long. A death since the last chapter is a look back.
+                string whose = Phrases["novel.lost_" + loss.Tie.ToString().ToLowerInvariant()];
+                string label = all[i].Number("event_id") < chapter.Scenes[0].Number("event_id") ? Phrases.Fill("novel.lost_before", ("loss", whose)) : whose;
+                yield return (Phrases.Fill("legends.field", ("label", label), ("value", texts[i])), all[i].Number("event_id"));
                 continue;
             }
             yield return (news.Contains(all[i]) && !Finder.PeopleIn(all[i]).Contains(chapter.Voice!.Value) ? Phrases.Fill("legends.field", ("label", Phrases["novel.meanwhile"]), ("value", texts[i])) : texts[i], all[i].Number("event_id"));

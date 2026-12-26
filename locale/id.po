@@ -4799,6 +4799,21 @@ msgstr "{civ} dan gerbang langit"
 msgid "novel.title_relic"
 msgstr "Pusaka {civ}"
 
+msgid "novel.title_lie"
+msgstr "Sebuah dusta di {civ}"
+
+msgid "novel.title_duel"
+msgstr "Dua bilah pedang di {civ}"
+
+msgid "novel.title_power"
+msgstr "Harga kekuatan di {civ}"
+
+msgid "novel.title_heresy"
+msgstr "Ajaran sesat di {civ}"
+
+msgid "novel.title_hunger"
+msgstr "Tahun-tahun lapar {civ}"
+
 msgid "novel.title_people"
 msgstr "Orang-orang {civ}"
 
@@ -4880,20 +4895,20 @@ msgstr "Keluarga"
 msgid "novel.meanwhile"
 msgstr "Sementara itu"
 
-msgid "novel.loss"
-msgstr "Kehilangan"
-
 msgid "novel.lost_spouse"
-msgstr "{voice} kehilangan pasangannya."
+msgstr "Kehilangan pasangan"
 
 msgid "novel.lost_child"
-msgstr "{voice} kehilangan anaknya."
+msgstr "Kehilangan anak"
 
 msgid "novel.lost_parent"
-msgstr "{voice} kehilangan orang tuanya."
+msgstr "Kehilangan orang tua"
 
 msgid "novel.lost_sibling"
-msgstr "{voice} kehilangan saudaranya."
+msgstr "Kehilangan saudara"
+
+msgid "novel.lost_before"
+msgstr "{loss}, sebelum bab ini"
 
 msgid "look.any_1"
 msgstr "satu mata lebih terang daripada yang lain"

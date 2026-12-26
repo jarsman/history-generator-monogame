@@ -4799,6 +4799,21 @@ msgstr "{civ}与天门"
 msgid "novel.title_relic"
 msgstr "{civ}的圣物"
 
+msgid "novel.title_lie"
+msgstr "{civ}的谎言"
+
+msgid "novel.title_duel"
+msgstr "{civ}的双刃"
+
+msgid "novel.title_power"
+msgstr "{civ}的力量之价"
+
+msgid "novel.title_heresy"
+msgstr "{civ}的异端"
+
+msgid "novel.title_hunger"
+msgstr "{civ}的饥荒之年"
+
 msgid "novel.title_people"
 msgstr "{civ}的人们"
 
@@ -4880,20 +4895,20 @@ msgstr "亲属"
 msgid "novel.meanwhile"
 msgstr "与此同时"
 
-msgid "novel.loss"
-msgstr "失去"
-
 msgid "novel.lost_spouse"
-msgstr "{voice}失去了配偶。"
+msgstr "失去配偶"
 
 msgid "novel.lost_child"
-msgstr "{voice}失去了孩子。"
+msgstr "失去孩子"
 
 msgid "novel.lost_parent"
-msgstr "{voice}失去了父母。"
+msgstr "失去父母"
 
 msgid "novel.lost_sibling"
-msgstr "{voice}失去了手足。"
+msgstr "失去手足"
+
+msgid "novel.lost_before"
+msgstr "{loss}（本章之前）"
 
 msgid "look.any_1"
 msgstr "一只眼睛的颜色比另一只浅"

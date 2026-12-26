@@ -4799,6 +4799,21 @@ msgstr "{civ} and the gate of heaven"
 msgid "novel.title_relic"
 msgstr "The relic of {civ}"
 
+msgid "novel.title_lie"
+msgstr "A lie in {civ}"
+
+msgid "novel.title_duel"
+msgstr "Two blades in {civ}"
+
+msgid "novel.title_power"
+msgstr "The price of power in {civ}"
+
+msgid "novel.title_heresy"
+msgstr "Heresy in {civ}"
+
+msgid "novel.title_hunger"
+msgstr "The hungry years of {civ}"
+
 msgid "novel.title_people"
 msgstr "The people of {civ}"
 
@@ -4880,20 +4895,20 @@ msgstr "Family"
 msgid "novel.meanwhile"
 msgstr "Meanwhile"
 
-msgid "novel.loss"
-msgstr "Loss"
-
 msgid "novel.lost_spouse"
-msgstr "{voice} had lost a spouse."
+msgstr "Loss of a spouse"
 
 msgid "novel.lost_child"
-msgstr "{voice} had lost a child."
+msgstr "Loss of a child"
 
 msgid "novel.lost_parent"
-msgstr "{voice} had lost a parent."
+msgstr "Loss of a parent"
 
 msgid "novel.lost_sibling"
-msgstr "{voice} had lost a sibling."
+msgstr "Loss of a sibling"
+
+msgid "novel.lost_before"
+msgstr "{loss}, before this chapter"
 
 msgid "look.any_1"
 msgstr "one eye lighter than the other"

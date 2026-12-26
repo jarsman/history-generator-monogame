@@ -6,7 +6,8 @@ namespace HistoryGen.Core.Legends;
 /// </summary>
 /// <param name="Strands">The tales it is woven from. The hero of each is a voice of the novel, the main one first.</param>
 /// <param name="Climax">The scene that the most of it runs towards.</param>
-public sealed record Novel(IReadOnlyList<Tale> Strands, IReadOnlyList<NovelPart> Parts, Fact Climax)
+/// <param name="Theme">What the climax is about.</param>
+public sealed record Novel(IReadOnlyList<Tale> Strands, IReadOnlyList<NovelPart> Parts, Fact Climax, NovelTheme Theme)
 {
     /// <summary>The people through whose eyes it is told, the main one first.</summary>
     public IEnumerable<int> Voices => Strands.Select(s => s.Hero);

@@ -114,7 +114,7 @@ public class NovelTests
             Assert.Equal(chapters.Length, parts.Length);
             int[] told = [.. parts.SelectMany(p => p.Lines).Select(l => l.Event).OfType<int>()];
             Assert.Equal(told.Length, told.Distinct().Count());
-            Assert.All(chapters.Zip(parts), c => Assert.All(c.Second.Lines.Where(l => !l.Text.StartsWith("Loss:", StringComparison.Ordinal)).Select(l => l.Event).OfType<int>().Except(c.First.Scenes.Select(IdOf)), id =>
+            Assert.All(chapters.Zip(parts), c => Assert.All(c.Second.Lines.Where(l => !l.Text.StartsWith("Loss of ", StringComparison.Ordinal)).Select(l => l.Event).OfType<int>().Except(c.First.Scenes.Select(IdOf)), id =>
             {
                 news++;
                 Assert.InRange(n.Book.Facts.Get("event", id).Number("year"), c.First.Scenes[0].Number("year"), c.First.Scenes[^1].Number("year"));
@@ -160,6 +160,30 @@ public class NovelTests
     {
         Fact[] scenes = [.. n.Novel.Chapters.SelectMany(c => c.Scenes)];
         Assert.True(scenes.Count(s => IdOf(s) < IdOf(n.Novel.Climax)) >= scenes.Length / 2);
+    });
+
+    /// <summary>A reader can say what a novel is about, and not every world tells the same one.</summary>
+    [Fact]
+    public void Novels_have_a_conflict_and_not_always_the_same()
+    {
+        NovelTheme[] themes = [.. All.Select(n => n.Novel.Theme)];
+        Assert.True(themes.Count(t => t == NovelTheme.People) <= themes.Length / 12);
+        Assert.True(themes.Distinct().Count() >= 10);
+        Assert.All(themes.GroupBy(t => t), g => Assert.True(g.Count() <= themes.Length / 4, g.Key.ToString()));
+    }
+
+    /// <summary>Someone who swears after a famine has only begun. What they do about it comes later.</summary>
+    [Fact]
+    public void An_oath_over_the_starved_is_no_climax() => Assert.All(All, n => Assert.NotEqual("event.hunger_oath", n.Novel.Climax.Text("type")));
+
+    /// <summary>Each theme has a title of its own, in every language.</summary>
+    [Fact]
+    public void Every_theme_has_a_title() => Assert.All(Phrasebook.Languages, language =>
+    {
+        Phrasebook phrases = Phrasebook.Parse(Reference.ReadLocale(language));
+        string[] titles = [.. Enum.GetNames<NovelTheme>().Select(t => phrases["novel.title_" + t.ToLowerInvariant()])];
+        Assert.Equal(titles.Length, titles.Distinct().Count());
+        Assert.All(titles, t => Assert.Contains("{civ}", t));
     });
 
     /// <summary>A feud that lasts for twenty years does not begin for nothing.</summary>
@@ -249,8 +273,10 @@ public class NovelTests
             TalePart[] parts = [.. n.Book.Tell(n.Novel).Parts.Where(p => p.Heading.StartsWith("Chapter ", StringComparison.Ordinal))];
             for (int i = 0; i < chapters.Length; i++)
             {
-                foreach (int loss in parts[i].Lines.Where(l => l.Text.StartsWith("Loss:", StringComparison.Ordinal)).Select(l => l.Event!.Value))
+                foreach ((string Text, int? Event) line in parts[i].Lines.Where(l => l.Text.StartsWith("Loss of ", StringComparison.Ordinal)))
                 {
+                    int loss = line.Event!.Value;
+                    Assert.Equal(loss < IdOf(chapters[i].Scenes[0]), line.Text.Contains(", before this chapter: ", StringComparison.Ordinal));
                     losses++;
                     int voice = chapters[i].Voice!.Value;
                     Fact since = chapters.Take(i).LastOrDefault(c => c.Voice == voice)?.Scenes[^1] ?? chapters[i].Scenes[0];
