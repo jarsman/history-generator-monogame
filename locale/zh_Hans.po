@@ -4919,6 +4919,12 @@ msgstr "{name}现在想要：{goal}。"
 msgid "novel.hidden"
 msgstr "读者知道而{name}不知道的是：杀害{victim}的正是{murderer}。"
 
+msgid "novel.fates"
+msgstr "他们后来的命运"
+
+msgid "novel.too_late"
+msgstr "{a}来得太晚，没能见到{b}；{b}自{year}年起便在那里避难。{event}"
+
 msgid "novel.return"
 msgstr "此事将在第{number}章随{name}再度归来。"
 

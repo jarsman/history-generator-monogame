@@ -20,6 +20,17 @@ public sealed partial class LegendBook
     /// <summary>The dead of a family that a chapter mourns, at most.</summary>
     private const int MostLosses = 3;
 
+    /// <summary>What became of someone after their last scene, at most, and what became of everyone.</summary>
+    private const int MostFates = 2;
+    private const int MostFatesInAll = 8;
+
+    /// <summary>Who comes to where someone else found refuge comes too late if that one died at most so many years before.</summary>
+    private const int LateYears = 3;
+
+    /// <summary>What changes the course of a life after its last scene, besides death.</summary>
+    private static readonly HashSet<string> Turns =
+        ["event.ascended", "event.defected", "event.exiled", "event.fled_to", "event.vow_kept", "event.vow_left", "event.vow_lost", "event.vow_refused"];
+
     /// <summary>Whose death weighs the most comes first.</summary>
     private static readonly Tie[] Mourned = [Tie.Spouse, Tie.Child, Tie.Parent, Tie.Sibling];
 
@@ -92,6 +103,11 @@ public sealed partial class LegendBook
                 parts.Add(new(HeadingOf(chapter, ++number), [.. TellChapter(novel, chapter, chapters, reader, wanted, told, seenRealms, met)]));
             }
         }
+        (string, int?)[] fates = [.. TellFates(novel, told)];
+        if (fates.Length > 0)
+        {
+            parts.Add(new(Phrases["novel.fates"], fates));
+        }
         string[] open = [.. novel.Strands.SelectMany(s => OpenEndsOf(s).Take(MostOpenEnds)).Distinct().Take(MostLooseEnds)];
         if (open.Length > 0)
         {
@@ -104,7 +120,7 @@ public sealed partial class LegendBook
     private string IntroduceVoice(Tale strand)
     {
         Fact figure = Facts.Get("figure", strand.Hero);
-        string note = string.Join(Phrases["tale.note_sep"], ((string[])[OfficeOf(strand.Hero), CharacterOf(figure), MasteryOf(figure), LifeOf(figure)]).Where(n => n != ""));
+        string note = string.Join(Phrases["tale.note_sep"], ((string[])[OfficeOf(strand.Hero), WorkOf(figure), CharacterOf(figure), MasteryOf(figure), LifeOf(figure)]).Where(n => n != ""));
         string who = Phrases.Fill("legends.with_note", ("name", Display("figure", strand.Hero)), ("note", note));
         string wants = WantsOf(strand);
         return Capitalize(wants == "" ? who : Phrases.Fill("novel.voice", ("who", who),
@@ -127,7 +143,7 @@ public sealed partial class LegendBook
 
     private string IntroduceOther(Fact figure, Reader reader)
     {
-        string note = string.Join(Phrases["tale.note_sep"], ((string[])[OfficeOf(figure.Number("figure_id")), CharacterOf(figure), MasteryOf(figure), LifeOf(figure)]).Where(n => n != ""));
+        string note = string.Join(Phrases["tale.note_sep"], ((string[])[OfficeOf(figure.Number("figure_id")), WorkOf(figure), CharacterOf(figure), MasteryOf(figure), LifeOf(figure)]).Where(n => n != ""));
         string who = Phrases.Fill("legends.with_note", ("name", Display("figure", figure.Number("figure_id"))), ("note", note));
         string portrait = PortrayBriefly(figure, reader.Traits);
         // Late in a long novel others may have had it all.
@@ -398,6 +414,59 @@ public sealed partial class LegendBook
         told.UnionWith(chosen.Keys.Select(d => d.Number("event_id")));
         return chosen;
     }
+
+    /// <summary>
+    /// What became of the voices and of the others who matter after their last scene, in the order of time. The scenes
+    /// leave out what no longer moves the plot, but a writer has to know how each life went on.
+    /// </summary>
+    /// <param name="told">Events that have their place in the novel, or were news in it.</param>
+    private IEnumerable<(string, int?)> TellFates(Novel novel, HashSet<int> told)
+    {
+        int[] people = [.. novel.Voices, .. FindOthers(novel)];
+        Fact[] scenes = [.. novel.Chapters.SelectMany(c => c.Scenes)];
+        Fact[] fates =
+        [
+            .. people.SelectMany(p =>
+                {
+                    int last = scenes.Where(s => IsIn(s, p)).Max(s => s.Number("event_id"));
+                    int? death = Facts.Get("figure", p).NumberOrNull("death_event_id");
+                    return Facts.ChronicleOf(p).Where(e => e.Number("event_id") is var id && id > last && !told.Contains(id)
+                        && (id == death || (Turns.Contains(e.Text("type")) && WhoIs(e, "figure") == p))).TakeLast(MostFates);
+                })
+                .Distinct().Take(MostFatesInAll).OrderBy(e => e.Number("event_id")),
+        ];
+        foreach (Fact fate in fates)
+        {
+            yield return (Tell(fate), fate.Number("event_id"));
+            if (FindMissed(fate, people) is var (late, missed, since, death))
+            {
+                yield return (Sentence("novel.too_late", ("a", Display("figure", late)), ("b", Display("figure", missed)), ("year", since), ("event", Tell(death))), null);
+            }
+        }
+    }
+
+    /// <summary>One of the people who had found refuge where another now comes, and who died shortly before. Null if nobody did.</summary>
+    private (int Late, int Missed, int Since, Fact Death)? FindMissed(Fact arrival, int[] people)
+    {
+        if (RefugeIn(arrival) is not { } realm || WhoIs(arrival, "figure") is not { } late)
+        {
+            return null;
+        }
+        foreach (int other in people.Where(p => p != late))
+        {
+            // Where they last found refuge is where they would have been.
+            if (Facts.Get("figure", other).NumberOrNull("death_event_id") is { } id && id < arrival.Number("event_id")
+                && Facts.Get("event", id) is var death && arrival.Number("year") - death.Number("year") <= LateYears
+                && Facts.ChronicleOf(other).LastOrDefault(e => RefugeIn(e) is not null && WhoIs(e, "figure") == other) is { } refuge && RefugeIn(refuge) == realm)
+            {
+                return (late, other, refuge.Number("year"), death);
+            }
+        }
+        return null;
+    }
+
+    /// <summary>The realm that takes someone in, if an event tells of that.</summary>
+    private int? RefugeIn(Fact e) => e.Text("type") is "event.fled_to" or "event.defected" ? Facts.ParticipantsOf(e).FirstOrDefault(p => p.Text("role") == "civ")?.Number("ref_id") : null;
 
     /// <summary>What someone had last set out for before a scene, or "" if that is over.</summary>
     private string WishAt(int figure, Fact scene)

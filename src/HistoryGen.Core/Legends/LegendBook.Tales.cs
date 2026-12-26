@@ -131,7 +131,7 @@ public sealed partial class LegendBook
             ties = ties.Prepend(Phrases["tale.inlaw"]);
         }
         string note = string.Join(Phrases["tale.note_sep"],
-            ((string[])[Phrases.Join(ties), OfficeOf(other), CharacterOf(figure), LifeOf(figure)]).Where(n => n != ""));
+            ((string[])[Phrases.Join(ties), OfficeOf(other), WorkOf(figure), CharacterOf(figure), LifeOf(figure)]).Where(n => n != ""));
         return Capitalize(Phrases.Fill("legends.with_note", ("name", Display("figure", other)), ("note", note)));
     }
 
