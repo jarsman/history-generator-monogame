@@ -76,6 +76,7 @@ public sealed partial class LegendBook
             }
         }
         AddField("legends.raised_among", UpbringingOf(hero));
+        AddField("legends.learned_work", WorkOf(hero));
         AddField("legends.character", CharacterOf(hero));
         AddField("legends.goal", WantsOf(tale));
         AddField("portrait.label", PortraitOf(hero));

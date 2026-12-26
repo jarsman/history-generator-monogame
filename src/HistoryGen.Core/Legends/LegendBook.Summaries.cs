@@ -202,6 +202,42 @@ public sealed partial class LegendBook
         }
     }
 
+    /// <summary>What the people of each living realm do: how many win food, and who the others are.</summary>
+    public IEnumerable<string> TellWork(int? only = null)
+    {
+        const int Listed = 6;
+        Occupation[] all = _definitions.Chronicle.Occupations.Occupations;
+        ILookup<int, Fact> work = Facts["realm_occupation"].ToLookup(w => w.Number("entity_id"));
+        foreach (int id in LivingRealmIds(only).Where(work.Contains))
+        {
+            (Occupation Occupation, int Workers, int Since)[] done =
+            [
+                .. work[id].Where(w => w.Number("workers") > 0)
+                    .Select(w => (Array.Find(all, o => o.Key == w.Text("occupation_key"))!, w.Number("workers"), w.Number("since_year"))).OrderByDescending(w => w.Item2),
+            ];
+            if (done.Length == 0)
+            {
+                continue;
+            }
+            int hands = done.Sum(w => w.Workers);
+            var food = done.Where(w => w.Occupation.Livelihood is not null).ToArray();
+            yield return Sentence("ui.work_line",
+                ("civ", Display("entity", id)),
+                ("share", (int)(food.Sum(w => (long)w.Workers) * 100 / hands)),
+                ("food", food.Length == 0 ? Nobody : Phrases[food[0].Occupation.Key]),
+                ("list", Phrases.Join(done.Where(w => w.Occupation.Livelihood is null).Take(Listed).Select(w => Phrases[w.Occupation.Key]).DefaultIfEmpty(Nobody))),
+                ("newest", done.Where(w => w.Occupation.Livelihood is null).OrderByDescending(w => w.Since).ThenByDescending(w => w.Occupation.Era).Select(w => Phrases[w.Occupation.Key]).FirstOrDefault(Nobody)));
+        }
+    }
+
+    /// <summary>The work someone learned, or "" if they never did.</summary>
+    internal string WorkOf(Fact figure) => figure.TextOrNull("occupation_key") is { } work ? Phrases[work.Replace("occupation.", "worker.", StringComparison.Ordinal)] : "";
+
+    internal IReadOnlyList<Occupation> Occupations => _definitions.Chronicle.Occupations.Occupations;
+
+    /// <summary>The name of the age an occupation belongs to.</summary>
+    internal string AgeOf(Occupation occupation) => Phrases[_definitions.Chronicle.Occupations.Ages[occupation.Era]];
+
     /// <summary>The trade routes of the chronicle, open and closed.</summary>
     public IEnumerable<string> TellTrade() => Facts["trade_route"].Select(r => Sentence(
         r.Has("end_year") ? "ui.trade_closed" : "ui.trade_open",

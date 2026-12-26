@@ -1,4 +1,4 @@
-# World format 0.15.0
+# World format 0.16.0
 
 <!-- Written by "historygen format docs". Do not edit it: change SchemaNotes.cs, or the texts in locale/. -->
 
@@ -8,7 +8,7 @@ A world is a folder that a game can read without this generator. `historygen gen
 |---|---|
 | `manifest.json` | What the world is and how it was made |
 | `grid.bin` | The land, cell by cell |
-| `world.histdb` | The history, a SQLite database with 30 tables |
+| `world.histdb` | The history, a SQLite database with 32 tables |
 | `defs/*.json` | The rules it was made with: peoples, biomes, goods and so on |
 
 The words are not in the world. They are in `locale/en.po`, `zh_Hans.po` and `id.po` of this repository, by key.
@@ -72,7 +72,7 @@ grid.bin has a header of 24 bytes and then all cells, compressed with zstd. The 
 
 ## Tables
 
-[artifact](#artifact), [cell_resource](#cell_resource), [cultivator](#cultivator), [dynasty](#dynasty), [entity](#entity), [entity_relation](#entity_relation), [event](#event), [event_cause](#event_cause), [event_collection](#event_collection), [event_participant](#event_participant), [figure](#figure), [figure_link](#figure_link), [forebear](#forebear), [holy_site](#holy_site), [lang_word](#lang_word), [market](#market), [position_held](#position_held), [realm_custom](#realm_custom), [realm_economy](#realm_economy), [realm_faith](#realm_faith), [realm_tech](#realm_tech), [region](#region), [site](#site), [site_output](#site_output), [site_snapshot](#site_snapshot), [species](#species), [story_seed](#story_seed), [story_seed_party](#story_seed_party), [territory_run](#territory_run), [trade_route](#trade_route)
+[artifact](#artifact), [cell_resource](#cell_resource), [cultivator](#cultivator), [dynasty](#dynasty), [entity](#entity), [entity_relation](#entity_relation), [event](#event), [event_cause](#event_cause), [event_collection](#event_collection), [event_participant](#event_participant), [figure](#figure), [figure_link](#figure_link), [forebear](#forebear), [holy_site](#holy_site), [lang_word](#lang_word), [market](#market), [position_held](#position_held), [realm_custom](#realm_custom), [realm_economy](#realm_economy), [realm_faith](#realm_faith), [realm_occupation](#realm_occupation), [realm_tech](#realm_tech), [region](#region), [site](#site), [site_occupation](#site_occupation), [site_output](#site_output), [site_snapshot](#site_snapshot), [species](#species), [story_seed](#story_seed), [story_seed_party](#story_seed_party), [territory_run](#territory_run), [trade_route](#trade_route)
 
 ### artifact
 
@@ -139,16 +139,16 @@ Ruling houses. One row for each `dynasty_id`.
 
 ### entity
 
-Groups and powers that act: realms, faiths, gods, bands of monsters, schools of ascension and their books. One row for each `entity_id`.
+Groups and powers that act: realms, faiths, gods, bands of monsters, guilds, schools of ascension and their books. One row for each `entity_id`.
 
 | Column | Holds | Meaning |
 |---|---|---|
 | `entity_id` | number | The number of the entity, from 1. |
-| `type` | key | What kind of entity it is. entity.civilization is a realm and entity.canon a book of ascension. `entity.band`, `entity.canon`, `entity.civilization`, `entity.deity`, `entity.religion`, `entity.school` |
-| `race_key` | key | The people of a realm, faith or god. For a band the kind of monster, for a school or book its way. `band.goblins`, `band.spiders`, `band.trolls`, `band.undead`, `band.wolves`, `race.dwarf`, `race.elf`, `race.human`, `race.orc`, `way.blood`, `way.incense`, `way.stillness`, `way.sword` |
+| `type` | key | What kind of entity it is. entity.civilization is a realm and entity.canon a book of ascension. `entity.band`, `entity.canon`, `entity.civilization`, `entity.deity`, `entity.guild`, `entity.religion`, `entity.school` |
+| `race_key` | key | The people of a realm, faith or god. For a band the kind of monster, for a school or book its way, for a guild its occupation. `band.goblins`, `band.spiders`, `band.trolls`, `band.undead`, `band.wolves`, `occupation.apothecary`, `occupation.armourer`, `occupation.banker`, `occupation.blacksmith`, `occupation.boatwright`, `occupation.bowyer`, `occupation.brewer`, `occupation.bronze_smith`, `occupation.carpenter` and 28 more |
 | `parent_entity_id` | id in [entity](#entity) | The realm its people left, the faith it broke away from, the faith that prays to this god, or the school or book it comes from. |
 | `name_slots` | JSON | Its name. |
-| `values_json` | JSON | What is special about its type. A realm has what it holds dear, 0 to 100 each. A faith has "gods" (entity ids) and "piety". A god has "domain", and one who was mortal "mortal" (a figure), "replaced" (the god before) and "since" (a year). A band has "cell", "site" and "strength". A school has "canon", "founder" and "head". A book has "author", "gift", "second" (another way) and "site" (where it lies, once nobody reads it). |
+| `values_json` | JSON | What is special about its type. A realm has what it holds dear, 0 to 100 each. A faith has "gods" (entity ids) and "piety". A god has "domain", and one who was mortal "mortal" (a figure), "replaced" (the god before) and "since" (a year). A band has "cell", "site" and "strength". A guild has "founder", "head" (its master) and "site". A school has "canon", "founder" and "head". A book has "author", "gift", "second" (another way) and "site" (where it lies, once nobody reads it). |
 | `founded_event_id` | id in [event](#event) | How it began. |
 | `ended_event_id` | id in [event](#event) | How it ended. Empty if it is still there. |
 | `capital_site_id` | id in [site](#site) | The seat of a realm, also of a fallen one. |
@@ -212,7 +212,7 @@ Who and what an event is about. One row for each `event_id` and `role` and `kind
 | Column | Holds | Meaning |
 |---|---|---|
 | `event_id` | id in [event](#event) | The event. |
-| `role` | key | The part they play in it. It is also the name of the place in the sentence. `ally`, `artifact`, `asker`, `attacker`, `band`, `beast`, `canon`, `child`, `civ`, `conqueror`, `culprit`, `dead`, `defender`, `disciple` and 50 more |
+| `role` | key | The part they play in it. It is also the name of the place in the sentence. `ally`, `artifact`, `asker`, `attacker`, `band`, `beast`, `canon`, `child`, `civ`, `conqueror`, `culprit`, `dead`, `defender`, `disciple` and 51 more |
 | `kind` | key | The table to look in: entity, figure, site, artifact, dynasty, species or forebear. `artifact`, `dynasty`, `entity`, `figure`, `forebear`, `site`, `species` |
 | `ref_id` | number | The id in that table. |
 
@@ -237,6 +237,7 @@ People and great beasts, dead and alive. One row for each `figure_id`.
 | `goal_ref_kind` | key | What the goal is about: an artifact or an entity. `artifact`, `entity`, `figure` |
 | `goal_ref_id` | number | The id of that. |
 | `upbringing_key` | key | The way of life they grew up with. `livelihood.deep_farming`, `livelihood.farming`, `livelihood.fishing`, `livelihood.gathering`, `livelihood.herding`, `livelihood.hunting` |
+| `occupation_key` | key | The work they learned. Empty for children, beasts and those of a ruling house. `occupation.apothecary`, `occupation.armourer`, `occupation.banker`, `occupation.blacksmith`, `occupation.boatwright`, `occupation.bowyer`, `occupation.brewer`, `occupation.bronze_smith`, `occupation.carpenter`, `occupation.castle_builder`, `occupation.clockmaker`, `occupation.crossbow_maker`, `occupation.farmer`, `occupation.fisher` and 30 more |
 
 ### figure_link
 
@@ -345,6 +346,19 @@ What each realm believed, one row a year. One row for each `entity_id` and `year
 | `devotion` | number | How devout it is, 0 to 100. |
 | `favour` | number | How much its gods like it, 0 to 100. |
 
+### realm_occupation
+
+The work that is or was done in each realm. One row for each `entity_id` and `occupation_key`.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `entity_id` | id in [entity](#entity) | The realm. |
+| `occupation_key` | key | The occupation, as in defs/occupations.json. `occupation.apothecary`, `occupation.armourer`, `occupation.banker`, `occupation.blacksmith`, `occupation.boatwright`, `occupation.bowyer`, `occupation.brewer`, `occupation.bronze_smith`, `occupation.carpenter`, `occupation.castle_builder`, `occupation.clockmaker`, `occupation.crossbow_maker`, `occupation.farmer`, `occupation.fisher` and 30 more |
+| `workers` | number | How many do it at the end. 0 if nobody does any more, or if the realm fell. |
+| `since_year` | number | Since when. 0 is before the chronicle. |
+| `end_year` | number | When the last ones gave it up. Empty if they did not. |
+| `event_id` | id in [event](#event) | How it began there. If the realm always had it, how it began in the world, long before. |
+
 ### realm_tech
 
 What each realm knows how to do. One row for each `entity_id` and `tech_key`.
@@ -352,7 +366,7 @@ What each realm knows how to do. One row for each `entity_id` and `tech_key`.
 | Column | Holds | Meaning |
 |---|---|---|
 | `entity_id` | id in [entity](#entity) | The realm. |
-| `tech_key` | key | The craft. `tech.astronomy`, `tech.banking`, `tech.blast_furnace`, `tech.bronze_casting`, `tech.castles`, `tech.coinage`, `tech.crop_rotation`, `tech.crossbow`, `tech.deep_shafts`, `tech.herbal_lore`, `tech.iron_working`, `tech.longbow`, `tech.plate_armour`, `tech.plough` and 5 more |
+| `tech_key` | key | The craft. `tech.academies`, `tech.astronomy`, `tech.banking`, `tech.blast_furnace`, `tech.bronze_casting`, `tech.canals`, `tech.castles`, `tech.clockwork`, `tech.coinage`, `tech.compass`, `tech.crop_rotation`, `tech.crossbow`, `tech.deep_shafts`, `tech.fine_glass` and 12 more |
 | `year` | number | Since when. 0 is before the chronicle. |
 | `means_key` | key | How it came to know it. `means.captured`, `means.discovered`, `means.inherited`, `means.learned`, `means.start` |
 | `event_id` | id in [event](#event) | When it learned it. |
@@ -389,6 +403,16 @@ Towns, ruins and lairs. One row for each `site_id`.
 | `theme_key` | key | What it should look like: its kind, or whose ruin it is, or whose lair. `theme.camp`, `theme.city`, `theme.forest_retreat`, `theme.fortress`, `theme.hamlet`, `theme.lair_giant`, `theme.lair_horror`, `theme.lair_roc`, `theme.lair_serpent`, `theme.lair_wyrm`, `theme.mine_hall`, `theme.monastery`, `theme.ruin_dwarf`, `theme.ruin_elf` and 5 more |
 | `name_slots` | JSON | Its name. |
 | `livelihood_key` | key | How its people get their food. `livelihood.deep_farming`, `livelihood.farming`, `livelihood.fishing`, `livelihood.gathering`, `livelihood.herding`, `livelihood.hunting` |
+
+### site_occupation
+
+How many do each kind of work in a site, at the end. Half of all people work. One row for each `site_id` and `occupation_key`.
+
+| Column | Holds | Meaning |
+|---|---|---|
+| `site_id` | id in [site](#site) | The site. |
+| `occupation_key` | key | The occupation. `occupation.apothecary`, `occupation.armourer`, `occupation.banker`, `occupation.blacksmith`, `occupation.boatwright`, `occupation.bowyer`, `occupation.brewer`, `occupation.bronze_smith`, `occupation.carpenter`, `occupation.castle_builder`, `occupation.clockmaker`, `occupation.crossbow_maker`, `occupation.farmer`, `occupation.fisher` and 30 more |
+| `workers` | number | How many do it. |
 
 ### site_output
 
@@ -516,7 +540,7 @@ In another language, do this:
    with its own places filled in the same way. For `region_id` it is `{region}`, the name of that region.
 5. Fill `{date}` from `year`, `month` and `date_precision`, with the texts that begin with `date.`.
 
-For example, the world 12345 has this event: `event.appointed`, `event_id` 239, `year` 1, `month` 1, `params_json` `{"position_key":"position.steward"}`.
+For example, the world 12345 has this event: `event.appointed`, `event_id` 252, `year` 1, `month` 1, `params_json` `{"position_key":"position.steward"}`.
 
 | Role | Kind | Id |
 |---|---|---|
@@ -1141,7 +1165,7 @@ Era: 1.
 - {date}, {civ} put {figure} to death for {cause}.
 
 Roles: `civ` (entity); `figure` (figure).  
-Details: `cause_key` (key: `cause.broken_law`, `cause.came_back`, `cause.conquest`, `cause.murder`, `cause.old_blood`, `cause.old_rites`, `cause.theft`, `cause.treason`).  
+Details: `cause_key` (key: `cause.broken_law`, `cause.came_back`, `cause.conquest`, `cause.murder`, `cause.old_blood`, `cause.old_rites`, `cause.strike`, `cause.theft`, `cause.treason`).  
 Era: 1.
 
 ### event.exiled
@@ -1252,6 +1276,14 @@ Era: 1.
 Roles: `first` (forebear); `god` (entity); `second` (forebear); `species` (species).  
 Details: `biome_key` (key: `biome.desert`, `biome.grassland`, `biome.jungle`, `biome.savanna`, `biome.shrubland`, `biome.taiga`, `biome.temperate_forest`, `biome.temperate_rainforest`, `biome.tundra`); `region_id` (number).  
 Era: 2.
+
+### event.first_worker
+
+- {date}, {figure} of {site} in {civ} became the first {worker} anyone had heard of. {about}
+
+Roles: `civ` (entity); `figure` (figure); `site` (site).  
+Details: `about_key` (key: `occupation.apothecary_about`, `occupation.armourer_about`, `occupation.banker_about`, `occupation.blacksmith_about`, `occupation.castle_builder_about`, `occupation.clockmaker_about`, `occupation.crossbow_maker_about`, `occupation.farmer_about`, `occupation.fisher_about`, `occupation.founder_about`, `occupation.gatherer_about`, `occupation.goldsmith_about`, `occupation.hunter_about`, `occupation.innkeeper_about` and 12 more); `work_key` (key: `occupation.apothecary`, `occupation.armourer`, `occupation.banker`, `occupation.blacksmith`, `occupation.castle_builder`, `occupation.clockmaker`, `occupation.crossbow_maker`, `occupation.farmer`, `occupation.fisher`, `occupation.founder`, `occupation.gatherer`, `occupation.goldsmith`, `occupation.hunter`, `occupation.innkeeper` and 12 more); `worker_key` (key: `worker.apothecary`, `worker.armourer`, `worker.banker`, `worker.blacksmith`, `worker.castle_builder`, `worker.clockmaker`, `worker.crossbow_maker`, `worker.farmer`, `worker.fisher`, `worker.founder`, `worker.gatherer`, `worker.goldsmith`, `worker.hunter`, `worker.innkeeper` and 12 more).  
+Era: 1.
 
 ### event.fled_to
 
@@ -1364,6 +1396,42 @@ Era: 1.
 
 Roles: `civ` (entity); `figure` (figure); `from` (entity); `slayer` (figure).  
 Details: `custom_key` (key: `custom.law_guest`); `why_key` (key: `why.cruelty`, `why.disgrace`, `why.enemy`, `why.grudge`, `why.scorn`, `why.unknown`).  
+Era: 1.
+
+### event.guild_ended
+
+- `crushed`: {date}, {guild} was forbidden, and its chest was seized.
+- `ruined`: {date}, {guild} came to an end with its town.
+- `empty`: {date}, {guild} closed its hall, because too few were left.
+
+Roles: `guild` (entity).  
+Details: `variant` (key: `crushed`, `empty`, `ruined`).  
+Era: 1.
+
+### event.guild_founded
+
+- {date}, {figure} brought the {work} of {site} together and founded {guild}.
+
+Roles: `civ` (entity); `figure` (figure); `guild` (entity); `site` (site).  
+Details: `work_key` (key: `occupation.apothecary`, `occupation.armourer`, `occupation.banker`, `occupation.blacksmith`, `occupation.boatwright`, `occupation.bowyer`, `occupation.brewer`, `occupation.bronze_smith`, `occupation.carpenter`, `occupation.castle_builder`, `occupation.clockmaker`, `occupation.crossbow_maker`, `occupation.founder`, `occupation.goldsmith` and 15 more).  
+Era: 1.
+
+### event.guild_passed
+
+- `died`: {date}, {figure} became master of {guild} after the death of {old_head}.
+- `left`: {date}, {figure} became master of {guild} in the place of {old_head}.
+
+Roles: `figure` (figure); `guild` (entity); `old_head` (figure).  
+Details: `variant` (key: `died`, `left`).  
+Era: 1.
+
+### event.guild_strike
+
+- `yielded`: {date}, {figure} led {guild} in a strike against the new taxes. No work was done in {site} until {ruler} gave half of the money back.
+- `crushed`: {date}, {figure} led {guild} in a strike against the new taxes. {ruler} answered with soldiers.
+
+Roles: `civ` (entity); `figure` (figure); `guild` (entity); `ruler` (figure); `site` (site).  
+Details: `variant` (key: `crushed`, `yielded`); `work_key` (key: `occupation.armourer`, `occupation.blacksmith`, `occupation.boatwright`, `occupation.brewer`, `occupation.bronze_smith`, `occupation.carpenter`, `occupation.castle_builder`, `occupation.goldsmith`, `occupation.mason`, `occupation.miller`, `occupation.miner`, `occupation.moneyer`, `occupation.potter`, `occupation.salter` and 4 more).  
 Era: 1.
 
 ### event.heaven_challenged
@@ -1530,7 +1598,7 @@ Era: 1.
 - {date}, {civ} entered the {age}.
 
 Roles: `civ` (entity).  
-Details: `age_key` (key: `age.iron`, `age.steel`).  
+Details: `age_key` (key: `age.invention`, `age.iron`, `age.steel`).  
 Era: 1.
 
 ### event.new_god
@@ -2131,11 +2199,11 @@ Era: 1.
 
 ### event.tech_discovered
 
-- {date}, {figure} of {civ} mastered {tech}.
-- `no_sage`: {date}, the scholars of {civ} mastered {tech}.
+- {date}, {figure} of {civ} mastered {tech}, building on the skill of the {work}.
+- `no_sage`: {date}, the {work} of {civ} found out the secret of {tech} by themselves.
 
 Roles: `civ` (entity); `figure` (maybe figure).  
-Details: `tech_key` (key: `tech.astronomy`, `tech.banking`, `tech.blast_furnace`, `tech.bronze_casting`, `tech.castles`, `tech.coinage`, `tech.crop_rotation`, `tech.crossbow`, `tech.deep_shafts`, `tech.herbal_lore`, `tech.iron_working`, `tech.longbow`, `tech.plate_armour`, `tech.plough` and 5 more); `variant` (maybe key: `no_sage`).  
+Details: `tech_key` (key: `tech.academies`, `tech.astronomy`, `tech.banking`, `tech.blast_furnace`, `tech.bronze_casting`, `tech.canals`, `tech.castles`, `tech.clockwork`, `tech.coinage`, `tech.compass`, `tech.crop_rotation`, `tech.crossbow`, `tech.deep_shafts`, `tech.fine_glass` and 12 more); `variant` (maybe key: `no_sage`); `work_key` (maybe key: `occupation.apothecary`, `occupation.blacksmith`, `occupation.boatwright`, `occupation.bowyer`, `occupation.bronze_smith`, `occupation.carpenter`, `occupation.farmer`, `occupation.healer`, `occupation.hunter`, `occupation.mason`, `occupation.miner`, `occupation.potter`, `occupation.printer`, `occupation.scribe` and 2 more).  
 Era: 1.
 
 ### event.tech_spread
@@ -2144,7 +2212,7 @@ Era: 1.
 - `captured`: {date}, {civ} learned {tech} from the craftsmen of {from} it had conquered.
 
 Roles: `civ` (entity); `from` (entity).  
-Details: `tech_key` (key: `tech.astronomy`, `tech.banking`, `tech.blast_furnace`, `tech.bronze_casting`, `tech.castles`, `tech.coinage`, `tech.crop_rotation`, `tech.crossbow`, `tech.deep_shafts`, `tech.herbal_lore`, `tech.iron_working`, `tech.longbow`, `tech.plate_armour`, `tech.plough` and 5 more); `variant` (maybe key: `captured`).  
+Details: `tech_key` (key: `tech.academies`, `tech.astronomy`, `tech.banking`, `tech.blast_furnace`, `tech.bronze_casting`, `tech.canals`, `tech.castles`, `tech.clockwork`, `tech.coinage`, `tech.compass`, `tech.crop_rotation`, `tech.crossbow`, `tech.deep_shafts`, `tech.fine_glass` and 12 more); `variant` (maybe key: `captured`).  
 Era: 1.
 
 ### event.theft_foiled
@@ -2338,6 +2406,42 @@ Era: 1.
 Roles: `civ` (entity); `figure` (figure); `ruler` (figure).  
 Era: 1.
 
+### event.work_began
+
+- `gatherer`: {date}, {species} learned which roots and berries of the {biome} of {region} feed and which ones kill. It was the first work anyone did.
+- `hunter`: {date}, {species} sharpened sticks and went after the herds of {region} together. Those who had only gathered became hunters too.
+- `fire_keeper`: {date}, lightning set a tree of {region} on fire, and someone among {species} did not run away. From then on one of them always watched the flame.
+- `flint_knapper`: {date}, {species} found that a broken stone cuts, and some of them did nothing else but break stones well.
+- `tanner`: {date}, {species} learned to scrape and smoke hides, and could live where it is cold.
+- `healer`: {date}, someone among {species} set a broken leg instead of leaving the wounded behind. The bone grew together, and others came to learn it.
+- `singer`: {date}, {species} began to sing the names of the dead at the fire, and those who knew the most names no longer had to hunt.
+- `potter`: {date}, {species} left wet clay too near a fire, and found it hard as stone in the morning. Now food could be kept.
+- `weaver`: {date}, {species} twisted plant fibres into thread and thread into cloth, and hung the first loom from a branch.
+- `carpenter`: {date}, {species} joined two beams without a rope, and built the first house that outlived its builder.
+- `brewer`: {date}, a forgotten jar of wet grain began to foam. All the same {species} drank it, and asked for more.
+- `boatwright`: {date}, {species} no longer hollowed out trees but bent planks over ribs, and their boats came back from farther away.
+- `trader`: {date}, someone among {species} walked to a strange village with cloth on their back and came home alive, with salt. It was the first market.
+
+Roles: `species` (species).  
+Details: `biome_key` (key: `biome.desert`, `biome.grassland`, `biome.jungle`, `biome.mountain`, `biome.savanna`, `biome.shrubland`, `biome.taiga`, `biome.temperate_forest`, `biome.temperate_rainforest`, `biome.tundra`); `region_id` (number); `variant` (key: `boatwright`, `brewer`, `carpenter`, `fire_keeper`, `flint_knapper`, `gatherer`, `healer`, `hunter`, `potter`, `singer`, `tanner`, `trader`, `weaver`); `work_key` (key: `occupation.boatwright`, `occupation.brewer`, `occupation.carpenter`, `occupation.fire_keeper`, `occupation.flint_knapper`, `occupation.gatherer`, `occupation.healer`, `occupation.hunter`, `occupation.potter`, `occupation.singer`, `occupation.tanner`, `occupation.trader`, `occupation.weaver`).  
+Era: 2.
+
+### event.work_given_up
+
+- {date}, the last {work} of {civ} put down their tools. The {new_work} had taken their place.
+
+Roles: `civ` (entity).  
+Details: `new_work_key` (key: `occupation.bronze_smith`); `work_key` (key: `occupation.flint_knapper`).  
+Era: 1.
+
+### event.work_taken_up
+
+- {date}, the first {work} set to work in {site}, a trade that {civ} had not known before.
+
+Roles: `civ` (entity); `site` (site).  
+Details: `work_key` (key: `occupation.apothecary`, `occupation.armourer`, `occupation.banker`, `occupation.blacksmith`, `occupation.boatwright`, `occupation.bowyer`, `occupation.bronze_smith`, `occupation.castle_builder`, `occupation.clockmaker`, `occupation.crossbow_maker`, `occupation.farmer`, `occupation.fisher`, `occupation.flint_knapper`, `occupation.founder` and 23 more); `worker_key` (key: `worker.apothecary`, `worker.armourer`, `worker.banker`, `worker.blacksmith`, `worker.boatwright`, `worker.bowyer`, `worker.bronze_smith`, `worker.castle_builder`, `worker.clockmaker`, `worker.crossbow_maker`, `worker.farmer`, `worker.fisher`, `worker.flint_knapper`, `worker.founder` and 23 more).  
+Era: 1.
+
 ### event.works_built
 
 - {date}, {ruler} of {civ} spent a fortune from the treasury on {work} in {site}.
@@ -2486,6 +2590,12 @@ SELECT site_id, type, state, name_slots, owner_entity_id, cell_x - 60 AS east, c
 FROM site
 ORDER BY (cell_x - 60) * (cell_x - 60) + (cell_y - 60) * (cell_y - 60)
 LIMIT 5;
+```
+
+What do the people of a site do for a living?
+
+```sql
+SELECT occupation_key, workers FROM site_occupation WHERE site_id = 1 ORDER BY workers DESC;
 ```
 
 Whose land is the cell 60, 60?

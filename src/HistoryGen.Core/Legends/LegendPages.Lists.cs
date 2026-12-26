@@ -1,4 +1,6 @@
 using System.Text.Json;
+using HistoryGen.Core.Definitions;
+
 namespace HistoryGen.Core.Legends;
 
 /// <summary>The lists of the chapters, each in the order that is most likely of use.</summary>
@@ -44,6 +46,7 @@ public sealed partial class LegendPages
                 Chapter.Relics => Facts["artifact"].OrderByDescending(a => a.Number("quality"))
                     .Select(a => Row("artifact", a.Number("artifact_id"), AboutRelic(a))),
                 Chapter.Faiths => ListFaiths(),
+                Chapter.Occupations => ListOccupations(),
                 Chapter.Schools => ListSchools(),
                 Chapter.Monsters => ListMonsters(),
                 _ => [],
@@ -228,6 +231,37 @@ public sealed partial class LegendPages
     private string AboutRelic(Fact relic) => Phrases.Join([MakeOf(relic), HolderOf(relic, _plain)]);
 
     private string AboutGod(Fact god) => Phrases.Fill("legends.god_of", ("domain", _plain.DomainOf(god)));
+
+    /// <summary>The oldest work first, below it what grew out of it, and then the guilds.</summary>
+    private IEnumerable<Entry> ListOccupations()
+    {
+        IReadOnlyList<Occupation> all = _plain.Occupations;
+        ILookup<string?, Occupation> children = all.ToLookup(o => o.From);
+        IEnumerable<Entry> Branch(string? from, int level) => children[from].SelectMany(o =>
+            Branch(o.Key, level + 1).Prepend(new Entry(new LegendLine(LineKind.Row,
+                LinkedText.Parse($"{LegendBook.Capitalize(Phrases[o.Key])}\n{LegendBook.Capitalize(AboutOccupation(o))}"), RefOf(o), level), NoRealms, [])));
+        return
+        [
+            .. Branch(null, 0),
+            .. Facts["entity"].Where(IsGuild).OrderBy(g => g.Has("ended_event_id")).ThenBy(g => g.Number("entity_id"))
+                .Select(g => Row("entity", g.Number("entity_id"), AboutGuild(g))),
+        ];
+    }
+
+    private LegendRef RefOf(Occupation occupation) => new("occupation", 1 + _plain.Occupations.TakeWhile(o => o != occupation).Count());
+
+    /// <summary>Its age, and how many do it.</summary>
+    private string AboutOccupation(Occupation occupation)
+    {
+        int workers = Facts["realm_occupation"].Where(w => w.Text("occupation_key") == occupation.Key).Sum(w => w.Number("workers"));
+        return Phrases.Join([_plain.AgeOf(occupation), workers == 0 ? Phrases["legends.work_none"] : CountOfWorkers(workers)]);
+    }
+
+    private string CountOfWorkers(int workers) => Phrases.Fill("legends.workers_count", ("count", Phrases.Number(workers)));
+
+    private static bool IsGuild(Fact entity) => entity.Text("type") == "entity.guild";
+
+    private string AboutGuild(Fact guild) => TermOf(YearOf(guild, "founded_event_id")!.Value, YearOf(guild, "ended_event_id"));
 
     private IEnumerable<Entry> ListSchools() =>
     [

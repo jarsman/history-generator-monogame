@@ -25,7 +25,7 @@ public sealed class HistoryRows
         }
     }
 
-    /// <summary>All 30 tables. Those that only the chronicle fills are empty if there was none.</summary>
+    /// <summary>All 32 tables. Those that only the chronicle fills are empty if there was none.</summary>
     public static IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>> Build(HistoryState state)
     {
         var rows = new HistoryRows(state);
@@ -77,6 +77,10 @@ public sealed class HistoryRows
                 [m.Realm.Id, m.GoodKey, m.Supply, m.Demand, m.Price]),
             ["site_output"] = Rows(records.SiteOutputs.OrderBy(o => o.Site.Id).ThenBy(o => o.GoodKey, StringComparer.Ordinal), o =>
                 [o.Site.Id, o.GoodKey, o.Amount]),
+            ["realm_occupation"] = Rows(records.Works.OrderBy(w => w.Realm.Id).ThenBy(w => w.Occupation.Key, StringComparer.Ordinal), w =>
+                [w.Realm.Id, w.Occupation.Key, w.Workers, w.Since, Number(w.EndYear), rows.EventId(w.Event)]),
+            ["site_occupation"] = Rows(records.SiteWorkers.OrderBy(w => w.Site.Id).ThenBy(w => w.OccupationKey, StringComparer.Ordinal), w =>
+                [w.Site.Id, w.OccupationKey, w.Workers]),
             ["realm_tech"] = Rows(records.Technologies.OrderBy(t => t.Realm.Id).ThenBy(t => t.Key, StringComparer.Ordinal), t =>
                 [t.Realm.Id, t.Key, t.Year, t.Means, rows.EventId(t.Event), Id(t.Source)]),
             ["realm_faith"] = Rows(ById(records.Faiths, f => f.Realm.Id), f =>
@@ -180,6 +184,8 @@ public sealed class HistoryRows
             case Canon canon:
                 return CanonicalJson.Object([("author", Id(canon.Author)), ("gift", canon.Gift.Key),
                     ("second", canon.Second is { } second ? second.Key : DbValue.Null), ("site", Id(canon.LostAt))]);
+            case Guild guild:
+                return CanonicalJson.Object([("founder", guild.Founder.Id), ("head", guild.Head.Id), ("site", guild.Seat.Id)]);
             case School school:
                 return CanonicalJson.Object([("canon", Id(school.Canon)), ("founder", school.Founder.Id), ("head", school.Head.Figure.Id)]);
             case Deity { Ascent: { } ascent } god:
@@ -243,6 +249,7 @@ public sealed class HistoryRows
             goal?.Target?.Kind,
             Id(goal?.Target),
             f.Upbringing?.Key,
+            f.Occupation?.Key,
         ];
     }
 

@@ -134,6 +134,19 @@ public sealed class School(int id, Way way, Name name, Cultivator founder) : Ent
     internal Dictionary<School, HistoryEvent> Feuds { get; } = [];
 }
 
+/// <summary>Those of one occupation in a town, who stand together. It has the name of the town.</summary>
+public sealed class Guild(int id, Occupation work, Site seat, Figure founder) : Entity(id, "entity.guild", work.Key, seat.Name)
+{
+    public Occupation Work { get; } = work;
+
+    public Site Seat { get; } = seat;
+
+    public Figure Founder { get; } = founder;
+
+    /// <summary>Its master, or the last one.</summary>
+    public Figure Head { get; internal set; } = founder;
+}
+
 /// <summary>A living realm, or one that fell.</summary>
 public sealed partial class Realm(int id, Race race, Name name, int seat) : Entity(id, "entity.civilization", race.Key, name)
 {

@@ -1788,10 +1788,10 @@ msgid "tech.herbal_lore"
 msgstr "草药学"
 
 msgid "event.tech_discovered"
-msgstr "{date}，{civ}的{figure}掌握了{tech}。"
+msgstr "{date}，{civ}的{figure}借助{work}的手艺，掌握了{tech}。"
 
 msgid "event.tech_discovered.no_sage"
-msgstr "{date}，{civ}的学者们掌握了{tech}。"
+msgstr "{date}，{civ}的{work}自己摸索出了{tech}的诀窍。"
 
 msgid "event.tech_spread"
 msgstr "{date}，{civ}从{from}学会了{tech}。"
@@ -5737,3 +5737,567 @@ msgstr "{civ}与{other}比从前更加仇视对方。"
 
 msgid "base.change_fall"
 msgstr "{civ}已不复存在。"
+
+msgid "occupation.gatherer"
+msgstr "采集者"
+
+msgid "worker.gatherer"
+msgstr "采集者"
+
+msgid "occupation.gatherer_about"
+msgstr "他们认得每一种根茎、坚果与浆果，也知道荒年里该去哪里找。"
+
+msgid "occupation.hunter"
+msgstr "猎人"
+
+msgid "worker.hunter"
+msgstr "猎人"
+
+msgid "occupation.hunter_about"
+msgstr "他们循着足迹追踪数日，再把带回的猎物分给众人。"
+
+msgid "occupation.fire_keeper"
+msgstr "守火人"
+
+msgid "worker.fire_keeper"
+msgstr "守火人"
+
+msgid "occupation.fire_keeper_about"
+msgstr "他们把余烬从一处营地带到另一处，从不同时入睡。"
+
+msgid "occupation.flint_knapper"
+msgstr "打石匠"
+
+msgid "worker.flint_knapper"
+msgstr "打石匠"
+
+msgid "occupation.flint_knapper_about"
+msgstr "他们从石头上敲出刀刃，双手满是伤疤。"
+
+msgid "occupation.tanner"
+msgstr "制革匠"
+
+msgid "worker.tanner"
+msgstr "制革匠"
+
+msgid "occupation.tanner_about"
+msgstr "他们把生皮制成皮革。没人愿意住在他们的下风处。"
+
+msgid "occupation.healer"
+msgstr "医者"
+
+msgid "worker.healer"
+msgstr "医者"
+
+msgid "occupation.healer_about"
+msgstr "他们接骨、熬药，也陪伴垂死之人。"
+
+msgid "occupation.singer"
+msgstr "歌者"
+
+msgid "worker.singer"
+msgstr "歌者"
+
+msgid "occupation.singer_about"
+msgstr "他们记得逝者的名字，唱给愿意听的人。"
+
+msgid "occupation.farmer"
+msgstr "农夫"
+
+msgid "worker.farmer"
+msgstr "农夫"
+
+msgid "occupation.farmer_about"
+msgstr "他们翻土、播种，然后等待雨水。"
+
+msgid "occupation.herder"
+msgstr "牧人"
+
+msgid "worker.herder"
+msgstr "牧人"
+
+msgid "occupation.herder_about"
+msgstr "他们逐草而居，以牲畜的头数计算财富。"
+
+msgid "occupation.fisher"
+msgstr "渔夫"
+
+msgid "worker.fisher"
+msgstr "渔夫"
+
+msgid "occupation.fisher_about"
+msgstr "他们会看水势，风浪太大时便补网。"
+
+msgid "occupation.mushroom_grower"
+msgstr "种菇人"
+
+msgid "worker.mushroom_grower"
+msgstr "种菇人"
+
+msgid "occupation.mushroom_grower_about"
+msgstr "他们在远离田地的地下黑暗中种出食物。"
+
+msgid "occupation.potter"
+msgstr "陶匠"
+
+msgid "worker.potter"
+msgstr "陶匠"
+
+msgid "occupation.potter_about"
+msgstr "他们把黏土烧成陶罐，让收成能熬过冬天。"
+
+msgid "occupation.weaver"
+msgstr "织工"
+
+msgid "worker.weaver"
+msgstr "织工"
+
+msgid "occupation.weaver_about"
+msgstr "他们把羊毛与亚麻织成布，把记忆织进花纹。"
+
+msgid "occupation.carpenter"
+msgstr "木匠"
+
+msgid "worker.carpenter"
+msgstr "木匠"
+
+msgid "occupation.carpenter_about"
+msgstr "他们架起屋顶，打造车辆，也为每个人做最后一张床。"
+
+msgid "occupation.brewer"
+msgstr "酿酒师"
+
+msgid "worker.brewer"
+msgstr "酿酒师"
+
+msgid "occupation.brewer_about"
+msgstr "他们把余粮酿成酒，也把陌生人变成朋友。"
+
+msgid "occupation.boatwright"
+msgstr "造船匠"
+
+msgid "worker.boatwright"
+msgstr "造船匠"
+
+msgid "occupation.boatwright_about"
+msgstr "他们把木板弯成船身，别人则把性命托付其中。"
+
+msgid "occupation.trader"
+msgstr "商贩"
+
+msgid "worker.trader"
+msgstr "商贩"
+
+msgid "occupation.trader_about"
+msgstr "他们把一村多余之物带到另一个缺少它的村子。"
+
+msgid "occupation.miner"
+msgstr "矿工"
+
+msgid "worker.miner"
+msgstr "矿工"
+
+msgid "occupation.miner_about"
+msgstr "他们循着矿脉走进黑暗，倾听岩石的声音。"
+
+msgid "occupation.salter"
+msgstr "盐工"
+
+msgid "worker.salter"
+msgstr "盐工"
+
+msgid "occupation.salter_about"
+msgstr "他们从卤水与岩石中取盐，食物因此得以保存。"
+
+msgid "occupation.bronze_smith"
+msgstr "青铜匠"
+
+msgid "worker.bronze_smith"
+msgstr "青铜匠"
+
+msgid "occupation.bronze_smith_about"
+msgstr "他们把铜与锡熔成比两者都坚硬的东西。"
+
+msgid "occupation.mason"
+msgstr "石匠"
+
+msgid "worker.mason"
+msgstr "石匠"
+
+msgid "occupation.mason_about"
+msgstr "他们凿石砌墙，人都不在了，石墙仍会立着。"
+
+msgid "occupation.scribe"
+msgstr "书吏"
+
+msgid "worker.scribe"
+msgstr "书吏"
+
+msgid "occupation.scribe_about"
+msgstr "他们用同样沉稳的手记下债务、律法与谎言。"
+
+msgid "occupation.soldier"
+msgstr "士兵"
+
+msgid "worker.soldier"
+msgstr "士兵"
+
+msgid "occupation.soldier_about"
+msgstr "他们领取军饷，守在别人会逃跑的地方。"
+
+msgid "occupation.goldsmith"
+msgstr "金匠"
+
+msgid "worker.goldsmith"
+msgstr "金匠"
+
+msgid "occupation.goldsmith_about"
+msgstr "他们打造王冠与戒指，连每一粒金粉都要称量。"
+
+msgid "occupation.blacksmith"
+msgstr "铁匠"
+
+msgid "worker.blacksmith"
+msgstr "铁匠"
+
+msgid "occupation.blacksmith_about"
+msgstr "好年景里他们把铁打成犁，坏年景里则打成剑。"
+
+msgid "occupation.miller"
+msgstr "磨坊主"
+
+msgid "worker.miller"
+msgstr "磨坊主"
+
+msgid "occupation.miller_about"
+msgstr "他们让河水代替四十双手干活，并从中抽取一份。"
+
+msgid "occupation.moneyer"
+msgstr "铸币匠"
+
+msgid "worker.moneyer"
+msgstr "铸币匠"
+
+msgid "occupation.moneyer_about"
+msgstr "他们把统治者的面容铸在每枚钱币上，也时刻受人监视。"
+
+msgid "occupation.bowyer"
+msgstr "制弓匠"
+
+msgid "worker.bowyer"
+msgstr "制弓匠"
+
+msgid "occupation.bowyer_about"
+msgstr "他们把紫杉木风干数年，才肯弯它一次。"
+
+msgid "occupation.castle_builder"
+msgstr "筑城师"
+
+msgid "worker.castle_builder"
+msgstr "筑城师"
+
+msgid "occupation.castle_builder_about"
+msgstr "他们像围城者那样思考，再筑起令围城者绝望的城墙。"
+
+msgid "occupation.stargazer"
+msgstr "观星者"
+
+msgid "worker.stargazer"
+msgstr "观星者"
+
+msgid "occupation.stargazer_about"
+msgstr "他们白天睡觉，并告诉农夫何时播种。"
+
+msgid "occupation.innkeeper"
+msgstr "客栈老板"
+
+msgid "worker.innkeeper"
+msgstr "客栈老板"
+
+msgid "occupation.innkeeper_about"
+msgstr "他们出售床铺、饭菜，以及上一位客人说过的话。"
+
+msgid "occupation.steelmaker"
+msgstr "炼钢匠"
+
+msgid "worker.steelmaker"
+msgstr "炼钢匠"
+
+msgid "occupation.steelmaker_about"
+msgstr "他们让铁在火中烧上数日，却从不告诉别人究竟多久。"
+
+msgid "occupation.armourer"
+msgstr "盔甲匠"
+
+msgid "worker.armourer"
+msgstr "盔甲匠"
+
+msgid "occupation.armourer_about"
+msgstr "他们让钢甲贴合身体，如同裁缝裁剪布料。"
+
+msgid "occupation.crossbow_maker"
+msgstr "弩匠"
+
+msgid "worker.crossbow_maker"
+msgstr "弩匠"
+
+msgid "occupation.crossbow_maker_about"
+msgstr "他们的作品能让孩子射倒骑士。"
+
+msgid "occupation.siege_engineer"
+msgstr "攻城师"
+
+msgid "worker.siege_engineer"
+msgstr "攻城师"
+
+msgid "occupation.siege_engineer_about"
+msgstr "他们花一周测量城墙，再用一天将它击破。"
+
+msgid "occupation.banker"
+msgstr "银行家"
+
+msgid "worker.banker"
+msgstr "银行家"
+
+msgid "occupation.banker_about"
+msgstr "他们借钱给交战双方，再由胜者偿还。"
+
+msgid "occupation.founder"
+msgstr "铸造师"
+
+msgid "worker.founder"
+msgstr "铸造师"
+
+msgid "occupation.founder_about"
+msgstr "他们看管高如房屋、永不能熄灭的熔炉。"
+
+msgid "occupation.apothecary"
+msgstr "药剂师"
+
+msgid "worker.apothecary"
+msgstr "药剂师"
+
+msgid "occupation.apothecary_about"
+msgstr "他们知道多少剂量能治病，多少则不能。"
+
+msgid "occupation.printer"
+msgstr "印书匠"
+
+msgid "worker.printer"
+msgstr "印书匠"
+
+msgid "occupation.printer_about"
+msgstr "统治者宁愿忘掉的事，他们能印上一千份。"
+
+msgid "occupation.clockmaker"
+msgstr "钟表匠"
+
+msgid "worker.clockmaker"
+msgstr "钟表匠"
+
+msgid "occupation.clockmaker_about"
+msgstr "他们把一天切成小块，再卖回给全城。"
+
+msgid "occupation.lens_grinder"
+msgstr "磨镜匠"
+
+msgid "worker.lens_grinder"
+msgstr "磨镜匠"
+
+msgid "occupation.lens_grinder_about"
+msgstr "他们让老花的眼睛重新读书，也把月亮拉近。"
+
+msgid "occupation.navigator"
+msgstr "领航员"
+
+msgid "worker.navigator"
+msgstr "领航员"
+
+msgid "occupation.navigator_about"
+msgstr "他们在没有道路的水面上找到归途。"
+
+msgid "occupation.lock_keeper"
+msgstr "船闸看守人"
+
+msgid "worker.lock_keeper"
+msgstr "船闸看守人"
+
+msgid "occupation.lock_keeper_about"
+msgstr "他们只凭水与耐心，便能让船只翻越山丘。"
+
+msgid "occupation.professor"
+msgstr "教授"
+
+msgid "worker.professor"
+msgstr "教授"
+
+msgid "occupation.professor_about"
+msgstr "他们领取薪水，去怀疑人人都知道的事。"
+
+msgid "occupation.surgeon"
+msgstr "外科医生"
+
+msgid "worker.surgeon"
+msgstr "外科医生"
+
+msgid "occupation.surgeon_about"
+msgstr "他们切开活人是为了救命，这本事则学自死者。"
+
+msgid "age.foraging"
+msgstr "采猎时代"
+
+msgid "age.fields"
+msgstr "初耕时代"
+
+msgid "age.invention"
+msgstr "发明时代"
+
+msgid "tech.printing"
+msgstr "印刷机"
+
+msgid "tech.fine_glass"
+msgstr "精制玻璃"
+
+msgid "tech.clockwork"
+msgstr "钟表机械"
+
+msgid "tech.compass"
+msgstr "罗盘"
+
+msgid "tech.canals"
+msgstr "运河"
+
+msgid "tech.academies"
+msgstr "学院"
+
+msgid "tech.surgery"
+msgstr "外科手术"
+
+msgid "guildform"
+msgstr "{name}{work}行会"
+
+msgid "cause.strike"
+msgstr "带头罢工"
+
+msgid "event.work_taken_up"
+msgstr "{date}，第一批{work}开始在{site}劳作，这是{civ}最新的行当。"
+
+msgid "event.first_worker"
+msgstr "{date}，{civ}{site}的{figure}成为世人所知的第一位{worker}。{about}"
+
+msgid "event.work_given_up"
+msgstr "{date}，{civ}最后一批{work}放下了工具，{new_work}已取代了他们。"
+
+msgid "event.guild_founded"
+msgstr "{date}，{figure}把{site}的{work}团结起来，创立了{guild}。"
+
+msgid "event.guild_passed.died"
+msgstr "{date}，{old_head}去世后，{figure}成为{guild}的会长。"
+
+msgid "event.guild_passed.left"
+msgstr "{date}，{figure}接替{old_head}，成为{guild}的会长。"
+
+msgid "event.guild_strike.yielded"
+msgstr "{date}，{figure}率领{guild}罢工，反对新税。{site}无人开工，直到{ruler}退还了一半税款。"
+
+msgid "event.guild_strike.crushed"
+msgstr "{date}，{figure}率领{guild}罢工，反对新税。{ruler}派兵作答。"
+
+msgid "event.guild_ended.crushed"
+msgstr "{date}，{guild}遭到取缔，钱箱也被没收。"
+
+msgid "event.guild_ended.ruined"
+msgstr "{date}，{guild}随着城镇一同消亡。"
+
+msgid "event.guild_ended.empty"
+msgstr "{date}，{guild}因所剩之人太少而关闭了会馆。"
+
+msgid "event.work_began.gatherer"
+msgstr "{date}，{species}学会分辨{region}{biome}里哪些根茎与浆果能充饥，哪些会致命。这是世上最早的劳作。"
+
+msgid "event.work_began.hunter"
+msgstr "{date}，{species}削尖木棍，结伴追逐{region}的兽群。原本只会采集的人也成了猎人。"
+
+msgid "event.work_began.fire_keeper"
+msgstr "{date}，闪电点燃了{region}的一棵树，{species}中有人没有逃开。从此，总有一人守着火焰。"
+
+msgid "event.work_began.flint_knapper"
+msgstr "{date}，{species}发现碎石能割开东西，于是有些人专门琢磨如何把石头敲好。"
+
+msgid "event.work_began.tanner"
+msgstr "{date}，{species}学会刮净并熏制兽皮，从此能在寒冷之地生活。"
+
+msgid "event.work_began.healer"
+msgstr "{date}，{species}中有人没有抛下伤者，而是接好了断腿。骨头长合了，旁人便来学习。"
+
+msgid "event.work_began.singer"
+msgstr "{date}，{species}开始在火边吟唱逝者之名，记得最多名字的人不必再去打猎。"
+
+msgid "event.work_began.potter"
+msgstr "{date}，{species}把湿黏土放得离火太近，早晨发现它硬如石头。从此食物能够贮藏。"
+
+msgid "event.work_began.weaver"
+msgstr "{date}，{species}把植物纤维捻成线，再织成布，并把第一架织机挂在树枝上。"
+
+msgid "event.work_began.carpenter"
+msgstr "{date}，{species}不用绳索便接合了两根木梁，造出第一座比建造者更长寿的房屋。"
+
+msgid "event.work_began.brewer"
+msgstr "{date}，一罐被遗忘的湿谷物冒起泡沫。{species}照样喝了下去，还想再来一些。"
+
+msgid "event.work_began.boatwright"
+msgstr "{date}，{species}不再掏空树干，而是把木板弯在肋骨上，他们的船能从更远的地方归来。"
+
+msgid "event.work_began.trader"
+msgstr "{date}，{species}中有人背着布匹走进陌生的村庄，活着回了家，还带回了盐。那便是最早的集市。"
+
+msgid "ui.work"
+msgstr "第{year}年的百业"
+
+msgid "ui.work_line"
+msgstr "{civ}：每100双手中有{share}双用于获取食物，多为{food}；其余主要是{list}。最新的行当是{newest}。"
+
+msgid "legends.occupations"
+msgstr "百业与行会"
+
+msgid "legends.occupations_hint"
+msgstr "从采集者到钟表匠，以及百业的由来"
+
+msgid "legends.occupation"
+msgstr "行当"
+
+msgid "legends.work_age"
+msgstr "所属时代"
+
+msgid "legends.work_from"
+msgstr "源自"
+
+msgid "legends.work_led_to"
+msgstr "由此衍生"
+
+msgid "legends.work_tech"
+msgstr "所需知识"
+
+msgid "legends.work_where"
+msgstr "如今何处有人从事"
+
+msgid "legends.work_here"
+msgstr "此地的行当"
+
+msgid "legends.work_none"
+msgstr "已无人从事"
+
+msgid "legends.workers_count"
+msgstr "{count}人"
+
+msgid "legends.guilds"
+msgstr "行会"
+
+msgid "legends.guild_master"
+msgstr "会长"
+
+msgid "legends.guild_last_master"
+msgstr "末任会长"
+
+msgid "legends.learned_work"
+msgstr "所学行当"

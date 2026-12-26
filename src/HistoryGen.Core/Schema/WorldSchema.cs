@@ -7,12 +7,12 @@ public sealed record Column(string Name, ColumnType Type);
 public sealed record Table(string Name, IReadOnlyList<Column> Columns, IReadOnlyList<string> PrimaryKey);
 
 /// <summary>
-/// The tables of world.histdb, format 0.15.0. The column order is also the order
+/// The tables of world.histdb, format 0.16.0. The column order is also the order
 /// used for the content hash, so changing it changes every world's hash.
 /// </summary>
 public static class WorldSchema
 {
-    public const string FormatVersion = "0.15.0";
+    public const string FormatVersion = "0.16.0";
 
     /// <summary>Every table, sorted by name. This is the order they are hashed and written in.</summary>
     public static IReadOnlyList<Table> Tables { get; } =
@@ -45,7 +45,7 @@ public static class WorldSchema
         Define("figure", "figure_id",
             "figure_id race_key:text sex:text birth_year death_year death_event_id name_slots:text " +
             "traits_json:text home_site_id dynasty_id entity_id goal_key:text goal_ref_kind:text " +
-            "goal_ref_id upbringing_key:text"),
+            "goal_ref_id upbringing_key:text occupation_key:text"),
         Define("figure_link", "figure_id other_figure_id link_type",
             "figure_id other_figure_id link_type:text start_year end_year strength cause_event_id"),
         Define("forebear", "forebear_id",
@@ -64,6 +64,8 @@ public static class WorldSchema
             "entity_id year treasury income expenses population"),
         Define("realm_faith", "entity_id year",
             "entity_id year faith_entity_id devotion favour"),
+        Define("realm_occupation", "entity_id occupation_key",
+            "entity_id occupation_key:text workers since_year end_year event_id"),
         Define("realm_tech", "entity_id tech_key",
             "entity_id tech_key:text year means_key:text event_id source_entity_id"),
         Define("region", "region_id",
@@ -71,6 +73,8 @@ public static class WorldSchema
         Define("site", "site_id",
             "site_id owner_entity_id cell_x cell_y type:text state:text population_json:text " +
             "founded_event_id ruined_event_id layout_seed theme_key:text name_slots:text livelihood_key:text"),
+        Define("site_occupation", "site_id occupation_key",
+            "site_id occupation_key:text workers"),
         Define("site_output", "site_id good_key",
             "site_id good_key:text amount"),
         Define("site_snapshot", "site_id year",

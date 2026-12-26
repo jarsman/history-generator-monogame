@@ -45,13 +45,13 @@ public static class SchemaNotes
           founded_year: The year it began.
           ended_year: The year it lost its throne. Empty if it still rules.
           founded_event_id: How it began. Empty for the first house of a realm, which began with the realm.
-        entity: Groups and powers that act: realms, faiths, gods, bands of monsters, schools of ascension and their books.
+        entity: Groups and powers that act: realms, faiths, gods, bands of monsters, guilds, schools of ascension and their books.
           entity_id: The number of the entity, from 1.
           type: What kind of entity it is. entity.civilization is a realm and entity.canon a book of ascension.
-          race_key: The people of a realm, faith or god. For a band the kind of monster, for a school or book its way.
+          race_key: The people of a realm, faith or god. For a band the kind of monster, for a school or book its way, for a guild its occupation.
           parent_entity_id: The realm its people left, the faith it broke away from, the faith that prays to this god, or the school or book it comes from.
           name_slots: Its name.
-          values_json: What is special about its type. A realm has what it holds dear, 0 to 100 each. A faith has "gods" (entity ids) and "piety". A god has "domain", and one who was mortal "mortal" (a figure), "replaced" (the god before) and "since" (a year). A band has "cell", "site" and "strength". A school has "canon", "founder" and "head". A book has "author", "gift", "second" (another way) and "site" (where it lies, once nobody reads it).
+          values_json: What is special about its type. A realm has what it holds dear, 0 to 100 each. A faith has "gods" (entity ids) and "piety". A god has "domain", and one who was mortal "mortal" (a figure), "replaced" (the god before) and "since" (a year). A band has "cell", "site" and "strength". A guild has "founder", "head" (its master) and "site". A school has "canon", "founder" and "head". A book has "author", "gift", "second" (another way) and "site" (where it lies, once nobody reads it).
           founded_event_id: How it began.
           ended_event_id: How it ended. Empty if it is still there.
           capital_site_id: The seat of a realm, also of a fallen one.
@@ -104,6 +104,7 @@ public static class SchemaNotes
           goal_ref_kind: What the goal is about: an artifact or an entity.
           goal_ref_id: The id of that.
           upbringing_key: The way of life they grew up with.
+          occupation_key: The work they learned. Empty for children, beasts and those of a ruling house.
         figure_link: What people are to each other. Most links are there twice, once from each side.
           figure_id: One person.
           other_figure_id: The other.
@@ -157,6 +158,13 @@ public static class SchemaNotes
           faith_entity_id: Its faith.
           devotion: How devout it is, 0 to 100.
           favour: How much its gods like it, 0 to 100.
+        realm_occupation: The work that is or was done in each realm.
+          entity_id: The realm.
+          occupation_key: The occupation, as in defs/occupations.json.
+          workers: How many do it at the end. 0 if nobody does any more, or if the realm fell.
+          since_year: Since when. 0 is before the chronicle.
+          end_year: When the last ones gave it up. Empty if they did not.
+          event_id: How it began there. If the realm always had it, how it began in the world, long before.
         realm_tech: What each realm knows how to do.
           entity_id: The realm.
           tech_key: The craft.
@@ -184,6 +192,10 @@ public static class SchemaNotes
           theme_key: What it should look like: its kind, or whose ruin it is, or whose lair.
           name_slots: Its name.
           livelihood_key: How its people get their food.
+        site_occupation: How many do each kind of work in a site, at the end. Half of all people work.
+          site_id: The site.
+          occupation_key: The occupation.
+          workers: How many do it.
         site_output: What each site makes in a year, at the end.
           site_id: The site.
           good_key: The good.

@@ -122,6 +122,20 @@ public sealed partial class Realm
 
     internal void ForgetSites() => StandingSites = null;
 
+    // Work.
+
+    /// <summary>All work that was ever done in it, in the order it came.</summary>
+    internal Dictionary<Occupation, WorkInRealm> Works { get; } = new(ReferenceEqualityComparer.Instance);
+
+    /// <summary>How many have each occupation, in the order of the definitions.</summary>
+    internal int[] Workers { get; set; } = [];
+
+    /// <summary>Those who do not have to win food.</summary>
+    internal int FreeHands { get; set; }
+
+    /// <summary>The sum of the bonuses of its guilds, in percent.</summary>
+    internal Dictionary<string, int> GuildEffects { get; } = [];
+
     // Technology.
 
     internal HashSet<string> Technologies { get; } = [];
@@ -134,7 +148,7 @@ public sealed partial class Realm
     /// <summary>What its scholars work on.</summary>
     internal Technology? Project { get; set; }
 
-    /// <summary>1 bronze, 2 iron, 3 steel.</summary>
+    /// <summary>1 bronze, 2 iron, 3 steel, 4 invention.</summary>
     internal int Age { get; set; } = 1;
 
     // Faith.
@@ -219,6 +233,9 @@ public sealed partial class Figure
 
     /// <summary>How the people they grew up with find their food. It stays when they move away.</summary>
     public Livelihood? Upbringing { get; internal set; }
+
+    /// <summary>The work they learned. Those of a great house learn to rule instead.</summary>
+    public Occupation? Occupation { get; internal set; }
 
     /// <summary>The customs they grew up with.</summary>
     internal Customs? Customs { get; set; }

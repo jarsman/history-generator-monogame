@@ -1788,10 +1788,10 @@ msgid "tech.herbal_lore"
 msgstr "ilmu obat-obatan"
 
 msgid "event.tech_discovered"
-msgstr "{date}, {figure} dari {civ} menguasai {tech}."
+msgstr "{date}, {figure} dari {civ} menguasai {tech}, berkat keterampilan para {work}."
 
 msgid "event.tech_discovered.no_sage"
-msgstr "{date}, para cendekiawan {civ} menguasai {tech}."
+msgstr "{date}, para {work} di {civ} menemukan sendiri rahasia {tech}."
 
 msgid "event.tech_spread"
 msgstr "{date}, {civ} mempelajari {tech} dari {from}."
@@ -5737,3 +5737,567 @@ msgstr "{civ} dan {other} makin saling membenci."
 
 msgid "base.change_fall"
 msgstr "{civ} sudah tidak ada lagi."
+
+msgid "occupation.gatherer"
+msgstr "peramu"
+
+msgid "worker.gatherer"
+msgstr "peramu"
+
+msgid "occupation.gatherer_about"
+msgstr "Mereka mengenal setiap akar, kacang, dan buah, serta tempat mencarinya di tahun yang sulit."
+
+msgid "occupation.hunter"
+msgstr "pemburu"
+
+msgid "worker.hunter"
+msgstr "pemburu"
+
+msgid "occupation.hunter_about"
+msgstr "Mereka mengikuti jejak berhari-hari, lalu membagi hasil buruannya."
+
+msgid "occupation.fire_keeper"
+msgstr "penjaga api"
+
+msgid "worker.fire_keeper"
+msgstr "penjaga api"
+
+msgid "occupation.fire_keeper_about"
+msgstr "Mereka membawa bara dari kemah ke kemah, dan tidak pernah tidur bersamaan."
+
+msgid "occupation.flint_knapper"
+msgstr "pembuat alat batu"
+
+msgid "worker.flint_knapper"
+msgstr "pembuat alat batu"
+
+msgid "occupation.flint_knapper_about"
+msgstr "Mereka memecah batu menjadi bilah, dan tangan mereka penuh bekas luka."
+
+msgid "occupation.tanner"
+msgstr "penyamak kulit"
+
+msgid "worker.tanner"
+msgstr "penyamak kulit"
+
+msgid "occupation.tanner_about"
+msgstr "Mereka mengubah kulit mentah menjadi bahan yang awet. Tidak ada yang mau tinggal di dekat baunya."
+
+msgid "occupation.healer"
+msgstr "tabib"
+
+msgid "worker.healer"
+msgstr "tabib"
+
+msgid "occupation.healer_about"
+msgstr "Mereka membetulkan tulang, merebus jamu, dan menemani orang yang sekarat."
+
+msgid "occupation.singer"
+msgstr "penutur kisah"
+
+msgid "worker.singer"
+msgstr "penutur kisah"
+
+msgid "occupation.singer_about"
+msgstr "Mereka mengingat nama orang-orang yang sudah tiada, bagi siapa pun yang mau mendengar."
+
+msgid "occupation.farmer"
+msgstr "petani"
+
+msgid "worker.farmer"
+msgstr "petani"
+
+msgid "occupation.farmer_about"
+msgstr "Mereka membajak tanah, menaburinya, dan menunggu hujan."
+
+msgid "occupation.herder"
+msgstr "penggembala"
+
+msgid "worker.herder"
+msgstr "penggembala"
+
+msgid "occupation.herder_about"
+msgstr "Mereka tinggal di mana ada rumput, dan menghitung harta dari jumlah ternak."
+
+msgid "occupation.fisher"
+msgstr "nelayan"
+
+msgid "worker.fisher"
+msgstr "nelayan"
+
+msgid "occupation.fisher_about"
+msgstr "Mereka membaca air, dan memperbaiki jala ketika ombak terlalu besar."
+
+msgid "occupation.mushroom_grower"
+msgstr "petani jamur"
+
+msgid "worker.mushroom_grower"
+msgstr "petani jamur"
+
+msgid "occupation.mushroom_grower_about"
+msgstr "Mereka menumbuhkan makanan dalam gelap, jauh di bawah ladang mana pun."
+
+msgid "occupation.potter"
+msgstr "pembuat gerabah"
+
+msgid "worker.potter"
+msgstr "pembuat gerabah"
+
+msgid "occupation.potter_about"
+msgstr "Mereka membakar tanah liat menjadi tempayan, supaya panen bertahan melewati musim dingin."
+
+msgid "occupation.weaver"
+msgstr "penenun"
+
+msgid "worker.weaver"
+msgstr "penenun"
+
+msgid "occupation.weaver_about"
+msgstr "Mereka memintal wol dan rami menjadi kain, dan menyimpan ingatan dalam motifnya."
+
+msgid "occupation.carpenter"
+msgstr "tukang kayu"
+
+msgid "worker.carpenter"
+msgstr "tukang kayu"
+
+msgid "occupation.carpenter_about"
+msgstr "Mereka mendirikan atap, membuat gerobak, dan menyiapkan peti terakhir setiap orang."
+
+msgid "occupation.brewer"
+msgstr "pembuat minuman"
+
+msgid "worker.brewer"
+msgstr "pembuat minuman"
+
+msgid "occupation.brewer_about"
+msgstr "Mereka mengubah sisa panen menjadi minuman, dan orang asing menjadi teman."
+
+msgid "occupation.boatwright"
+msgstr "pembuat perahu"
+
+msgid "worker.boatwright"
+msgstr "pembuat perahu"
+
+msgid "occupation.boatwright_about"
+msgstr "Mereka melengkungkan papan menjadi lambung, dan orang mempercayakan nyawa kepadanya."
+
+msgid "occupation.trader"
+msgstr "pedagang"
+
+msgid "worker.trader"
+msgstr "pedagang"
+
+msgid "occupation.trader_about"
+msgstr "Mereka membawa apa yang berlebih di satu desa ke desa lain yang kekurangan."
+
+msgid "occupation.miner"
+msgstr "penambang"
+
+msgid "worker.miner"
+msgstr "penambang"
+
+msgid "occupation.miner_about"
+msgstr "Mereka mengikuti bijih ke dalam gelap, sambil mendengarkan suara batu."
+
+msgid "occupation.salter"
+msgstr "pembuat garam"
+
+msgid "worker.salter"
+msgstr "pembuat garam"
+
+msgid "occupation.salter_about"
+msgstr "Mereka mengambil garam dari air asin dan batu, dan berkat merekalah makanan awet."
+
+msgid "occupation.bronze_smith"
+msgstr "pandai perunggu"
+
+msgid "worker.bronze_smith"
+msgstr "pandai perunggu"
+
+msgid "occupation.bronze_smith_about"
+msgstr "Mereka melebur tembaga dan timah menjadi sesuatu yang lebih keras daripada keduanya."
+
+msgid "occupation.mason"
+msgstr "tukang batu"
+
+msgid "worker.mason"
+msgstr "tukang batu"
+
+msgid "occupation.mason_about"
+msgstr "Mereka memotong dan menyusun batu yang tetap berdiri setelah semua orang tiada."
+
+msgid "occupation.scribe"
+msgstr "juru tulis"
+
+msgid "worker.scribe"
+msgstr "juru tulis"
+
+msgid "occupation.scribe_about"
+msgstr "Mereka mencatat utang, hukum, dan kebohongan dengan tangan yang sama mantapnya."
+
+msgid "occupation.soldier"
+msgstr "prajurit"
+
+msgid "worker.soldier"
+msgstr "prajurit"
+
+msgid "occupation.soldier_about"
+msgstr "Mereka dibayar untuk bertahan di tempat orang lain akan lari."
+
+msgid "occupation.goldsmith"
+msgstr "pandai emas"
+
+msgid "worker.goldsmith"
+msgstr "pandai emas"
+
+msgid "occupation.goldsmith_about"
+msgstr "Mereka membuat mahkota dan cincin, dan menimbang setiap butir serbuknya."
+
+msgid "occupation.blacksmith"
+msgstr "pandai besi"
+
+msgid "worker.blacksmith"
+msgstr "pandai besi"
+
+msgid "occupation.blacksmith_about"
+msgstr "Mereka menempa besi menjadi bajak di tahun yang baik, dan menjadi pedang di tahun yang buruk."
+
+msgid "occupation.miller"
+msgstr "penggiling"
+
+msgid "worker.miller"
+msgstr "penggiling"
+
+msgid "occupation.miller_about"
+msgstr "Mereka membiarkan sungai mengerjakan tugas empat puluh tangan, lalu mengambil bagiannya."
+
+msgid "occupation.moneyer"
+msgstr "pembuat koin"
+
+msgid "worker.moneyer"
+msgstr "pembuat koin"
+
+msgid "occupation.moneyer_about"
+msgstr "Mereka mencetak wajah penguasa di setiap koin, dan selalu diawasi."
+
+msgid "occupation.bowyer"
+msgstr "pembuat busur"
+
+msgid "worker.bowyer"
+msgstr "pembuat busur"
+
+msgid "occupation.bowyer_about"
+msgstr "Mereka mengeringkan kayu bertahun-tahun sebelum sekali melengkungkannya."
+
+msgid "occupation.castle_builder"
+msgstr "pembangun benteng"
+
+msgid "worker.castle_builder"
+msgstr "pembangun benteng"
+
+msgid "occupation.castle_builder_about"
+msgstr "Mereka berpikir seperti pengepung, lalu membangun sampai pengepung putus asa."
+
+msgid "occupation.stargazer"
+msgstr "pengamat bintang"
+
+msgid "worker.stargazer"
+msgstr "pengamat bintang"
+
+msgid "occupation.stargazer_about"
+msgstr "Mereka tidur di siang hari, dan memberi tahu petani kapan harus menanam."
+
+msgid "occupation.innkeeper"
+msgstr "pemilik penginapan"
+
+msgid "worker.innkeeper"
+msgstr "pemilik penginapan"
+
+msgid "occupation.innkeeper_about"
+msgstr "Mereka menjual ranjang, makanan, dan cerita dari tamu sebelumnya."
+
+msgid "occupation.steelmaker"
+msgstr "pembuat baja"
+
+msgid "worker.steelmaker"
+msgstr "pembuat baja"
+
+msgid "occupation.steelmaker_about"
+msgstr "Mereka membiarkan besi di api berhari-hari, dan merahasiakan lamanya."
+
+msgid "occupation.armourer"
+msgstr "pembuat zirah"
+
+msgid "worker.armourer"
+msgstr "pembuat zirah"
+
+msgid "occupation.armourer_about"
+msgstr "Mereka membentuk baja di tubuh, seperti penjahit membentuk kain."
+
+msgid "occupation.crossbow_maker"
+msgstr "pembuat busur silang"
+
+msgid "worker.crossbow_maker"
+msgstr "pembuat busur silang"
+
+msgid "occupation.crossbow_maker_about"
+msgstr "Karya mereka membuat seorang anak mampu menjatuhkan ksatria."
+
+msgid "occupation.siege_engineer"
+msgstr "ahli mesin pengepung"
+
+msgid "worker.siege_engineer"
+msgstr "ahli mesin pengepung"
+
+msgid "occupation.siege_engineer_about"
+msgstr "Mereka mengukur tembok selama sepekan, lalu meruntuhkannya dalam sehari."
+
+msgid "occupation.banker"
+msgstr "bankir"
+
+msgid "worker.banker"
+msgstr "bankir"
+
+msgid "occupation.banker_about"
+msgstr "Mereka meminjami kedua pihak yang berperang, dan dibayar oleh pemenangnya."
+
+msgid "occupation.founder"
+msgstr "pengecor besi"
+
+msgid "worker.founder"
+msgstr "pengecor besi"
+
+msgid "occupation.founder_about"
+msgstr "Mereka memberi makan tanur setinggi rumah, yang tidak boleh padam."
+
+msgid "occupation.apothecary"
+msgstr "peracik obat"
+
+msgid "worker.apothecary"
+msgstr "peracik obat"
+
+msgid "occupation.apothecary_about"
+msgstr "Mereka tahu takaran yang menyembuhkan, dan takaran yang tidak."
+
+msgid "occupation.printer"
+msgstr "pencetak buku"
+
+msgid "worker.printer"
+msgstr "pencetak buku"
+
+msgid "occupation.printer_about"
+msgstr "Mereka membuat seribu salinan dari hal yang ingin dilupakan penguasa."
+
+msgid "occupation.clockmaker"
+msgstr "pembuat jam"
+
+msgid "worker.clockmaker"
+msgstr "pembuat jam"
+
+msgid "occupation.clockmaker_about"
+msgstr "Mereka memotong hari menjadi bagian-bagian kecil, lalu menjualnya kembali kepada kota."
+
+msgid "occupation.lens_grinder"
+msgstr "pengasah lensa"
+
+msgid "worker.lens_grinder"
+msgstr "pengasah lensa"
+
+msgid "occupation.lens_grinder_about"
+msgstr "Mereka mengembalikan buku kepada mata yang tua, dan mendekatkan bulan."
+
+msgid "occupation.navigator"
+msgstr "mualim"
+
+msgid "worker.navigator"
+msgstr "mualim"
+
+msgid "occupation.navigator_about"
+msgstr "Mereka menemukan jalan pulang di atas air yang tidak punya jalan."
+
+msgid "occupation.lock_keeper"
+msgstr "penjaga pintu air"
+
+msgid "worker.lock_keeper"
+msgstr "penjaga pintu air"
+
+msgid "occupation.lock_keeper_about"
+msgstr "Mereka mengangkat perahu melewati bukit hanya dengan air dan kesabaran."
+
+msgid "occupation.professor"
+msgstr "mahaguru"
+
+msgid "worker.professor"
+msgstr "mahaguru"
+
+msgid "occupation.professor_about"
+msgstr "Mereka dibayar untuk meragukan apa yang sudah dianggap benar oleh semua orang."
+
+msgid "occupation.surgeon"
+msgstr "ahli bedah"
+
+msgid "worker.surgeon"
+msgstr "ahli bedah"
+
+msgid "occupation.surgeon_about"
+msgstr "Mereka membedah orang hidup untuk menyelamatkannya, dan mempelajarinya dari orang mati."
+
+msgid "age.foraging"
+msgstr "Zaman Berburu dan Meramu"
+
+msgid "age.fields"
+msgstr "Zaman Ladang Pertama"
+
+msgid "age.invention"
+msgstr "Zaman Penemuan"
+
+msgid "tech.printing"
+msgstr "mesin cetak"
+
+msgid "tech.fine_glass"
+msgstr "kaca bening"
+
+msgid "tech.clockwork"
+msgstr "mesin jam"
+
+msgid "tech.compass"
+msgstr "kompas"
+
+msgid "tech.canals"
+msgstr "kanal"
+
+msgid "tech.academies"
+msgstr "akademi"
+
+msgid "tech.surgery"
+msgstr "ilmu bedah"
+
+msgid "guildform"
+msgstr "Serikat {work} {name}"
+
+msgid "cause.strike"
+msgstr "memimpin pemogokan"
+
+msgid "event.work_taken_up"
+msgstr "{date}, {work} pertama mulai bekerja di {site}, pekerjaan terbaru di {civ}."
+
+msgid "event.first_worker"
+msgstr "{date}, {figure} dari {site} di {civ} menjadi {worker} pertama yang pernah dikenal orang. {about}"
+
+msgid "event.work_given_up"
+msgstr "{date}, {work} terakhir di {civ} meletakkan alat mereka. Tempat mereka sudah diambil {new_work}."
+
+msgid "event.guild_founded"
+msgstr "{date}, {figure} menyatukan para {work} di {site} dan mendirikan {guild}."
+
+msgid "event.guild_passed.died"
+msgstr "{date}, {figure} menjadi ketua {guild} setelah {old_head} meninggal."
+
+msgid "event.guild_passed.left"
+msgstr "{date}, {figure} menjadi ketua {guild} menggantikan {old_head}."
+
+msgid "event.guild_strike.yielded"
+msgstr "{date}, {figure} memimpin {guild} mogok menentang pajak baru. Tidak ada yang bekerja di {site} sampai {ruler} mengembalikan separuh uangnya."
+
+msgid "event.guild_strike.crushed"
+msgstr "{date}, {figure} memimpin {guild} mogok menentang pajak baru. {ruler} menjawabnya dengan tentara."
+
+msgid "event.guild_ended.crushed"
+msgstr "{date}, {guild} dilarang, dan petinya disita."
+
+msgid "event.guild_ended.ruined"
+msgstr "{date}, {guild} berakhir bersama kotanya."
+
+msgid "event.guild_ended.empty"
+msgstr "{date}, {guild} menutup balainya karena anggotanya tinggal terlalu sedikit."
+
+msgid "event.work_began.gatherer"
+msgstr "{date}, {species} belajar mana akar dan buah di {biome} {region} yang mengenyangkan dan mana yang mematikan. Itulah pekerjaan pertama di dunia."
+
+msgid "event.work_began.hunter"
+msgstr "{date}, {species} meruncingkan tongkat dan bersama-sama mengejar kawanan di {region}. Mereka yang tadinya hanya meramu kini juga berburu."
+
+msgid "event.work_began.fire_keeper"
+msgstr "{date}, petir membakar sebatang pohon di {region}, dan seseorang di antara {species} tidak lari. Sejak itu selalu ada yang menjaga apinya."
+
+msgid "event.work_began.flint_knapper"
+msgstr "{date}, {species} menemukan bahwa batu pecah bisa memotong, dan sebagian dari mereka hanya bekerja memecah batu dengan baik."
+
+msgid "event.work_began.tanner"
+msgstr "{date}, {species} belajar mengerik dan mengasapi kulit hewan, sehingga bisa hidup di tempat dingin."
+
+msgid "event.work_began.healer"
+msgstr "{date}, seseorang di antara {species} membetulkan kaki yang patah alih-alih meninggalkan yang terluka. Tulangnya menyatu, dan yang lain datang untuk belajar."
+
+msgid "event.work_began.singer"
+msgstr "{date}, {species} mulai menyanyikan nama orang mati di sekitar api, dan yang paling banyak hafal nama tidak perlu lagi berburu."
+
+msgid "event.work_began.potter"
+msgstr "{date}, {species} meletakkan tanah liat basah terlalu dekat dengan api, dan paginya tanah itu sekeras batu. Kini makanan bisa disimpan."
+
+msgid "event.work_began.weaver"
+msgstr "{date}, {species} memilin serat tanaman menjadi benang dan benang menjadi kain, lalu menggantung alat tenun pertama di dahan."
+
+msgid "event.work_began.carpenter"
+msgstr "{date}, {species} menyambung dua balok tanpa tali, dan mendirikan rumah pertama yang umurnya lebih panjang daripada pembuatnya."
+
+msgid "event.work_began.brewer"
+msgstr "{date}, setempayan biji basah yang terlupa mulai berbuih. Namun {species} tetap meminumnya, lalu minta lagi."
+
+msgid "event.work_began.boatwright"
+msgstr "{date}, {species} tidak lagi melubangi batang pohon, melainkan melengkungkan papan di atas gading-gading. Perahu mereka pulang dari tempat yang lebih jauh."
+
+msgid "event.work_began.trader"
+msgstr "{date}, seseorang di antara {species} berjalan ke desa asing dengan kain di punggungnya, dan pulang selamat membawa garam. Itulah pasar pertama."
+
+msgid "ui.work"
+msgstr "Pekerjaan di tahun {year}"
+
+msgid "ui.work_line"
+msgstr "{civ}: {share} dari 100 tangan bekerja mencari pangan, kebanyakan sebagai {food}. Selebihnya terutama {list}. Pekerjaan terbaru adalah {newest}."
+
+msgid "legends.occupations"
+msgstr "Pekerjaan dan serikat"
+
+msgid "legends.occupations_hint"
+msgstr "Dari peramu sampai pembuat jam, dan asal tiap pekerjaan"
+
+msgid "legends.occupation"
+msgstr "Pekerjaan"
+
+msgid "legends.work_age"
+msgstr "Termasuk"
+
+msgid "legends.work_from"
+msgstr "Berkembang dari pekerjaan"
+
+msgid "legends.work_led_to"
+msgstr "Yang berkembang darinya"
+
+msgid "legends.work_tech"
+msgstr "Membutuhkan pengetahuan"
+
+msgid "legends.work_where"
+msgstr "Siapa yang mengerjakannya sekarang"
+
+msgid "legends.work_here"
+msgstr "Siapa yang bekerja di sini"
+
+msgid "legends.work_none"
+msgstr "Tidak ada lagi yang mengerjakannya"
+
+msgid "legends.workers_count"
+msgstr "{count} orang"
+
+msgid "legends.guilds"
+msgstr "Serikat"
+
+msgid "legends.guild_master"
+msgstr "Ketua"
+
+msgid "legends.guild_last_master"
+msgstr "Ketua terakhir"
+
+msgid "legends.learned_work"
+msgstr "Belajar pekerjaan"
