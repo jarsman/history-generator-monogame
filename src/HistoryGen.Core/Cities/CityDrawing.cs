@@ -54,10 +54,17 @@ public sealed class CityDrawing
             "biome.tundra" or "biome.glacier" or "biome.mountain" => ("#dfe2da", ["#cfd5c4", "#d5d9c8", "#c7d0bd", "#d9d8c4"], "#7d917c"),
             _ => ("#d3dcb4", ["#c1cf97", "#dcd89f", "#b5c78e", "#cdd6a4"], "#79965e"),
         };
-        Line($"<rect x=\"{-_plan.Half}\" y=\"{-_plan.Half}\" width=\"100%\" height=\"100%\" fill=\"{ground}\"/>");
+        ground = _plan.Style == PlanStyle.Grove ? "#b9cb94" : ground;
+        Line($"<rect x=\"{-_plan.Half}\" y=\"{-_plan.Half}\" width=\"100%\" height=\"100%\" fill=\"{(_plan.Style == PlanStyle.Hall ? "#6d6763" : ground)}\"/>");
+        Shapes(_plan.Open, "fill=\"#4a4542\" stroke=\"#4a4542\" stroke-width=\"70\"");
+        Shapes(_plan.Open, $"fill=\"{ground}\" stroke=\"{ground}\" stroke-width=\"6\"");
         foreach (IGrouping<int, Field> crop in _plan.Fields.GroupBy(f => f.Tint).OrderBy(g => g.Key))
         {
             Shapes(crop.Select(f => f.Shape), $"fill=\"{crops[crop.Key]}\"");
+        }
+        if (_plan.Style == PlanStyle.Camp)
+        {
+            Shapes(_plan.Fields.Select(f => f.Shape), "fill=\"none\" stroke=\"#6b4b32\" stroke-width=\"16\"");
         }
         Line($"<g fill=\"{tree}\" stroke=\"#57714a\" stroke-width=\"5\">");
         foreach (Spot at in _plan.Trees)
@@ -84,7 +91,21 @@ public sealed class CityDrawing
                 Line($"<polyline points=\"{Points(road.Line)}\" fill=\"none\" stroke-linejoin=\"round\" {style}/>");
             }
         }
-        Shapes(_plan.Wards, "fill=\"#f1e9d6\" stroke=\"#f1e9d6\" stroke-width=\"24\"");
+        if (_plan.Style == PlanStyle.Hall)
+        {
+            Sides(_plan.Paths, "stroke=\"#35302e\" stroke-width=\"62\"");
+            Sides(_plan.Paths, "stroke=\"#a99d8b\" stroke-width=\"42\"");
+            Shapes(_plan.Wards, "fill=\"none\" stroke=\"#35302e\" stroke-width=\"30\"");
+        }
+        Marks(MarkKind.Ore, "fill=\"#e2b83c\" stroke=\"#6e5b3a\" stroke-width=\"5\"");
+        Shapes(_plan.Wards, _plan.Style == PlanStyle.Hall ? "fill=\"#e4dac6\"" : _plan.Style == PlanStyle.Grove ? "fill=\"#dbe3b8\"" : "fill=\"#f1e9d6\" stroke=\"#f1e9d6\" stroke-width=\"24\"");
+        Marks(MarkKind.Canopy, "fill=\"#6f9a5c\" stroke=\"#456640\" stroke-width=\"10\"");
+        if (_plan.Style == PlanStyle.Grove)
+        {
+            Sides(_plan.Paths, "stroke=\"#4a3a2b\" stroke-width=\"30\"");
+            Sides(_plan.Paths, "stroke=\"#d9b98a\" stroke-width=\"18\"");
+        }
+        Marks(MarkKind.Trunk, "fill=\"#6b4b32\" stroke=\"#3f2c1e\" stroke-width=\"8\"");
         if (_plan.River.Count > 0)
         {
             Sides(_plan.River, $"stroke=\"#4d7d92\" stroke-width=\"{_plan.RiverWidth + 34}\"");
@@ -103,7 +124,7 @@ public sealed class CityDrawing
         foreach (Wall wall in _plan.Walls)
         {
             (int width, int tower) = wall.IsOutgrown ? (30, 54) : (52, 96);
-            string color = wall.IsOutgrown ? "#77727a" : Ink;
+            string color = _plan.ColorOf(wall);
             Sides(wall.Sides, $"stroke=\"{color}\" stroke-width=\"{width}\"");
             foreach (Spot at in wall.Towers)
             {
@@ -130,6 +151,7 @@ public sealed class CityDrawing
             Shapes(landmark.Shapes, $"fill=\"{fill}\" stroke=\"{line}\" stroke-width=\"14\" stroke-linejoin=\"round\"");
             Shapes(landmark.Shapes, $"fill=\"{fill}\"");
         }
+        Marks(MarkKind.Fire, "fill=\"#e8863a\" stroke=\"#8c3a1c\" stroke-width=\"9\"");
     }
 
     // Labels. Lengths are those of the image from here on.
@@ -263,7 +285,7 @@ public sealed class CityDrawing
         const int Height = 130;
         Text(left, y, Phrases["city.growth"], 20, $"fill=\"{Ink}\" font-weight=\"700\"");
         y += 26;
-        foreach (string line in Wrap(Phrases["city.growth_about"], 17, width))
+        foreach (string line in Wrap(_legend.AboutColors, 17, width))
         {
             Text(left, y, line, 17, $"fill=\"{Quiet}\"");
             y += 23;
@@ -291,7 +313,7 @@ public sealed class CityDrawing
         }
         if (_plan.Houses.Any(h => h.IsEmpty))
         {
-            Key(Phrases["city.empty"], "fill=\"none\" stroke=\"#a08f7c\" stroke-dasharray=\"4 3\"");
+            Key(_legend.NameOfEmpty, "fill=\"none\" stroke=\"#a08f7c\" stroke-dasharray=\"4 3\"");
         }
         return y + 28;
 
@@ -321,6 +343,14 @@ public sealed class CityDrawing
         if (path != "")
         {
             Line($"<path d=\"{path}\" {style}/>");
+        }
+    }
+
+    private void Marks(MarkKind kind, string style)
+    {
+        foreach (Mark mark in _plan.Marks.Where(m => m.Kind == kind))
+        {
+            Line($"<circle cx=\"{mark.Place.X}\" cy=\"{mark.Place.Y}\" r=\"{mark.Radius}\" {style}/>");
         }
     }
 

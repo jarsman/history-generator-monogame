@@ -7,6 +7,10 @@ public readonly record struct Spot(int X, int Y)
 
     public static Spot operator -(Spot a, Spot b) => new(a.X - b.X, a.Y - b.Y);
 
+    public static Spot operator *(Spot a, int times) => new(a.X * times, a.Y * times);
+
+    public static Spot operator /(Spot a, int parts) => new(a.X / parts, a.Y / parts);
+
     public long SquaredLength => (long)X * X + (long)Y * Y;
 
     public int Length => Geometry.Root(SquaredLength);
@@ -166,6 +170,55 @@ internal static class Geometry
         Spot across = way.Turn().WithLength(width / 2);
         return [middle - along - across, middle + along - across, middle + along + across, middle - along + across];
     }
+
+    /// <summary>A direction as a length of about 1000: 0 degrees is east, and 90 is south.</summary>
+    public static Spot Direction(long degrees)
+    {
+        // Bhaskara's formula, which is right to two in a thousand.
+        static int Sine(long angle)
+        {
+            angle = (angle % 360 + 360) % 360;
+            long half = angle % 180;
+            long part = half * (180 - half);
+            return (int)(4000 * part / (40500 - part)) * (angle < 180 ? 1 : -1);
+        }
+        return new Spot(Sine(degrees + 90), Sine(degrees));
+    }
+
+    public static Spot Rotate(Spot spot, int degrees)
+    {
+        Spot way = Direction(degrees);
+        return new Spot((int)(((long)spot.X * way.X - (long)spot.Y * way.Y) / 1000), (int)(((long)spot.X * way.Y + (long)spot.Y * way.X) / 1000));
+    }
+
+    /// <summary>A shape with so many equal sides.</summary>
+    public static Spot[] Round(Spot middle, int radius, int corners) =>
+        [.. Enumerable.Range(0, corners).Select(k => middle + Direction(k * 360L / corners).WithLength(radius))];
+
+    /// <summary>Where a line crosses another, with the direction of the first one there.</summary>
+    public static IEnumerable<(Spot Place, Spot Way)> Crossings(Spot[] line, Spot[] other)
+    {
+        for (int i = 0; i + 1 < line.Length; i++)
+        {
+            for (int k = 0; k + 1 < other.Length; k++)
+            {
+                (Spot a, Spot way, Spot c, Spot d) = (line[i], line[i + 1] - line[i], other[k], other[k + 1]);
+                long from = Cross(way, c - a);
+                long to = Cross(way, d - a);
+                long start = Cross(d - c, a - c);
+                long end = Cross(d - c, line[i + 1] - c);
+                if (from >= 0 != to >= 0 && start >= 0 != end >= 0)
+                {
+                    long part = Math.Abs(start) * 1024 / Math.Max(1, Math.Abs(start) + Math.Abs(end));
+                    yield return (a + new Spot((int)(way.X * part / 1024), (int)(way.Y * part / 1024)), way);
+                }
+            }
+        }
+    }
+
+    /// <summary>Whether a spot lies in a shape whose corners go clockwise, or on its edge.</summary>
+    public static bool IsWithin(Spot[] shape, Spot spot) =>
+        Enumerable.Range(0, shape.Length).All(i => Cross(shape[(i + 1) % shape.Length] - shape[i], spot - shape[i]) >= 0);
 
     public static bool Contains(IReadOnlyList<Corner> shape, Spot spot)
     {

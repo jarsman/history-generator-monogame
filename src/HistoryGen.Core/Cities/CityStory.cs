@@ -7,8 +7,9 @@ namespace HistoryGen.Core.Cities;
 /// <summary>What the history of a world says about one city, as far as it can be seen in its streets.</summary>
 public sealed class CityStory
 {
-    /// <summary>The kinds of sites that stand in the open, with streets and houses.</summary>
-    private static readonly string[] OpenTypes = ["site.city", "site.town", "site.village", "site.hamlet", "site.fortress"];
+    /// <summary>The kinds of sites that have a plan.</summary>
+    private static readonly string[] PlannedTypes =
+        ["site.city", "site.town", "site.village", "site.hamlet", "site.fortress", "site.mine_hall", "site.forest_retreat", "site.camp"];
 
     private readonly Facts _facts;
     private readonly Fact[] _events;
@@ -54,8 +55,8 @@ public sealed class CityStory
     /// <summary>The most common first.</summary>
     public IReadOnlyList<(string Key, int Workers)> Trades { get; }
 
-    /// <summary>Whether there is a plan for this kind of place. Halls in the rock, groves and camps are of another kind.</summary>
-    public static bool HasPlan(Fact site) => OpenTypes.Contains(site.Text("type")) && site.Text("state") is not ("state.ruined" or "state.abandoned");
+    /// <summary>Whether there is a plan for this kind of place. Towers, monasteries and lairs have none.</summary>
+    public static bool HasPlan(Fact site) => PlannedTypes.Contains(site.Text("type")) && site.Text("state") is not ("state.ruined" or "state.abandoned");
 
     /// <summary>The largest living capital that has a plan, or else the largest place that has one.</summary>
     public static int? MostNotable(Facts facts)

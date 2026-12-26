@@ -101,6 +101,14 @@ public sealed class PlanSheet : IDisposable
                 pen.Disc(At(to), width / Unit / 2f, color, 8);
             }
         }
+        void Marks(MarkKind kind, Color fill, float line, Color edge, int corners)
+        {
+            foreach (Mark mark in plan.Marks.Where(m => m.Kind == kind))
+            {
+                pen.Disc(At(mark.Place), (mark.Radius + line / 2f) / Unit, edge, corners);
+                pen.Disc(At(mark.Place), (mark.Radius - line / 2f) / Unit, fill, corners);
+            }
+        }
         void River()
         {
             Sides(plan.River, plan.RiverWidth + 34, Bank);
@@ -115,10 +123,19 @@ public sealed class PlanSheet : IDisposable
                 [new(0xcf, 0xd5, 0xc4), new(0xd5, 0xd9, 0xc8), new(0xc7, 0xd0, 0xbd), new(0xd9, 0xd8, 0xc4)], new Color(0x7d, 0x91, 0x7c)),
             _ => (Ground, [new(0xc1, 0xcf, 0x97), new(0xdc, 0xd8, 0x9f), new(0xb5, 0xc7, 0x8e), new(0xcd, 0xd6, 0xa4)], new Color(0x79, 0x96, 0x5e)),
         };
-        pen.Box(0f, 0f, size, size, ground);
+        ground = plan.Style == PlanStyle.Grove ? new Color(0xb9, 0xcb, 0x94) : ground;
+        pen.Box(0f, 0f, size, size, plan.Style == PlanStyle.Hall ? new Color(0x6d, 0x67, 0x63) : ground);
+        foreach (Spot[] open in plan.Open)
+        {
+            Shape(open, Color.Transparent, 70, new Color(0x4a, 0x45, 0x42));
+        }
+        foreach (Spot[] open in plan.Open)
+        {
+            Shape(open, ground, 6, ground);
+        }
         foreach (Field field in plan.Fields)
         {
-            Shape(field.Shape, crops[field.Tint]);
+            Shape(field.Shape, crops[field.Tint], plan.Style == PlanStyle.Camp ? 16 : 0, new Color(0x6b, 0x4b, 0x32));
         }
         foreach (Spot at in plan.Trees)
         {
@@ -140,11 +157,34 @@ public sealed class PlanSheet : IDisposable
                 pen.Lines([.. road.Line.Select(At)], width / Unit, color);
             }
         }
-        var ward = new Color(0xf1, 0xe9, 0xd6);
+        if (plan.Style == PlanStyle.Hall)
+        {
+            var rock = new Color(0x35, 0x30, 0x2e);
+            Sides(plan.Paths, 62, rock);
+            Sides(plan.Paths, 42, new Color(0xa9, 0x9d, 0x8b));
+            foreach (Spot[] shape in plan.Wards)
+            {
+                Shape(shape, Color.Transparent, 30, rock);
+            }
+        }
+        Marks(MarkKind.Ore, new Color(0xe2, 0xb8, 0x3c), 5, new Color(0x6e, 0x5b, 0x3a), 8);
+        Color ward = plan.Style switch
+        {
+            PlanStyle.Hall => new Color(0xe4, 0xda, 0xc6),
+            PlanStyle.Grove => new Color(0xdb, 0xe3, 0xb8),
+            _ => new Color(0xf1, 0xe9, 0xd6),
+        };
         foreach (Spot[] shape in plan.Wards)
         {
-            Shape(shape, ward, 24, ward);
+            Shape(shape, ward, plan.Style == PlanStyle.Hall ? 0 : 24, ward);
         }
+        Marks(MarkKind.Canopy, new Color(0x6f, 0x9a, 0x5c), 10, new Color(0x45, 0x66, 0x40), 24);
+        if (plan.Style == PlanStyle.Grove)
+        {
+            Sides(plan.Paths, 30, new Color(0x4a, 0x3a, 0x2b));
+            Sides(plan.Paths, 18, new Color(0xd9, 0xb9, 0x8a));
+        }
+        Marks(MarkKind.Trunk, new Color(0x6b, 0x4b, 0x32), 8, new Color(0x3f, 0x2c, 0x1e), 10);
         River();
         foreach (Spot[] pier in plan.Piers)
         {
@@ -169,7 +209,7 @@ public sealed class PlanSheet : IDisposable
         foreach (Wall wall in plan.Walls)
         {
             (int width, int tower) = wall.IsOutgrown ? (30, 54) : (52, 96);
-            Color color = wall.IsOutgrown ? new Color(0x77, 0x72, 0x7a) : MapSigns.Ink;
+            Color color = MapPainter.FromHex(plan.ColorOf(wall));
             Sides(wall.Sides, width, color);
             foreach (Spot at in wall.Towers)
             {
@@ -201,6 +241,7 @@ public sealed class PlanSheet : IDisposable
                 Shape(shape, fill);
             }
         }
+        Marks(MarkKind.Fire, new Color(0xe8, 0x86, 0x3a), 9, new Color(0x8c, 0x3a, 0x1c), 12);
     }
 
     private static Spot[] RectangleOf(Spot middle, Spot way, int length, int width)

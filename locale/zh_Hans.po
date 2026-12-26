@@ -6383,6 +6383,75 @@ msgstr "点一下，近看并阅读每座建筑的故事。"
 msgid "city.history"
 msgstr "此地的全部历史"
 
+msgid "city.market.hall"
+msgstr "大厅"
+
+msgid "city.market.grove"
+msgstr "心树空地"
+
+msgid "city.market.camp"
+msgstr "议事营火"
+
+msgid "city.castle.hall"
+msgstr "王座厅"
+
+msgid "city.castle.grove"
+msgstr "王冠树"
+
+msgid "city.castle.camp"
+msgstr "战酋大帐"
+
+msgid "city.plague.hall"
+msgstr "瘟疫墓室"
+
+msgid "city.plague.grove"
+msgstr "瘟疫葬地"
+
+msgid "city.plague.camp"
+msgstr "瘟疫葬地"
+
+msgid "city.wall.hall"
+msgstr "门前壁垒"
+
+msgid "city.wall.grove"
+msgstr "荆棘树篱"
+
+msgid "city.wall.camp"
+msgstr "木栅栏"
+
+msgid "city.old_wall.hall"
+msgstr "旧壁垒"
+
+msgid "city.old_wall.grove"
+msgstr "旧荆棘树篱"
+
+msgid "city.old_wall.camp"
+msgstr "旧木栅栏"
+
+msgid "city.empty.hall"
+msgstr "空屋"
+
+msgid "city.empty.grove"
+msgstr "空屋"
+
+msgid "city.empty.camp"
+msgstr "空帐位"
+
+msgid "city.growth_about.hall"
+msgstr "房屋的颜色表示所在廊道开凿的时代。"
+
+msgid "city.growth_about.grove"
+msgstr "房屋的颜色表示所在大树最初有人居住的时代。"
+
+msgid "city.growth_about.camp"
+msgstr "帐篷的颜色表示所属氏族来到营地的时代。"
+
+msgid "city.mine"
+msgstr "矿井"
+
+msgid "city.mine_about"
+msgstr "有{number}名矿工在此挖掘。"
+
 msgid "city.capital"
 msgstr "{realm}都城"
 
@@ -6393,7 +6462,7 @@ msgid "city.people"
 msgstr "第{year}年有{people}人"
 
 msgid "city.growth"
-msgstr "城市的成长"
+msgstr "历代的成长"
 
 msgid "city.growth_about"
 msgstr "房屋的颜色表示所在街区最初建成的时代。"
@@ -6492,4 +6561,4 @@ msgid "city.metres"
 msgstr "{number}米"
 
 msgid "city.no_plan"
-msgstr "目前还没有{name}的平面图。平面图只有仍有人居住的城市、城镇、村庄、小村与要塞。"
+msgstr "没有{name}的平面图。平面图只画仍有人居住的聚落，不画高塔、修道院和巢穴。"
