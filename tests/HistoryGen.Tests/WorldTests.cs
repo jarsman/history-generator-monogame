@@ -28,8 +28,8 @@ public class WorldTests
             expected.GetProperty("layers").EnumerateObject().Select(l => $"{l.Name} {l.Value.GetString()}").Order(StringComparer.Ordinal),
             map.Layers.Select(l => $"{l.Name} {ContentHash.OfLayer(l.Values)}").Order(StringComparer.Ordinal));
         JsonElement tables = expected.GetProperty("tables");
-        Assert.Equal(tables.GetProperty("region").GetString(), ContentHash.OfTable(WorldRows.Regions(map)));
-        Assert.Equal(tables.GetProperty("cell_resource").GetString(), ContentHash.OfTable(WorldRows.Deposits(map)));
+        Assert.Equal(tables.GetProperty("region").GetString(), ContentHash.OfTable("region", WorldRows.Regions(map)));
+        Assert.Equal(tables.GetProperty("cell_resource").GetString(), ContentHash.OfTable("cell_resource", WorldRows.Deposits(map)));
     }
 
     /// <summary>Other seeds, sizes, land shares and climates, and worlds that needed more than one attempt.</summary>
@@ -67,7 +67,7 @@ public class WorldTests
         string grid = Convert.ToHexStringLower(SHA256.HashData(MemoryMarshal.AsBytes<GridCell>(map.ToCells())))[..16];
         return map.Attempt == world.Value.GetProperty("attempt").GetInt32()
             && grid == world.Value.GetProperty("grid").GetString()
-            && ContentHash.OfTable(WorldRows.Regions(map)) == world.Value.GetProperty("region").GetString()
-            && ContentHash.OfTable(WorldRows.Deposits(map)) == world.Value.GetProperty("cell_resource").GetString();
+            && ContentHash.OfTable("region", WorldRows.Regions(map)) == world.Value.GetProperty("region").GetString()
+            && ContentHash.OfTable("cell_resource", WorldRows.Deposits(map)) == world.Value.GetProperty("cell_resource").GetString();
     }
 }

@@ -30,7 +30,7 @@ public sealed class PackageTests : IDisposable
         using var reference = JsonDocument.Parse(File.ReadAllText(Reference.ChroniclesFile));
         var expected = reference.RootElement.GetProperty("worlds").GetProperty("12345_129_40_0_50").GetProperty("tables")
             .EnumerateObject().ToDictionary(t => t.Name, t => t.Value.GetString());
-        Assert.Equal(expected, world.Tables.Where(t => t.Value.Count > 0).ToDictionary(t => t.Key, t => (string?)ContentHash.OfTable(t.Value)));
+        Assert.Equal(expected, world.Tables.Where(t => t.Value.Count > 0).ToDictionary(t => t.Key, t => (string?)ContentHash.OfTable(t.Key, t.Value)));
     }
 
     [Fact]

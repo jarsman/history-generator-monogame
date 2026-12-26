@@ -10,7 +10,7 @@ public sealed record Manifest
 {
     public required CalendarInfo Calendar { get; init; }
 
-    /// <summary>"sha256:" and the hash of the grid and every table.</summary>
+    /// <summary>"sha256:" and the hash of the grid and every table. See <see cref="Package.ContentHash"/>.</summary>
     public required string ContentHash { get; init; }
 
     public required SortedDictionary<string, int> DefsVersions { get; init; }

@@ -2,14 +2,24 @@ namespace HistoryGen.Core.Schema;
 
 public enum ColumnType { Integer, Text }
 
-public sealed record Column(string Name, ColumnType Type);
+/// <param name="Since">The format that added it, such as "1.1", or null if it was there in 1.0.</param>
+public sealed record Column(string Name, ColumnType Type, string? Since = null);
 
-public sealed record Table(string Name, IReadOnlyList<Column> Columns, IReadOnlyList<string> PrimaryKey);
+/// <param name="Since">The format that added it, such as "1.1", or null if it was there in 1.0.</param>
+public sealed record Table(string Name, IReadOnlyList<Column> Columns, IReadOnlyList<string> PrimaryKey, string? Since = null)
+{
+    /// <summary>How many columns the table had in 1.0. Later ones come after them.</summary>
+    public int OriginalColumns { get; } = Columns.Count(c => c.Since is null);
+}
 
 /// <summary>
 /// The tables of world.histdb, format 0.16.0. The column order is also the order
 /// used for the content hash, so changing it changes every world's hash.
 /// </summary>
+/// <remarks>
+/// From 1.0 on a minor version may add tables, and columns at the end of a table. Mark a column as "name:text@1.1", and
+/// give a table its "since". The content hash leaves them out, so a world keeps its hash, and in older worlds they are empty.
+/// </remarks>
 public static class WorldSchema
 {
     public const string FormatVersion = "0.16.0";
@@ -132,11 +142,16 @@ public static class WorldSchema
     private static string? OwnId(Table table) =>
         table.PrimaryKey is [var id] && ("_" + table.Name + "_id").EndsWith("_" + id, StringComparison.Ordinal) ? id : null;
 
-    /// <summary>Columns are whole numbers unless marked ":text".</summary>
-    private static Table Define(string name, string primaryKey, string columns) => new(
-        name,
-        [.. columns.Split(' ').Select(c => c.EndsWith(":text", StringComparison.Ordinal)
-            ? new Column(c[..^5], ColumnType.Text)
-            : new Column(c, ColumnType.Integer))],
-        primaryKey.Split(' '));
+    /// <summary>Columns are whole numbers unless marked ":text". Those that came later end with "@" and the format that added them.</summary>
+    public static Table Define(string name, string primaryKey, string columns, string? since = null) =>
+        new(name, [.. columns.Split(' ').Select(DefineColumn)], primaryKey.Split(' '), since);
+
+    private static Column DefineColumn(string text)
+    {
+        string[] parts = text.Split('@');
+        string? since = parts.Length > 1 ? parts[1] : null;
+        return parts[0].EndsWith(":text", StringComparison.Ordinal)
+            ? new Column(parts[0][..^5], ColumnType.Text, since)
+            : new Column(parts[0], ColumnType.Integer, since);
+    }
 }

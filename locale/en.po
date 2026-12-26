@@ -1182,7 +1182,7 @@ msgid "ui.seeds_end"
 msgstr "Unresolved tensions in year {year}"
 
 msgid "ui.seed_resolved"
-msgstr "{seed} Resolved in year {year}: {event}"
+msgstr "{seed} Resolved. {event}"
 
 msgid "ui.seed_open"
 msgstr "{seed} Still unresolved in year {year}."
@@ -6204,7 +6204,7 @@ msgid "event.guild_strike.crushed"
 msgstr "{date}, {figure} led {guild} in a strike against the new taxes. {ruler} answered with soldiers."
 
 msgid "event.guild_ended.crushed"
-msgstr "{date}, {guild} was forbidden, and its chest was seized."
+msgstr "{date}, {guild} was forbidden, and its money chest was seized."
 
 msgid "event.guild_ended.ruined"
 msgstr "{date}, {guild} came to an end with its town."

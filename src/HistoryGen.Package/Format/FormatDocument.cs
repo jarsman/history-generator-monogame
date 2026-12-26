@@ -67,7 +67,8 @@ public sealed class FormatDocument
           Show `word` if it is there, else the two meanings by the text `name.pattern`.
         - **Empty.** An empty value means "none" or "not yet": a figure without `death_year` is alive, and a realm without `ended_event_id` stands.
         - **Numbers** are whole. There are no decimals anywhere.
-        - **Versions.** Before 1.0 a program reads only worlds with the same first two numbers of the format version.
+        - **Versions.** Before 1.0 a program reads only worlds with the same first two numbers of the format version. From 1.0 on, 1.1 and
+          later only add tables, and columns at the end of a table. So a game made for 1.0 reads every 1.x world, if it asks for columns by name.
 
         """);
 
@@ -91,7 +92,7 @@ public sealed class FormatDocument
         Add(string.Join(", ", WorldSchema.Tables.Select(t => $"[{t.Name}](#{t.Name})")) + "\n");
         foreach (Table table in WorldSchema.Tables)
         {
-            Add($"### {table.Name}\n\n{SchemaNotes.Tables[table.Name]} One row for each {string.Join(" and ", table.PrimaryKey.Select(k => $"`{k}`"))}.\n");
+            Add($"### {table.Name}\n\n{SchemaNotes.Tables[table.Name]}{Since(table.Since)} One row for each {string.Join(" and ", table.PrimaryKey.Select(k => $"`{k}`"))}.\n");
             Add("| Column | Holds | Meaning |\n|---|---|---|");
             foreach (Column column in table.Columns)
             {
@@ -101,11 +102,13 @@ public sealed class FormatDocument
                     : Vocabulary.HoldsKeys(column) ? "key"
                     : column.Name == "word" ? "text" : "JSON";
                 string values = _vocabulary.Columns.TryGetValue(name, out SortedSet<string>? keys) && name != "event.type" ? " " + ListOf(keys) : "";
-                Add($"| `{column.Name}` | {holds} | {SchemaNotes.Tables[name]}{values} |");
+                Add($"| `{column.Name}` | {holds} | {SchemaNotes.Tables[name]}{Since(column.Since)}{values} |");
             }
             Add("");
         }
     }
+
+    private static string Since(string? version) => version is null ? "" : $" New in {version}, and empty in older worlds.";
 
     private void AddSentences()
     {

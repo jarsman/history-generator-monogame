@@ -236,7 +236,7 @@ static int Past(string seed, int size, int? years)
     IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>> tables = HistoryRows.Build(state);
     foreach ((string name, IReadOnlyList<DbValue[]> rows) in tables.Where(t => t.Value.Count > 0))
     {
-        Console.WriteLine($"  {name,-18} {rows.Count,6} rows  {ContentHash.OfTable(rows)}");
+        Console.WriteLine($"  {name,-18} {rows.Count,6} rows  {ContentHash.OfTable(name, rows)}");
     }
     Console.WriteLine($"Content hash {ContentHash.Compute(map.ToCells(), tables)}");
     return 0;

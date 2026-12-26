@@ -11,6 +11,10 @@ public static class WorldVersions
         Version.TryParse(found, out Version? world) && Version.Parse(known) is var mine && world.Major == mine.Major
             && (mine.Major == 0 ? world.Minor == mine.Minor : world.Minor <= mine.Minor);
 
+    /// <summary>Whether a world in some format has what came with another.</summary>
+    /// <param name="since">Null for what was there in 1.0.</param>
+    public static bool Has(string format, string? since) => since is null || Version.Parse(format) >= Version.Parse(since);
+
     /// <summary>Whether a generator can go on with a world that another made. It cannot know what a newer one added.</summary>
     public static bool CanContinue(string generator, string maker) =>
         Version.TryParse(maker, out Version? made) && Version.Parse(generator) is var mine

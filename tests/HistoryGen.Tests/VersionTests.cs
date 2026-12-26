@@ -1,3 +1,4 @@
+using HistoryGen.Core.Schema;
 using HistoryGen.Package;
 
 namespace HistoryGen.Tests;
@@ -25,4 +26,36 @@ public class VersionTests
     [InlineData("1.0.0", "?", false)]
     public void Older_worlds_can_go_on_from_1_0_on(string generator, string maker, bool canContinue) =>
         Assert.Equal(canContinue, WorldVersions.CanContinue(generator, maker));
+
+    [Fact]
+    public void What_a_later_version_adds_is_empty_in_an_older_world_and_leaves_its_hash_alone()
+    {
+        WorldPackage world = WorldPackageFolder.Read(Reference.World);
+        Table dynasty = WorldSchema.Tables.Single(t => t.Name == "dynasty");
+        Table longer = dynasty with { Columns = [.. dynasty.Columns, new Column("motto_key", ColumnType.Text, "1.1")] };
+        Table added = WorldSchema.Define("omen", "omen_id", "omen_id sign_key:text", since: "1.1");
+        Table[] later = [.. WorldSchema.Tables.Select(t => t == dynasty ? longer : t), added];
+
+        string file = Path.Combine(Reference.World, "world.histdb");
+        IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>> tables = WorldDatabase.Read(file, "1.0.0", later);
+        Assert.Empty(tables["omen"]);
+        Assert.NotEmpty(tables["dynasty"]);
+        Assert.All(tables["dynasty"], row => Assert.True(row.Length == longer.Columns.Count && row[^1].IsNull));
+        Assert.Equal(world.Manifest.ContentHash, ContentHash.Compute(world.Cells, tables, later));
+
+        // A world made by 1.1 itself has rows and values there.
+        var filled = new Dictionary<string, IReadOnlyList<DbValue[]>>(tables)
+        {
+            ["omen"] = [[1, "omen.comet"]],
+            ["dynasty"] = [.. tables["dynasty"].Select(row => (DbValue[])[.. row[..^1], "motto.iron"])],
+        };
+        Assert.Equal(world.Manifest.ContentHash, ContentHash.Compute(world.Cells, filled, later));
+
+        // Such a world must have them.
+        Assert.Throws<WorldPackageException>(() => WorldDatabase.Read(file, "1.1.0", later));
+    }
+
+    [Fact]
+    public void New_columns_stand_after_the_original_ones() =>
+        Assert.All(WorldSchema.Tables, t => Assert.All(t.Columns.Take(t.OriginalColumns), c => Assert.Null(c.Since)));
 }

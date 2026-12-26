@@ -42,11 +42,12 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     private static readonly Dictionary<NovelTheme, int> Close = new()
     {
         [NovelTheme.Hunger] = 65,
-        [NovelTheme.Heresy] = 65,
+        [NovelTheme.Heresy] = 70,
         [NovelTheme.Curse] = 65,
         [NovelTheme.Relic] = 65,
         [NovelTheme.Law] = 92,
         [NovelTheme.Oath] = 90,
+        [NovelTheme.Heaven] = 95,
     };
 
     /// <summary>A novel about something that no earlier one is about is told instead of the best if it is worth so many percent of it.</summary>
@@ -131,14 +132,12 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
         {
             return null;
         }
-        if (IsRare(best) && !themes.Contains(best.Theme))
-        {
-            return best;
-        }
+        // What is rare gives way only to something rarer.
+        int limit = IsRare(best) && !themes.Contains(best.Theme) ? Close[best.Theme] : int.MaxValue;
         int least = Close.Values.Min();
         (Novel Novel, int Worth)[] others = [.. found.Skip(1).Select(g => (g.Strands, Worth: g.Score * 100 / found[0].Score)).TakeWhile(g => g.Worth >= least)
             .Select(g => (Novel: Weave(g.Strands)!, g.Worth)).Where(g => g.Novel is not null && !themes.Contains(g.Novel.Theme))];
-        return others.Where(g => IsRare(g.Novel) && g.Worth >= Close[g.Novel.Theme]).OrderBy(g => Close[g.Novel.Theme]).Select(g => g.Novel).FirstOrDefault()
+        return others.Where(g => IsRare(g.Novel) && g.Worth >= Close[g.Novel.Theme] && Close[g.Novel.Theme] < limit).OrderBy(g => Close[g.Novel.Theme]).Select(g => g.Novel).FirstOrDefault()
             ?? (themes.Contains(best.Theme) ? others.Where(g => g.Worth >= Fresh).Select(g => g.Novel).FirstOrDefault() : null) ?? best;
     }
 

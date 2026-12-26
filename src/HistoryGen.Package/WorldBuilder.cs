@@ -76,6 +76,7 @@ public static class WorldBuilder
     /// The same world some years later. A package does not hold the dice, so its history is played again from the seed.
     /// What happened before stays as it was, and so do the ids of events, figures, sites, entities, artifacts and dynasties.
     /// </summary>
+    /// <remarks>The rules are the definitions in the world, so whatever 1.x adds to those must be optional.</remarks>
     /// <exception cref="WorldPackageException">Other rules made the world, or someone changed it, so it cannot go on.</exception>
     public static WorldPackage Continue(WorldPackage world, int years)
     {
@@ -90,7 +91,9 @@ public static class WorldBuilder
             long.Parse(manifest.Seed, CultureInfo.InvariantCulture), manifest.Parameters.WorldSize, manifest.Parameters.LandPercent, manifest.Parameters.TempOffset);
         WorldPackage later = Build(settings, world.Definitions, manifest.Calendar.ChronicleYears + years);
         IReadOnlyList<DbValue[]> events = world.Tables["event"];
-        if (later.Tables["event"].Count < events.Count || !events.Zip(later.Tables["event"]).All(e => e.First.AsSpan().SequenceEqual(e.Second)))
+        int columns = WorldSchema.Tables.Single(t => t.Name == "event").OriginalColumns; // an older world has no others
+        if (later.Tables["event"].Count < events.Count
+            || !events.Zip(later.Tables["event"]).All(e => e.First.AsSpan(0, columns).SequenceEqual(e.Second.AsSpan(0, columns))))
         {
             throw new WorldPackageException("The history of the world is not the one that its seed gives, so it cannot go on.");
         }
