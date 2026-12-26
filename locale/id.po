@@ -5117,11 +5117,23 @@ msgstr "berkata \"kita\" padahal maksudnya \"aku\""
 msgid "speech.ambition_high_2"
 msgstr "menjawab pertanyaan dengan rencana"
 
+msgid "speech.ambition_high_3"
+msgstr "mengingat setiap janji orang lain"
+
+msgid "speech.ambition_high_4"
+msgstr "membicarakan tahun depan seolah semuanya sudah pasti"
+
 msgid "speech.ambition_low_1"
 msgstr "menutup setiap pendapat dengan \"tapi tidak penting juga\""
 
 msgid "speech.ambition_low_2"
 msgstr "harus ditanya dua kali"
+
+msgid "speech.ambition_low_3"
+msgstr "menjawab \"lihat saja nanti\", lalu tidak pernah melihatnya"
+
+msgid "speech.ambition_low_4"
+msgstr "membiarkan orang lain menyelesaikan kalimatnya"
 
 msgid "speech.bravery_high_1"
 msgstr "bicara terlalu keras untuk ruangan mana pun"
@@ -5129,11 +5141,23 @@ msgstr "bicara terlalu keras untuk ruangan mana pun"
 msgid "speech.bravery_high_2"
 msgstr "mengatakan hal yang dihindari semua orang"
 
+msgid "speech.bravery_high_3"
+msgstr "membalas ancaman dengan pertanyaan"
+
+msgid "speech.bravery_high_4"
+msgstr "menyampaikan kabar buruk lebih dulu, sambil berdiri"
+
 msgid "speech.bravery_low_1"
 msgstr "mengulang awal kalimat sampai tiga kali"
 
 msgid "speech.bravery_low_2"
 msgstr "menatap lantai saat berkata tidak"
+
+msgid "speech.bravery_low_3"
+msgstr "berkata \"mungkin\" saat orang lain berkata \"ya\""
+
+msgid "speech.bravery_low_4"
+msgstr "baru berkata jujur saat sudah di ambang pintu"
 
 msgid "speech.cruelty_high_1"
 msgstr "suaranya makin pelan saat marah"
@@ -5141,11 +5165,23 @@ msgstr "suaranya makin pelan saat marah"
 msgid "speech.cruelty_high_2"
 msgstr "memakai panggilan sayang sebagai ancaman"
 
+msgid "speech.cruelty_high_3"
+msgstr "mengulang ucapan orang pelan-pelan sampai orang itu menariknya kembali"
+
+msgid "speech.cruelty_high_4"
+msgstr "berterima kasih atas kesalahan orang"
+
 msgid "speech.cruelty_low_1"
 msgstr "menanyakan kabar anak orang dengan menyebut namanya"
 
 msgid "speech.cruelty_low_2"
 msgstr "melembutkan kabar buruk sampai tidak ada yang paham"
+
+msgid "speech.cruelty_low_3"
+msgstr "meminta maaf atas perbuatan orang lain"
+
+msgid "speech.cruelty_low_4"
+msgstr "menegur dengan suara pelan supaya orang lain tidak mendengar"
 
 msgid "speech.greed_high_1"
 msgstr "selalu menyebut harga segala sesuatu"
@@ -5153,11 +5189,23 @@ msgstr "selalu menyebut harga segala sesuatu"
 msgid "speech.greed_high_2"
 msgstr "tidak pernah menyebut harga lebih dulu"
 
+msgid "speech.greed_high_3"
+msgstr "memulai setiap bantuan dengan \"kau berutang padaku\""
+
+msgid "speech.greed_high_4"
+msgstr "menghitung keras-keras tanpa sadar"
+
 msgid "speech.greed_low_1"
 msgstr "menyebut semua barang sebagai pinjaman"
 
 msgid "speech.greed_low_2"
 msgstr "hemat kata, tetapi tidak pelit janji"
+
+msgid "speech.greed_low_3"
+msgstr "berkata \"ambil saja\" sebelum ada yang meminta"
+
+msgid "speech.greed_low_4"
+msgstr "mengalihkan pembicaraan saat diberi ucapan terima kasih"
 
 msgid "speech.piety_high_1"
 msgstr "bersumpah demi dewa di setiap dua kalimat, dan sungguh-sungguh"
@@ -5165,11 +5213,23 @@ msgstr "bersumpah demi dewa di setiap dua kalimat, dan sungguh-sungguh"
 msgid "speech.piety_high_2"
 msgstr "mengutip himne saat bertengkar"
 
+msgid "speech.piety_high_3"
+msgstr "menutup setiap kabar dengan doa"
+
+msgid "speech.piety_high_4"
+msgstr "menyebut setiap keberuntungan sebagai jawaban"
+
 msgid "speech.piety_low_1"
 msgstr "suka berkata \"kalau kau percaya hal semacam itu\""
 
 msgid "speech.piety_low_2"
 msgstr "melucu tentang para dewa, lalu melirik ke atas"
+
+msgid "speech.piety_low_3"
+msgstr "meminta bukti kepada para pendeta"
+
+msgid "speech.piety_low_4"
+msgstr "tetap mengobrol di tengah doa"
 
 msgid "keepsake.farming_1"
 msgstr "sekantong benih dari ladang pertama"

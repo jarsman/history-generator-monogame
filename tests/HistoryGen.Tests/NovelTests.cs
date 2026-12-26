@@ -164,6 +164,15 @@ public class NovelTests
         Assert.True(scenes.Count(s => IdOf(s) < IdOf(n.Novel.Climax)) >= scenes.Length / 2);
     });
 
+    /// <summary>A reader can tell the voices apart: each looks, acts and speaks in a way of their own, and carries something else.</summary>
+    [Fact]
+    public void No_two_voices_are_alike() => Assert.All(All, n =>
+    {
+        string[] parts = [.. n.Novel.Voices.SelectMany(v => n.Book.PortraitOf(n.Book.Facts.Get("figure", v)).Split("; "))];
+        Assert.Equal(n.Novel.Voices.Count() * 4, parts.Length);
+        Assert.Equal(parts.Length, parts.Distinct().Count());
+    });
+
     /// <summary>A reader can say what a novel is about, and not every world tells the same one.</summary>
     [Fact]
     public void Novels_have_a_conflict_and_not_always_the_same()

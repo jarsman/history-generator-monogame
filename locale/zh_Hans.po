@@ -5117,11 +5117,23 @@ msgstr "嘴上说“我们”，心里指“我”"
 msgid "speech.ambition_high_2"
 msgstr "别人一问，答的总是计划"
 
+msgid "speech.ambition_high_3"
+msgstr "别人许过的诺，句句记得"
+
+msgid "speech.ambition_high_4"
+msgstr "说起明年，就像一切都已定下"
+
 msgid "speech.ambition_low_1"
 msgstr "每次发表看法都以“不过也无所谓”收尾"
 
 msgid "speech.ambition_low_2"
 msgstr "要问两遍才肯开口"
+
+msgid "speech.ambition_low_3"
+msgstr "总说“以后再看”，然后再也不看"
+
+msgid "speech.ambition_low_4"
+msgstr "话说一半，让别人去说完"
 
 msgid "speech.bravery_high_1"
 msgstr "说话声总比屋子大"
@@ -5129,11 +5141,23 @@ msgstr "说话声总比屋子大"
 msgid "speech.bravery_high_2"
 msgstr "专说大家都绕开的话"
 
+msgid "speech.bravery_high_3"
+msgstr "别人威胁，就反问一句"
+
+msgid "speech.bravery_high_4"
+msgstr "坏消息先说，而且站着说"
+
 msgid "speech.bravery_low_1"
 msgstr "一句话要起三次头"
 
 msgid "speech.bravery_low_2"
 msgstr "说“不”的时候盯着地面"
+
+msgid "speech.bravery_low_3"
+msgstr "别人说“是”，这人说“也许”"
+
+msgid "speech.bravery_low_4"
+msgstr "走到门口才肯说真话"
 
 msgid "speech.cruelty_high_1"
 msgstr "越生气声音越轻"
@@ -5141,11 +5165,23 @@ msgstr "越生气声音越轻"
 msgid "speech.cruelty_high_2"
 msgstr "用爱称来威胁人"
 
+msgid "speech.cruelty_high_3"
+msgstr "慢慢重复别人的话，直到对方收回"
+
+msgid "speech.cruelty_high_4"
+msgstr "别人犯了错，反而道谢"
+
 msgid "speech.cruelty_low_1"
 msgstr "问候别人的孩子时叫得出名字"
 
 msgid "speech.cruelty_low_2"
 msgstr "把坏消息说得太委婉，谁也听不懂"
+
+msgid "speech.cruelty_low_3"
+msgstr "替别人做的事道歉"
+
+msgid "speech.cruelty_low_4"
+msgstr "责备人时压低声音，不让旁人听见"
 
 msgid "speech.greed_high_1"
 msgstr "什么都要提一句花了多少钱"
@@ -5153,11 +5189,23 @@ msgstr "什么都要提一句花了多少钱"
 msgid "speech.greed_high_2"
 msgstr "从不先开价"
 
+msgid "speech.greed_high_3"
+msgstr "每次帮忙都先说“你欠我的”"
+
+msgid "speech.greed_high_4"
+msgstr "不知不觉就数出声来"
+
 msgid "speech.greed_low_1"
 msgstr "把所有东西都说成是借来的"
 
 msgid "speech.greed_low_2"
 msgstr "话不多，却从来舍得许诺"
+
+msgid "speech.greed_low_3"
+msgstr "别人还没开口，就说“拿去吧”"
+
+msgid "speech.greed_low_4"
+msgstr "有人道谢就换个话题"
 
 msgid "speech.piety_high_1"
 msgstr "每两句话就以神起誓，而且当真"
@@ -5165,11 +5213,23 @@ msgstr "每两句话就以神起誓，而且当真"
 msgid "speech.piety_high_2"
 msgstr "吵架时引用圣歌"
 
+msgid "speech.piety_high_3"
+msgstr "每说完一个消息，就加一句祝福"
+
+msgid "speech.piety_high_4"
+msgstr "把每次好运都叫作回应"
+
 msgid "speech.piety_low_1"
 msgstr "常说“要是你信那一套的话”"
 
 msgid "speech.piety_low_2"
 msgstr "拿神明开玩笑，说完又抬头看一眼"
+
+msgid "speech.piety_low_3"
+msgstr "总向祭司要证据"
+
+msgid "speech.piety_low_4"
+msgstr "别人祈祷时照样说话"
 
 msgid "keepsake.farming_1"
 msgstr "一小袋来自第一块田的种子"

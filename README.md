@@ -69,8 +69,8 @@ if it is nearly as good as the best. A relic gets the list of all the hands it w
 (`Legends/NovelFinder.cs`).
 
 Everyone has a portrait for writers: a look, a habit, a way to speak and a thing they always carry. Habits and speech
-follow from character and skills, keepsakes from how people grew up. Portraits are drawn when the world is told and change
-nothing in its history, so older worlds have them too (`Legends/LegendBook.Portraits.cs`).
+follow from character and skills, keepsakes from how people grew up. No two voices of a novel
+have anything of it in common. Portraits are drawn when the world is told and change nothing in its history, so older worlds have them too (`Legends/LegendBook.Portraits.cs`).
 
 Everything begins with food. The land around a site decides how its people live: they farm, herd, fish, hunt,
 gather in the woods or grow mushrooms in the deep. That shapes the temper of a realm, the character of those
