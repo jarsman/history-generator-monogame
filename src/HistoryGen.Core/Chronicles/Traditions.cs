@@ -150,12 +150,12 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
     /// Whom someone lost to marriage and buried in a field that is now their family's. Where the dead guard
     /// the border of their field, the stone then stands between the two.
     /// </summary>
-    private Figure? GraveBetween(Figure mourner, Figure owner) => State.Links
-        .Where(l => l.Figure == mourner && l.Type == "link.spouse" && l.Other is { DeathEvent: not null, House: not null } && l.Other.House == owner.House)
+    private Figure? GraveBetween(Figure mourner, Figure owner) => mourner.Links
+        .Where(l => l.Type == "link.spouse" && l.Other is { DeathEvent: not null, House: not null } && l.Other.House == owner.House)
         .Select(l => l.Other).FirstOrDefault();
 
     private Figure? StarvedChildOf(Figure figure) => figure.Children == 0 ? null
-        : State.Links.Where(l => l.Figure == figure && l.Type == "link.child" && l.Other.DeathEvent is { Type: "event.starved" }).Select(l => l.Other).FirstOrDefault();
+        : figure.Links.Where(l => l.Type == "link.child" && l.Other.DeathEvent is { Type: "event.starved" }).Select(l => l.Other).FirstOrDefault();
 
     private void Judge(Realm realm, Law law, Figure culprit, Figure victim, HistoryEvent crime)
     {
@@ -220,7 +220,7 @@ internal sealed class Traditions(Chronicle story) : Chapter(story)
             return;
         }
         Figure? mourner = new[] { dead.Spouse }
-            .Concat(State.Links.Where(l => l.Figure == dead && l.Type == "link.child").Select(l => l.Other).OrderBy(c => c.Id))
+            .Concat(dead.Links.Where(l => l.Type == "link.child").Select(l => l.Other).OrderBy(c => c.Id))
             .Append(Bonds.BestFriendOf(dead))
             .FirstOrDefault(f => f is { IsAlive: true, IsAtHome: true } && f.Realm == realm && Story.IsAdult(f));
         if (mourner is null)

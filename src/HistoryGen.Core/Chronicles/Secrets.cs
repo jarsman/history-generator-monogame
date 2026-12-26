@@ -385,7 +385,7 @@ internal sealed class Secrets(Chronicle story) : Chapter(story)
         }
         bool CanBeBlamed(Figure f) => f is { IsAlive: true, IsExiled: false, IsRecluse: false, IsBusy: false } && f.Realm == realm && f != secret.Culprit && f != secret.Knower
             && !IsRuler(f) && f != realm.Regent && Story.IsAdult(f);
-        Figure? enemy = State.Links.Where(l => l.Figure == victim && l.Type == Bonds.Rival).OrderByDescending(l => l.Strength).ThenBy(l => l.Other.Id).Select(l => l.Other)
+        Figure? enemy = victim.Links.Where(l => l.Type == Bonds.Rival).OrderByDescending(l => l.Strength).ThenBy(l => l.Other.Id).Select(l => l.Other)
             .FirstOrDefault(CanBeBlamed);
         // If the dead had none, the ruler has.
         Figure ruler = Regents.VoiceOf(realm);
@@ -498,7 +498,7 @@ internal sealed class Secrets(Chronicle story) : Chapter(story)
     /// <summary>Married, parent and child, or children of the same parent.</summary>
     private bool IsKin(Figure a, Figure b)
     {
-        Figure[] ParentsOf(Figure f) => [.. State.Links.Where(l => l.Figure == f && l.Type == "link.parent").Select(l => l.Other)];
+        static Figure[] ParentsOf(Figure f) => [.. f.Links.Where(l => l.Type == "link.parent").Select(l => l.Other)];
         Figure[] own = ParentsOf(a);
         Figure[] others = ParentsOf(b);
         return a.Spouse == b || own.Contains(b) || others.Contains(a) || own.Intersect(others).Any();

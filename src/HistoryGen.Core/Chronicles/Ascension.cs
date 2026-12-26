@@ -70,8 +70,11 @@ internal sealed class Ascension : Chapter
                 SetOut();
             }
         }
-        foreach (Cultivator cultivator in Records.Cultivators.ToArray())
+        // Those who set out this month wait for the next year.
+        int known = Records.Cultivators.Count;
+        for (int i = 0; i < known; i++)
         {
+            Cultivator cultivator = Records.Cultivators[i];
             if (cultivator.Figure.LifeMonth != Story.Month || cultivator.SetOut == Year)
             {
                 continue;
@@ -375,8 +378,8 @@ internal sealed class Ascension : Chapter
     private void Teach(Cultivator master, Figure figure, Motive motive)
     {
         Cultivator disciple = Begin(figure, 0, master, motive);
-        State.Links.Add(new FigureLink(master.Figure, figure, "link.disciple", Year));
-        State.Links.Add(new FigureLink(figure, master.Figure, "link.master", Year));
+        State.AddLink(new FigureLink(master.Figure, figure, "link.disciple", Year));
+        State.AddLink(new FigureLink(figure, master.Figure, "link.master", Year));
         (string, Subject)[] who = [("figure", figure), ("master", master.Figure), ("site", figure.Home!), .. LostOf(motive)];
         disciple.LastEvent = Tell("event.disciple_taken", 30, master.School is { } known ? [.. who, ("school", known)] : who,
             [("variant", master.School is null ? "why" : "school"), ("motive_key", motive.Key)], [master.LastEvent, motive.Why], figure.Home);

@@ -1,4 +1,5 @@
 using Client.Maps;
+using HistoryGen.Core.Chronicles;
 using HistoryGen.Core.Definitions;
 using HistoryGen.Core.Legends;
 using HistoryGen.Core.World;
@@ -29,6 +30,8 @@ public sealed class WorldView
     public MapData Map { get; }
 
     /// <summary>Makes a world away from the thread that draws, so the window stays alive.</summary>
-    public static Task<WorldView> MakeAsync(WorldSettings settings, IReadOnlyDictionary<string, string> definitions) =>
-        Task.Run(() => new WorldView(WorldBuilder.Build(settings, definitions)));
+    /// <param name="years">How long the chronicle is.</param>
+    public static Task<WorldView> MakeAsync(
+        WorldSettings settings, IReadOnlyDictionary<string, string> definitions, int years = Chronicle.DefaultYears) =>
+        Task.Run(() => new WorldView(WorldBuilder.Build(settings, definitions, years)));
 }

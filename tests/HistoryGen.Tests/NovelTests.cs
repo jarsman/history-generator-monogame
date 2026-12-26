@@ -16,7 +16,7 @@ public class NovelTests
         .. Enumerable.Range(1, Worlds).AsParallel().AsOrdered().Select(seed => Open(WorldBuilder.Build(new WorldSettings(seed), Reference.ReadDefinitions()))),
     ]);
 
-    private static IEnumerable<(LegendBook Book, Novel Novel)> All => LazyBooks.Value.Where(b => b.FindNovel() is not null).Select(b => (b, b.FindNovel()!));
+    private static IEnumerable<(LegendBook Book, Novel Novel)> All => LazyBooks.Value.SelectMany(b => b.FindNovels().Select(n => (b, n)));
 
     private static (LegendBook Book, Novel Novel) NovelOf(int seed) => All.First(n => n.Book == LazyBooks.Value[seed - 1]);
 
@@ -374,4 +374,26 @@ public class NovelTests
 
     private static LegendBook Open(WorldPackage world) =>
         new(new Facts(world.Tables), HistoryDefinitions.Parse(world.Definitions), Phrasebook.Parse(Reference.ReadLocale("en")));
+
+    /// <summary>A long history has a novel for each age of two centuries, each with other voices, and its events can be read by century.</summary>
+    [Fact]
+    public void A_long_history_has_a_novel_for_each_age()
+    {
+        LegendBook[] books = [.. Enumerable.Range(1, 4).AsParallel().AsOrdered().Select(seed => new LegendBook(
+            new Facts(WorldBuilder.Build(new WorldSettings(seed), Reference.ReadDefinitions(), 1000).Tables),
+            HistoryDefinitions.Parse(Reference.ReadDefinitions()), Phrasebook.Parse(Reference.ReadLocale("en"))))];
+        foreach (LegendBook book in books)
+        {
+            IReadOnlyList<Novel> novels = book.FindNovels();
+            Assert.InRange(novels.Count, 3, 5);
+            int[] voices = [.. novels.SelectMany(n => n.Voices)];
+            Assert.Equal(voices.Length, voices.Distinct().Count());
+            Assert.True(novels.Select(n => n.Theme).Distinct().Count() >= 3);
+
+            var pages = new LegendPages(book);
+            LegendFilter[] centuries = [.. pages.FiltersOf(Chapter.Timeline).Where(f => f.Kind == FilterKind.Century)];
+            Assert.Equal(10, centuries.Length);
+            Assert.Equal(book.Facts.ChronicleEvents.Count(), centuries.Sum(c => pages.List(Chapter.Timeline, c).Lines.Count(l => l.Target?.Kind == "event")));
+        }
+    }
 }

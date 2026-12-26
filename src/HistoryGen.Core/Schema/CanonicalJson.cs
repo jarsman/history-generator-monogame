@@ -80,7 +80,9 @@ public static class CanonicalJson
         }
         else
         {
-            output.Append(CultureInfo.InvariantCulture, $"{value.Number}");
+            Span<char> digits = stackalloc char[20];
+            value.Number.TryFormat(digits, out int length, provider: CultureInfo.InvariantCulture);
+            output.Append(digits[..length]);
         }
     }
 

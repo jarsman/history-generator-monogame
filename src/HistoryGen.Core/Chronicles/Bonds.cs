@@ -116,7 +116,7 @@ internal sealed class Bonds(Chronicle story) : Chapter(story)
         if (!_links.TryGetValue((figure, other, kind), out FigureLink? link))
         {
             link = new FigureLink(figure, other, kind, Year) { Cause = cause };
-            State.Links.Add(link);
+            State.AddLink(link);
             _links[(figure, other, kind)] = link;
         }
         else if (link.EndYear is not null)

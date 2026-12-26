@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.InteropServices;
 using HistoryGen.Core.Definitions;
 using HistoryGen.Core.History;
 using HistoryGen.Core.Random;
@@ -14,12 +15,16 @@ namespace HistoryGen.Core.Chronicles;
 /// reshuffle the others.
 /// </summary>
 /// <remarks>
-/// A generated world has 50 years. A game can go on instead: call
+/// A generated world has 50 to 1,000 years. A game can go on instead: call
 /// <see cref="Advance"/> for as long as it runs, and never <see cref="Finish"/>.
 /// </remarks>
 public sealed class Chronicle
 {
     public const int DefaultYears = 50;
+
+    /// <summary>What the programs offer. Up to here, histories are checked for contradictions.</summary>
+    public const int LeastYears = 50;
+    public const int MostYears = 1000;
 
     /// <summary>An event at least this important ends the calm of the realms in it.</summary>
     private const int MajorImportance = 60;
@@ -28,6 +33,7 @@ public sealed class Chronicle
     private readonly Dictionary<Figure, Pcg32> _figureDice = [];
     private Dictionary<(int A, int B), int>? _borders;
     private List<(Figure Figure, int Due, Action Resolve)> _journeys = [];
+    private Realm[] _livingRealms = [];
     private int _monthsTold;
 
     /// <summary>Sets the stage. No time passes yet.</summary>
@@ -143,8 +149,18 @@ public sealed class Chronicle
     /// <summary>Wars and rebellions going on.</summary>
     internal int Conflicts { get; set; }
 
-    /// <summary>The realms that stand now. A copy, because a realm may fall while a loop runs.</summary>
-    internal Realm[] LivingRealms => [.. State.LivingRealms];
+    /// <summary>The realms that stand now. A copy, because a realm may fall while a loop runs. It is made anew only when one fell or rose.</summary>
+    internal Realm[] LivingRealms
+    {
+        get
+        {
+            if (!_livingRealms.AsSpan().SequenceEqual(CollectionsMarshal.AsSpan(State.LivingRealms)))
+            {
+                _livingRealms = [.. State.LivingRealms];
+            }
+            return _livingRealms;
+        }
+    }
 
     /// <summary>Adds a chronicle to a backstory.</summary>
     /// <param name="years">0 only sets the stage and closes the books.</param>
@@ -301,9 +317,28 @@ public sealed class Chronicle
     }
 
     /// <summary>The standing sites of a realm, in order of id.</summary>
-    internal Site[] SitesOf(Realm realm) => [.. State.Sites.Where(s => s.Owner == realm && !s.IsRuined && !s.IsLair)];
+    internal Site[] SitesOf(Realm realm)
+    {
+        var own = new List<Site>();
+        foreach (Site site in State.Sites)
+        {
+            if (site.Owner == realm && !site.IsRuined && !site.IsLair)
+            {
+                own.Add(site);
+            }
+        }
+        return [.. own];
+    }
 
-    internal int PeopleOf(Realm realm) => SitesOf(realm).Sum(s => s.TotalPopulation);
+    internal int PeopleOf(Realm realm)
+    {
+        int people = 0;
+        foreach (Site site in State.Sites)
+        {
+            people += site.Owner == realm && !site.IsRuined && !site.IsLair ? site.TotalPopulation : 0;
+        }
+        return people;
+    }
 
     /// <summary>The strength of an army grows with the square root of the people behind it.</summary>
     internal int ArmyOf(Realm realm) => ArmyOf(realm.ValueOf("war"), PeopleOf(realm));
@@ -614,6 +649,10 @@ public sealed class Chronicle
 
     private void EndJourneys()
     {
+        if (!_journeys.Exists(j => j.Due <= Tick))
+        {
+            return;
+        }
         var due = _journeys.Where(j => j.Due <= Tick).ToList();
         _journeys = [.. _journeys.Where(j => j.Due > Tick)];
         foreach ((Figure figure, _, Action resolve) in due)

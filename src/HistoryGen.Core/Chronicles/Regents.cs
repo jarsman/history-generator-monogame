@@ -38,7 +38,7 @@ internal sealed class Regents(Chronicle story) : Chapter(story)
     {
         if (realm.Regent is { } regent)
         {
-            foreach (PositionHeld held in State.Positions.Where(p => p.Figure == regent && p.Realm == realm && p.Key == Offices.Regent && p.EndYear is null))
+            foreach (PositionHeld held in regent.Positions.Where(p => p.Realm == realm && p.Key == Offices.Regent && p.EndYear is null))
             {
                 held.EndYear = Year;
             }
@@ -159,5 +159,5 @@ internal sealed class Regents(Chronicle story) : Chapter(story)
         }
     }
 
-    private IEnumerable<Figure> ParentsOf(Figure child) => State.Links.Where(l => l.Figure == child && l.Type == "link.parent").Select(l => l.Other);
+    private static IEnumerable<Figure> ParentsOf(Figure child) => child.Links.Where(l => l.Type == "link.parent").Select(l => l.Other);
 }

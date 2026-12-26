@@ -5,7 +5,7 @@ namespace HistoryGen.Core.Legends;
 public sealed partial class LegendPages
 {
     /// <summary>One line of a list, with what the filters need.</summary>
-    private sealed record Entry(LegendLine Line, IReadOnlySet<int> Realms, FilterKind[] Kinds, int Age = 0);
+    private sealed record Entry(LegendLine Line, IReadOnlySet<int> Realms, FilterKind[] Kinds, int Age = 0, int Century = 0);
 
     private static readonly IReadOnlySet<int> NoRealms = new HashSet<int>();
 
@@ -14,6 +14,7 @@ public sealed partial class LegendPages
         FilterKind.All => true,
         FilterKind.Realm => entry.Realms.Contains(filter.Id),
         FilterKind.Age => entry.Age == filter.Id,
+        FilterKind.Century => entry.Century == filter.Id,
         _ => entry.Kinds.Contains(filter.Kind),
     };
 
@@ -25,7 +26,7 @@ public sealed partial class LegendPages
             {
                 Chapter.Tales =>
                 [
-                    .. _plain.FindNovel() is { } novel ? [TaleRow(new LegendRef("novel", novel.Strands[0].Hero), _plain.TitleOf(novel), _plain.Summarize(novel))] : (Entry[])[],
+                    .. _plain.FindNovels().Select(n => TaleRow(new LegendRef("novel", n.Strands[0].Hero), _plain.TitleOf(n), _plain.Summarize(n))),
                     .. _sagas.Value.Select(s => TaleRow(new LegendRef("saga", s.House), _plain.TitleOf(s), _plain.Summarize(s))),
                     .. _tales.Value.Select(t => TaleRow(new LegendRef("tale", t.Hero), _plain.TitleOf(t), _plain.Summarize(t))),
                 ],
@@ -93,7 +94,8 @@ public sealed partial class LegendPages
         return Facts["event"].Select(e =>
         {
             int id = e.Number("event_id");
-            return new Entry(LineOf(e), realms.GetValueOrDefault(id) ?? NoRealms, e.Number("importance") >= Major ? [FilterKind.Major] : [], (int)Facts.AgeOf(e).Key);
+            return new Entry(LineOf(e), realms.GetValueOrDefault(id) ?? NoRealms, e.Number("importance") >= Major ? [FilterKind.Major] : [], (int)Facts.AgeOf(e).Key,
+                e.Number("era") == 1 ? (e.Number("year") + 99) / 100 : 0);
         });
     }
 

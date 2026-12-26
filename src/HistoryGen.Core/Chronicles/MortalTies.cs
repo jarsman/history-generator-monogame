@@ -57,8 +57,14 @@ internal sealed class MortalTies(Chronicle story) : Chapter(story)
         {
             return loss;
         }
-        // The newest events are at the end.
-        IEnumerable<HistoryEvent> Recent(int years) => State.Events.AsEnumerable().Reverse().TakeWhile(e => e.Year >= 1).Where(e => e.Year >= Year - years);
+        // The newest events are at the end, and in the chronicle no event is older than the one before it.
+        IEnumerable<HistoryEvent> Recent(int years)
+        {
+            for (int i = State.Events.Count - 1; i >= 0 && State.Events[i].Year >= Math.Max(1, Year - years); i--)
+            {
+                yield return State.Events[i];
+            }
+        }
         if (Recent(10).FirstOrDefault(e => Shames.Any(s => s.Type == e.Type && Has(e, s.Role, figure))) is { } shame)
         {
             return new Motive("motive.shame", Why: shame);
@@ -85,8 +91,8 @@ internal sealed class MortalTies(Chronicle story) : Chapter(story)
     public Motive? LossOf(Figure figure)
     {
         const int Memory = 12;
-        Figure? lost = State.Links
-            .Where(l => l.Figure == figure && l.Type is "link.spouse" or "link.child" or "link.parent" or "link.friend"
+        Figure? lost = figure.Links
+            .Where(l => l.Type is "link.spouse" or "link.child" or "link.parent" or "link.friend"
                 && l.Other is { IsAlive: false, DeathEvent: { Type: not "event.ascended" } death }
                 && death.Year >= Year - Memory && death.Year >= figure.BirthYear)
             .Select(l => l.Other)
@@ -107,7 +113,7 @@ internal sealed class MortalTies(Chronicle story) : Chapter(story)
     public void LeaveBehind(Cultivator cultivator)
     {
         Figure figure = cultivator.Figure;
-        if (figure.Bonds.Count > 0 || State.Links.Exists(l => l.Figure == figure) || !IsLive(figure.Realm)
+        if (figure.Bonds.Count > 0 || figure.Links.Count > 0 || !IsLive(figure.Realm)
             || !cultivator.Dice.ChancePermille(FriendOdds))
         {
             return;
@@ -263,7 +269,7 @@ internal sealed class MortalTies(Chronicle story) : Chapter(story)
     }
 
     private IEnumerable<Figure> KinOf(Figure figure, string link) =>
-        State.Links.Where(l => l.Figure == figure && l.Type == link && l.Other.IsAlive).Select(l => l.Other);
+        figure.Links.Where(l => l.Type == link && l.Other.IsAlive).Select(l => l.Other);
 
     private static bool Has(HistoryEvent e, string role, Figure figure) => Array.Exists(e.Participants, p => p.Role == role && p.Subject == figure);
 }

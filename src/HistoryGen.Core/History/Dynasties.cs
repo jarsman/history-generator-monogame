@@ -347,11 +347,11 @@ internal sealed class Dynasties
     private string NaturalCause(int age) => age >= _race.Lifespan.Low ? "cause.old_age" : "cause.illness";
 
     private void TakeThrone(Figure figure, int year) =>
-        _state.Positions.Add(new PositionHeld(figure, _realm, _race.Position, year));
+        _state.AddPosition(new PositionHeld(figure, _realm, _race.Position, year));
 
     private void LeaveThrone(Figure figure, int year)
     {
-        foreach (PositionHeld held in _state.Positions.Where(p => p.Figure == figure && p.EndYear is null))
+        foreach (PositionHeld held in figure.Positions.Where(p => p.EndYear is null))
         {
             held.EndYear = year;
         }
@@ -377,5 +377,5 @@ internal sealed class Dynasties
     }
 
     private void Link(Figure figure, Figure other, string type, int year) =>
-        _state.Links.Add(new FigureLink(figure, other, type, year));
+        _state.AddLink(new FigureLink(figure, other, type, year));
 }

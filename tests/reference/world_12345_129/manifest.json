@@ -25,7 +25,7 @@
     "wild": 1
   },
   "format_version": "0.14.0",
-  "generator_version": "0.30.0",
+  "generator_version": "0.31.0",
   "grid": {
     "cell_bytes": 24,
     "compression": "zstd",

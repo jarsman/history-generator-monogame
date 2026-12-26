@@ -72,14 +72,23 @@ public sealed partial class LegendBook
         (_voicePortraits ??= PortrayVoices()).TryGetValue(figure.Number("figure_id"), out (string, string, string, string) portrait) ? portrait : DrawAlone(figure);
 
     /// <summary>
-    /// The voices of the novel share nothing with each other, so that a reader can tell them apart. Whoever comes later
+    /// The voices of a novel share nothing with each other, so that a reader can tell them apart. Whoever comes later
     /// and is too like the others gets something else that suits them, and has it in every tale.
     /// </summary>
     private Dictionary<int, (string Look, string Habit, string Speech, string Keepsake)> PortrayVoices()
     {
         var portraits = new Dictionary<int, (string, string, string, string)>();
+        foreach (Novel novel in FindNovels())
+        {
+            PortrayVoices(novel, portraits);
+        }
+        return portraits;
+    }
+
+    private void PortrayVoices(Novel novel, Dictionary<int, (string Look, string Habit, string Speech, string Keepsake)> portraits)
+    {
         var told = new HashSet<string>();
-        foreach (int voice in FindNovel()?.Voices ?? [])
+        foreach (int voice in novel.Voices)
         {
             Fact figure = Facts.Get("figure", voice);
             (string Name, string Pole)[] traits = MarkedTraits(figure);
@@ -97,7 +106,6 @@ public sealed partial class LegendBook
                 Unlike(speech, traits.SelectMany(t => KeysOf($"speech.{t.Name}_{t.Pole}", SpeechesOfTrait))),
                 Unlike(keepsake, Spare("keepsake.any", KeepsakesOfAnyone, MoreKeepsakes)));
         }
-        return portraits;
     }
 
     private (string Look, string Habit, string Speech, string Keepsake) DrawAlone(Fact figure)

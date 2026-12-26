@@ -309,6 +309,12 @@ public sealed partial class Figure(int id, string raceKey, string sex, int birth
 
     /// <summary>The realm whose army killed this figure.</summary>
     public Realm? SlainBy { get; set; }
+
+    /// <summary>What others are to this figure. Only <see cref="HistoryState.AddLink"/> adds to it.</summary>
+    internal List<FigureLink> Links { get; } = [];
+
+    /// <summary>The thrones and offices held. Only <see cref="HistoryState.AddPosition"/> adds to it.</summary>
+    internal List<PositionHeld> Positions { get; } = [];
 }
 
 /// <summary>A ruling house.</summary>

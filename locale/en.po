@@ -57,7 +57,7 @@ msgid "ui.step_backstory"
 msgstr "writing the centuries before"
 
 msgid "ui.step_chronicle"
-msgstr "playing out the 50 years"
+msgstr "playing out the years"
 
 msgid "ui.step_export"
 msgstr "saving the world"
@@ -130,6 +130,15 @@ msgstr "Medium (257 × 257)"
 
 msgid "ui.size_large"
 msgstr "Large (513 × 513)"
+
+msgid "ui.years"
+msgstr "Length of history"
+
+msgid "ui.years_count"
+msgstr "{years} years"
+
+msgid "ui.working_long"
+msgstr "Playing out {years} years. A long history can take a minute on a phone."
 
 msgid "ui.climate"
 msgstr "Climate"
@@ -1155,13 +1164,13 @@ msgid "collection.civil_war"
 msgstr "civil war"
 
 msgid "ui.filter_chronicle"
-msgstr "The 50 years (years 1 to 50)"
+msgstr "The {year} years (years 1 to {year})"
 
 msgid "ui.filter_backstory"
 msgstr "Backstory (before year 1)"
 
 msgid "ui.chronicle"
-msgstr "The 50 years"
+msgstr "The {year} years"
 
 msgid "ui.seeds_start"
 msgstr "Tensions at the start, and how they ended"
@@ -1998,7 +2007,7 @@ msgid "event.miracle.disaster_spared"
 msgstr "{date}, {god} turned {disaster} away from {site} in {civ}."
 
 msgid "ui.disasters"
-msgstr "Disasters and plagues of the 50 years"
+msgstr "Disasters and plagues of the {year} years"
 
 msgid "bandform.wolves"
 msgstr "the {name} wolf pack"
@@ -2713,6 +2722,9 @@ msgstr "{date}, {figure}, heir of the old rulers, threw off the yoke of {from} a
 
 msgid "event.civ_seceded.new"
 msgstr "{date}, {figure} threw off the yoke of {from} and founded {civ}, with its seat at {site}."
+
+msgid "event.civ_seceded.province"
+msgstr "{date}, {figure}, who governed {site} for {from}, would no longer bow to its throne and founded {civ}."
 
 msgid "event.dynasty_founded.restored"
 msgstr "{date}, {figure} took the throne of {civ}, and {dynasty} ruled again."

@@ -73,7 +73,7 @@ internal static class Relics
     private static void MakeLivingTreasure(HistoryState state, Pcg32 rng, Realm realm)
     {
         Figure maker = rng.Pick(realm.Rulers);
-        int reign = state.Positions.Find(p => p.Figure == maker)?.StartYear ?? maker.BirthYear + 20;
+        int reign = maker.Positions.FirstOrDefault()?.StartYear ?? maker.BirthYear + 20;
         int year = Math.Min(reign + rng.Range(1, 12), (maker.DeathYear ?? 0) - 1);
         Artifact artifact = Make(state, rng, realm, maker, realm.Capital, year);
         foreach (Figure ruler in realm.Rulers.Where(r => r.BirthYear >= maker.BirthYear))

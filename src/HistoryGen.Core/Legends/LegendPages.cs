@@ -37,6 +37,9 @@ public enum FilterKind
     /// <summary>Only events of one age.</summary>
     Age,
 
+    /// <summary>A hundred years of a long chronicle. The id is 1 for the years 1 to 100.</summary>
+    Century,
+
     /// <summary>Only people who are alive.</summary>
     Living,
 
@@ -119,6 +122,7 @@ public sealed partial class LegendPages
         [
             .. kinds.Select(k => new LegendFilter(k)),
             .. chapter == Chapter.Timeline ? Facts.Ages.Select(a => new LegendFilter(FilterKind.Age, (int)a.Key)) : [],
+            .. chapter == Chapter.Timeline && Facts.EndYear > 100 ? Enumerable.Range(1, (Facts.EndYear + 99) / 100).Select(c => new LegendFilter(FilterKind.Century, c)) : [],
             .. hasRealms ? Facts.Realms.Select(r => new LegendFilter(FilterKind.Realm, r.Number("entity_id"))) : [],
         ];
     }
@@ -127,6 +131,7 @@ public sealed partial class LegendPages
     {
         FilterKind.Realm => LegendBook.Capitalize(_plain.Display("entity", filter.Id)),
         FilterKind.Age => _plain.NameOf((AgeKey)filter.Id),
+        FilterKind.Century => LegendBook.Capitalize(TermOf((filter.Id * 100) - 99, Math.Min(filter.Id * 100, Facts.EndYear))),
         _ => Phrases["legends.filter_" + filter.Kind.ToString().ToLowerInvariant()],
     };
 

@@ -49,6 +49,12 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
         [NovelTheme.Oath] = 90,
     };
 
+    /// <summary>A novel about something that no earlier one is about is told instead of the best if it is worth so many percent of it.</summary>
+    private const int Fresh = 70;
+
+    /// <summary>A longer history has a novel for each age of about this length.</summary>
+    private const int YearsOfAge = 200;
+
     /// <summary>So many other scenes are about the same thing as the climax of a rare novel.</summary>
     private const int LeastEchoes = 1;
 
@@ -91,24 +97,49 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     private static readonly string[] Truths = ["event.murder_discovered", "event.secret_told", "event.confessed", "event.truth_told"];
     private static readonly string[] Knowing = ["event.secret_learned", "event.secret_passed", "event.vow"];
 
-    /// <summary>The best novel of the history, or null if no tales are tied closely enough.</summary>
-    public Novel? Find()
+    private ILookup<int, Fact>? _bonds;
+
+    /// <summary>
+    /// The best novel of each age of a long history, in the order of time. A history of up to two centuries is one age.
+    /// Nobody is a voice in two of them. An age in which no tales are tied closely enough has none.
+    /// </summary>
+    public IReadOnlyList<Novel> Find()
     {
-        IReadOnlyList<Tale> all = tales.All;
-        (Tale[] Strands, int Score)[] found = [.. all.Take(Leads).Select(lead => Gather(lead, all)).Where(g => g.Strands.Length >= LeastVoices)
+        int ages = Math.Max(1, (facts.EndYear + YearsOfAge - 1) / YearsOfAge);
+        var novels = new List<Novel>();
+        for (int age = 0; age < ages; age++)
+        {
+            HashSet<int> known = [.. novels.SelectMany(n => n.Voices)];
+            Tale[] free = [.. tales.All.Where(t => !known.Contains(t.Hero))];
+            Tale[] leads = ages == 1 ? free : [.. free.Where(t => (Math.Max(1, t.Scenes[t.Turn].Number("year")) - 1) * ages / facts.EndYear == age)];
+            if (FindAmong(leads, free, [.. novels.Select(n => n.Theme)]) is { } novel)
+            {
+                novels.Add(novel);
+            }
+        }
+        return novels;
+    }
+
+    /// <param name="leads">One of these leads the novel. The best come first.</param>
+    /// <param name="all">Anyone who may join it.</param>
+    /// <param name="themes">What the novels of earlier ages are about.</param>
+    private Novel? FindAmong(Tale[] leads, Tale[] all, HashSet<NovelTheme> themes)
+    {
+        (Tale[] Strands, int Score)[] found = [.. leads.Take(Leads).Select(lead => Gather(lead, all)).Where(g => g.Strands.Length >= LeastVoices)
             .OrderByDescending(g => g.Score)];
         if (found.Length == 0 || Weave(found[0].Strands) is not { } best)
         {
             return null;
         }
-        if (IsRare(best))
+        if (IsRare(best) && !themes.Contains(best.Theme))
         {
             return best;
         }
         int least = Close.Values.Min();
-        return found.Skip(1).Select(g => (g.Strands, Worth: g.Score * 100 / found[0].Score)).TakeWhile(g => g.Worth >= least)
-            .Select(g => (Novel: Weave(g.Strands), g.Worth)).Where(g => g.Novel is not null && IsRare(g.Novel) && g.Worth >= Close[g.Novel.Theme])
-            .OrderBy(g => Close[g.Novel!.Theme]).Select(g => g.Novel).FirstOrDefault() ?? best;
+        (Novel Novel, int Worth)[] others = [.. found.Skip(1).Select(g => (g.Strands, Worth: g.Score * 100 / found[0].Score)).TakeWhile(g => g.Worth >= least)
+            .Select(g => (Novel: Weave(g.Strands)!, g.Worth)).Where(g => g.Novel is not null && !themes.Contains(g.Novel.Theme))];
+        return others.Where(g => IsRare(g.Novel) && g.Worth >= Close[g.Novel.Theme]).OrderBy(g => Close[g.Novel.Theme]).Select(g => g.Novel).FirstOrDefault()
+            ?? (themes.Contains(best.Theme) ? others.Where(g => g.Worth >= Fresh).Select(g => g.Novel).FirstOrDefault() : null) ?? best;
     }
 
     /// <summary>Whether a novel is about something rare from early on, and not only in its last great scene.</summary>
@@ -139,14 +170,16 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
     }
 
     /// <summary>Adds the tale that brings the most to those that are there, until none brings enough.</summary>
-    private (Tale[] Strands, int Score) Gather(Tale lead, IReadOnlyList<Tale> all)
+    private (Tale[] Strands, int Score) Gather(Tale lead, Tale[] all)
     {
         List<Tale> strands = [lead];
         HashSet<Fact> told = [.. lead.Scenes];
         int score = Math.Min(MostOwn, lead.Score);
         while (strands.Count < MostVoices)
         {
-            (Tale Tale, int Gain) next = all.Where(t => strands.TrueForAll(s => s.Hero != t.Hero)).Select(t => (t, GainOf(t, strands, told)))
+            // Whoever never meets a voice cannot join.
+            HashSet<int> near = [.. strands.SelectMany(s => facts.ChronicleOf(s.Hero).Where(e => tales.WeightOf(e, s.Hero) >= Shared)).SelectMany(tales.WeightsIn).Select(w => w.Figure)];
+            (Tale Tale, int Gain) next = all.Where(t => near.Contains(t.Hero) && strands.TrueForAll(s => s.Hero != t.Hero)).Select(t => (t, GainOf(t, strands, told)))
                 .OrderByDescending(t => t.Item2).ThenBy(t => t.t.Hero).FirstOrDefault();
             if (next.Gain <= 0)
             {
@@ -391,7 +424,8 @@ internal sealed class NovelFinder(Facts facts, Ties ties, TaleFinder tales)
         {
             return [(Math.Min(one, other), Math.Max(one, other))];
         }
-        return facts["figure_link"].Where(l => l.Text("link_type") is "link.friend" or "link.spouse" && l.NumberOrNull("cause_event_id") == id)
+        _bonds ??= facts["figure_link"].Where(l => l.Text("link_type") is "link.friend" or "link.spouse" && l.Has("cause_event_id")).ToLookup(l => l.Number("cause_event_id"));
+        return _bonds[id]
             .Select(l => (l.Number("figure_id"), l.Number("other_id"))).Select(p => (Math.Min(p.Item1, p.Item2), Math.Max(p.Item1, p.Item2)));
     }
 
