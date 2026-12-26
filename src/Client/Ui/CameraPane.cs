@@ -186,7 +186,7 @@ public abstract class CameraPane : Widget
     protected static void Write(RenderContext context, SpriteFontBase font, string name, Vector2 top, Rectangle area, List<Rectangle> taken)
     {
         Vector2 size = font.MeasureString(name);
-        var box = new Rectangle((int)(top.X - size.X / 2f) - 4, (int)top.Y, (int)size.X + 8, (int)size.Y + 2);
+        Rectangle box = KeepWhole(new Rectangle((int)(top.X - size.X / 2f) - 4, (int)top.Y, (int)size.X + 8, (int)size.Y + 2), area);
         if (!area.Intersects(box) || taken.Any(box.Intersects))
         {
             return;
@@ -198,6 +198,16 @@ public abstract class CameraPane : Widget
             context.DrawString(font, name, start + off, MapPainter.Paper, 0f);
         }
         context.DrawString(font, name, start, MapSigns.Ink, 0f);
+    }
+
+    /// <summary>Moves a name whose place is in sight so far that no edge cuts it. Others slide out of sight with their place.</summary>
+    public static Rectangle KeepWhole(Rectangle name, Rectangle area)
+    {
+        if (!area.Contains(name.Center.X, name.Y) || name.Width > area.Width || name.Height > area.Height)
+        {
+            return name;
+        }
+        return new Rectangle(Math.Clamp(name.X, area.Left, area.Right - name.Width), Math.Clamp(name.Y, area.Top, area.Bottom - name.Height), name.Width, name.Height);
     }
 
     /// <summary>From the corner of the widget to that of the picture in it.</summary>
