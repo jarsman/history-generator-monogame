@@ -158,13 +158,16 @@ internal sealed class SagaFinder(Facts facts, Ties ties, TaleFinder tales)
         int? fall = facts.Get("entity", enemy).NumberOrNull("ended_event_id");
         Fact? end = events.FirstOrDefault(e => IdOf(e) > IdOf(last) && (IdOf(e) == fall || IsBetween(e, Friendly)
             || (e.Number("year") <= facts.EndYear - QuietYears && IsBetween(e, Treaties))));
+        // A ruler can inherit a war, and fall in it, without anything new between the two realms.
+        (int From, int To)[] wars = [.. harms.Where(e => e.Text("type") == "event.war_declared" && e.Has("collection_id"))
+            .Select(e => (IdOf(e), events.Where(o => o.NumberOrNull("collection_id") == e.Number("collection_id")).Max(IdOf)))];
         BurdenPart PartOf(Term term, Fact[] own)
         {
             bool attacked = own.Any(e => Hostile.TryGetValue(e.Text("type"), out (string By, string To) roles) && Is(e, roles.By, "entity", realm));
             return end is not null && own.Contains(end) ? BurdenPart.Ended
                 : own.Contains(harms[0]) ? BurdenPart.Began
                 : attacked ? BurdenPart.Worsened
-                : own.Length > 0 ? BurdenPart.Suffered
+                : own.Length > 0 || wars.Any(w => w.From < term.Until && w.To >= term.From) ? BurdenPart.Suffered
                 : BurdenPart.Carried;
         }
         return Compose(house.Number("dynasty_id"), Burden.Feud, enemy, OriginOf(house), terms, end is null ? harms : [.. harms, end], PartOf, 0);

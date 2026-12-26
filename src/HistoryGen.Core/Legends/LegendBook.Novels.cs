@@ -314,7 +314,15 @@ public sealed partial class LegendBook
             foreach ((int a, int b) in here.SelectMany(a => others.Where(o => o != a).Select(o => (a, o))))
             {
                 Tie tie = Ties.Between(a, b, year);
-                if (left > 0 && tie is Tie.Spouse or Tie.Parent or Tie.Child or Tie.Sibling && reader.Known.Add((Math.Min(a, b), Math.Max(a, b), Known.Tie)))
+                // Two parents who are both in the chapter fit into one sentence.
+                if (left > 0 && tie is Tie.Child && others.FirstOrDefault(o => o != a && o != b && Ties.Between(a, o, year) == Tie.Child) is > 0 and var second
+                    && !reader.Known.Contains((Math.Min(a, b), Math.Max(a, b), Known.Tie)) && reader.Known.Add((Math.Min(a, second), Math.Max(a, second), Known.Tie)))
+                {
+                    left--;
+                    reader.Known.Add((Math.Min(a, b), Math.Max(a, b), Known.Tie));
+                    yield return Sentence("tale.were_childofboth", ("a", Display("figure", a)), ("b", Display("figure", b)), ("c", Display("figure", second)));
+                }
+                else if (left > 0 && tie is Tie.Spouse or Tie.Parent or Tie.Child or Tie.Sibling && reader.Known.Add((Math.Min(a, b), Math.Max(a, b), Known.Tie)))
                 {
                     left--;
                     yield return Sentence("tale.were_" + tie.ToString().ToLowerInvariant(), ("a", Display("figure", a)), ("b", Display("figure", b)));

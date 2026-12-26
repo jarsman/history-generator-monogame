@@ -85,6 +85,9 @@ public sealed partial class LegendPages
     private const int MostTales = 12;
     private const int MostSagas = 3;
 
+    /// <summary>In a history of up to so many years the first page can look for a novel without a wait.</summary>
+    private const int MostYearsToSearch = 200;
+
     /// <summary>Events at least this important are major.</summary>
     private const int Major = 45;
 

@@ -47,7 +47,7 @@ public sealed partial class LegendBook
     private Ties? _ties;
     private TaleFinder? _finder;
 
-    private Ties Ties => _ties ??= new Ties(Facts);
+    internal Ties Ties => _ties ??= new Ties(Facts);
 
     private TaleFinder Finder => _finder ??= new TaleFinder(Facts, Ties);
 
@@ -362,6 +362,12 @@ public sealed partial class LegendBook
     private IEnumerable<string> TellTie(Fact scene, int a, int b, HashSet<(int, int, Known)> known)
     {
         Tie tie = Ties.Between(a, b, scene.Number("year"));
+        // An enmity can begin while the friendship is still on record. From then on it is over for the reader.
+        if (tie == Tie.Friend && Ties.RivalryOf(a, b, scene.Number("year"))?.NumberOrNull("cause_event_id") is { } enmity
+            && enmity < scene.Number("event_id") && enmity > (Ties.FriendshipOf(a, b, scene.Number("year"))?.NumberOrNull("cause_event_id") ?? 0))
+        {
+            tie = Tie.FormerFriend;
+        }
         if (tie is not (Tie.None or Tie.Rival) && known.Add((Math.Min(a, b), Math.Max(a, b), Known.Tie)))
         {
             yield return Sentence("tale.were_" + tie.ToString().ToLowerInvariant(), ("a", Display("figure", a)), ("b", Display("figure", b)));

@@ -10,7 +10,7 @@ namespace Client.Screens;
 /// <summary>A world with everything that showing it needs. It has no texts, so it serves every language.</summary>
 public sealed class WorldView
 {
-    private WorldView(WorldPackage package)
+    public WorldView(WorldPackage package)
     {
         Package = package;
         Land = WorldDefinitions.Parse(package.Definitions);

@@ -16,6 +16,19 @@ public class LegendPagesTests
 
     public static TheoryData<string> Languages => [.. Phrasebook.Languages];
 
+    /// <summary>Who opens a world for the first time gets a story, a person and a war to begin with.</summary>
+    [Theory]
+    [InlineData(50, true)]
+    [InlineData(300, false)] // The list of tales: to look for the novels of a long history takes too long for a first page.
+    public void The_first_page_suggests_where_to_begin(int years, bool hasNovel)
+    {
+        LegendPages pages = Open(WorldBuilder.Build(new WorldSettings(12345), Reference.ReadDefinitions(), years), "en");
+        LegendLine[] lines = [.. pages.List(Chapter.World, new LegendFilter(FilterKind.All)).Lines];
+        LegendRef[] first = [.. lines.SkipWhile(l => l.Text.Text != "Where to begin").Skip(1).TakeWhile(l => l.Kind == LineKind.Row).Select(l => l.Target!.Value)];
+        Assert.Equal(hasNovel ? "novel" : new LegendRef(Chapter.Tales).Kind, first[0].Kind);
+        Assert.Equal(["figure", "collection"], first.Skip(1).Select(t => t.Kind));
+    }
+
     [Theory]
     [MemberData(nameof(Languages))]
     public void Every_link_leads_to_a_page_and_every_text_is_whole(string language)
@@ -36,6 +49,7 @@ public class LegendPagesTests
                 foreach (LegendLine line in page.Lines)
                 {
                     Assert.DoesNotMatch(@"\{\w+\}|[\uE000-\uE002]|\b(ui|legends|tale|saga|novel|portrait|look|habit|speech|keepsake|event|name|seed|race|cause|state|goal|biome|change|wish|fade|sex)\.\w|^\W*$", line.Text.Text);
+                    Assert.DoesNotMatch(@"(?i)\b([a-z]{3,}) \1\b", line.Text.Text); // "ajaran Ajaran"
                     Assert.All(line.Text.Links, l =>
                     {
                         Assert.InRange(l.End, l.Start + 1, line.Text.Text.Length);

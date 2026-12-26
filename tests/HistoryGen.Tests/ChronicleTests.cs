@@ -10,9 +10,9 @@ public class ChronicleTests
     private static readonly WorldDefinitions World = WorldDefinitions.Parse(Reference.ReadDefinitions());
     private static readonly HistoryDefinitions History = HistoryDefinitions.Parse(Reference.ReadDefinitions());
 
-    /// <summary>Many seeds, sizes, land shares and climates, and histories of 0 to 200 years.</summary>
+    /// <summary>Many seeds, sizes, land shares and climates, and histories of 0 to 1,000 years.</summary>
     [Fact]
-    public void Chronicles_are_the_same_as_before() => Reference.AssertUnchanged(Reference.ChroniclesFile, 158, (name, known) =>
+    public void Chronicles_are_the_same_as_before() => Reference.AssertUnchanged(Reference.ChroniclesFile, 164, (name, known) =>
     {
         HistoryState state = Write(name);
         return Reference.HashesOf(state, HistoryRows.Build(state), known.ContainsKey("tables"));

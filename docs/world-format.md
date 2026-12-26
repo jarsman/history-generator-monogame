@@ -658,8 +658,8 @@ Era: 0.
 
 ### event.band_destroyed
 
-- {date}, {figure} led {civ} against {band} and destroyed it.
-- `no_leader`: {date}, {civ} hunted down {band} and destroyed it.
+- {date}, {figure} led {civ} against {band} and wiped them out.
+- `no_leader`: {date}, {civ} hunted down {band} and wiped them out.
 - `cultivator`: {date}, {figure} came down from the hermitage alone and wiped out {band}.
 
 Roles: `band` (entity); `civ` (maybe entity); `figure` (maybe figure).  
@@ -848,7 +848,7 @@ Era: 1.
 
 ### event.capital_moved
 
-- {date}, {civ} made {site} its new seat.
+- {date}, {civ} moved the seat of the realm to {site}.
 
 Roles: `civ` (entity); `site` (site).  
 Era: 1.
@@ -1813,7 +1813,7 @@ Era: 1.
 
 ### event.saint_venerated
 
-- {date}, {faith} venerated {figure} as a saint; their tomb at {site} became a holy place.
+- {date}, {faith} venerated {figure} as a saint, and the tomb at {site} became a holy place.
 
 Roles: `faith` (entity); `figure` (figure); `site` (site).  
 Era: 1.
@@ -1868,7 +1868,7 @@ Era: 1.
 
 - `died`: {date}, {old_head} was gone, and {figure} became the head of {school}.
 - `ascended`: {date}, {figure} became the head of {school}, whose last head, {old_head}, now sat on a throne in heaven.
-- `mad`: {date}, {old_head} had gone mad, and {figure} became the head of {school}.
+- `mad`: {date}, {figure} took the place of the mad {old_head} at the head of {school}.
 
 Roles: `figure` (figure); `old_head` (figure); `school` (entity).  
 Details: `variant` (key: `ascended`, `died`, `mad`).  
@@ -2124,7 +2124,7 @@ Era: 0, 1.
 ### event.taxes_raised
 
 - {date}, {ruler} of {civ} squeezed the towns with heavy new taxes.
-- `no_ruler`: {date}, {civ} squeezed its towns with heavy new taxes.
+- `no_ruler`: {date}, {civ} squeezed the towns with heavy new taxes.
 
 Roles: `civ` (entity); `ruler` (figure).  
 Era: 1.
@@ -2173,7 +2173,7 @@ Era: 1.
 ### event.trade_route_opened
 
 - {date}, merchants began carrying {good} from {site} in {from} to {market} in {civ}.
-- `steward`: {date}, {figure}, steward of {from}, opened a trade carrying {good} from {site} to {market} in {civ}.
+- `steward`: {date}, {figure}, steward of {from}, opened a route for {good} from {site} to {market} in {civ}.
 
 Roles: `civ` (entity); `figure` (maybe figure); `from` (entity); `market` (site); `site` (site).  
 Details: `good_key` (key: `fuel.coal`, `gem.emerald`, `gem.quartz`, `gem.ruby`, `gem.sapphire`, `good.food`, `mineral.clay`, `mineral.obsidian`, `mineral.salt`, `ore.copper`, `ore.gold`, `ore.iron`, `ore.silver`, `ore.tin`); `variant` (maybe key: `steward`).  
@@ -2181,14 +2181,14 @@ Era: 1.
 
 ### event.treasury_empty
 
-- {date}, the treasury of {civ} ran dry, and its soldiers went unpaid.
+- {date}, the treasury of {civ} ran dry, and the soldiers went unpaid.
 
 Roles: `civ` (entity).  
 Era: 1.
 
 ### event.treasury_restored
 
-- {date}, {civ} paid its debts and filled its treasury again.
+- {date}, {civ} paid off all debts and filled the treasury again.
 
 Roles: `civ` (entity).  
 Era: 1.

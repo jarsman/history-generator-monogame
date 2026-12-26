@@ -16,23 +16,63 @@ public sealed partial class LegendPages
         var page = new Page(Phrases, null);
         (string, Word) year = ("year", Facts.EndYear);
         page.Add(LineKind.Title, Phrases.Fill("legends.world_title", year));
-        page.Add(LineKind.Heading, Phrases["ages.title"]);
-        page.Add(LineKind.Body, _book.TellAges().First());
-        foreach (Age age in Facts.Ages)
-        {
-            page.Add(LineKind.Row, $"{_plain.NameOf(age.Key)}\n{LegendBook.Capitalize(_plain.SpanOf(age))}", new LegendRef("age", (int)age.Key));
-        }
+        AddWelcome(page);
         page.Add(LineKind.Heading, Phrases["legends.contents"]);
         foreach (Chapter chapter in Enum.GetValues<Chapter>().Where(c => c != Chapter.World))
         {
             string name = CountOf(chapter) is { } count ? Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", count)) : NameOf(chapter);
             page.Add(LineKind.Row, $"{name}\n{Phrases[$"legends.{chapter.ToString().ToLowerInvariant()}_hint"]}", new LegendRef(chapter));
         }
+        page.Add(LineKind.Heading, Phrases["ages.title"]);
+        page.Add(LineKind.Body, _book.TellAges().First());
+        foreach (Age age in Facts.Ages)
+        {
+            page.Add(LineKind.Row, $"{_plain.NameOf(age.Key)}\n{LegendBook.Capitalize(_plain.SpanOf(age))}", new LegendRef("age", (int)age.Key));
+        }
         page.Add(LineKind.Heading, Phrases.Fill("ui.chronicle", ("year", Facts.EndYear)));
         page.Add(LineKind.Body, _book.TellChronicle());
         page.AddItems("ui.realms", _book.TellRealms());
         page.AddItems("ui.story_seeds", _book.TellOpenSeeds());
         return page.Finish();
+    }
+
+    /// <summary>What this world is, how to read about it, and a story, a person and a war to begin with.</summary>
+    private void AddWelcome(Page page)
+    {
+        Fact[] living = [.. Facts.Realms.Where(r => !r.Has("ended_event_id")).OrderByDescending(r => PeopleOf(r.Number("entity_id")))];
+        if (living.Length > 0)
+        {
+            page.Add(LineKind.Body, Phrases.Fill("legends.welcome", ("years", Phrases.Number(Facts.EndYear)),
+                ("realms", Phrases.Join(living.Select(r => _book.Display("entity", r.Number("entity_id")))))));
+        }
+        page.Add(LineKind.Body, Phrases["legends.how_to_read"]);
+
+        var rows = new List<(string Text, LegendRef Target)>();
+        // To look for the novels of a long history takes a while, so there the reader has to ask for them.
+        if (Facts.EndYear > MostYearsToSearch)
+        {
+            rows.Add(($"{Phrases["legends.first_story"]}\n{Phrases["legends.tales_hint"]}", new LegendRef(Chapter.Tales)));
+        }
+        else if (_plain.FindNovels() is [var novel, ..])
+        {
+            rows.Add(($"{_plain.TitleOf(novel)}\n{Phrases["legends.first_story"]}", new LegendRef("novel", novel.Strands[0].Hero)));
+        }
+        if (living.Select(r => _plain.Ties.RulerOf(r.Number("entity_id"), Facts.EndYear)).OfType<int>().FirstOrDefault() is > 0 and var ruler)
+        {
+            rows.Add(($"{_plain.Display("figure", ruler)}\n{Phrases["legends.first_person"]}", new LegendRef("figure", ruler)));
+        }
+        if (Facts["event_collection"].MaxBy(w => w.Number("start_year")) is { } war)
+        {
+            rows.Add(($"{LegendBook.Capitalize(_plain.Display("collection", war.Number("collection_id")))}\n{Phrases["legends.first_war"]}", new LegendRef("collection", war.Number("collection_id"))));
+        }
+        if (rows.Count > 0)
+        {
+            page.Add(LineKind.Heading, Phrases["legends.begin"]);
+            foreach ((string text, LegendRef target) in rows)
+            {
+                page.Add(LineKind.Row, text, target);
+            }
+        }
     }
 
     /// <summary>
@@ -226,7 +266,7 @@ public sealed partial class LegendPages
         page.AddItems("legends.places", TownsOf(self.Id).OrderByDescending(LegendBook.PeopleOf)
             .Select(s => Phrases.Fill("legends.with_note",
                 ("name", _book.Display("site", s.Number("site_id"))),
-                ("note", Phrases.Fill("legends.people_count", ("population", LegendBook.PeopleOf(s)))))).Select(LegendBook.Capitalize));
+                ("note", Phrases.Fill("legends.people_count", ("population", Phrases.Number(LegendBook.PeopleOf(s))))))).Select(LegendBook.Capitalize));
         AddStory(page, Facts.Events(realm: self.Id), self);
         page.Cell = realm.NumberOrNull("capital_site_id") is { } seat ? CellOf(Facts.Get("site", seat)) : null;
         return page.Finish();

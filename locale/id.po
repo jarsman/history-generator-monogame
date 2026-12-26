@@ -1556,7 +1556,7 @@ msgid "event.pilgrimage"
 msgstr "{date}, {figure} berziarah ke {site}, tempat suci {faith}."
 
 msgid "event.preached"
-msgstr "{date}, {figure} menyebarkan ajaran {faith} di {civ}."
+msgstr "{date}, {figure} menyebarkan {faith} di {civ}."
 
 msgid "event.martyred"
 msgstr "{date}, {ruler} dari {civ} menghukum mati {figure} karena menyebarkan agama asing."
@@ -2019,7 +2019,7 @@ msgid "bandform.trolls"
 msgstr "para troll {name}"
 
 msgid "bandform.spiders"
-msgstr "sarang laba-laba raksasa {name}"
+msgstr "kawanan laba-laba raksasa {name}"
 
 msgid "bandform.undead"
 msgstr "pasukan mayat hidup {name}"
@@ -2804,6 +2804,24 @@ msgstr "Tidak ada yang cocok dengan pencarian ini."
 msgid "legends.search"
 msgstr "Cari"
 
+msgid "legends.welcome"
+msgstr "Dunia ini punya {years} tahun sejarah tertulis. Negeri yang masih berdiri hari ini: {realms}."
+
+msgid "legends.how_to_read"
+msgstr "Sejarah ini tidak ditulis siapa pun: semuanya dijalankan bulan demi bulan. Pilih nama yang berwarna untuk membacanya, dan « untuk kembali."
+
+msgid "legends.begin"
+msgstr "Mulai dari sini"
+
+msgid "legends.first_story"
+msgstr "Cerita pertama untuk dibaca"
+
+msgid "legends.first_person"
+msgstr "Seseorang yang berkuasa hari ini, dan bagaimana sampai ke sana"
+
+msgid "legends.first_war"
+msgstr "Perang terbaru, dan siapa pemenangnya"
+
 msgid "legends.contents"
 msgstr "Daftar isi"
 
@@ -3358,6 +3376,9 @@ msgstr "{a} dan {b} adalah suami istri."
 
 msgid "tale.were_parent"
 msgstr "{b} adalah anak {a}."
+
+msgid "tale.were_childofboth"
+msgstr "{a} adalah anak {b} dan {c}."
 
 msgid "tale.were_child"
 msgstr "{a} adalah anak {b}."
@@ -4404,7 +4425,7 @@ msgid "legends.curse_lifted"
 msgstr "{curse} Terangkat pada {year}."
 
 msgid "saga.before"
-msgstr "{dynasty} sudah bertakhta sebelum {name}. Yang terakhir duduk di sana adalah {other}."
+msgstr "Sebelum {name}, takhta dipegang {other} dari {dynasty}."
 
 msgid "position.regent"
 msgstr "wali penguasa"
@@ -5550,10 +5571,169 @@ msgid "novel.maker"
 msgstr "{who}; pernah membuat {artifact}"
 
 msgid "tale.same_month"
-msgstr "di bulan yang sama"
+msgstr "pada bulan yang sama"
 
 msgid "portrait.carries"
 msgstr "selalu membawa {keepsake}"
 
 msgid "tale.office_went_to"
 msgstr "Jabatan itu jatuh ke tangan {name}."
+
+msgid "base.title"
+msgstr "Dirikan markas"
+
+msgid "base.intro"
+msgstr "Pilih sebuah tempat, atau ketuk peta. Kamu akan hidup bersama tetangganya."
+
+msgid "base.no_spot"
+msgstr "Dunia ini tidak punya tempat untuk markas."
+
+msgid "base.cannot"
+msgstr "Tempat itu tidak bisa dihuni: di sana air, atau terlalu dekat dengan tempat lain."
+
+msgid "base.settle"
+msgstr "Menetap di sini"
+
+msgid "base.advance"
+msgstr "Lewati {years} tahun"
+
+msgid "base.advancing"
+msgstr "{years} tahun berlalu…"
+
+msgid "base.founded"
+msgstr "Markasmu di {region}, tahun {year}"
+
+msgid "base.unseen"
+msgstr "Sejarah belum mengenal markasmu: negeri-negeri di sekitarnya bertindak seolah tidak ada yang tinggal di sini."
+
+msgid "base.kind_fertile"
+msgstr "Tanah subur"
+
+msgid "base.kind_rich"
+msgstr "Kaya tambang"
+
+msgid "base.kind_border"
+msgstr "Di antara dua musuh"
+
+msgid "base.kind_ruin"
+msgstr "Dekat reruntuhan"
+
+msgid "base.kind_picked"
+msgstr "Pilihanmu sendiri"
+
+msgid "base.here"
+msgstr "Tempat ini"
+
+msgid "base.place"
+msgstr "{region}: {biome}. Kesuburan {fertility} dari 100, {temperature} °C, hujan {rainfall} mm setahun."
+
+msgid "base.river"
+msgstr "Ada sungai yang mengalir di sini."
+
+msgid "base.digs"
+msgstr "Di dalam tanah sekitarnya: {goods}."
+
+msgid "base.land_of"
+msgstr "Tanah ini milik {civ}."
+
+msgid "base.land_free"
+msgstr "Tanah ini tidak dimiliki siapa pun."
+
+msgid "base.neighbours"
+msgstr "Para tetangga"
+
+msgid "base.neighbour"
+msgstr "{civ}: {people} jiwa, hidup dari {livelihood}. Tempat mereka yang terdekat adalah {site}, {way}."
+
+msgid "base.ruler"
+msgstr "Penguasanya {ruler}, berusia {age} tahun."
+
+msgid "base.gods"
+msgstr "Mereka berdoa kepada {gods}."
+
+msgid "base.grudge"
+msgstr "Dengan {other} mereka {feeling}."
+
+msgid "base.reason"
+msgstr "Perselisihan terakhir: {event}"
+
+msgid "base.ruin"
+msgstr "Reruntuhan terdekat"
+
+msgid "base.ruin_way"
+msgstr "{site}, {way}."
+
+msgid "base.relics"
+msgstr "Yang masih tergeletak di sana: {relics}."
+
+msgid "base.beast"
+msgstr "Binatang raksasa terdekat"
+
+msgid "base.beast_way"
+msgstr "{beast} tinggal di {site}, {way}."
+
+msgid "base.rumours"
+msgstr "Yang dibicarakan orang"
+
+msgid "base.way"
+msgstr "{cells} petak ke arah {direction}"
+
+msgid "base.way_one"
+msgstr "satu petak ke arah {direction}"
+
+msgid "base.dir_0"
+msgstr "utara"
+
+msgid "base.dir_1"
+msgstr "timur laut"
+
+msgid "base.dir_2"
+msgstr "timur"
+
+msgid "base.dir_3"
+msgstr "tenggara"
+
+msgid "base.dir_4"
+msgstr "selatan"
+
+msgid "base.dir_5"
+msgstr "barat daya"
+
+msgid "base.dir_6"
+msgstr "barat"
+
+msgid "base.dir_7"
+msgstr "barat laut"
+
+msgid "base.changed"
+msgstr "Yang berubah dari tahun {from} sampai {to}"
+
+msgid "base.changed_nothing"
+msgstr "Tetanggamu masih seperti dulu."
+
+msgid "base.happened"
+msgstr "Yang terjadi"
+
+msgid "base.change_land"
+msgstr "Tanah di sekitar markas sekarang milik {to}."
+
+msgid "base.change_land_free"
+msgstr "Tanah di sekitar markas tidak lagi dimiliki siapa pun."
+
+msgid "base.change_ruler"
+msgstr "{to} sekarang menguasai {civ}, menggantikan {from}."
+
+msgid "base.change_grown"
+msgstr "{civ} bertambah dari {from} menjadi {to} jiwa."
+
+msgid "base.change_shrunk"
+msgstr "{civ} berkurang dari {from} menjadi {to} jiwa."
+
+msgid "base.change_warmer"
+msgstr "{civ} dan {other} lebih akur daripada dulu."
+
+msgid "base.change_colder"
+msgstr "{civ} dan {other} makin saling membenci."
+
+msgid "base.change_fall"
+msgstr "{civ} sudah tidak ada lagi."

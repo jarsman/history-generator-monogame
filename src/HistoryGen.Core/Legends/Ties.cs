@@ -108,6 +108,10 @@ internal sealed class Ties
     public Fact? RivalryOf(int a, int b, int year) =>
         _links[(a, b)].FirstOrDefault(l => l.Text("link_type") == "link.rival" && l.Number("start_year") <= year && (l.NumberOrNull("end_year") ?? year) >= year);
 
+    /// <summary>The friendship of two people in a year, if there was one.</summary>
+    public Fact? FriendshipOf(int a, int b, int year) =>
+        _links[(a, b)].FirstOrDefault(l => l.Text("link_type") == "link.friend" && l.Number("start_year") <= year && (l.NumberOrNull("end_year") ?? year) >= year);
+
     /// <summary>The times on the throne of a realm.</summary>
     public IEnumerable<Fact> ReignsOf(int realm) => _reigns[realm];
 
