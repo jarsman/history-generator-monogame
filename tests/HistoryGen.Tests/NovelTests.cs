@@ -215,6 +215,21 @@ public class NovelTests
         Assert.Contains(novel.Chapters.SelectMany(c => c.Scenes), s => s.Text("type") == "event.hunger_oath");
     }
 
+    /// <summary>In world 33 Sibyl is at home in Lorland at the marriage, and flees to the Harkar Clans many years later.</summary>
+    [Fact]
+    public void A_chapter_is_set_where_its_voice_lived_then()
+    {
+        (LegendBook book, Novel novel) = NovelOf(33);
+        TalePart[] parts = [.. book.Tell(novel).Parts];
+        string SettingOf(string chapter) => parts.First(p => p.Heading.StartsWith(chapter, StringComparison.Ordinal)).Lines[0].Text;
+        Assert.StartsWith("The setting is the Kingdom of Lorland.", SettingOf("Chapter 2: Sibyl"), StringComparison.Ordinal);
+        Assert.StartsWith("The setting is the Harkar Clans.", SettingOf("Chapter 12: Sibyl"), StringComparison.Ordinal);
+    }
+
+    /// <summary>A relic is told of by the realm that lost it. In world 39 it is taken from Gromar.</summary>
+    [Fact]
+    public void A_relic_belongs_to_those_who_were_robbed() => Assert.Equal("The relic of the Dragar Clans", LazyBooks.Value[38].TitleOf(NovelOf(39).Novel));
+
     /// <summary>Each theme has a title of its own, in every language.</summary>
     [Fact]
     public void Every_theme_has_a_title() => Assert.All(Phrasebook.Languages, language =>

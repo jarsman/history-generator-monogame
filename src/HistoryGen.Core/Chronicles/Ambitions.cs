@@ -144,9 +144,9 @@ internal sealed class Ambitions(Chronicle story) : Chapter(story)
             return;
         }
         Figure ruler = Regents.VoiceOf(realm);
-        if (figure == ruler)
+        if (figure == ruler || !Offices.CanServeAs(figure, office))
         {
-            figure.Goal = null; // a regent has more than an office
+            figure.Goal = null; // a regent has more than an office, and nobody fights without hands
             return;
         }
         if (Offices.HolderOf(realm, office) is not { } holder)

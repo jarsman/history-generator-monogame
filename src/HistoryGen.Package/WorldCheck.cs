@@ -197,6 +197,12 @@ public static class WorldCheck
             FROM position_held a JOIN position_held b USING (figure_id)
             WHERE a.entity_id < b.entity_id AND a.start_year < coalesce(b.end_year, 1e9) AND b.start_year < coalesce(a.end_year, 1e9)
             """),
+        ("Someone without hands leads an army or fights for a realm", """
+            SELECT 'figure ' || a.ref_id || ' in ' || a.year FROM named a
+                JOIN named l ON l.type = 'event.law_enforced' AND l.role = 'figure' AND l.ref_id = a.ref_id AND l.event_id < a.event_id
+            WHERE a.type = 'event.appointed' AND a.role = 'figure' AND json_extract(l.params_json, '$.variant') = 'last_hand'
+                AND json_extract(a.params_json, '$.position_key') IN ('position.marshal', 'position.champion')
+            """),
         // No people is grown at ten.
         ("A small child rules, kills or makes a discovery", """
             SELECT 'figure ' || n.ref_id || ' in ' || n.type || ' in ' || n.year FROM named n JOIN figure f ON n.kind = 'figure' AND f.figure_id = n.ref_id

@@ -29,13 +29,16 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
     public static Figure? HolderOf(Realm realm, string office) =>
         realm.Offices.GetValueOrDefault(office) is { IsAlive: true } holder && holder.Realm == realm ? holder : null;
 
+    /// <summary>Whoever lost both hands to the law leads no army and fights for nobody.</summary>
+    public static bool CanServeAs(Figure figure, string office) => office is not (Marshal or Champion) || !figure.IsHandless;
+
     /// <summary>How well someone would do in an office.</summary>
     public static int SkillFor(Figure figure, string office)
     {
         Dictionary<string, int> traits = figure.Traits;
         return office switch
         {
-            Marshal or Champion when figure.IsHandless => 0,
+            _ when !CanServeAs(figure, office) => 0,
             Marshal => traits["skill_war"] * 2 + traits["bravery"] / 2 + traits["skill_rule"] / 2,
             HighPriest => traits["piety"] * 2 + traits["skill_lore"],
             Steward => traits["skill_rule"] * 2 + traits["skill_lore"] / 2 + traits["greed"] / 4,
@@ -79,11 +82,11 @@ internal sealed class Offices(Chronicle story) : Chapter(story)
     /// passed over may resent it.
     /// </summary>
     /// <param name="chosen">Gets the office without a contest.</param>
-    /// <returns>Null if there is no ruler to appoint anyone, or if the chosen one rules already.</returns>
+    /// <returns>Null if there is no ruler to appoint anyone, if the chosen one rules already, or if they cannot hold a sword any more.</returns>
     public Figure? Appoint(Realm realm, string office, HistoryEvent? cause, Figure? chosen = null)
     {
         Figure ruler = Regents.VoiceOf(realm);
-        if (!ruler.IsAlive || chosen == ruler)
+        if (!ruler.IsAlive || chosen == ruler || (chosen is not null && !CanServeAs(chosen, office)))
         {
             return null;
         }
