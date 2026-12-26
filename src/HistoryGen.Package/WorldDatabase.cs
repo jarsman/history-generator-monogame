@@ -6,15 +6,16 @@ namespace HistoryGen.Package;
 /// <summary>Reads and writes world.histdb, a SQLite database with the tables of WorldSchema.</summary>
 public static class WorldDatabase
 {
-    public static IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>> Read(string path)
+    /// <param name="format">The format of the world. What came later is empty.</param>
+    public static IReadOnlyDictionary<string, IReadOnlyList<DbValue[]>> Read(string path, string format, IReadOnlyList<Table>? schema = null)
     {
         try
         {
             using SqliteConnection db = Open(path, SqliteOpenMode.ReadOnly);
             var tables = new Dictionary<string, IReadOnlyList<DbValue[]>>();
-            foreach (Table table in WorldSchema.Tables)
+            foreach (Table table in schema ?? WorldSchema.Tables)
             {
-                tables[table.Name] = ReadTable(db, table);
+                tables[table.Name] = WorldVersions.Has(format, table.Since) ? ReadTable(db, table, format) : [];
             }
             return tables;
         }
@@ -57,11 +58,11 @@ public static class WorldDatabase
         return db;
     }
 
-    private static List<DbValue[]> ReadTable(SqliteConnection db, Table table)
+    private static List<DbValue[]> ReadTable(SqliteConnection db, Table table, string format)
     {
         using SqliteCommand command = db.CreateCommand();
         // rowid is the order the rows were written in, which is the order they are hashed in.
-        command.CommandText = $"SELECT {string.Join(", ", table.Columns.Select(c => c.Name))} FROM {table.Name} ORDER BY rowid";
+        command.CommandText = $"SELECT {string.Join(", ", table.Columns.Select(c => WorldVersions.Has(format, c.Since) ? c.Name : "NULL"))} FROM {table.Name} ORDER BY rowid";
         using SqliteDataReader reader = command.ExecuteReader();
         var rows = new List<DbValue[]>();
         while (reader.Read())

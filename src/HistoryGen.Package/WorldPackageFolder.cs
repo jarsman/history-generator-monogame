@@ -31,7 +31,7 @@ public static class WorldPackageFolder
             {
                 Manifest = manifest,
                 Cells = cells,
-                Tables = WorldDatabase.Read(Path.Combine(folder, DatabaseFile)),
+                Tables = WorldDatabase.Read(Path.Combine(folder, DatabaseFile), manifest.FormatVersion),
                 Definitions = Directory.EnumerateFiles(Path.Combine(folder, DefinitionsFolder), "*.json")
                     .ToDictionary(f => Path.GetFileNameWithoutExtension(f), File.ReadAllText),
             };

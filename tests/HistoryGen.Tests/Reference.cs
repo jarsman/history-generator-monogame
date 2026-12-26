@@ -75,8 +75,8 @@ internal static class Reference
         var hashes = new JsonObject { ["content_hash"] = ContentHash.Compute(state.Map.ToCells(), tables)[ContentHash.Prefix.Length..] };
         if (withTables)
         {
-            hashes["tables"] = new JsonObject(tables.Where(t => t.Value.Count > 0).OrderBy(t => t.Key, StringComparer.Ordinal)
-                .Select(t => KeyValuePair.Create(t.Key, (JsonNode?)ContentHash.OfTable(t.Value))));
+            hashes["tables"] = new JsonObject(tables.Where(t => t.Value.Count > 0 && WorldSchema.Tables.Single(s => s.Name == t.Key).Since is null).OrderBy(t => t.Key, StringComparer.Ordinal)
+                .Select(t => KeyValuePair.Create(t.Key, (JsonNode?)ContentHash.OfTable(t.Key, t.Value))));
         }
         return hashes;
     }

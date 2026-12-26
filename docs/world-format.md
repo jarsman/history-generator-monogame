@@ -25,7 +25,8 @@ All keys that can appear are in [world-format.json](world-format.json), for tool
   Show `word` if it is there, else the two meanings by the text `name.pattern`.
 - **Empty.** An empty value means "none" or "not yet": a figure without `death_year` is alive, and a realm without `ended_event_id` stands.
 - **Numbers** are whole. There are no decimals anywhere.
-- **Versions.** Before 1.0 a program reads only worlds with the same first two numbers of the format version.
+- **Versions.** Before 1.0 a program reads only worlds with the same first two numbers of the format version. From 1.0 on, 1.1 and
+  later only add tables, and columns at the end of a table. So a game made for 1.0 reads every 1.x world, if it asks for columns by name.
 
 ## manifest.json
 

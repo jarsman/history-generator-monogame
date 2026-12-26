@@ -223,8 +223,20 @@ Any change to the history of a known seed fails the tests. If the change is mean
 
 ## What a version promises
 
-Before 1.0 nothing: any version may change the histories or the format of a world. `WorldVersions` already holds the rule for
-later: within 1.x a newer version opens and continues the worlds of an older one. What else may change after 1.0 is not decided yet.
+Before 1.0 nothing: any version may change the histories or the format of a world. From 1.0 on, for every 1.x:
+
+- **Same history.** The same seed, world size, land share, climate and number of years give the same history. A history that
+  contradicts itself waits for 2.0, and only its telling is mended. A seed that crashes is fixed at once.
+- **Old worlds open.** A newer version opens and continues every world of an older one. 2.0 need not.
+
+| Change | Earliest version |
+|---|---|
+| Sentences, translations, screens, speed | 1.0.1 |
+| Which novels and tales are picked, a new language, a new setting that leaves other worlds as they are | 1.1 |
+| New tables, or new columns at the end of a table (see `WorldSchema`) | 1.1 |
+| Events, odds, names, definitions that change a history, anything removed or renamed | 2.0 |
+
+The rules of the games are not part of this. They have versions of their own.
 
 `tests/BrowserCheck` makes six reference worlds with the runtime of browsers and compares them. It runs once a week, beside
 the tests on Windows, macOS and Linux.
