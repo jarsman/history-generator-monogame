@@ -6562,3 +6562,114 @@ msgstr "{number} metres"
 
 msgid "city.no_plan"
 msgstr "There is no plan for {name}. Plans show settlements where people live, but not towers, monasteries and lairs."
+
+msgid "legends.heaven"
+msgstr "Gods and cultivation"
+
+msgid "legends.heaven_hint"
+msgstr "Who sits in heaven, who fell, and how mortals climb there"
+
+msgid "legends.heaven_about"
+msgstr "A god is as strong as the prayers of the faithful. A mortal can climb to heaven too: they choose one of four ways, pass five stages, and at the last one challenge a god for the throne. Who wins becomes the god, and the old one falls."
+
+msgid "legends.filter_gods"
+msgstr "Only gods"
+
+msgid "legends.thrones"
+msgstr "On the thrones of heaven"
+
+msgid "legends.fallen_gods"
+msgstr "Fallen gods"
+
+msgid "legends.ways"
+msgstr "The ways to heaven"
+
+msgid "legends.stages"
+msgstr "The stages, from the first to the last"
+
+msgid "legends.seekers_now"
+msgstr "On the path today"
+
+msgid "legends.seekers_before"
+msgstr "Those who walked it before"
+
+msgid "legends.god_since"
+msgstr "once a mortal, on the throne since {when}"
+
+msgid "legends.cast_down_by"
+msgstr "cast down by {god} in {when}"
+
+msgid "legends.throne_lost"
+msgstr "Lost the throne to"
+
+msgid "legends.climb"
+msgstr "The climb to heaven"
+
+msgid "legends.way_unwalked"
+msgstr "nobody has walked it yet"
+
+msgid "legends.way_walked"
+msgstr "people who walked it: {count}"
+
+msgid "legends.way_risen"
+msgstr "became gods: {count}"
+
+msgid "legends.way_price"
+msgstr "What it takes first"
+
+msgid "legends.price_joy"
+msgstr "joy"
+
+msgid "legends.price_tie"
+msgstr "the memory of someone dear"
+
+msgid "legends.price_mercy"
+msgstr "mercy"
+
+msgid "legends.price_faith"
+msgstr "faith in the gods"
+
+msgid "legends.way_count"
+msgstr "People who walked it"
+
+msgid "legends.way_mad"
+msgstr "Went mad on it"
+
+msgid "legends.way_gods"
+msgstr "Gods who came this way"
+
+msgid "legends.way_schools"
+msgstr "Schools that teach it"
+
+msgid "legends.way_books"
+msgstr "Books about it"
+
+msgid "legends.stage_life"
+msgstr "lifespan: {percent}% of the usual"
+
+msgid "legends.stage_next"
+msgstr "Next stage"
+
+msgid "legends.stage_ended"
+msgstr "Died without getting further"
+
+msgid "stage.breath_about"
+msgstr "The beginner learns to draw strength from the breath. Many can reach this stage, and few notice a change."
+
+msgid "stage.foundation_about"
+msgstr "Body and mind become strong enough to carry more. From here on, a failed step kills more often, and can drive mad."
+
+msgid "stage.core_about"
+msgstr "The strength gathers into a core that shines like gold. Those who reach it can become masters and take disciples."
+
+msgid "stage.soul_about"
+msgstr "A second self wakes within the first. The step to the last stage is the hardest of all, and most of those who try it fail."
+
+msgid "stage.threshold_about"
+msgstr "Only heaven is left above. Here they wait for a god to grow weak, though not forever, and then challenge that god for the throne."
+
+msgid "legends.god_mortal"
+msgstr "once a mortal"
+
+msgid "legends.throne_once"
+msgstr "Once on the throne of heaven"

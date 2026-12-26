@@ -6562,3 +6562,114 @@ msgstr "{number} meter"
 
 msgid "city.no_plan"
 msgstr "Tidak ada denah untuk {name}. Denah dibuat untuk permukiman yang masih dihuni, bukan untuk menara, biara, dan sarang."
+
+msgid "legends.heaven"
+msgstr "Dewa dan kultivasi"
+
+msgid "legends.heaven_hint"
+msgstr "Siapa yang bertakhta di langit, siapa yang jatuh, dan cara manusia fana naik ke sana"
+
+msgid "legends.heaven_about"
+msgstr "Seorang dewa sekuat doa para penganutnya. Manusia fana pun bisa naik ke langit: mereka memilih satu dari empat jalan, melewati lima tingkat, lalu di tingkat terakhir menantang seorang dewa untuk merebut takhtanya. Yang menang menjadi dewa, dan dewa lama jatuh."
+
+msgid "legends.filter_gods"
+msgstr "Hanya dewa"
+
+msgid "legends.thrones"
+msgstr "Di takhta langit"
+
+msgid "legends.fallen_gods"
+msgstr "Dewa yang jatuh"
+
+msgid "legends.ways"
+msgstr "Jalan ke langit"
+
+msgid "legends.stages"
+msgstr "Tingkat, dari yang pertama sampai yang terakhir"
+
+msgid "legends.seekers_now"
+msgstr "Yang masih menempuhnya"
+
+msgid "legends.seekers_before"
+msgstr "Yang dulu menempuhnya"
+
+msgid "legends.god_since"
+msgstr "dulunya manusia fana, bertakhta sejak {when}"
+
+msgid "legends.cast_down_by"
+msgstr "dijatuhkan oleh {god} pada {when}"
+
+msgid "legends.throne_lost"
+msgstr "Takhtanya direbut oleh"
+
+msgid "legends.climb"
+msgstr "Pendakian ke langit"
+
+msgid "legends.way_unwalked"
+msgstr "belum ada yang menempuhnya"
+
+msgid "legends.way_walked"
+msgstr "yang pernah menempuhnya: {count} orang"
+
+msgid "legends.way_risen"
+msgstr "menjadi dewa: {count}"
+
+msgid "legends.way_price"
+msgstr "Yang pertama direnggutnya"
+
+msgid "legends.price_joy"
+msgstr "kegembiraan"
+
+msgid "legends.price_tie"
+msgstr "ingatan tentang orang tersayang"
+
+msgid "legends.price_mercy"
+msgstr "belas kasih"
+
+msgid "legends.price_faith"
+msgstr "iman kepada para dewa"
+
+msgid "legends.way_count"
+msgstr "Yang pernah menempuhnya"
+
+msgid "legends.way_mad"
+msgstr "Yang hilang akal di jalan ini"
+
+msgid "legends.way_gods"
+msgstr "Dewa yang naik lewat jalan ini"
+
+msgid "legends.way_schools"
+msgstr "Perguruan yang mengajarkannya"
+
+msgid "legends.way_books"
+msgstr "Kitab tentang jalan ini"
+
+msgid "legends.stage_life"
+msgstr "umur: {percent}% dari umur biasa"
+
+msgid "legends.stage_next"
+msgstr "Tingkat berikutnya"
+
+msgid "legends.stage_ended"
+msgstr "Meninggal tanpa melangkah lebih jauh"
+
+msgid "stage.breath_about"
+msgstr "Pemula belajar menghimpun kekuatan dari napas. Banyak yang bisa mencapai tingkat ini, dan sedikit yang merasakan perubahannya."
+
+msgid "stage.foundation_about"
+msgstr "Tubuh dan pikiran menjadi cukup kuat untuk menanggung lebih banyak. Mulai dari sini, langkah yang gagal lebih sering membunuh, dan bisa membuat gila."
+
+msgid "stage.core_about"
+msgstr "Kekuatan itu berkumpul menjadi inti yang bersinar seperti emas. Yang mencapainya bisa menjadi guru dan menerima murid."
+
+msgid "stage.soul_about"
+msgstr "Diri kedua terbangun di dalam diri yang pertama. Langkah ke tingkat terakhir adalah yang paling sulit, dan kebanyakan yang mencobanya gagal."
+
+msgid "stage.threshold_about"
+msgstr "Di atasnya hanya ada langit. Di sini mereka menunggu seorang dewa melemah, tetapi tidak selamanya, lalu menantangnya untuk merebut takhta."
+
+msgid "legends.god_mortal"
+msgstr "dulunya manusia fana"
+
+msgid "legends.throne_once"
+msgstr "Pernah di takhta langit"

@@ -6562,3 +6562,114 @@ msgstr "{number}米"
 
 msgid "city.no_plan"
 msgstr "没有{name}的平面图。平面图只画仍有人居住的聚落，不画高塔、修道院和巢穴。"
+
+msgid "legends.heaven"
+msgstr "神明与修行"
+
+msgid "legends.heaven_hint"
+msgstr "谁位列天庭，谁已陨落，凡人又如何飞升"
+
+msgid "legends.heaven_about"
+msgstr "神明的力量来自信徒的祈祷。凡人也能登天：先从四条道中择一而行，历经五个境界，最后向一位神明挑战，争夺神位。胜者成神，旧神陨落。"
+
+msgid "legends.filter_gods"
+msgstr "只看神明"
+
+msgid "legends.thrones"
+msgstr "位列天庭"
+
+msgid "legends.fallen_gods"
+msgstr "陨落的神明"
+
+msgid "legends.ways"
+msgstr "登天之道"
+
+msgid "legends.stages"
+msgstr "境界，由低到高"
+
+msgid "legends.seekers_now"
+msgstr "如今的修行者"
+
+msgid "legends.seekers_before"
+msgstr "昔日的修行者"
+
+msgid "legends.god_since"
+msgstr "曾是凡人，{when}登上神位"
+
+msgid "legends.cast_down_by"
+msgstr "{when}被{god}击落"
+
+msgid "legends.throne_lost"
+msgstr "神位被夺于"
+
+msgid "legends.climb"
+msgstr "登天历程"
+
+msgid "legends.way_unwalked"
+msgstr "尚无人行此道"
+
+msgid "legends.way_walked"
+msgstr "行此道者：{count}人"
+
+msgid "legends.way_risen"
+msgstr "成神者：{count}人"
+
+msgid "legends.way_price"
+msgstr "最先夺去的"
+
+msgid "legends.price_joy"
+msgstr "欢乐"
+
+msgid "legends.price_tie"
+msgstr "对至亲之人的记忆"
+
+msgid "legends.price_mercy"
+msgstr "怜悯"
+
+msgid "legends.price_faith"
+msgstr "对神明的信仰"
+
+msgid "legends.way_count"
+msgstr "行此道的人数"
+
+msgid "legends.way_mad"
+msgstr "走火入魔的人数"
+
+msgid "legends.way_gods"
+msgstr "由此道成神者"
+
+msgid "legends.way_schools"
+msgstr "传授此道的门派"
+
+msgid "legends.way_books"
+msgstr "记载此道的典籍"
+
+msgid "legends.stage_life"
+msgstr "寿命：常人的{percent}%"
+
+msgid "legends.stage_next"
+msgstr "下一境界"
+
+msgid "legends.stage_ended"
+msgstr "止步于此而逝的人数"
+
+msgid "stage.breath_about"
+msgstr "初学者学着从呼吸中汲取力量。许多人能到此境界，却少有人察觉变化。"
+
+msgid "stage.foundation_about"
+msgstr "身心变得足够坚韧，能承受更多。由此开始，失败更常致命，也可能令人疯狂。"
+
+msgid "stage.core_about"
+msgstr "力量凝聚成一颗如金子般发光的核心。到此境界者可以为师，收授弟子。"
+
+msgid "stage.soul_about"
+msgstr "第二个自我在体内苏醒。迈向最后境界的一步最为艰难，多数尝试者都失败了。"
+
+msgid "stage.threshold_about"
+msgstr "其上唯有天庭。他们在此等候某位神明衰弱，但不会永远等下去，然后向其挑战，争夺神位。"
+
+msgid "legends.god_mortal"
+msgstr "曾是凡人"
+
+msgid "legends.throne_once"
+msgstr "曾位列天庭"

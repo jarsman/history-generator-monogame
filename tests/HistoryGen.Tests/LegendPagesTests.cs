@@ -48,7 +48,7 @@ public class LegendPagesTests
                 Assert.NotEmpty(page.Lines);
                 foreach (LegendLine line in page.Lines)
                 {
-                    Assert.DoesNotMatch(@"\{\w+\}|[\uE000-\uE002]|\b(ui|legends|tale|saga|oath|novel|portrait|look|habit|speech|keepsake|event|name|seed|race|cause|occupation|worker|guild|state|goal|biome|change|wish|fade|sex)\.\w|^\W*$", line.Text.Text);
+                    Assert.DoesNotMatch(@"\{\w+\}|[\uE000-\uE002]|\b(ui|legends|tale|saga|oath|novel|portrait|look|habit|speech|keepsake|event|name|seed|race|cause|occupation|worker|guild|way|stage|price|state|goal|biome|change|wish|fade|sex)\.\w|^\W*$", line.Text.Text);
                     Assert.DoesNotMatch(@"(?i)\b([a-z]{3,}) \1\b", line.Text.Text); // "ajaran Ajaran"
                     Assert.All(line.Text.Links, l =>
                     {
@@ -99,6 +99,47 @@ public class LegendPagesTests
         string[] words = first.Text.Text.ToUpperInvariant().Split([' ', '\n']);
         Assert.Contains(first.Target, pages.List(Chapter.People, new(FilterKind.All), $"{words[^1]} {words[0]}").Lines.Select(l => l.Target));
         Assert.Equal(0, Rows(Chapter.People, new(FilterKind.All), "no such person"));
+    }
+
+    /// <summary>The chapter of the gods has every god and everyone who tried to become one, each once and under the right heading.</summary>
+    [Fact]
+    public void The_chapter_of_the_gods_holds_every_god_and_every_seeker()
+    {
+        foreach (WorldPackage world in Worlds)
+        {
+            var facts = new Facts(world.Tables);
+            LegendPages pages = Open(world, "en");
+            LegendLine[] lines = [.. pages.List(Chapter.Heaven, new(FilterKind.All)).Lines];
+            LegendRef[] Under(string heading) =>
+                [.. lines.SkipWhile(l => l.Kind != LineKind.Heading || l.Text.Text != heading).Skip(1).TakeWhile(l => l.Kind == LineKind.Row).Select(l => l.Target!.Value)];
+            IEnumerable<LegendRef> Gods(bool fallen) => facts["entity"].Where(e => e.Text("type") == "entity.deity" && e.Has("ended_event_id") == fallen)
+                .Select(e => new LegendRef("entity", e.Number("entity_id")));
+            IEnumerable<LegendRef> Seekers(params string[] states) => facts["cultivator"].Where(c => states.Contains(c.Text("state_key")))
+                .Select(c => new LegendRef("figure", c.Number("figure_id")));
+
+            Assert.Equivalent(Gods(false), Under("On the thrones of heaven"), strict: true);
+            Assert.Equivalent(Gods(true), Under("Fallen gods"), strict: true);
+            Assert.Equal(4, Under("The ways to heaven").Length);
+            Assert.Equal(5, Under("The stages, from the first to the last").Length);
+            Assert.Equivalent(Seekers("cultivation.walking", "cultivation.mad"), Under("On the path today"), strict: true);
+            Assert.Equivalent(Seekers("cultivation.dead", "cultivation.ascended"), Under("Those who walked it before"), strict: true);
+            Assert.Equal(Gods(false).Count() + Gods(true).Count(), pages.List(Chapter.Heaven, new(FilterKind.Gods)).Lines.Count(l => l.Target is not null));
+        }
+    }
+
+    /// <summary>The page of a god who was a mortal tells the way up, and who lost the throne to them points to them.</summary>
+    [Fact]
+    public void A_god_who_was_a_mortal_shows_the_climb()
+    {
+        var facts = new Facts(Worlds[0].Tables);
+        LegendPages pages = Open(Worlds[0], "en");
+        Fact seeker = facts["cultivator"].First(c => c.Text("state_key") == "cultivation.ascended");
+        LegendRef god = new("entity", seeker.Number("god_entity_id"));
+        LegendLine[] climb = [.. pages.Open(god).Lines.SkipWhile(l => l.Text.Text != "The climb to heaven").Skip(1).TakeWhile(l => l.Kind == LineKind.Item)];
+        Assert.Equal("event.ascended", facts.Get("event", climb[^1].Target!.Value.Id).Text("type"));
+        Assert.True(climb.Length >= seeker.Number("stage"));
+        LegendRef fallen = new("entity", facts.Get("entity", god.Id).Json("values_json").GetProperty("replaced").GetInt32());
+        Assert.Contains(pages.Open(fallen).Lines, l => l.Text.Links.Any(k => k.Target == god) && l.Text.Text.StartsWith("Lost the throne to", StringComparison.Ordinal));
     }
 
     /// <summary>From the first pair until today there is one line of time, and each event is in one age of it.</summary>

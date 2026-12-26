@@ -7,7 +7,8 @@ namespace HistoryGen.Core.Legends;
 public sealed partial class LegendPages
 {
     /// <summary>One line of a list, with what the filters need.</summary>
-    private sealed record Entry(LegendLine Line, IReadOnlySet<int> Realms, FilterKind[] Kinds, int Age = 0, int Century = 0);
+    /// <param name="Section">The heading it stands under, or "" in a list without them.</param>
+    private sealed record Entry(LegendLine Line, IReadOnlySet<int> Realms, FilterKind[] Kinds, int Age = 0, int Century = 0, string Section = "");
 
     private static readonly IReadOnlySet<int> NoRealms = new HashSet<int>();
 
@@ -33,6 +34,7 @@ public sealed partial class LegendPages
                     .. _oaths.Value.Select(o => TaleRow(RefOf(o), _plain.TitleOf(o), _plain.Summarize(o))),
                     .. _tales.Value.Select(t => TaleRow(new LegendRef("tale", t.Hero), _plain.TitleOf(t), _plain.Summarize(t))),
                 ],
+                Chapter.Heaven => ListHeaven(),
                 Chapter.Origins => ListOrigins(),
                 Chapter.Timeline => ListEvents(),
                 Chapter.People => ListPeople(),

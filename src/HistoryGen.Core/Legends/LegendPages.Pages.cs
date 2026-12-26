@@ -177,11 +177,12 @@ public sealed partial class LegendPages
         }
         if (Facts["entity"].FirstOrDefault(e => e.Text("type") == "entity.deity" && ValueOf(e, "mortal") == self.Id) is { } god)
         {
-            page.AddField("legends.throne", _book.TellGod(god.Number("entity_id")));
+            page.AddField(god.Has("ended_event_id") ? "legends.throne_once" : "legends.throne", ThroneItem(god));
         }
         if (Facts["cultivator"].FirstOrDefault(c => c.Number("figure_id") == self.Id) is { } cultivator)
         {
-            page.AddField("legends.way", LegendBook.Capitalize(Phrases.Join([Phrases[cultivator.Text("way_key")], Phrases[cultivator.Text("stage_key")]])));
+            page.AddField("legends.way", LegendBook.Capitalize(Phrases.Join([WayLink(cultivator.Text("way_key")), StageLink(cultivator.Text("stage_key"))])));
+            page.AddField("legends.climb", StagesOf(self.Id));
             page.AddField("legends.school", cultivator.NumberOrNull("school_entity_id") is { } school ? _book.Display("entity", school) : "");
             page.AddField("legends.canon", cultivator.NumberOrNull("canon_entity_id") is { } canon ? _book.Display("entity", canon) : "");
         }
@@ -437,24 +438,9 @@ public sealed partial class LegendPages
         var page = new Page(Phrases, self);
         page.Begin(Chapter.Faiths, NameOf(Chapter.Faiths), _plain.Display("entity", self.Id));
         page.AddField("legends.grew_from", faith.NumberOrNull("parent_entity_id") is { } old ? _book.Display("entity", old) : "");
-        page.AddItems("legends.gods", faith.Json("values_json").TryGetProperty("gods", out JsonElement gods)
-            ? gods.EnumerateArray().Select(g => _book.TellGod(g.GetInt32())) : []);
-        page.AddItems("legends.followers", FollowersOf(self.Id).Select(f => Phrases.Fill("ui.follower_item",
-            ("civ", _book.Display("entity", f.Number("entity_id"))), ("devotion", f.Number("devotion")), ("favour", f.Number("favour")))).Select(LegendBook.Capitalize));
+        page.AddItems("legends.gods", GodsOf(faith).Select(_book.TellGod));
+        page.AddItems("legends.followers", FollowersOf(self.Id).Select(TellFollower));
         page.AddItems("legends.holy_places", Facts["holy_site"].Where(h => h.Number("faith_entity_id") == self.Id).Select(_book.TellHolySite).Select(LegendBook.Capitalize));
-        AddStory(page, Facts.EventsOf("entity", self.Id), self);
-        return page.Finish();
-    }
-
-    private LegendPage TellGod(LegendRef self)
-    {
-        Fact god = Facts.Get("entity", self.Id);
-        var page = new Page(Phrases, self);
-        page.Begin(Chapter.Faiths, NameOf(Chapter.Faiths), _plain.Display("entity", self.Id));
-        page.Add(LineKind.Body, LegendBook.Capitalize(AboutGod(god)));
-        page.AddField("legends.faith", god.NumberOrNull("parent_entity_id") is { } faith ? _book.Display("entity", faith) : "");
-        page.AddField("legends.once_mortal", ValueOf(god, "mortal") is { } mortal ? _book.Display("figure", mortal) : "");
-        page.AddField("legends.throne_from", ValueOf(god, "replaced") is { } replaced ? _book.Display("entity", replaced) : "");
         AddStory(page, Facts.EventsOf("entity", self.Id), self);
         return page.Finish();
     }

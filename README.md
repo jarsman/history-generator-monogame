@@ -119,6 +119,10 @@ fast but every realm hunts it, and incense lives on the prayers of a flock. Mast
 pass from head to head, split when someone is passed over, feud, are outlawed and destroyed, or die out
 (`Chronicles/Schools.cs`).
 
+The chapter "Gods and cultivation" of the Legends Viewer brings this together: the gods on their thrones and the fallen
+ones, the four ways, the five stages, and everyone who walked the path. The page of a god who was a mortal tells the
+whole climb (`Legends/LegendPages.Heaven.cs`).
+
 The ways grow too. A gifted master writes a book, which is swifter, safer or fiercer than the bare way, or
 joins two ways in one. The school learns from it, or calls it a heresy and drives its author out. When
 the last reader is gone the book is lost, until someone finds it. A few were lost before the chronicle
