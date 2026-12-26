@@ -30,7 +30,7 @@ public sealed class FateStory
     public const string SaveName = "fate-1";
 
     /// <summary>Under other rules a seed and its answers would tell another history.</summary>
-    public static readonly string Rules = $"{WorldBuilder.GeneratorVersion}/{FateGame.RulesVersion}";
+    public static readonly string Rules = $"{WorldVersions.HistoryOf(WorldBuilder.GeneratorVersion)}/{FateGame.RulesVersion}";
 
     private int _eventsSeen;
 

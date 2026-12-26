@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- Not part of the solution, because it needs "dotnet workload install wasm-tools". See Program.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <!-- SQLite calls that WebAssembly does not have. Making a world does not use them. -->
+    <NoWarn>$(NoWarn);WASM0001</NoWarn>
+    <PublishTrimmed>false</PublishTrimmed>
+    <WasmFingerprintAssets>false</WasmFingerprintAssets>
+    <CompressionEnabled>false</CompressionEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/HistoryGen.Package/HistoryGen.Package.csproj" />
+    <EmbeddedResource Include="../../data/defs/*.json" LogicalName="defs/%(Filename)" />
+    <EmbeddedResource Include="../reference/chronicles.json" LogicalName="chronicles" />
+  </ItemGroup>
+</Project>

@@ -1,5 +1,5 @@
 # The generator must give the same worlds on every system. Changes are tested on
-# Linux; Windows and macOS (Apple Silicon) run once a week and when started by hand.
+# Linux; Windows, macOS (Apple Silicon) and the runtime of browsers once a week and when started by hand.
 name: Tests
 
 on:
@@ -30,3 +30,16 @@ jobs:
         with:
           global-json-file: global.json
       - run: dotnet test --configuration Release
+
+  browser:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet workload install wasm-tools
+      - run: dotnet publish tests/BrowserCheck --configuration Release --output out
+      - run: node out/wwwroot/main.mjs

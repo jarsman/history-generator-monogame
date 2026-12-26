@@ -63,14 +63,9 @@ public static class WorldPackageFolder
         File.WriteAllText(manifest, world.Manifest.ToJson());
     }
 
-    /// <summary>
-    /// Before 1.0 every minor version may change the tables, so only the same
-    /// major and minor version can be read.
-    /// </summary>
     private static void RequireKnownFormat(string format)
     {
-        if (!Version.TryParse(format, out Version? found) || Version.Parse(WorldSchema.FormatVersion) is var known
-            && (found.Major != known.Major || found.Minor != known.Minor))
+        if (!WorldVersions.CanRead(WorldSchema.FormatVersion, format))
         {
             throw new WorldPackageException($"The world has format {format}; this version reads format {WorldSchema.FormatVersion}.");
         }

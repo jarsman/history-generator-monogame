@@ -209,6 +209,14 @@ Any change to the history of a known seed fails the tests. If the change is mean
 4. Run the tests again without `UPDATE_REFERENCE`. `WorldCheckTests` must pass: it looks for contradictions in about
    100 worlds, with up to 1,000 years. Its rules are in `src/HistoryGen.Package/WorldCheck.cs`.
 
+## What a version promises
+
+Before 1.0 nothing: any version may change the histories or the format of a world. `WorldVersions` already holds the rule for
+later: within 1.x a newer version opens and continues the worlds of an older one. What else may change after 1.0 is not decided yet.
+
+`tests/BrowserCheck` makes six reference worlds with the runtime of browsers and compares them. It runs once a week, beside
+the tests on Windows, macOS and Linux.
+
 ## Porting plan
 
 1. Random streams, noise, elevation, and the world package reader and writer (done)
