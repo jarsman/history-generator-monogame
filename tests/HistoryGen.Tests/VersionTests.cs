@@ -70,4 +70,21 @@ public class VersionTests
     [Fact]
     public void New_columns_stand_after_the_original_ones() =>
         Assert.All(WorldSchema.Tables, t => Assert.All(t.Columns.Take(t.OriginalColumns), c => Assert.Null(c.Since)));
+
+    [Theory]
+    [InlineData("1.0.0", "1.0.0-rc.1", true)]
+    [InlineData("1.2.0", "1.0.0-rc.1", true)]
+    [InlineData("1.0.0", "1.0.1-rc.1", false)]
+    [InlineData("1.0.0", "?", false)]
+    public void Pre_release_versions_are_read_as_their_release(string generator, string maker, bool canContinue) =>
+        Assert.Equal(canContinue, WorldVersions.CanContinue(generator, maker));
+
+    [Fact]
+    public void A_pre_release_suffix_does_not_change_the_history_family()
+    {
+        Assert.Equal("1", WorldVersions.HistoryOf("1.0.0-rc.1"));
+        Assert.Equal(WorldVersions.HistoryOf("1.0.0"), WorldVersions.HistoryOf("1.0.0-rc.1"));
+        Assert.True(WorldVersions.CanRead("1.0.0", "1.0.0-rc.1"));
+        Assert.True(WorldVersions.Has("1.1.0", "1.0.0-rc.1"));
+    }
 }
