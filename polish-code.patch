@@ -1,0 +1,93 @@
+diff --git a/locale/en.po b/locale/en.po
+index f50cd1f..5fd5f59 100644
+--- a/locale/en.po
++++ b/locale/en.po
+@@ -3365,6 +3365,9 @@ msgstr "{months} months later"
+ msgid "tale.year_later"
+ msgstr "a year later"
+ 
++msgid "tale.almost_two_years_later"
++msgstr "almost two years later"
++
+ msgid "tale.years_later"
+ msgstr "{years} years later"
+ 
+diff --git a/locale/id.po b/locale/id.po
+index a307290..ae5c0f3 100644
+--- a/locale/id.po
++++ b/locale/id.po
+@@ -3365,6 +3365,9 @@ msgstr "{months} bulan kemudian"
+ msgid "tale.year_later"
+ msgstr "setahun kemudian"
+ 
++msgid "tale.almost_two_years_later"
++msgstr "hampir dua tahun kemudian"
++
+ msgid "tale.years_later"
+ msgstr "{years} tahun kemudian"
+ 
+diff --git a/locale/zh_Hans.po b/locale/zh_Hans.po
+index e35f8d0..be0cfe7 100644
+--- a/locale/zh_Hans.po
++++ b/locale/zh_Hans.po
+@@ -3365,6 +3365,9 @@ msgstr "{months}个月后"
+ msgid "tale.year_later"
+ msgstr "一年后"
+ 
++msgid "tale.almost_two_years_later"
++msgstr "近两年后"
++
+ msgid "tale.years_later"
+ msgstr "{years}年后"
+ 
+diff --git a/src/HistoryGen.Core/Legends/LegendBook.Novels.cs b/src/HistoryGen.Core/Legends/LegendBook.Novels.cs
+index bf9fb99..92e02e8 100644
+--- a/src/HistoryGen.Core/Legends/LegendBook.Novels.cs
++++ b/src/HistoryGen.Core/Legends/LegendBook.Novels.cs
+@@ -141,6 +141,9 @@ public sealed partial class LegendBook
+         return work is null ? who : Phrases.Fill("novel.maker", ("who", who), ("artifact", Display("artifact", work.Number("artifact_id"))));
+     }
+ 
++    /// <summary>Whether a scene is the figure's own birth: they need no introduction before they are born.</summary>
++    private bool IsBirthOf(Fact scene, int figure) => scene.Text("type") == "event.figure_born" && WhoIs(scene, "figure") == figure;
++
+     private string IntroduceOther(Fact figure, Reader reader)
+     {
+         string note = string.Join(Phrases["tale.note_sep"], ((string[])[OfficeOf(figure.Number("figure_id")), WorkOf(figure), CharacterOf(figure), MasteryOf(figure), LifeOf(figure)]).Where(n => n != ""));
+@@ -235,7 +238,7 @@ public sealed partial class LegendBook
+         int[] newcomers = FindNewcomers(chapter, met);
+         for (int i = 0; i < all.Length; i++)
+         {
+-            foreach (int newcomer in newcomers.Where(n => IsIn(all[i], n) && met.Add(n)))
++            foreach (int newcomer in newcomers.Where(n => IsIn(all[i], n) && !IsBirthOf(all[i], n) && met.Add(n)))
+             {
+                 yield return (Phrases.Fill("legends.field", ("label", Phrases["novel.newcomer"]), ("value", IntroduceNewcomer(newcomer, all[i], reader))), null);
+             }
+diff --git a/src/HistoryGen.Core/Legends/LegendBook.Tales.cs b/src/HistoryGen.Core/Legends/LegendBook.Tales.cs
+index 44ae71a..e3dcffe 100644
+--- a/src/HistoryGen.Core/Legends/LegendBook.Tales.cs
++++ b/src/HistoryGen.Core/Legends/LegendBook.Tales.cs
+@@ -300,11 +300,11 @@ public sealed partial class LegendBook
+         }
+     }
+ 
+-    /// <summary>A friendship of the hero that began with a scene, if the scene does not say so itself.</summary>
++    /// <summary>A friendship of the hero that began with a scene, if the scene does not say so itself and shows the two together.</summary>
+     private IEnumerable<string> TellNewFriend(Fact scene, int hero)
+     {
+         if (!TellsFriendship.Contains(scene.Text("type")) && Facts["figure_link"].FirstOrDefault(l => l.Text("link_type") == "link.friend" && l.Number("figure_id") == hero
+-            && l.NumberOrNull("cause_event_id") == scene.Number("event_id")) is { } link)
++            && l.NumberOrNull("cause_event_id") == scene.Number("event_id")) is { } link && IsIn(scene, link.Number("other_figure_id")))
+         {
+             yield return Sentence("tale.friends_since", ("a", Display("figure", hero)), ("b", Display("figure", link.Number("other_figure_id"))));
+         }
+@@ -441,7 +441,8 @@ public sealed partial class LegendBook
+             <= 0 => Phrases["tale.then"],
+             1 => Phrases["tale.month_later"],
+             < 12 => Phrases.Fill("tale.months_later", ("months", months)),
+-            < 24 => Phrases["tale.year_later"],
++            < 18 => Phrases["tale.year_later"],
++            < 24 => Phrases["tale.almost_two_years_later"],
+             _ => Phrases.Fill("tale.years_later", ("years", months / 12)),
+         };
+     }
