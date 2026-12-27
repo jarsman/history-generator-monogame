@@ -31,6 +31,9 @@ public sealed class FateGame
     public const int MostWaiting = 4;
     public const int CardsAtCrossroads = 3;
 
+    /// <summary>How often one crossroads may be redrawn. Kept well under 1000 so the draw streams never collide (see Draw).</summary>
+    public const int MostRedraws = 99;
+
     private static readonly NudgeKind[] Kinds = Enum.GetValues<NudgeKind>();
 
     private readonly List<Answer> _answers = [];
@@ -88,12 +91,16 @@ public sealed class FateGame
         return _cards!;
     }
 
-    /// <summary>Other cards for the same crossroads. How often is up to the caller.</summary>
+    /// <summary>Other cards for the same crossroads, up to <see cref="MostRedraws"/> times.</summary>
     public IReadOnlyList<Nudge> Redraw()
     {
         if (Waiting == 0 || HasEnded)
         {
             throw new InvalidOperationException("No crossroads waits.");
+        }
+        if (_redraws >= MostRedraws)
+        {
+            throw new InvalidOperationException("This crossroads has been redrawn enough.");
         }
         _redraws++;
         Draw();
@@ -209,6 +216,7 @@ public sealed class FateGame
     /// </summary>
     private void Draw()
     {
+        // Each crossroads owns a block of 1000 stream ids; MostRedraws keeps the redraws inside it.
         Pcg32 dice = SeedStreams.Stream(Seed, "fate_cards", _answers.Count * 1000L + _redraws);
         List<NudgeKind> left = [.. Kinds];
         var cards = new List<Nudge>();
