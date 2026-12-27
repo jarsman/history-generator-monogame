@@ -58,6 +58,38 @@ public class RandomTests
     [InlineData("12a")]
     public void Text_that_is_no_number_is_hashed(string text) => Assert.NotEqual(0, SeedStreams.SeedFromText(text));
 
+    [Fact]
+    public void Range_over_the_whole_int_range_draws_both_signs()
+    {
+        var rng = new Pcg32(1, 1);
+        int min = int.MaxValue, max = int.MinValue;
+        bool negative = false, positive = false;
+        for (int i = 0; i < 10_000; i++)
+        {
+            int v = rng.Range(int.MinValue, int.MaxValue);
+            min = Math.Min(min, v);
+            max = Math.Max(max, v);
+            negative |= v < 0;
+            positive |= v >= 0;
+        }
+        Assert.True(negative && positive);
+        Assert.True(min < -1_000_000_000 && max > 1_000_000_000);
+    }
+
+    [Theory]
+    [InlineData(-5, false)]
+    [InlineData(0, false)]
+    [InlineData(1000, true)]
+    [InlineData(1500, true)]
+    public void ChancePermille_clamps_out_of_range(int permille, bool always)
+    {
+        var rng = new Pcg32(3, 3);
+        for (int i = 0; i < 50; i++)
+        {
+            Assert.Equal(always, rng.ChancePermille(permille));
+        }
+    }
+
     private static uint[] Draw(Pcg32 rng, int count)
     {
         var values = new uint[count];
