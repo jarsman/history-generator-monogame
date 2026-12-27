@@ -3365,6 +3365,9 @@ msgstr "{months} months later"
 msgid "tale.year_later"
 msgstr "a year later"
 
+msgid "tale.almost_two_years_later"
+msgstr "almost two years later"
+
 msgid "tale.years_later"
 msgstr "{years} years later"
 

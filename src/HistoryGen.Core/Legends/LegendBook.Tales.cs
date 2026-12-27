@@ -300,11 +300,11 @@ public sealed partial class LegendBook
         }
     }
 
-    /// <summary>A friendship of the hero that began with a scene, if the scene does not say so itself.</summary>
+    /// <summary>A friendship of the hero that began with a scene, if the scene does not say so itself and shows the two together.</summary>
     private IEnumerable<string> TellNewFriend(Fact scene, int hero)
     {
         if (!TellsFriendship.Contains(scene.Text("type")) && Facts["figure_link"].FirstOrDefault(l => l.Text("link_type") == "link.friend" && l.Number("figure_id") == hero
-            && l.NumberOrNull("cause_event_id") == scene.Number("event_id")) is { } link)
+            && l.NumberOrNull("cause_event_id") == scene.Number("event_id")) is { } link && IsIn(scene, link.Number("other_figure_id")))
         {
             yield return Sentence("tale.friends_since", ("a", Display("figure", hero)), ("b", Display("figure", link.Number("other_figure_id"))));
         }
@@ -441,7 +441,8 @@ public sealed partial class LegendBook
             <= 0 => Phrases["tale.then"],
             1 => Phrases["tale.month_later"],
             < 12 => Phrases.Fill("tale.months_later", ("months", months)),
-            < 24 => Phrases["tale.year_later"],
+            < 18 => Phrases["tale.year_later"],
+            < 24 => Phrases["tale.almost_two_years_later"],
             _ => Phrases.Fill("tale.years_later", ("years", months / 12)),
         };
     }

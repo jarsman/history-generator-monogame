@@ -141,6 +141,9 @@ public sealed partial class LegendBook
         return work is null ? who : Phrases.Fill("novel.maker", ("who", who), ("artifact", Display("artifact", work.Number("artifact_id"))));
     }
 
+    /// <summary>Whether a scene is the figure's own birth: they need no introduction before they are born.</summary>
+    private bool IsBirthOf(Fact scene, int figure) => scene.Text("type") == "event.figure_born" && WhoIs(scene, "figure") == figure;
+
     private string IntroduceOther(Fact figure, Reader reader)
     {
         string note = string.Join(Phrases["tale.note_sep"], ((string[])[OfficeOf(figure.Number("figure_id")), WorkOf(figure), CharacterOf(figure), MasteryOf(figure), LifeOf(figure)]).Where(n => n != ""));
@@ -235,7 +238,7 @@ public sealed partial class LegendBook
         int[] newcomers = FindNewcomers(chapter, met);
         for (int i = 0; i < all.Length; i++)
         {
-            foreach (int newcomer in newcomers.Where(n => IsIn(all[i], n) && met.Add(n)))
+            foreach (int newcomer in newcomers.Where(n => IsIn(all[i], n) && !IsBirthOf(all[i], n) && met.Add(n)))
             {
                 yield return (Phrases.Fill("legends.field", ("label", Phrases["novel.newcomer"]), ("value", IntroduceNewcomer(newcomer, all[i], reader))), null);
             }
