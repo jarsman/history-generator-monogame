@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -111,6 +112,19 @@ public sealed class PackageTests : IDisposable
         byte[] huge = [.. file];
         huge[10] = 255; // a width of millions
         Assert.Throws<WorldPackageException>(() => GridFile.Read(huge, out _, out _));
+    }
+
+    [Fact]
+    public void A_grid_whose_frame_disagrees_with_its_header_is_refused()
+    {
+        byte[] file = File.ReadAllBytes(Path.Combine(Reference.World, "grid.bin"));
+        byte[] lying = [.. file];
+        const uint side = 200; // 200 x 200 x 24 = 960000 bytes, but the frame declares 399384
+        BinaryPrimitives.WriteUInt32LittleEndian(lying.AsSpan(8), side);
+        BinaryPrimitives.WriteUInt32LittleEndian(lying.AsSpan(12), side);
+        BinaryPrimitives.WriteUInt32LittleEndian(lying.AsSpan(20), side * side * 24u);
+        var e = Assert.Throws<WorldPackageException>(() => GridFile.Read(lying, out _, out _));
+        Assert.Contains("declares", e.Message);
     }
 
     [Fact]
