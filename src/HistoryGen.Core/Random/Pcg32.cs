@@ -51,7 +51,9 @@ public sealed class Pcg32
     public int Range(int low, int high)
     {
         ArgumentOutOfRangeException.ThrowIfGreaterThan(low, high);
-        return (int)(low + NextBounded((uint)((long)high - low + 1)));
+        ulong span = (ulong)((long)high - low + 1);
+        // The whole int range is 2^32 wide, which no uint bound can hold; there every bit is drawn.
+        return span == 1UL << 32 ? unchecked((int)NextU32()) : (int)(low + NextBounded((uint)span));
     }
 
     /// <summary>Uniform value in a range from a definition file.</summary>
@@ -60,8 +62,8 @@ public sealed class Pcg32
     /// <summary>Uniform index into a list of this length.</summary>
     public int Index(int count) => (int)NextBounded((uint)count);
 
-    /// <summary>True with probability permille / 1000.</summary>
-    public bool ChancePermille(int permille) => NextBounded(1000) < permille;
+    /// <summary>True with probability permille / 1000. Below 0 it is never so, above 1000 always.</summary>
+    public bool ChancePermille(int permille) => NextBounded(1000) < Math.Clamp(permille, 0, 1000);
 
     /// <summary>One element of a list that is not empty.</summary>
     public T Pick<T>(IReadOnlyList<T> items) => items[Index(items.Count)];
