@@ -204,6 +204,21 @@ public class FateTests
         Assert.Equal(1, closedClock.CatchUp(1_000_150_000));
     }
 
+    [Fact]
+    public void A_crossroads_cannot_be_redrawn_past_the_cap()
+    {
+        FateGame game = NewGame(LongWorld);
+        while (game.Advance())
+        {
+        }
+        Assert.True(game.Waiting > 0);
+        for (int i = 0; i < FateGame.MostRedraws; i++)
+        {
+            game.Redraw();
+        }
+        Assert.Throws<InvalidOperationException>(() => game.Redraw());
+    }
+
     /// <summary>A world that does not reach an ending of its own in the first 20 years.</summary>
     private const long LongWorld = 2;
 
