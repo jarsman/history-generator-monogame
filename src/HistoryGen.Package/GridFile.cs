@@ -64,6 +64,23 @@ public static class GridFile
             throw new WorldPackageException($"grid.bin has an impossible size ({w} x {h}, {rawBytes} bytes).");
         }
 
+        // The frame must declare the size the header asks for, so a small payload cannot make us
+        // allocate a huge grid before decompressing. MaxSide bounds even a frame that truly declares much.
+        ReadOnlySpan<byte> packed = file[HeaderBytes..];
+        ulong declared;
+        try
+        {
+            declared = Decompressor.GetDecompressedSize(packed);
+        }
+        catch (ZstdException e)
+        {
+            throw new WorldPackageException("grid.bin is damaged.", e);
+        }
+        if (declared != rawBytes)
+        {
+            throw new WorldPackageException($"grid.bin is damaged (its frame declares {declared} bytes, the header {rawBytes}).");
+        }
+
         width = (int)w;
         height = (int)h;
         var cells = new GridCell[width * height];
@@ -71,7 +88,7 @@ public static class GridFile
         try
         {
             using var decompressor = new Decompressor();
-            written = decompressor.Unwrap(file[HeaderBytes..], AsBytes(cells.AsSpan()));
+            written = decompressor.Unwrap(packed, AsBytes(cells.AsSpan()));
         }
         catch (ZstdException e)
         {
