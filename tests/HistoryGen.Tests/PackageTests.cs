@@ -143,6 +143,34 @@ public sealed class PackageTests : IDisposable
         Assert.Equal("[1,\"a\\\"b\\\\c\\n<é石>\",null,-5]", text.ToString());
     }
 
+    [Fact]
+    public void A_rewrite_drops_definitions_the_world_no_longer_has()
+    {
+        WorldPackage world = WorldPackageFolder.Read(Reference.World);
+        WorldPackageFolder.Write(_folder, world);
+        File.WriteAllText(Path.Combine(_folder, "defs", "stale.json"), "{\"version\":1}");
+        WorldPackageFolder.Write(_folder, world);
+        Assert.False(File.Exists(Path.Combine(_folder, "defs", "stale.json")));
+        Assert.Equal(world.Definitions, WorldPackageFolder.Read(_folder).Definitions);
+    }
+
+    [Fact]
+    public void A_failed_write_leaves_the_old_package_readable()
+    {
+        WorldPackage world = WorldPackageFolder.Read(Reference.World);
+        WorldPackageFolder.Write(_folder, world);
+        var broken = new WorldPackage
+        {
+            Manifest = world.Manifest with { WorldSize = [world.Manifest.WorldSize[0] + 1, world.Manifest.WorldSize[1]] },
+            Cells = world.Cells,
+            Tables = world.Tables,
+            Definitions = world.Definitions,
+        };
+        Assert.ThrowsAny<Exception>(() => WorldPackageFolder.Write(_folder, broken));
+        WorldPackage still = WorldPackageFolder.Read(_folder);
+        Assert.Equal(world.Manifest.ContentHash, still.Manifest.ContentHash);
+    }
+
     private static JsonNode? ManifestOf(string folder) =>
         JsonNode.Parse(File.ReadAllText(Path.Combine(folder, "manifest.json")));
 }
