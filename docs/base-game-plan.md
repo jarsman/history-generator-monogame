@@ -7,6 +7,11 @@ answer their needs and set the drama in motion. Building is not a spreadsheet be
 story; it is the story's engine. The gameplay has a version of its own; the chronicle
 learning about the base is a separate matter for 2.0 (#66). This is a plan, not a schedule.
 
+See also the [CK3-style variant](base-game-ck3.md) — character-first intrigue (schemes,
+hooks, secrets) and the dynasty arc at community scale — and the first-playable scenarios
+by race: [orc](base-game-first-scenario.md), [dwarf](base-game-scenario-dwarf.md),
+[elf](base-game-scenario-elf.md), [human](base-game-scenario-human.md).
+
 ## Why this direction
 
 The generator's strength is people. The chronicle already makes figures with character,
