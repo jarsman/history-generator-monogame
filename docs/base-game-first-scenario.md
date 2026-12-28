@@ -30,7 +30,8 @@ your play may differ.
 
 You learn Sharok's claim rests on a hidden crime — a murder none saw through. The proof could
 unravel him, but it implicates the ally who concealed it. (The `Secrets` machinery: proof goes
-hand to hand, and silence costs.)
+hand to hand, and silence costs.) **Designed lever:** Sharok's hidden crime is not in the
+generated history (Ograk died by open usurpation); the characters and the vow are real.
 
 ### The vow, built
 
