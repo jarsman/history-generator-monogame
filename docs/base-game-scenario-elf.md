@@ -32,7 +32,8 @@ and your own patience. You live on 12 more years with the unavenged dead.
 
 The guest-slaying is a grave crime against guest-right. Exposing Steindis's treachery could
 unravel him (the secret lever) — but you waited, and he died of old age. **The lever expired
-with the target.** That is the elf's trap: the long view lets the chance slip away.
+with the target.** That is the elf's trap: the long view lets the chance slip away. **Real
+lever:** the guest-slaying (`event.guest_slain`) is in the generated history.
 
 ### The elf means
 
