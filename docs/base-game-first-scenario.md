@@ -37,12 +37,15 @@ hand to hand, and silence costs.)
 Gargra cannot fight, so he builds the community that can challenge Sharok:
 
 - **Shelter** the refugees Sharok's cruelty drives out → they owe you their loyalty and the
-  community grows. But they need houses, and housing them costs labor and land.
+  community grows. But they need houses and food, and both cost labor and land.
+- **A farm** to feed them → food, and the harvest feasts (the first furrow makes friends, the
+  last sheaf can quarrel) where the community bonds. A **granary** stores the harvest against
+  the lean year Sharok causes.
 - **Raise a hall** → feasts where the wronged gather and alliances against Sharok are made
   (or where a spy slips in).
 - **Build a shrine** → it draws pilgrims, and among them one who knows Sharok's hidden crime.
   The lever arrives *through* building.
-- **A wall** against Sharok's raid; **a granary** against the lean year he causes.
+- **A wall** against Sharok's raid.
 
 Each building is commissioned from a person (their skill, their loyalty), paid in materials
 and labor and social goodwill, and takes time while the world advances. Building is not beside
@@ -85,10 +88,10 @@ Each step, spend your actions:
 
 - **Visit / Talk** — tend a relationship, learn news or a secret, persuade.
 - **Shelter** — take someone in: gain loyalty, anger their enemies.
-- **Build** — commission a person to raise a house, hall, granary, wall, shrine or workshop:
-  it costs materials, their labor and social goodwill, takes time, and enables the next drama
-  (a hall for feasts, a shrine for pilgrims, a granary for the lean-year choice). Building is
-  how you pursue the vow.
+- **Build** — commission a person to raise a house, farm, hall, granary, wall, shrine or
+  workshop: it costs materials, their labor and social goodwill, takes time, and enables the
+  next drama (a hall for feasts, a shrine for pilgrims, a farm for food and the harvest, a
+  granary for the lean-year choice). Building is how you pursue the vow.
 - **Reveal / Keep** — tell a secret to whom you choose, or hold it.
 - **Swear / Keep / Let go** — your vow.
 - **Judge** — punish or forgive a wrong.
@@ -122,13 +125,15 @@ You read the consequence, not a number.
 
 - **State:** you just swore the vow. Sharok rules. Refugees from his cruelty are at the
   border. Two actions this season.
-- **You could:** Shelter the refugees (loyalty, but they need houses); Visit the ally who
-  concealed Sharok's crime (learn the secret); Visit a wronged neighbour (alliance); Wait.
+- **You could:** Shelter the refugees (loyalty, but they need houses and food); Break ground
+  for a farm (food, but it yields only after a season); Visit the ally who concealed Sharok's
+  crime (learn the secret); Visit a wronged neighbour (alliance); Wait.
 - **You Shelter the refugees and commission a house** → they owe you; the carpenter's labor
   is spent; the neighbour whose land you built on grudges.
 - **The world advances:** Sharok consolidates; a neighbour defects.
-- **The game tells you:** "The refugees are housed and loyal; the carpenter is weary; the
-  neighbour you built against is cold; Sharok's grip tightens."
+- **The game tells you:** "The refugees are housed and loyal, but hungry — the farm must
+  follow; the carpenter is weary; the neighbour you built against is cold; Sharok's grip
+  tightens."
 - The lever and the crisis approach: the shrine will draw the one who knows the secret; then
   reveal, keep, or let go.
 
