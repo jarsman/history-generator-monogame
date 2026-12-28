@@ -41,7 +41,8 @@ just two years after the vow, before you can act. The vow dies with you, unkept.
 
 Was the duel honorable, or treachery? Learning Brigid's hidden crime could unravel her (the
 secret, as a gameplay lever — the duel was open in the chronicle, so the secret is a play
-possibility). But the **curse** is the real dwarf doom hanging over every choice.
+possibility). But the **curse** is the real dwarf doom hanging over every choice. **Designed
+lever** (the treachery-secret); the curse is real.
 
 ### The arc
 
