@@ -52,7 +52,9 @@ the building and the drama feeding each other.
    kept and broken, secrets learned and told, ascension. This is the substance of the game.
 3. **The player as a presence** — as in Fate, the player nudges at crossroads, but
    relational ones: whom to trust, whether to reveal a secret, whether to avenge a killing,
-   whom to shelter, whom to marry. Each nudge turns a story.
+   whom to shelter, whom to marry. Each nudge turns a story. You are a *person who founds and
+   leads the community* — a local leader, not an abstract manager or a king; the same person
+   the [CK3 variant](base-game-ck3.md) calls a "local lord".
 4. **The telling** — the game tells the stories that emerge, reusing the Legends and Tales
    machinery: the tales of the base's people, their sagas, and what remained open.
 5. **Building, the story-engine** — building is a core verb, not a backdrop, and every
