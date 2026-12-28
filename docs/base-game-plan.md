@@ -82,14 +82,14 @@ and their existing stories are read from the package, and the base's own communi
 
 ## The slices
 
-1. **People and their tales** — people the base from the world's figures; surface their
-   character, ties and existing stories (read the chronicle and the Legends). The player
-   meets individuals and learns their dramas.
-2. **A community's drama** — the base's own people and the stories between them
-   (`Game.Base`'s interpersonal rules); the player nudges relational crossroads; the game
-   tells the emerging tales.
-3. **Endings** — goals and endings tied to the stories, the world's pressures, and the stage
-   (buildings) that shapes the drama.
+1. **[People and their tales](base-game-people-and-tales.md)** — people the base from the
+   world's figures; surface their character, ties and existing stories (read the chronicle
+   and the Legends). The player meets individuals and learns their dramas.
+2. **[A community's drama](base-game-community-drama.md)** — the base's own people and the
+   stories between them (`Game.Base`'s interpersonal rules); the player nudges relational
+   crossroads; the game tells the emerging tales.
+3. **[Endings](base-game-goals-and-endings.md)** — goals and endings tied to the stories, the
+   world's pressures, and the stage (buildings) that shapes the drama.
 
 Then 2.0: the chronicle learns of the base (#66).
 
