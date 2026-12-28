@@ -70,6 +70,8 @@ the building and the drama feeding each other.
      that can challenge him: shelters refugees for loyalty, raises a hall to gather allies,
      builds a shrine that draws the pilgrim who knows the secret. The vow is worked through
      building.
+   The concrete [building set](base-game-buildings.md) lists each building's need, builder,
+   cost, and the stories it enables.
 6. **The world beyond** — the news `Advance` gathers (wars, realms falling, beasts) reaches
    the community as pressure on its people: a war takes a son, a fallen realm sends refugees,
    a beast threatens the fold. The world is the weather; the people are the story.
