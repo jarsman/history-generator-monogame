@@ -35,6 +35,7 @@ feud escalates (duel → murder → madness); each generation pays.
 
 Walred's treachery (murder after a lost duel) and his madness are crimes that could unravel him
 — but he is war 100, and the feud corrupts whoever pursues it. The lever is real but costly.
+**Real lever:** the murder and the madness are in the generated history.
 
 ### The human means
 
