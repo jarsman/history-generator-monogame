@@ -141,6 +141,42 @@ public class ClientTests
             World.Facts.Get("site", s.SiteId).Number("owner_entity_id"), World.Map.OwnerOf(s.Y * World.Map.Size + s.X)));
     }
 
+    /// <summary>The name of a realm stands on its own land, as deep in it as it gets.</summary>
+    [Fact]
+    public void Each_realm_has_a_place_for_its_name()
+    {
+        MapData map = World.Map;
+        int[] owners = [.. Enumerable.Range(0, map.Cells.Count).Select(map.OwnerOf)];
+        Assert.Equal(owners.Where(o => o != 0).CountBy(o => o).OrderBy(o => o.Key), map.Realms.Select(r => KeyValuePair.Create(r.Id, r.Cells)).OrderBy(r => r.Key));
+        int DepthOf(int cell) => Enumerable.Range(1, map.Size).First(d => Enumerable.Range(0, owners.Length)
+            .Any(c => owners[c] != owners[cell] && Math.Abs(c % map.Size - cell % map.Size) + Math.Abs(c / map.Size - cell / map.Size) <= d));
+        RealmMark largest = map.Realms[0];
+        int place = largest.Y * map.Size + largest.X;
+        Assert.Equal(largest.Id, owners[place]);
+        int depth = DepthOf(place);
+        Assert.All(Enumerable.Range(0, owners.Length).Where(c => c % 7 == 0 && owners[c] == largest.Id), c => Assert.True(DepthOf(c) <= depth));
+    }
+
+    /// <summary>A card stands below its name, above it at the lower edge, and never leaves the screen.</summary>
+    [Fact]
+    public void A_card_stays_on_the_screen()
+    {
+        var screen = new Rectangle(0, 0, 800, 600);
+        var card = new Point(340, 120);
+        Assert.Equal(new Point(100, 128), NameCards.Place(new Rectangle(100, 100, 60, 20), card, screen));
+        Assert.Equal(new Point(460, 572 - 120), NameCards.Place(new Rectangle(700, 580, 60, 20), card, screen));
+        Assert.Equal(new Point(0, 0), NameCards.Place(new Rectangle(-5, 50, 60, 20), new Point(340, 580), screen));
+    }
+
+    /// <summary>Of two stops that would lie over one another, the first keeps its number.</summary>
+    [Fact]
+    public void Stops_too_near_to_one_another_share_a_badge()
+    {
+        Point[] stops = [new(10, 10), new(11, 10), new(30, 10)];
+        Assert.Equal([true, false, true], stops.Select((_, i) => MapSheet.HasBadge(stops, i, 4f)));
+        Assert.All(stops.Select((_, i) => i), i => Assert.True(MapSheet.HasBadge(stops, i, 40f)));
+    }
+
     /// <summary>The last year of the atlas is the map in the tables, whichever year was shown before, and keeping it changes no history.</summary>
     [Fact]
     public void The_map_can_go_to_any_year()

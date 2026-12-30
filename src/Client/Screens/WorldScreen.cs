@@ -55,6 +55,7 @@ public sealed partial class WorldScreen : Screen
     private readonly LegendBrowser _legends;
     private readonly MapPane _map;
     private readonly Panel _root = new();
+    private readonly NameCards _cards = new();
     private readonly List<Container> _boxes = [];
     private readonly (Tab Tab, Button Button, Label Text)[] _tabs;
     private bool _isPaged;
@@ -113,6 +114,10 @@ public sealed partial class WorldScreen : Screen
         _map.CellPointed += _ => ShowInfo();
         _map.CellPicked += PickSite;
         _legends.Opened += Follow;
+        _legends.RouteAsked += () => Open(Tab.Map);
+        _cards.Introduce = target => _legends.Pages?.Introduce(target);
+        _cards.Watch(_legends.Text);
+        _cards.Watch(_news);
         _play = Theme.TallButton(PlayOrPause, out _);
         _play.Content = _playSign;
         _play.Width = Theme.FingerSize;
@@ -171,6 +176,7 @@ public sealed partial class WorldScreen : Screen
     public override void Translate(Phrasebook phrases)
     {
         _title.Write(phrases["ui.title"]);
+        _cards.Translate(phrases);
         _seedCaption.Write(phrases["ui.seed"]);
         foreach ((Tab tab, _, Label text) in _tabs)
         {
@@ -216,6 +222,9 @@ public sealed partial class WorldScreen : Screen
         _seed.Height = isPaged ? Theme.FingerSize : null;
         _seed.Padding = isPaged ? new Thickness(8, 12) : new Thickness(8, 6);
         _root.Widgets.Add(_isWelcoming ? BuildWelcome() : isPaged ? BuildPaged() : BuildWide());
+        _root.Widgets.Add(_cards.Root);
+        _cards.Hide();
+        _legends.LeadsToMap = isPaged;
         ShowInfo();
     }
 
@@ -251,6 +260,7 @@ public sealed partial class WorldScreen : Screen
             }
         }
         PlayOn((float)time.ElapsedGameTime.TotalSeconds);
+        _cards.Update((float)time.ElapsedGameTime.TotalSeconds);
         TouchCollection touches = TouchPanel.GetState();
         _map.UpdateFingers(touches);
         _legends.OpenPlan?.UpdateFingers(touches);
@@ -490,6 +500,7 @@ public sealed partial class WorldScreen : Screen
     {
         _book = new LegendBook(_world!.Facts, _world.History, _game.Phrases) { NameStyle = (NameStyle)_names.Index };
         _map.NameOf = site => _book.NameOf(_world.Facts.Get("site", site).Text("name_slots"));
+        _map.RealmNameOf = realm => _book.NameOf(_world.Facts.Get("entity", realm).Text("name_slots"));
     }
 
     private void PickSite(Point cell)

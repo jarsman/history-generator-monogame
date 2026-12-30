@@ -33,6 +33,9 @@ public sealed class MapSheet : IDisposable
     private int _step = int.MinValue;
     private (Vector2 Center, float Zoom, Point Size)? _drawn;
 
+    /// <summary>How large the badge of a stop is, in pixels of the camera.</summary>
+    public const float BadgeSize = 11f;
+
     public MapSheet(GraphicsDevice device, MapData map)
     {
         _canvas = new Canvas(device);
@@ -66,6 +69,21 @@ public sealed class MapSheet : IDisposable
         }
         _drawn = null;
     }
+
+    /// <summary>Cells on a way, in order. A line joins them, and each has a badge for its number.</summary>
+    public IReadOnlyList<Point> Stops
+    {
+        get;
+        set
+        {
+            field = value;
+            _drawn = null;
+        }
+    } = [];
+
+    /// <summary>Whether a stop has a badge. One too near to an earlier one gets it only when the map is larger.</summary>
+    public static bool HasBadge(IReadOnlyList<Point> stops, int stop, float zoom) =>
+        !stops.Take(stop).Any(s => Vector2.Distance(s.ToVector2(), stops[stop].ToVector2()) * zoom < BadgeSize * 1.6f);
 
     /// <summary>What the camera sees. Null as long as nothing was drawn.</summary>
     public Texture2D? Picture => _canvas.Picture;
@@ -106,9 +124,25 @@ public sealed class MapSheet : IDisposable
                 MapSigns.DrawMarker(_pen, marker, place, markerSize);
             }
         }
+        DrawStops(camera);
         _canvas.Place(Vector2.Zero, scale);
         _canvas.Draw(_pen);
         _canvas.End();
+    }
+
+    private void DrawStops(MapCamera camera)
+    {
+        Vector2[] places = [.. Stops.Select(s => camera.ToView(s.ToVector2() + new Vector2(0.5f)))];
+        _pen.Lines(places, 5f, MapPainter.Paper);
+        _pen.Lines(places, 2.5f, Border);
+        for (int i = places.Length - 1; i >= 0; i--)
+        {
+            if (HasBadge(Stops, i, camera.Zoom))
+            {
+                _pen.Disc(places[i], BadgeSize, Border, 24);
+                _pen.Disc(places[i], BadgeSize - 1.5f, MapPainter.Paper, 24);
+            }
+        }
     }
 
     public void Dispose()

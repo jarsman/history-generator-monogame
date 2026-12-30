@@ -36,6 +36,7 @@ public sealed partial class WorldScreen
     private float _newsTime;
     private float _playhead;
     private bool _keepsYear;
+    private LegendRoute? _route;
 
     private bool IsPlaying => _playSign.IsPlaying;
 
@@ -94,9 +95,18 @@ public sealed partial class WorldScreen
         {
             Pause();
             ShowYear(Math.Clamp(year, 0, atlas.EndYear));
+        }
+        _route = page.Route;
+        if (_route is not null)
+        {
+            Pause();
+        }
+        if (!IsPlaying)
+        {
             TellNews(null);
         }
-        _map.PointOut(page.Cell is var (x, y) ? new Point(x, y) : null);
+        _map.ShowRoute(_route is null ? [] : [.. _route.Stops.Select(s => new Point(s.X, s.Y))]);
+        _map.PointOut(_route is null && page.Cell is var (x, y) ? new Point(x, y) : null);
     }
 
     private void PlayOrPause()
@@ -118,6 +128,8 @@ public sealed partial class WorldScreen
         _newsYear = from;
         _newsTime = SecondsToRead;
         _news.Show([]);
+        _map.ShowRoute([]);
+        _route = null;
         _map.Highlights = [];
         _playSign.IsPlaying = true;
     }
@@ -152,10 +164,12 @@ public sealed partial class WorldScreen
         }
     }
 
-    /// <summary>Tells an event below the map and marks where it was. Without one, tells what the years are for.</summary>
+    /// <summary>Tells an event below the map and marks where it was. Without one, tells the route of the page that is open, or what the years are for.</summary>
     private void TellNews(LegendNews? news)
     {
-        _news.Show([news is null
+        _news.Show([news is null && _route is { } route
+            ? new TextBlock(TextStyle.Body, route.Text.Text) { Links = route.Text.Links }
+            : news is null
             ? new TextBlock(TextStyle.Body, _game.Phrases.Fill("viewer.years_hint", ("years", _slider.Last)))
             : new TextBlock(TextStyle.Body, news.Line.Text.Text) { Links = news.Line.Text.Links, Target = news.Line.Target }]);
         _map.Highlights = news?.Cell is var (x, y) ? [new Point(x, y)] : [];

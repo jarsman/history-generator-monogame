@@ -2,6 +2,7 @@ using Client.Maps;
 using FontStashSharp;
 using HistoryGen.Core.Legends;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input.Touch;
 using Myra.Graphics2D;
 using Myra.Graphics2D.UI;
 
@@ -96,6 +97,9 @@ public sealed class TextPane : Widget
     private bool _isDragging;
     private float _speed;
     private (int Block, LegendRef Target)? _pressed;
+    private bool _isName;
+    private bool _isFinger;
+    private LegendRef? _rested;
 
     public TextPane()
     {
@@ -106,6 +110,15 @@ public sealed class TextPane : Widget
 
     /// <summary>A name or a block was picked.</summary>
     public event Action<LegendRef>? Picked;
+
+    /// <summary>The mouse came to a name, whose place in the widget is given, or left the last one.</summary>
+    public event Action<LegendRef?, Rectangle>? NameRested;
+
+    /// <summary>The text was touched anywhere, or moved.</summary>
+    public event Action? Touched;
+
+    /// <summary>A finger touched a name. True if that was all it should do, and the name is not picked yet.</summary>
+    public Func<LegendRef, bool>? NameTouched { get; set; }
 
     /// <summary>How far down the reader is.</summary>
     public float Scroll => _scroll;
@@ -125,6 +138,7 @@ public sealed class TextPane : Widget
         _wrappedWidth = -1;
         _keepsPlace = keepsPlace && _scroll > 0;
         _pressed = null;
+        RestOn(null, default);
         if (!_keepsPlace)
         {
             _scroll = scroll;
@@ -183,9 +197,39 @@ public sealed class TextPane : Widget
         }
     }
 
+    /// <summary>Picks a name as if it had been clicked.</summary>
+    public void Pick(LegendRef target) => Picked?.Invoke(target);
+
+    public override void OnMouseMoved()
+    {
+        base.OnMouseMoved();
+        if (LocalMousePosition is not { } mouse || TouchPanel.GetState().Count > 0 || _pressedAt is not null)
+        {
+            return;
+        }
+        Point place = mouse - ActualBounds.Location;
+        int index = LineAt(place.Y + _scroll);
+        if (index < _lines.Count && _lines[index] is var line && place.Y + _scroll <= line.Top + line.Height
+            && line.Runs.FirstOrDefault(r => r.Target is not null && place.X >= r.Left && place.X <= r.Right) is { } run)
+        {
+            RestOn(run.Target, new Rectangle(ActualBounds.X + (int)run.Left, ActualBounds.Y + (int)(line.Top - _scroll), (int)(run.Right - run.Left), line.Height));
+        }
+        else
+        {
+            RestOn(null, default);
+        }
+    }
+
+    public override void OnMouseLeft()
+    {
+        base.OnMouseLeft();
+        RestOn(null, default);
+    }
+
     public override void OnMouseWheel(float delta)
     {
         base.OnMouseWheel(delta);
+        RestOn(null, default);
         _speed = 0f;
         _scroll -= Math.Sign(delta) * _body.LineHeight * 3;
     }
@@ -198,8 +242,11 @@ public sealed class TextPane : Widget
         {
             return;
         }
+        RestOn(null, default);
+        Touched?.Invoke();
+        _isFinger = TouchPanel.GetState().Count > 0;
         // A touch that stops a gliding text is not meant for what lies below it.
-        _pressed = Math.Abs(_speed) > 50f ? null : TargetAt(touch - ActualBounds.Location);
+        _pressed = Math.Abs(_speed) > 50f ? null : TargetAt(touch - ActualBounds.Location, out _isName);
         _pressedAt = touch;
         _lastY = touch.Y;
         _lastTime = Environment.TickCount64;
@@ -243,9 +290,18 @@ public sealed class TextPane : Widget
         _pressedAt = null;
         _pressed = null;
         _lastTime = Environment.TickCount64;
-        if (picked is { } target)
+        if (picked is { } target && !(_isFinger && _isName && NameTouched?.Invoke(target) == true))
         {
             Picked?.Invoke(target);
+        }
+    }
+
+    private void RestOn(LegendRef? name, Rectangle place)
+    {
+        if (name != _rested)
+        {
+            _rested = name;
+            NameRested?.Invoke(name, place);
         }
     }
 
@@ -339,8 +395,10 @@ public sealed class TextPane : Widget
     }
 
     /// <summary>The name at a place in the widget, or else what its block opens.</summary>
-    private (int Block, LegendRef Target)? TargetAt(Point place)
+    /// <param name="isName">Whether it is a name in the text.</param>
+    private (int Block, LegendRef Target)? TargetAt(Point place, out bool isName)
     {
+        isName = false;
         float y = place.Y + _scroll;
         int index = LineAt(y);
         if (index >= _lines.Count || y > _lines[index].Top + _lines[index].Height)
@@ -350,6 +408,7 @@ public sealed class TextPane : Widget
         Line line = _lines[index];
         float DistanceTo(Run run) => Math.Max(0f, Math.Max(run.Left - place.X, place.X - run.Right));
         Run? near = line.Runs.Where(r => r.Target is not null && DistanceTo(r) <= Reach).MinBy(DistanceTo);
+        isName = near is not null;
         return (near?.Target ?? _blocks[line.Block].Target) is { } target ? (line.Block, target) : null;
     }
 

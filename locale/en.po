@@ -6730,3 +6730,15 @@ msgstr "Before year 1"
 
 msgid "viewer.years_hint"
 msgstr "Press play to watch the {years} years, or drag to any of them."
+
+msgid "legends.route"
+msgstr "{name}, place by place: {places}"
+
+msgid "legends.see_route"
+msgstr "See it on the map\n{count} places, in order"
+
+msgid "card.open"
+msgstr "Read more"
+
+msgid "card.close"
+msgstr "Close"
