@@ -186,13 +186,14 @@ public abstract class CameraPane : Widget, IDisposable
 
     /// <summary>Writes a name in ink on paper, unless it would touch another.</summary>
     /// <param name="top">The middle of its upper edge on the screen.</param>
-    protected static void Write(RenderContext context, SpriteFontBase font, string name, Vector2 top, Rectangle area, List<Rectangle> taken)
+    /// <returns>Whether it is written.</returns>
+    protected static bool Write(RenderContext context, SpriteFontBase font, string name, Vector2 top, Rectangle area, List<Rectangle> taken, Color? ink = null)
     {
         Vector2 size = font.MeasureString(name);
         Rectangle box = KeepWhole(new Rectangle((int)(top.X - size.X / 2f) - 4, (int)top.Y, (int)size.X + 8, (int)size.Y + 2), area);
         if (!area.Intersects(box) || taken.Any(box.Intersects))
         {
-            return;
+            return false;
         }
         taken.Add(box);
         var start = new Vector2(box.X + 4, box.Y + 1);
@@ -200,7 +201,8 @@ public abstract class CameraPane : Widget, IDisposable
         {
             context.DrawString(font, name, start + off, MapPainter.Paper, 0f);
         }
-        context.DrawString(font, name, start, MapSigns.Ink, 0f);
+        context.DrawString(font, name, start, ink ?? MapSigns.Ink, 0f);
+        return true;
     }
 
     /// <summary>Moves a name whose place is in sight so far that no edge cuts it. Others slide out of sight with their place.</summary>

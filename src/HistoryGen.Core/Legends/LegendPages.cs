@@ -80,11 +80,13 @@ public enum LineKind
 
 /// <param name="Target">What to open when the line is picked and not a name in it.</param>
 /// <param name="Level">How deep the line stands in a tree. 0 is the root.</param>
-public sealed record LegendLine(LineKind Kind, LinkedText Text, LegendRef? Target = null, int Level = 0);
+/// <param name="Stop">The number of its place on the route of the page, or 0.</param>
+public sealed record LegendLine(LineKind Kind, LinkedText Text, LegendRef? Target = null, int Level = 0, int Stop = 0);
 
 /// <param name="Cell">Where on the map it is, if it has one place.</param>
 /// <param name="Year">When it was, if it belongs to one time. It may lie before the chronicle.</param>
-public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)? Cell = null, int? Year = null)
+/// <param name="Route">Where it took place, if that is more than one place.</param>
+public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)? Cell = null, int? Year = null, LegendRoute? Route = null)
 {
     /// <summary>The page as plain text from its title on, to take elsewhere.</summary>
     public string Write() => string.Join('\n', Lines.SkipWhile(l => l.Kind != LineKind.Title).Select(l => l.Kind switch
@@ -261,6 +263,8 @@ public sealed partial class LegendPages
 
         public int? Year { get; set; }
 
+        public LegendRoute? Route { get; set; }
+
         public void Add(LineKind kind, string marked, LegendRef? target = null, int level = 0) =>
             Lines.Add(new LegendLine(kind, LinkedText.Parse(marked, self), target, level));
 
@@ -294,6 +298,6 @@ public sealed partial class LegendPages
             }
         }
 
-        public LegendPage Finish() => new(Lines, Cell, Year);
+        public LegendPage Finish() => new(Lines, Cell, Year, Route);
     }
 }

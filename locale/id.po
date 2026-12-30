@@ -6730,3 +6730,15 @@ msgstr "Sebelum th. 1"
 
 msgid "viewer.years_hint"
 msgstr "Tekan putar untuk menonton {years} tahun ini, atau geser ke tahun mana pun."
+
+msgid "legends.route"
+msgstr "{name}, tempat demi tempat: {places}"
+
+msgid "legends.see_route"
+msgstr "Lihat di peta\n{count} tempat, berurutan"
+
+msgid "card.open"
+msgstr "Baca halamannya"
+
+msgid "card.close"
+msgstr "Tutup"

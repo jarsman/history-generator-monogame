@@ -21,6 +21,9 @@ public sealed class LegendBrowser : IDisposable
     /// <summary>The kind of page that shows the plan of a place.</summary>
     private const string PlanKind = "plan";
 
+    /// <summary>The line on a page that leads to its route on the map.</summary>
+    private static readonly LegendRef RouteRow = new("route", 0);
+
     /// <summary>The most of the page that a plan takes, so that there is room to read about it.</summary>
     private const float PlanShare = 0.55f;
 
@@ -86,6 +89,30 @@ public sealed class LegendBrowser : IDisposable
 
     /// <summary>Another page is shown.</summary>
     public event Action<LegendPage>? Opened;
+
+    /// <summary>The reader wants to see the route of the page that is open.</summary>
+    public event Action? RouteAsked;
+
+    /// <summary>Whether the map is out of sight, so that a page has to lead there.</summary>
+    public bool LeadsToMap
+    {
+        get;
+        set
+        {
+            if (field != value)
+            {
+                field = value;
+                if (_page?.Route is not null && _pages is not null)
+                {
+                    _now.Scroll = _text.Scroll;
+                    ShowText();
+                }
+            }
+        }
+    }
+
+    /// <summary>The text of the page.</summary>
+    public TextPane Text => _text;
 
     public Grid Root { get; }
 
@@ -178,6 +205,11 @@ public sealed class LegendBrowser : IDisposable
     /// <summary>Opens what was picked on the page. From one list to another, the search goes along.</summary>
     private void Pick(LegendRef target)
     {
+        if (target == RouteRow)
+        {
+            RouteAsked?.Invoke();
+            return;
+        }
         if (_now.Search != "" && target.Chapter is { } chapter)
         {
             int all = _pages!.FiltersOf(chapter).TakeWhile(f => f.Kind != FilterKind.All).Count();
@@ -210,7 +242,13 @@ public sealed class LegendBrowser : IDisposable
         LineKind.Item => TextStyle.Item,
         LineKind.Row => TextStyle.Row,
         _ => TextStyle.Body,
-    }, line.Text.Text) { Links = line.Text.Links, Target = line.Target, Level = line.Level };
+    }, line.Text.Text)
+    {
+        Links = line.Text.Links,
+        Target = line.Target,
+        Level = line.Level,
+        Sign = line.Stop > 0 ? line.Stop.ToString(CultureInfo.InvariantCulture) : null,
+    };
 
     private void Travel(Stack<Visit> from, Stack<Visit> to)
     {
@@ -296,7 +334,7 @@ public sealed class LegendBrowser : IDisposable
         LegendPage page = _page = target.Chapter is { } chapter
             ? _pages!.List(chapter, _pages.FiltersOf(chapter)[_now.Filter], _now.Search)
             : _pages!.Open(target.Kind == PlanKind ? new LegendRef("site", target.Id) : target);
-        _text.Show(target.Kind == PlanKind ? TellPlan(plan!) : [.. WithPlan(WithSearch(page.Lines.Select(BlockOf)), plan)], scroll: _now.Scroll);
+        _text.Show(target.Kind == PlanKind ? TellPlan(plan!) : [.. WithPlan(WithRoute(WithSearch(page.Lines.Select(BlockOf)), page.Route), plan)], scroll: _now.Scroll);
         return page;
     }
 
@@ -311,6 +349,18 @@ public sealed class LegendBrowser : IDisposable
                 yield return new TextBlock(TextStyle.Row, _pages!.Phrases["legends.search_all"]) { Target = Start };
             }
         }
+    }
+
+    /// <summary>Puts the way to the map below the first lines, if the page has a route.</summary>
+    private IEnumerable<TextBlock> WithRoute(IEnumerable<TextBlock> page, LegendRoute? route)
+    {
+        if (route is null || !LeadsToMap)
+        {
+            return page;
+        }
+        TextBlock[] blocks = [.. page];
+        int below = Array.FindIndex(blocks, b => b.Style == TextStyle.Title) + 2;
+        return [.. blocks[..below], new(TextStyle.Row, _pages!.Phrases.Fill("legends.see_route", ("count", route.Stops.Count))) { Target = RouteRow }, .. blocks[below..]];
     }
 
     /// <summary>Puts a small plan below the first lines about a place. It opens the large one.</summary>

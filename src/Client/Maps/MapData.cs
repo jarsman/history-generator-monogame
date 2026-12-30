@@ -22,6 +22,10 @@ public enum MarkerKind
 /// <param name="Rank">How large the site is: 0 for the smallest kinds.</param>
 public sealed record MapMarker(int SiteId, int X, int Y, MarkerKind Kind, int Rank);
 
+/// <summary>Where the name of a realm belongs.</summary>
+/// <param name="Cells">How much land it has.</param>
+public sealed record RealmMark(int Id, int X, int Y, int Cells);
+
 /// <summary>What the map shows of a world, ready to be painted.</summary>
 public sealed class MapData
 {
@@ -31,6 +35,7 @@ public sealed class MapData
     private Dictionary<int, int> _realmNumbers = [];
     private Atlas? _atlas;
     private int _year;
+    private RealmMark[]? _realms;
 
     public MapData(IReadOnlyList<GridCell> cells, int size, WorldDefinitions land, HistoryDefinitions history, Facts facts)
     {
@@ -47,6 +52,7 @@ public sealed class MapData
     public void Read(Facts facts)
     {
         _atlas = null;
+        _realms = null;
         Array.Clear(_owners);
         foreach (Fact run in facts["territory_run"])
         {
@@ -102,7 +108,53 @@ public sealed class MapData
                     KindOf(s.Mark.Type, s.Mark.State, s.Mark.IsSeat), _history.SiteType(s.Mark.Type).Rank)),
             ];
         }
-        return goesOn ? isChanged : !before.AsSpan().SequenceEqual(_owners);
+        isChanged = goesOn ? isChanged : !before.AsSpan().SequenceEqual(_owners);
+        if (isChanged)
+        {
+            _realms = null;
+        }
+        return isChanged;
+    }
+
+    /// <summary>Counts from the borders inwards.</summary>
+    private RealmMark[] FindRealms()
+    {
+        // Plain loops, as this runs for every new border while the years go by.
+        var isReached = new bool[_owners.Length];
+        var queue = new Queue<int>();
+        Span<int> steps = [-1, 1, -Size, Size];
+        for (int cell = 0; cell < _owners.Length; cell++)
+        {
+            int owner = _owners[cell];
+            int x = cell % Size;
+            if (owner != 0 && (x == 0 || x == Size - 1 || cell < Size || cell >= _owners.Length - Size
+                || _owners[cell - 1] != owner || _owners[cell + 1] != owner || _owners[cell - Size] != owner || _owners[cell + Size] != owner))
+            {
+                isReached[cell] = true;
+                queue.Enqueue(cell);
+            }
+        }
+        var found = new Dictionary<int, (int Cell, int Cells)>();
+        while (queue.TryDequeue(out int cell))
+        {
+            // The last cell of a realm that is reached is the deepest.
+            found[_owners[cell]] = (cell, found.GetValueOrDefault(_owners[cell]).Cells + 1);
+            int x = cell % Size;
+            if (x == 0 || x == Size - 1 || cell < Size || cell >= _owners.Length - Size)
+            {
+                continue; // what lies beside the edge of the map is reached from elsewhere
+            }
+            foreach (int step in steps)
+            {
+                int next = cell + step;
+                if (!isReached[next] && _owners[next] == _owners[cell])
+                {
+                    isReached[next] = true;
+                    queue.Enqueue(next);
+                }
+            }
+        }
+        return [.. found.Select(f => new RealmMark(f.Key, f.Value.Cell % Size, f.Value.Cell / Size, f.Value.Cells)).OrderByDescending(r => r.Cells).ThenBy(r => r.Id)];
     }
 
     /// <summary>Width and height in cells.</summary>
@@ -118,6 +170,11 @@ public sealed class MapData
 
     /// <summary>Where any site ever stood, in whatever year is shown.</summary>
     public IReadOnlyList<(int X, int Y)> Places { get; private set; }
+
+    /// <summary>
+    /// Each realm with land, the largest first. Its place is as far from the border as it gets, and there the most room for its name is.
+    /// </summary>
+    public IReadOnlyList<RealmMark> Realms => _realms ??= FindRealms();
 
     public bool Contains(int x, int y) => x >= 0 && y >= 0 && x < Size && y < Size;
 

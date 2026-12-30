@@ -150,6 +150,7 @@ public sealed partial class LegendPages
                 page.Add(part.HoldsParts ? LineKind.Body : LineKind.Item, line, id is { } scene ? new LegendRef("event", scene) : null);
             }
         }
+        AddRoute(page, 0, title);
         page.Cell = site is { } home ? CellOf(Facts.Get("site", home)) : null;
         return page.Finish();
     }
@@ -235,7 +236,9 @@ public sealed partial class LegendPages
             .. Facts["artifact"].Where(a => a.NumberOrNull("creator_figure_id") == self.Id).Select(a => TellRelicItem("legends.made", a)),
             .. Facts["artifact"].Where(a => a.TextOrNull("holder_kind") == "figure" && a.NumberOrNull("holder_id") == self.Id).Select(a => TellRelicItem("legends.keeps", a)),
         ]);
+        int story = page.Lines.Count;
         AddStory(page, Facts.EventsOf("figure", self.Id), self);
+        AddRoute(page, story, _plain.Display("figure", self.Id));
         page.Cell = home is { } place ? CellOf(Facts.Get("site", place)) : null;
         return page.Finish();
     }
@@ -403,9 +406,11 @@ public sealed partial class LegendPages
         {
             AddChain(page, "legends.why", events[0], Facts.CausesOf, self);
         }
+        int story = page.Lines.Count;
         AddStory(page, events, self);
-        page.Cell = events.Select(e => e.NumberOrNull("site_id")).OfType<int>().Select(id => ((int, int)?)CellOf(Facts.Get("site", id))).FirstOrDefault();
         page.Year = war.Number("start_year");
+        AddRoute(page, story, _plain.Display("collection", self.Id));
+        page.Cell = events.Select(e => e.NumberOrNull("site_id")).OfType<int>().Select(id => ((int, int)?)CellOf(Facts.Get("site", id))).FirstOrDefault();
         return page.Finish();
     }
 

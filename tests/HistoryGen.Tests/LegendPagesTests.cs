@@ -127,6 +127,53 @@ public class LegendPagesTests
         Assert.Contains(Find("  ").Lines, l => l.Target == new LegendRef(Chapter.People));
     }
 
+    /// <summary>Every name in a text says who it is, in every language, and an event or a list opens at once.</summary>
+    [Theory]
+    [InlineData("en")]
+    [InlineData("id")]
+    [InlineData("zh_Hans")]
+    public void Every_name_has_a_card(string language)
+    {
+        LegendPages pages = Open(Worlds[0], language);
+        var facts = new Facts(Worlds[0].Tables);
+        LegendRef[] names =
+        [
+            .. facts["figure"].Select(f => new LegendRef("figure", f.Number("figure_id"))), .. facts["entity"].Select(e => new LegendRef("entity", e.Number("entity_id"))),
+            .. facts["site"].Select(s => new LegendRef("site", s.Number("site_id"))), .. facts["dynasty"].Select(d => new LegendRef("dynasty", d.Number("dynasty_id"))),
+            .. facts["event_collection"].Select(w => new LegendRef("collection", w.Number("collection_id"))), .. facts["artifact"].Select(a => new LegendRef("artifact", a.Number("artifact_id"))),
+        ];
+        Assert.All(names, name =>
+        {
+            LegendCard card = pages.Introduce(name)!;
+            Assert.Equal(pages.Open(name).Lines.First(l => l.Kind == LineKind.Title).Text.Text, card.Name);
+            Assert.NotEqual("", card.About);
+            Assert.DoesNotContain(card.Name + card.About + card.Deed, c => c is >= '\uE000' and <= '\uE002' or '\n');
+        });
+        Assert.Null(pages.Introduce(new LegendRef(Chapter.People)));
+        Assert.Null(pages.Introduce(new LegendRef("event", 1)));
+        Assert.Null(pages.Introduce(new LegendRef("age", 0)));
+    }
+
+    /// <summary>The numbers beside the events of a war are those of its places on the map.</summary>
+    [Fact]
+    public void The_places_of_a_war_are_numbered_in_order()
+    {
+        var facts = new Facts(Worlds[0].Tables);
+        LegendPages pages = Open(Worlds[0], "en");
+        LegendPage[] wars = [.. facts["event_collection"].Select(w => pages.Open(new LegendRef("collection", w.Number("collection_id")))).Where(p => p.Route is not null)];
+        Assert.NotEmpty(wars);
+        Assert.All(wars, page =>
+        {
+            LegendRoute route = page.Route!;
+            Assert.Equal(Enumerable.Range(1, route.Stops.Count), route.Stops.Select(s => s.Number));
+            Assert.Equal(route.Stops.Select(s => new LegendRef("site", s.SiteId)), route.Text.Links.Select(l => l.Target));
+            Assert.Equal(route.Stops.Select(s => s.Number), page.Lines.Select(l => l.Stop).Where(s => s > 0).Distinct());
+            Assert.NotNull(page.Year);
+            Assert.All(page.Lines.Where(l => l.Stop > 0), l =>
+                Assert.Equal(facts.Get("event", l.Target!.Value.Id).Number("site_id"), route.Stops[l.Stop - 1].SiteId));
+        });
+    }
+
     /// <summary>While the years go by, the greatest event of a span of them is told. Its page leads back to its year.</summary>
     [Fact]
     public void The_greatest_event_of_some_years_is_found()
