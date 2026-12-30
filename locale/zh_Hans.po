@@ -6734,11 +6734,110 @@ msgstr "按播放看这{years}年，或拖到任意一年。"
 msgid "legends.route"
 msgstr "{name}，依次经过：{places}"
 
-msgid "legends.see_route"
-msgstr "在地图上看\n依次{count}处"
-
 msgid "card.open"
 msgstr "查看详情"
 
 msgid "card.close"
 msgstr "关闭"
+
+msgid "theme.people"
+msgstr "一生"
+
+msgid "theme.throne"
+msgstr "王位"
+
+msgid "theme.secret"
+msgstr "秘密"
+
+msgid "theme.lie"
+msgstr "谎言"
+
+msgid "theme.blood"
+msgstr "谋杀"
+
+msgid "theme.duel"
+msgstr "决斗"
+
+msgid "theme.oath"
+msgstr "誓言"
+
+msgid "theme.law"
+msgstr "违法"
+
+msgid "theme.curse"
+msgstr "诅咒"
+
+msgid "theme.heaven"
+msgstr "登天之路"
+
+msgid "theme.relic"
+msgstr "宝物"
+
+msgid "theme.power"
+msgstr "禁忌之力"
+
+msgid "theme.heresy"
+msgstr "异端"
+
+msgid "theme.hunger"
+msgstr "饥荒"
+
+msgid "desk.title"
+msgstr "你的故事"
+
+msgid "desk.hint"
+msgstr "从这段历史中收集人物和事件，带走你的大纲"
+
+msgid "desk.empty"
+msgstr "这里还是空的。打开一个故事、一场战争或一个人物，在顶部选择“挑选事件”。在人物或地点的页面上选“收藏”，也会放到这里。"
+
+msgid "desk.counted"
+msgstr "事件{moments}个，人物、地点等{kept}个。事件按发生的先后排列。"
+
+msgid "desk.themes"
+msgstr "想写什么样的故事？"
+
+msgid "desk.find_tales"
+msgstr "寻找这个世界的故事"
+
+msgid "desk.outline"
+msgstr "大纲"
+
+msgid "desk.kept"
+msgstr "为故事收藏的"
+
+msgid "desk.others"
+msgstr "这些事件中还有"
+
+msgid "desk.note"
+msgstr "你的笔记"
+
+msgid "desk.keep"
+msgstr "收藏"
+
+msgid "desk.unkeep"
+msgstr "已收藏，点此移除"
+
+msgid "desk.pick"
+msgstr "挑选事件"
+
+msgid "desk.picked"
+msgstr "完成挑选"
+
+msgid "desk.open"
+msgstr "你的故事（{count}）"
+
+msgid "desk.on_map"
+msgstr "在地图上看（{count}处）"
+
+msgid "desk.save"
+msgstr "存为文本文件"
+
+msgid "desk.saved"
+msgstr "已保存：{path}"
+
+msgid "desk.not_saved"
+msgstr "保存失败"
+
+msgid "desk.world"
+msgstr "世界{seed}，{years}年"

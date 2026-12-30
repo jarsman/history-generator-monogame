@@ -110,7 +110,7 @@ public sealed partial class WorldScreen : Screen
             }
         }, Within(last.Names, NameStyles.Length));
         _map = new MapPane(game.GraphicsDevice);
-        _legends = new LegendBrowser(game.GraphicsDevice, game.Copier);
+        _legends = new LegendBrowser(game.GraphicsDevice, game.Copier, game.Writer);
         _map.CellPointed += _ => ShowInfo();
         _map.CellPicked += PickSite;
         _legends.Opened += Follow;
@@ -161,6 +161,7 @@ public sealed partial class WorldScreen : Screen
 
     public override void Dispose()
     {
+        KeepDraft(SecondsToKeep);
         _map.Dispose();
         _legends.Dispose();
         base.Dispose();
@@ -225,6 +226,7 @@ public sealed partial class WorldScreen : Screen
         _root.Widgets.Add(_cards.Root);
         _cards.Hide();
         _legends.LeadsToMap = isPaged;
+        _legends.IsLow = isLow;
         ShowInfo();
     }
 
@@ -261,6 +263,7 @@ public sealed partial class WorldScreen : Screen
         }
         PlayOn((float)time.ElapsedGameTime.TotalSeconds);
         _cards.Update((float)time.ElapsedGameTime.TotalSeconds);
+        KeepDraft((float)time.ElapsedGameTime.TotalSeconds);
         TouchCollection touches = TouchPanel.GetState();
         _map.UpdateFingers(touches);
         _legends.OpenPlan?.UpdateFingers(touches);
@@ -447,6 +450,7 @@ public sealed partial class WorldScreen : Screen
         {
             return;
         }
+        KeepDraft(SecondsToKeep);
         _problem = null;
         _generate.Enabled = _another.Enabled = _choose.Enabled = _base.Enabled = false;
         _framesToWait = FramesToShowWait;
@@ -466,7 +470,7 @@ public sealed partial class WorldScreen : Screen
         OpenBook();
         BeginYears(world);
         _legends.PlanOf = world.PlanOf;
-        _legends.Read(_book!);
+        ReadDraft(world);
         _clock.Stop();
         Remember(); // only now, so that a world that is too much for the device is not made again at each start
         ShowInfo();
@@ -500,6 +504,7 @@ public sealed partial class WorldScreen : Screen
     {
         _book = new LegendBook(_world!.Facts, _world.History, _game.Phrases) { NameStyle = (NameStyle)_names.Index };
         _map.NameOf = site => _book.NameOf(_world.Facts.Get("site", site).Text("name_slots"));
+        _legends.WorldName = _game.Phrases.Fill("desk.world", ("seed", _made.Seed), ("years", _yearsMade));
         _map.RealmNameOf = realm => _book.NameOf(_world.Facts.Get("entity", realm).Text("name_slots"));
     }
 

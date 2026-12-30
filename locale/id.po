@@ -6734,11 +6734,110 @@ msgstr "Tekan putar untuk menonton {years} tahun ini, atau geser ke tahun mana p
 msgid "legends.route"
 msgstr "{name}, tempat demi tempat: {places}"
 
-msgid "legends.see_route"
-msgstr "Lihat di peta\n{count} tempat, berurutan"
-
 msgid "card.open"
 msgstr "Baca halamannya"
 
 msgid "card.close"
 msgstr "Tutup"
+
+msgid "theme.people"
+msgstr "Sebuah hidup"
+
+msgid "theme.throne"
+msgstr "Perebutan takhta"
+
+msgid "theme.secret"
+msgstr "Rahasia"
+
+msgid "theme.lie"
+msgstr "Kebohongan"
+
+msgid "theme.blood"
+msgstr "Pembunuhan"
+
+msgid "theme.duel"
+msgstr "Duel"
+
+msgid "theme.oath"
+msgstr "Sumpah"
+
+msgid "theme.law"
+msgstr "Hukum yang dilanggar"
+
+msgid "theme.curse"
+msgstr "Kutukan"
+
+msgid "theme.heaven"
+msgstr "Jalan ke langit"
+
+msgid "theme.relic"
+msgstr "Pusaka"
+
+msgid "theme.power"
+msgstr "Kekuatan terlarang"
+
+msgid "theme.heresy"
+msgstr "Ajaran sesat"
+
+msgid "theme.hunger"
+msgstr "Kelaparan"
+
+msgid "desk.title"
+msgstr "Cerita Anda"
+
+msgid "desk.hint"
+msgstr "Kumpulkan tokoh dan kejadian dari sejarah ini, lalu bawa kerangkanya"
+
+msgid "desk.empty"
+msgstr "Masih kosong. Buka sebuah kisah, perang, atau hidup tokoh, lalu pilih \"Pilih kejadian\" di bagian atasnya. \"Simpan\" di halaman tokoh atau tempat juga menaruhnya di sini."
+
+msgid "desk.counted"
+msgstr "{moments} kejadian, {kept} tokoh, tempat, dan nama lain. Kejadiannya tersusun menurut waktu."
+
+msgid "desk.themes"
+msgstr "Cerita tentang apa?"
+
+msgid "desk.find_tales"
+msgstr "Cari kisah-kisah di dunia ini"
+
+msgid "desk.outline"
+msgstr "Kerangka"
+
+msgid "desk.kept"
+msgstr "Disimpan untuk cerita ini"
+
+msgid "desk.others"
+msgstr "Juga muncul di kejadian ini"
+
+msgid "desk.note"
+msgstr "Catatan Anda"
+
+msgid "desk.keep"
+msgstr "Simpan"
+
+msgid "desk.unkeep"
+msgstr "Tersimpan. Keluarkan"
+
+msgid "desk.pick"
+msgstr "Pilih kejadian"
+
+msgid "desk.picked"
+msgstr "Selesai memilih"
+
+msgid "desk.open"
+msgstr "Cerita Anda ({count})"
+
+msgid "desk.on_map"
+msgstr "Di peta ({count} tempat)"
+
+msgid "desk.save"
+msgstr "Simpan sebagai berkas teks"
+
+msgid "desk.saved"
+msgstr "Tersimpan: {path}"
+
+msgid "desk.not_saved"
+msgstr "Gagal disimpan"
+
+msgid "desk.world"
+msgstr "Dunia {seed}, {years} tahun"

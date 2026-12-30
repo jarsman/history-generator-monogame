@@ -21,8 +21,14 @@ public sealed class LegendBrowser : IDisposable
     /// <summary>The kind of page that shows the plan of a place.</summary>
     private const string PlanKind = "plan";
 
-    /// <summary>The line on a page that leads to its route on the map.</summary>
-    private static readonly LegendRef RouteRow = new("route", 0);
+    // What the links at the top of a page do, and an event with a box to tick.
+    private static readonly LegendRef RouteLink = new("route", 0);
+    private static readonly LegendRef KeepLink = new("keep", 0);
+    private static readonly LegendRef PickingLink = new("picking", 0);
+    private const string MomentKind = "moment";
+
+    private const int NoteHeight = 110;
+    private const int LowNoteHeight = 56;
 
     /// <summary>The most of the page that a plan takes, so that there is room to read about it.</summary>
     private const float PlanShare = 0.55f;
@@ -53,10 +59,31 @@ public sealed class LegendBrowser : IDisposable
     private LegendPages? _pages;
     private LegendPage? _page;
     private bool _isFilling;
+    private bool _isPicking;
+    private readonly Func<string, string, string?>? _writer;
+    private readonly Label _noteCaption = Theme.Caption();
+    private readonly TextBox _note;
+    private readonly Button _save;
+    private readonly Label _saveText;
+    private readonly VerticalStackPanel _desk;
 
     /// <param name="copier">Puts a text on the clipboard, and says whether it did. Without it, pages cannot be copied.</param>
-    public LegendBrowser(GraphicsDevice device, Func<string, Task<bool>>? copier)
+    /// <param name="writer">Writes a file with this name and text, and says where it is. Without it, a story can only be copied.</param>
+    public LegendBrowser(GraphicsDevice device, Func<string, Task<bool>>? copier, Func<string, string, string?>? writer)
     {
+        _writer = writer;
+        _note = Theme.TextBox("").WithPhoneKeyboard(() => _noteCaption.Text ?? "");
+        _note.Multiline = _note.Wrap = true;
+        _note.Height = NoteHeight;
+        _note.TextChanged += (_, _) =>
+        {
+            if (!_isFilling)
+            {
+                Draft.Note = _note.Text ?? "";
+            }
+        };
+        _save = Theme.TallButton(SaveDraft, out _saveText);
+        _save.Visible = writer is not null;
         _device = device;
         _plan = new PlanPane(device) { Visible = false, VerticalAlignment = VerticalAlignment.Top };
         _plan.NumberPicked += number => _text.ScrollTo(_entriesFrom + number);
@@ -84,7 +111,9 @@ public sealed class LegendBrowser : IDisposable
             (ProportionType.Auto, layout.Columns(8, false, (ProportionType.Auto, _back), (ProportionType.Auto, _forward), (ProportionType.Fill, contents), (ProportionType.Auto, _copy))),
             (ProportionType.Auto, _tools),
             (ProportionType.Auto, _plan),
-            (ProportionType.Fill, _text));
+            (ProportionType.Fill, _text),
+            (ProportionType.Auto, _desk = layout.Stack(4, _noteCaption, _note, _save)));
+        _desk.Visible = false;
     }
 
     /// <summary>Another page is shown.</summary>
@@ -92,6 +121,18 @@ public sealed class LegendBrowser : IDisposable
 
     /// <summary>The reader wants to see the route of the page that is open.</summary>
     public event Action? RouteAsked;
+
+    /// <summary>Whether there is little height, as on a phone on its side. Then the desk has a small note and no search.</summary>
+    public bool IsLow
+    {
+        get;
+        set
+        {
+            field = value;
+            _note.Height = value ? LowNoteHeight : NoteHeight;
+            ShowTools();
+        }
+    }
 
     /// <summary>Whether the map is out of sight, so that a page has to lead there.</summary>
     public bool LeadsToMap
@@ -110,6 +151,12 @@ public sealed class LegendBrowser : IDisposable
             }
         }
     }
+
+    /// <summary>What the writer takes from this world.</summary>
+    public StoryDraft Draft { get; private set; } = new();
+
+    /// <summary>The name of the world, for a story that is taken out of it.</summary>
+    public string WorldName { get; set; } = "";
 
     /// <summary>The text of the page.</summary>
     public TextPane Text => _text;
@@ -147,8 +194,10 @@ public sealed class LegendBrowser : IDisposable
     }
 
     /// <summary>Opens the legends of another world from the start.</summary>
-    public void Read(LegendBook book)
+    public void Read(LegendBook book, StoryDraft draft)
     {
+        Draft = draft;
+        _isPicking = false;
         _past.Clear();
         _future.Clear();
         _now = new Visit(Start);
@@ -159,7 +208,7 @@ public sealed class LegendBrowser : IDisposable
     public void ReadAnew(LegendBook book)
     {
         _now.Scroll = _text.Scroll;
-        _pages = new LegendPages(book);
+        _pages = new LegendPages(book) { Draft = Draft };
         _book = book;
         _contentsText.Write(book.Phrases["legends.contents"]);
         Show();
@@ -169,7 +218,7 @@ public sealed class LegendBrowser : IDisposable
     public void Say(string text)
     {
         _pages = null;
-        _copy.Visible = _plan.Visible = false;
+        _copy.Visible = _plan.Visible = _desk.Visible = false;
         _tools.Visible = false;
         _text.Show([new TextBlock(TextStyle.Body, text)]);
     }
@@ -205,9 +254,35 @@ public sealed class LegendBrowser : IDisposable
     /// <summary>Opens what was picked on the page. From one list to another, the search goes along.</summary>
     private void Pick(LegendRef target)
     {
-        if (target == RouteRow)
+        if (target == RouteLink)
         {
             RouteAsked?.Invoke();
+            return;
+        }
+        if (target == PickingLink)
+        {
+            _isPicking = !_isPicking;
+            Compose(_text.Scroll);
+            return;
+        }
+        if (target == KeepLink || target.Kind == MomentKind)
+        {
+            Draft.Toggle(target == KeepLink ? _now.Target : new LegendRef("event", target.Id));
+            if (_now.Target == LegendPages.Desk)
+            {
+                _now.Scroll = _text.Scroll;
+                Show(); // the outline is another one now
+            }
+            else
+            {
+                Compose(_text.Scroll);
+            }
+            return;
+        }
+        if (target.Kind == LegendPages.ThemeKind)
+        {
+            int filter = _pages!.FiltersOf(Chapter.Tales).TakeWhile(f => f != new LegendFilter(FilterKind.Theme, target.Id)).Count();
+            Go(new Visit(new LegendRef(Chapter.Tales)) { Filter = filter });
             return;
         }
         if (_now.Search != "" && target.Chapter is { } chapter)
@@ -266,10 +341,19 @@ public sealed class LegendBrowser : IDisposable
         LegendPage page = _page!;
         string done = _pages!.Phrases["legends.copied"];
         // The reader may have gone on by then.
-        if (await _copier!(page.Write()) && page == _page)
+        if (await _copier!(_now.Target == LegendPages.Desk ? _pages.WriteDraft(WorldName) : page.Write()) && page == _page)
         {
             _copyText.Write(done);
         }
+    }
+
+    private void ShowTools() => _tools.Visible = _pages is not null && !(IsLow && _now.Target == LegendPages.Desk);
+
+    private void SaveDraft()
+    {
+        Phrasebook phrases = _pages!.Phrases;
+        string? path = _writer!($"{phrases["desk.title"]}, {WorldName}", _pages.WriteDraft(WorldName));
+        _saveText.Write(path is null ? phrases["desk.not_saved"] : phrases.Fill("desk.saved", ("path", path)));
     }
 
     private void PickFilter()
@@ -305,10 +389,17 @@ public sealed class LegendBrowser : IDisposable
         _forward.Enabled = _future.Count > 0;
         _backText.TextColor = _back.Enabled ? Theme.Paper : Theme.Line;
         _forwardText.TextColor = _forward.Enabled ? Theme.Paper : Theme.Line;
-        _tools.Visible = true;
+        ShowTools();
         _copy.Visible = _copier is not null && _now.Target.Kind != PlanKind;
         _copyText.Write(_pages!.Phrases["legends.copy"]);
         _isFilling = true;
+        _desk.Visible = _now.Target == LegendPages.Desk;
+        _noteCaption.Write(_pages.Phrases["desk.note"]);
+        _saveText.Write(_pages.Phrases["desk.save"]);
+        if (_note.Text != Draft.Note)
+        {
+            _note.Text = Draft.Note;
+        }
         _search.Text = _now.Search;
         _isFilling = false;
         IReadOnlyList<LegendFilter> filters = _now.Target.Chapter is { } chapter ? _pages.FiltersOf(chapter) : [];
@@ -329,14 +420,25 @@ public sealed class LegendBrowser : IDisposable
     private LegendPage ShowText()
     {
         LegendRef target = _now.Target;
-        CityPlan? plan = target.Kind is PlanKind or "site" ? PlanOf(target.Id) : null;
         _plan.Visible = target.Kind == PlanKind;
         LegendPage page = _page = target.Chapter is { } chapter
             ? _pages!.List(chapter, _pages.FiltersOf(chapter)[_now.Filter], _now.Search)
             : _pages!.Open(target.Kind == PlanKind ? new LegendRef("site", target.Id) : target);
-        _text.Show(target.Kind == PlanKind ? TellPlan(plan!) : [.. WithPlan(WithRoute(WithSearch(page.Lines.Select(BlockOf)), page.Route), plan)], scroll: _now.Scroll);
+        Compose(_now.Scroll);
         return page;
     }
+
+    /// <summary>Writes the open page, with what the reader can do there.</summary>
+    private void Compose(float scroll)
+    {
+        LegendRef target = _now.Target;
+        CityPlan? plan = target.Kind is PlanKind or "site" ? PlanOf(target.Id) : null;
+        _text.Show(target.Kind == PlanKind ? TellPlan(plan!)
+            : [.. WithPlan(WithActions(WithSearch(_page!.Lines.Select(l => BlockOf(l)))), plan)], scroll: scroll);
+    }
+
+    private TextBlock Tickable(TextBlock block) => block.Style == TextStyle.Item && block.Target is { Kind: "event" } target
+        ? block with { Target = new LegendRef(MomentKind, target.Id), IsTicked = Draft.Has(target) } : block;
 
     /// <summary>In a list that is searched, puts the way to search everything below the title.</summary>
     private IEnumerable<TextBlock> WithSearch(IEnumerable<TextBlock> page)
@@ -351,16 +453,52 @@ public sealed class LegendBrowser : IDisposable
         }
     }
 
-    /// <summary>Puts the way to the map below the first lines, if the page has a route.</summary>
-    private IEnumerable<TextBlock> WithRoute(IEnumerable<TextBlock> page, LegendRoute? route)
+    /// <summary>
+    /// Puts below the title what a writer can take from the page, and the way to the map if there is a route.
+    /// While moments are picked, each event has a box to tick.
+    /// </summary>
+    private IEnumerable<TextBlock> WithActions(IEnumerable<TextBlock> page)
     {
-        if (route is null || !LeadsToMap)
-        {
-            return page;
-        }
         TextBlock[] blocks = [.. page];
-        int below = Array.FindIndex(blocks, b => b.Style == TextStyle.Title) + 2;
-        return [.. blocks[..below], new(TextStyle.Row, _pages!.Phrases.Fill("legends.see_route", ("count", route.Stops.Count))) { Target = RouteRow }, .. blocks[below..]];
+        Phrasebook phrases = _pages!.Phrases;
+        bool isDesk = _now.Target == LegendPages.Desk;
+        var actions = new List<(string Text, LegendRef Target)>();
+        if (_page!.Route is { } route && LeadsToMap)
+        {
+            actions.Add((phrases.Fill("desk.on_map", ("count", route.Stops.Count)), RouteLink));
+        }
+        if (_now.Target.Kind == "event" || StoryDraft.CanKeep(_now.Target))
+        {
+            actions.Add((phrases[Draft.Has(_now.Target) ? "desk.unkeep" : "desk.keep"], KeepLink));
+        }
+        if (!isDesk && blocks.Any(b => b.Style == TextStyle.Item && b.Target is { Kind: "event" }))
+        {
+            actions.Add((phrases[_isPicking ? "desk.picked" : "desk.pick"], PickingLink));
+        }
+        int taken = Draft.Kept.Count + Draft.Moments.Count;
+        if (!isDesk && actions.Count > 0 && taken > 0)
+        {
+            actions.Add((phrases.Fill("desk.open", ("count", taken)), LegendPages.Desk));
+        }
+        if (_isPicking || isDesk)
+        {
+            blocks = [.. blocks.Select(Tickable)];
+        }
+        if (actions.Count == 0)
+        {
+            return blocks;
+        }
+        const string Gap = "   |   ";
+        var links = new List<NameLink>();
+        string text = "";
+        foreach ((string name, LegendRef target) in actions)
+        {
+            text += text == "" ? "" : Gap;
+            links.Add(new NameLink(text.Length, name.Length, target));
+            text += name;
+        }
+        int below = Array.FindIndex(blocks, b => b.Style == TextStyle.Title) + 1;
+        return [.. blocks[..below], new(TextStyle.Actions, text) { Links = links }, .. blocks[below..]];
     }
 
     /// <summary>Puts a small plan below the first lines about a place. It opens the large one.</summary>

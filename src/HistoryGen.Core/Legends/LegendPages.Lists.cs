@@ -8,7 +8,8 @@ public sealed partial class LegendPages
 {
     /// <summary>One line of a list, with what the filters need.</summary>
     /// <param name="Section">The heading it stands under, or "" in a list without them.</param>
-    private sealed record Entry(LegendLine Line, IReadOnlySet<int> Realms, FilterKind[] Kinds, int Age = 0, int Century = 0, string Section = "");
+    /// <param name="Theme">What a story is about.</param>
+    private sealed record Entry(LegendLine Line, IReadOnlySet<int> Realms, FilterKind[] Kinds, int Age = 0, int Century = 0, string Section = "", NovelTheme? Theme = null);
 
     private static readonly IReadOnlySet<int> NoRealms = new HashSet<int>();
 
@@ -18,6 +19,7 @@ public sealed partial class LegendPages
         FilterKind.Realm => entry.Realms.Contains(filter.Id),
         FilterKind.Age => entry.Age == filter.Id,
         FilterKind.Century => entry.Century == filter.Id,
+        FilterKind.Theme => entry.Theme == (NovelTheme)filter.Id,
         _ => entry.Kinds.Contains(filter.Kind),
     };
 
@@ -29,10 +31,10 @@ public sealed partial class LegendPages
             {
                 Chapter.Tales =>
                 [
-                    .. _plain.FindNovels().Select(n => TaleRow(new LegendRef("novel", n.Strands[0].Hero), _plain.TitleOf(n), _plain.Summarize(n))),
-                    .. _sagas.Value.Select(s => TaleRow(new LegendRef("saga", s.House), _plain.TitleOf(s), _plain.Summarize(s))),
-                    .. _oaths.Value.Select(o => TaleRow(RefOf(o), _plain.TitleOf(o), _plain.Summarize(o))),
-                    .. _tales.Value.Select(t => TaleRow(new LegendRef("tale", t.Hero), _plain.TitleOf(t), _plain.Summarize(t))),
+                    .. _plain.FindNovels().Select(n => TaleRow(new LegendRef("novel", n.Strands[0].Hero), _plain.TitleOf(n), _plain.Summarize(n), n.Theme)),
+                    .. _sagas.Value.Select(s => TaleRow(new LegendRef("saga", s.House), _plain.TitleOf(s), _plain.Summarize(s), ThemeOf(s))),
+                    .. _oaths.Value.Select(o => TaleRow(RefOf(o), _plain.TitleOf(o), _plain.Summarize(o), NovelTheme.Oath)),
+                    .. _tales.Value.Select(t => TaleRow(new LegendRef("tale", t.Hero), _plain.TitleOf(t), _plain.Summarize(t), NovelThemes.Of(t.Scenes[t.Turn], Facts))),
                 ],
                 Chapter.Heaven => ListHeaven(),
                 Chapter.Origins => ListOrigins(),
@@ -59,8 +61,15 @@ public sealed partial class LegendPages
         return entries;
     }
 
-    private static Entry TaleRow(LegendRef target, string title, string about) =>
-        new(new LegendLine(LineKind.Row, LinkedText.Parse($"{title}\n{about}"), target), NoRealms, []);
+    private static Entry TaleRow(LegendRef target, string title, string about, NovelTheme theme) =>
+        new(new LegendLine(LineKind.Row, LinkedText.Parse($"{title}\n{about}"), target), NoRealms, [], Theme: theme);
+
+    private static NovelTheme ThemeOf(Saga saga) => saga.Burden switch
+    {
+        Burden.Curse => NovelTheme.Curse,
+        Burden.Blood => NovelTheme.Blood,
+        _ => NovelTheme.Throne,
+    };
 
     /// <summary>A name to open, with a line about it below.</summary>
     private Entry Row(string kind, int id, string about, IReadOnlySet<int>? realms = null, params FilterKind[] kinds) =>

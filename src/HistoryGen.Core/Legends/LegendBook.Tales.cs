@@ -448,7 +448,7 @@ public sealed partial class LegendBook
     }
 
     /// <summary>Secrets, lost relics, living enemies and tensions: where a new story can begin.</summary>
-    private IEnumerable<string> OpenEndsOf(Tale tale)
+    internal IEnumerable<string> OpenEndsOf(Tale tale)
     {
         foreach (Fact murder in tale.Scenes.Where(s => s.Text("type") == "event.murdered"))
         {

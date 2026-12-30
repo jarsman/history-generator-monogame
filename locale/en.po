@@ -6734,11 +6734,110 @@ msgstr "Press play to watch the {years} years, or drag to any of them."
 msgid "legends.route"
 msgstr "{name}, place by place: {places}"
 
-msgid "legends.see_route"
-msgstr "See it on the map\n{count} places, in order"
-
 msgid "card.open"
 msgstr "Read more"
 
 msgid "card.close"
 msgstr "Close"
+
+msgid "theme.people"
+msgstr "A life"
+
+msgid "theme.throne"
+msgstr "A throne"
+
+msgid "theme.secret"
+msgstr "A secret"
+
+msgid "theme.lie"
+msgstr "A lie"
+
+msgid "theme.blood"
+msgstr "A murder"
+
+msgid "theme.duel"
+msgstr "A duel"
+
+msgid "theme.oath"
+msgstr "An oath"
+
+msgid "theme.law"
+msgstr "A broken law"
+
+msgid "theme.curse"
+msgstr "A curse"
+
+msgid "theme.heaven"
+msgstr "The way to heaven"
+
+msgid "theme.relic"
+msgstr "A relic"
+
+msgid "theme.power"
+msgstr "Forbidden power"
+
+msgid "theme.heresy"
+msgstr "A heresy"
+
+msgid "theme.hunger"
+msgstr "Hunger"
+
+msgid "desk.title"
+msgstr "Your story"
+
+msgid "desk.hint"
+msgstr "Collect people and moments from this history, and take the outline with you"
+
+msgid "desk.empty"
+msgstr "Nothing here yet. Open a tale, a war or a life and choose \"Pick moments\" at its top. \"Keep\" on the page of a person or a place puts them here too."
+
+msgid "desk.counted"
+msgstr "Moments: {moments}. People, places and other names: {kept}. The moments stand in the order they happened."
+
+msgid "desk.themes"
+msgstr "What kind of story?"
+
+msgid "desk.find_tales"
+msgstr "Look for the stories of this world"
+
+msgid "desk.outline"
+msgstr "Outline"
+
+msgid "desk.kept"
+msgstr "Kept for this story"
+
+msgid "desk.others"
+msgstr "Also in these moments"
+
+msgid "desk.note"
+msgstr "Your notes"
+
+msgid "desk.keep"
+msgstr "Keep"
+
+msgid "desk.unkeep"
+msgstr "Kept. Take it out"
+
+msgid "desk.pick"
+msgstr "Pick moments"
+
+msgid "desk.picked"
+msgstr "Done picking"
+
+msgid "desk.open"
+msgstr "Your story ({count})"
+
+msgid "desk.on_map"
+msgstr "On the map ({count} places)"
+
+msgid "desk.save"
+msgstr "Save as a text file"
+
+msgid "desk.saved"
+msgstr "Saved: {path}"
+
+msgid "desk.not_saved"
+msgstr "Could not be saved"
+
+msgid "desk.world"
+msgstr "World {seed}, {years} years"
