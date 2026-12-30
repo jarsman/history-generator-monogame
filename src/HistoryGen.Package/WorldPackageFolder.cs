@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using HistoryGen.Core.Schema;
 using HistoryGen.Core.World;
@@ -22,6 +23,10 @@ public static class WorldPackageFolder
         {
             Manifest manifest = Manifest.Parse(File.ReadAllText(Path.Combine(folder, ManifestFile)));
             RequireKnownFormat(manifest.FormatVersion);
+            if (!long.TryParse(manifest.Seed, CultureInfo.InvariantCulture, out _))
+            {
+                throw new WorldPackageException($"The seed in the manifest, \"{manifest.Seed}\", is no whole number.");
+            }
             GridCell[] cells = GridFile.Read(File.ReadAllBytes(Path.Combine(folder, GridFileName)), out int width, out int height);
             if (!manifest.WorldSize.AsSpan().SequenceEqual([width, height]))
             {

@@ -42,6 +42,12 @@ public sealed class PlanPane(GraphicsDevice device) : CameraPane
         Camera.Show(PlanSheet.SizeOf(plan));
     }
 
+    public override void Dispose()
+    {
+        _sheet?.Dispose();
+        _sheet = null;
+    }
+
     protected override void DrawAside(MapCamera camera, Point size, float scale) => _sheet?.Draw(camera, size, scale, _badges);
 
     protected override void DrawOver(RenderContext context, Rectangle area)

@@ -69,7 +69,7 @@ public sealed class WorldScreen : Screen
         _game = game;
         _definitions = definitions;
         _back = Theme.Button(() => _game.Show(new FateStartScreen(_game)), out _backText);
-        _base = Theme.Button(() => _game.Show(new BaseScreen(_game, this, _world!)), out _baseText);
+        _base = Theme.Button(() => _game.Show(new BaseScreen(_game, this, _world!), keepsLast: true), out _baseText);
         _generate = Theme.Button(Generate, out _generateText);
         _language = new Picker(() => _game.Language = Phrasebook.Languages[_language!.Index]);
         _size = new Picker(() => { });
@@ -108,6 +108,13 @@ public sealed class WorldScreen : Screen
     {
         _map.DrawAside();
         _legends.DrawAside();
+    }
+
+    public override void Dispose()
+    {
+        _map.Dispose();
+        _legends.Dispose();
+        base.Dispose();
     }
 
     public override int UprightHeight => 560;

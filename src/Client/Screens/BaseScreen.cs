@@ -58,6 +58,12 @@ public sealed class BaseScreen : Screen
 
     public override void DrawAside() => _map.DrawAside();
 
+    public override void Dispose()
+    {
+        _map.Dispose();
+        base.Dispose();
+    }
+
     private bool IsBusy => _framesToWait is not null || _advancing is not null;
 
     public override void Translate(Phrasebook phrases)

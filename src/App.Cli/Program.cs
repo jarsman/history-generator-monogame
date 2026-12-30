@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
+using System.Text.Json;
 using Game.Fate;
 using HistoryGen.Core.Chronicles;
 using HistoryGen.Core.Cities;
@@ -49,80 +50,73 @@ const string Usage = """
     unless given. A long one has the outline of a novel for about every 200 years.
     """;
 
-switch (args)
+try
 {
-    case ["generate", string seed, string folder, .. string[] rest] when ReadSizeAndYears(rest) is var (size, years):
-        return Generate(seed, folder, size, years);
-    case ["continue", string folder, string newFolder, string text] when int.TryParse(text, CultureInfo.InvariantCulture, out int more) && more is >= 1 and <= Chronicle.MostYears:
-        return Continue(folder, newFolder, more);
-    case ["format", string folder, .. string[] rest] when ReadCounts(rest.Length == 0 ? ["20"] : rest, Chronicle.DefaultYears, Chronicle.MostYears) is var (worlds, years):
-        return WriteFormat(folder, worlds, years);
-    case ["legends", string folder]:
-        return Print(folder, Phrasebook.Languages[0], LegendDocument.Write);
-    case ["legends", string folder, string language] when Phrasebook.Languages.Contains(language):
-        return Print(folder, language, LegendDocument.Write);
-    case ["tales", string folder]:
-        return Print(folder, Phrasebook.Languages[0], LegendDocument.WriteTales);
-    case ["tales", string folder, string language] when Phrasebook.Languages.Contains(language):
-        return Print(folder, language, LegendDocument.WriteTales);
-    case ["city", string folder, string file]:
-        return DrawCity(folder, file, null, Phrasebook.Languages[0]);
-    case ["city", string folder, string file, string number] when int.TryParse(number, CultureInfo.InvariantCulture, out int site):
-        return DrawCity(folder, file, site, Phrasebook.Languages[0]);
-    case ["city", string folder, string file, string number, string language]
-        when int.TryParse(number, CultureInfo.InvariantCulture, out int site) && Phrasebook.Languages.Contains(language):
-        return DrawCity(folder, file, site, language);
-    case ["verify", string folder]:
-        return Verify(folder);
-    case ["check", .. string[] rest] when ReadCounts(rest, Chronicle.DefaultYears, Chronicle.MostYears) is var (worlds, years):
-        return Check(worlds, years);
-    case ["terrain", string seed, .. string[] rest] when ReadSize(rest) is { } size:
-        return Terrain(seed, size);
-    case ["backstory", string seed, .. string[] rest] when ReadSize(rest) is { } size:
-        return Past(seed, size, null);
-    case ["chronicle", string seed, .. string[] rest] when ReadSizeAndYears(rest) is var (size, years):
-        return Past(seed, size, years);
-    case ["fate", .. string[] rest] when ReadCounts(rest, 1, FateGame.MostWaiting) is var (worlds, visitEvery):
-        return PlayFate(worlds, visitEvery);
-    default:
-        Console.Error.WriteLine(Usage);
-        return 2;
+    switch (args)
+    {
+        case ["generate", string seed, string folder, .. string[] rest] when ReadSizeAndYears(rest) is var (size, years):
+            return Generate(seed, folder, size, years);
+        case ["continue", string folder, string newFolder, string text] when int.TryParse(text, CultureInfo.InvariantCulture, out int more) && more is >= 1 and <= Chronicle.MostYears:
+            return Continue(folder, newFolder, more);
+        case ["format", string folder, .. string[] rest] when ReadCounts(rest.Length == 0 ? ["20"] : rest, Chronicle.DefaultYears, Chronicle.MostYears) is var (worlds, years):
+            return WriteFormat(folder, worlds, years);
+        case ["legends", string folder]:
+            return Print(folder, Phrasebook.Languages[0], LegendDocument.Write);
+        case ["legends", string folder, string language] when Phrasebook.Languages.Contains(language):
+            return Print(folder, language, LegendDocument.Write);
+        case ["tales", string folder]:
+            return Print(folder, Phrasebook.Languages[0], LegendDocument.WriteTales);
+        case ["tales", string folder, string language] when Phrasebook.Languages.Contains(language):
+            return Print(folder, language, LegendDocument.WriteTales);
+        case ["city", string folder, string file]:
+            return DrawCity(folder, file, null, Phrasebook.Languages[0]);
+        case ["city", string folder, string file, string number] when int.TryParse(number, CultureInfo.InvariantCulture, out int site):
+            return DrawCity(folder, file, site, Phrasebook.Languages[0]);
+        case ["city", string folder, string file, string number, string language]
+            when int.TryParse(number, CultureInfo.InvariantCulture, out int site) && Phrasebook.Languages.Contains(language):
+            return DrawCity(folder, file, site, language);
+        case ["verify", string folder]:
+            return Verify(folder);
+        case ["check", .. string[] rest] when ReadCounts(rest, Chronicle.DefaultYears, Chronicle.MostYears) is var (worlds, years):
+            return Check(worlds, years);
+        case ["terrain", string seed, .. string[] rest] when ReadSize(rest) is { } size:
+            return Terrain(seed, size);
+        case ["backstory", string seed, .. string[] rest] when ReadSize(rest) is { } size:
+            return Past(seed, size, null);
+        case ["chronicle", string seed, .. string[] rest] when ReadSizeAndYears(rest) is var (size, years):
+            return Past(seed, size, years);
+        case ["fate", .. string[] rest] when ReadCounts(rest, 1, FateGame.MostWaiting) is var (worlds, visitEvery):
+            return PlayFate(worlds, visitEvery);
+        default:
+            Console.Error.WriteLine(Usage);
+            return 2;
+    }
+}
+// What can go wrong with files and with worlds that someone changed. Anything else is a fault of ours and shows where it is.
+catch (Exception e) when (e is WorldPackageException or DefinitionException or IOException or UnauthorizedAccessException or JsonException)
+{
+    Console.Error.WriteLine(e.Message);
+    return 1;
 }
 
 static int Generate(string seed, string folder, int size, int years)
 {
-    try
-    {
-        WorldPackageFolder.RequireReplaceable(folder);
-        var clock = Stopwatch.StartNew();
-        WorldPackage world = WorldBuilder.Build(new WorldSettings(SeedStreams.SeedFromText(seed), size), ReadDefinitions(), years);
-        WorldPackageFolder.Write(folder, world);
-        Console.WriteLine($"Seed {world.Manifest.Seed} written to {folder} in {clock.ElapsedMilliseconds} ms");
-        Console.WriteLine($"Content hash {world.Manifest.ContentHash}");
-        return 0;
-    }
-    catch (WorldPackageException e)
-    {
-        Console.Error.WriteLine(e.Message);
-        return 1;
-    }
+    WorldPackageFolder.RequireReplaceable(folder);
+    var clock = Stopwatch.StartNew();
+    WorldPackage world = WorldBuilder.Build(new WorldSettings(SeedStreams.SeedFromText(seed), size), ReadDefinitions(), years);
+    WorldPackageFolder.Write(folder, world);
+    Console.WriteLine($"Seed {world.Manifest.Seed} written to {folder} in {clock.ElapsedMilliseconds} ms");
+    Console.WriteLine($"Content hash {world.Manifest.ContentHash}");
+    return 0;
 }
 
 static int Continue(string folder, string newFolder, int years)
 {
-    try
-    {
-        WorldPackageFolder.RequireReplaceable(newFolder);
-        WorldPackage world = WorldBuilder.Continue(WorldPackageFolder.Read(folder), years);
-        WorldPackageFolder.Write(newFolder, world);
-        Console.WriteLine($"Seed {world.Manifest.Seed} written to {newFolder}, now in year {world.Manifest.Calendar.NowYear}");
-        return 0;
-    }
-    catch (WorldPackageException e)
-    {
-        Console.Error.WriteLine(e.Message);
-        return 1;
-    }
+    WorldPackageFolder.RequireReplaceable(newFolder);
+    WorldPackage world = WorldBuilder.Continue(WorldPackageFolder.Read(folder), years);
+    WorldPackageFolder.Write(newFolder, world);
+    Console.WriteLine($"Seed {world.Manifest.Seed} written to {newFolder}, now in year {world.Manifest.Calendar.NowYear}");
+    return 0;
 }
 
 static int WriteFormat(string folder, int worlds, int years)
@@ -157,71 +151,47 @@ static int WriteFormat(string folder, int worlds, int years)
 
 static int DrawCity(string folder, string file, int? site, string language)
 {
-    try
+    WorldPackage world = WorldPackageFolder.Read(folder);
+    Phrasebook phrases = Phrasebook.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "locale", language + ".po")));
+    var facts = new Facts(world.Tables);
+    var book = new LegendBook(facts, HistoryDefinitions.Parse(world.Definitions), phrases);
+    if ((site ?? CityStory.MostNotable(facts)) is not { } id || facts.Find("site", id) is not { } place)
     {
-        WorldPackage world = WorldPackageFolder.Read(folder);
-        Phrasebook phrases = Phrasebook.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "locale", language + ".po")));
-        var facts = new Facts(world.Tables);
-        var book = new LegendBook(facts, HistoryDefinitions.Parse(world.Definitions), phrases);
-        if ((site ?? CityStory.MostNotable(facts)) is not { } id || facts.Find("site", id) is not { } place)
-        {
-            Console.Error.WriteLine("This world has no such place.");
-            return 1;
-        }
-        if (!CityStory.HasPlan(place))
-        {
-            Console.Error.WriteLine(phrases.Fill("city.no_plan", ("name", book.Display("site", id))));
-            return 1;
-        }
-        string[] biomes = [.. WorldDefinitions.Parse(world.Definitions).Biomes.Select(b => b.Key)];
-        CityPlan plan = CityPlanner.Draw(facts, id, world.Cells, world.Manifest.WorldSize[0], biomes);
-        File.WriteAllText(file, CityDrawing.Draw(plan, book));
-        Console.WriteLine($"{book.Display("site", id)}: {plan.Wards.Count} wards, {plan.Houses.Count} houses, written to {file}");
-        return 0;
-    }
-    catch (WorldPackageException e)
-    {
-        Console.Error.WriteLine(e.Message);
+        Console.Error.WriteLine("This world has no such place.");
         return 1;
     }
+    if (!CityStory.HasPlan(place))
+    {
+        Console.Error.WriteLine(phrases.Fill("city.no_plan", ("name", book.Display("site", id))));
+        return 1;
+    }
+    string[] biomes = [.. WorldDefinitions.Parse(world.Definitions).Biomes.Select(b => b.Key)];
+    CityPlan plan = CityPlanner.Draw(facts, id, world.Cells, world.Manifest.WorldSize[0], biomes);
+    File.WriteAllText(file, CityDrawing.Draw(plan, book));
+    Console.WriteLine($"{book.Display("site", id)}: {plan.Wards.Count} wards, {plan.Houses.Count} houses, written to {file}");
+    return 0;
 }
 
 static int Print(string folder, string language, Func<LegendBook, long, string> write)
 {
-    try
-    {
-        // The world brings its own definitions, so an old world is told by the rules it was made with.
-        WorldPackage world = WorldPackageFolder.Read(folder);
-        Phrasebook phrases = Phrasebook.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "locale", language + ".po")));
-        var book = new LegendBook(new Facts(world.Tables), HistoryDefinitions.Parse(world.Definitions), phrases);
-        Console.OutputEncoding = Encoding.UTF8;
-        Console.Write(write(book, long.Parse(world.Manifest.Seed, CultureInfo.InvariantCulture)));
-        return 0;
-    }
-    catch (WorldPackageException e)
-    {
-        Console.Error.WriteLine(e.Message);
-        return 1;
-    }
+    // The world brings its own definitions, so an old world is told by the rules it was made with.
+    WorldPackage world = WorldPackageFolder.Read(folder);
+    Phrasebook phrases = Phrasebook.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "locale", language + ".po")));
+    var book = new LegendBook(new Facts(world.Tables), HistoryDefinitions.Parse(world.Definitions), phrases);
+    Console.OutputEncoding = Encoding.UTF8;
+    Console.Write(write(book, long.Parse(world.Manifest.Seed, CultureInfo.InvariantCulture)));
+    return 0;
 }
 
 static int Verify(string folder)
 {
-    try
-    {
-        WorldPackage world = WorldPackageFolder.Read(folder);
-        string actual = world.ComputeContentHash();
-        bool matches = actual == world.Manifest.ContentHash;
-        Console.WriteLine($"Seed {world.Manifest.Seed}, {world.Manifest.WorldSize[0]} x {world.Manifest.WorldSize[1]} cells, "
-            + $"{world.Tables.Values.Sum(rows => rows.Count)} rows in {world.Tables.Count} tables");
-        Console.WriteLine(matches ? $"OK  {actual}" : $"DIFFERENT\n  manifest {world.Manifest.ContentHash}\n  data     {actual}");
-        return matches ? 0 : 1;
-    }
-    catch (WorldPackageException e)
-    {
-        Console.Error.WriteLine(e.Message);
-        return 1;
-    }
+    WorldPackage world = WorldPackageFolder.Read(folder);
+    string actual = world.ComputeContentHash();
+    bool matches = actual == world.Manifest.ContentHash;
+    Console.WriteLine($"Seed {world.Manifest.Seed}, {world.Manifest.WorldSize[0]} x {world.Manifest.WorldSize[1]} cells, "
+        + $"{world.Tables.Values.Sum(rows => rows.Count)} rows in {world.Tables.Count} tables");
+    Console.WriteLine(matches ? $"OK  {actual}" : $"DIFFERENT\n  manifest {world.Manifest.ContentHash}\n  data     {actual}");
+    return matches ? 0 : 1;
 }
 
 static int? ReadSize(string[] rest) => rest switch

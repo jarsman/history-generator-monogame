@@ -5,7 +5,8 @@ using Myra.Graphics2D.UI;
 namespace Client.Screens;
 
 /// <summary>Something that fills the whole window, such as the world or a menu.</summary>
-public abstract class Screen
+/// <remarks>The game disposes of a screen when another takes its place, as its maps and plans hold much memory of the graphics card.</remarks>
+public abstract class Screen : IDisposable
 {
     public abstract Widget Root { get; }
 
@@ -33,6 +34,9 @@ public abstract class Screen
     public virtual void ArrangeLow()
     {
     }
+
+    /// <summary>Frees the pictures of the maps and plans on this screen.</summary>
+    public virtual void Dispose() => GC.SuppressFinalize(this);
 
     /// <param name="areKeysFree">Whether the screen may read the keyboard.</param>
     public virtual void Update(GameTime time, bool areKeysFree)

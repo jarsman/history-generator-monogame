@@ -14,7 +14,7 @@ namespace Client.Screens;
 /// Reads the legends of a world page by page, as a web browser does: names lead to other pages,
 /// and there is a way back. Each list can be searched and narrowed.
 /// </summary>
-public sealed class LegendBrowser
+public sealed class LegendBrowser : IDisposable
 {
     /// <summary>Enough for "Copied" in every language.</summary>
     private const int CopyWidth = 92;
@@ -109,6 +109,12 @@ public sealed class LegendBrowser
             _plan.DrawAside();
         }
         _text.DrawAside();
+    }
+
+    public void Dispose()
+    {
+        _plan.Dispose();
+        _smallPlan?.Dispose();
     }
 
     /// <summary>Opens the legends of another world from the start.</summary>
