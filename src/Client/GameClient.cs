@@ -99,8 +99,13 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
         Low,
     }
 
-    public void Show(Screen screen)
+    /// <param name="keepsLast">Whether the last screen will be shown again. Otherwise it is over.</param>
+    public void Show(Screen screen, bool keepsLast = false)
     {
+        if (!keepsLast)
+        {
+            _screen?.Dispose();
+        }
         _screen = screen;
         _desktop!.Root = screen.Root;
         _shape = Fit(screen);
@@ -139,6 +144,7 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
     {
         if (disposing)
         {
+            _screen?.Dispose();
             _desktop?.Dispose();
             _graphics.Dispose();
         }

@@ -104,6 +104,16 @@ public sealed class PackageTests : IDisposable
     }
 
     [Fact]
+    public void A_seed_that_is_no_number_is_refused()
+    {
+        WorldPackageFolder.Write(_folder, WorldPackageFolder.Read(Reference.World));
+        string manifest = Path.Combine(_folder, "manifest.json");
+        File.WriteAllText(manifest, File.ReadAllText(manifest).Replace("\"seed\": \"12345\"", "\"seed\": \"12e45\""));
+        var e = Assert.Throws<WorldPackageException>(() => WorldPackageFolder.Read(_folder));
+        Assert.Contains("12e45", e.Message);
+    }
+
+    [Fact]
     public void A_damaged_grid_is_refused()
     {
         byte[] file = File.ReadAllBytes(Path.Combine(Reference.World, "grid.bin"));

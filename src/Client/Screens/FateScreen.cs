@@ -142,6 +142,12 @@ public sealed class FateScreen : Screen
 
     public override void DrawAside() => _map.DrawAside();
 
+    public override void Dispose()
+    {
+        _map.Dispose();
+        base.Dispose();
+    }
+
     private FateGame Game => _story.Game;
 
     /// <summary>The time of day, which goes on while the game is closed.</summary>

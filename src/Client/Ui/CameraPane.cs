@@ -13,7 +13,7 @@ namespace Client.Ui;
 /// Looks at something large through a camera. Drag to move it, use the wheel, two fingers or the keys + and - to zoom,
 /// and click or tap a place to pick it.
 /// </summary>
-public abstract class CameraPane : Widget
+public abstract class CameraPane : Widget, IDisposable
 {
     /// <summary>A name is written in the colour of paper this far to every side, and then in ink over it.</summary>
     private static readonly Vector2[] Halo =
@@ -47,6 +47,9 @@ public abstract class CameraPane : Widget
     protected abstract Texture2D? Picture { get; }
 
     protected override bool AcceptsMouseWheel => true;
+
+    /// <summary>Frees the picture. After that the pane shows nothing.</summary>
+    public abstract void Dispose();
 
     /// <summary>Moves and zooms by the keys that are down.</summary>
     public void UpdateKeys(KeyboardState keys, float seconds)

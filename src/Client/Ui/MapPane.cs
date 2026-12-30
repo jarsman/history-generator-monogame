@@ -61,6 +61,12 @@ public sealed class MapPane : CameraPane
         Camera.Show(map.Size);
     }
 
+    public override void Dispose()
+    {
+        _sheet?.Dispose();
+        _sheet = null;
+    }
+
     public void SetView(MapView view) => _sheet?.Paint(view);
 
     /// <summary>Draws the eye to one cell, and brings it into sight. Null for none.</summary>
