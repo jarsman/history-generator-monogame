@@ -52,7 +52,8 @@ public static class WorldPackageFolder
     public static void Write(string folder, WorldPackage world)
     {
         RequireReplaceable(folder);
-        string full = Path.GetFullPath(folder);
+        // "world/" is the folder "world". With the slash its name would be empty, and the new package would be built inside it.
+        string full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder));
         string parent = Path.GetDirectoryName(full)!;
         string name = Path.GetFileName(full);
         string staging = Path.Combine(parent, $".{name}.new-{Guid.NewGuid():N}");

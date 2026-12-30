@@ -193,6 +193,33 @@ public class FateClientTests
         Assert.Empty(FateShelf.Read(saves));
     }
 
+    [Fact]
+    public void A_shelf_that_cannot_be_read_is_not_written_over()
+    {
+        var saves = new MemorySaves();
+        Assert.True(FateShelf.Add(saves, Finished(1)));
+        saves.CanRead = false;
+        Assert.False(FateShelf.Add(saves, Finished(2)));
+        Assert.Empty(FateShelf.Read(saves));
+        saves.CanRead = true;
+        Assert.True(FateShelf.Add(saves, Finished(2)));
+        Assert.Equal([2, 1], FateShelf.Read(saves).Select(w => w.Save.Seed));
+    }
+
+    [Fact]
+    public void A_damaged_shelf_is_set_aside()
+    {
+        var saves = new MemorySaves();
+        foreach (string damaged in new[] { "[{\"destiny\":7},3,", "{}" })
+        {
+            saves.Write("fate-shelf", damaged);
+            Assert.True(FateShelf.Add(saves, Finished(5)));
+            Assert.Equal(5, Assert.Single(FateShelf.Read(saves)).Save.Seed);
+        }
+        Assert.Equal("[{\"destiny\":7},3,", saves.Read("fate-shelf-damaged-1"));
+        Assert.Equal("{}", saves.Read("fate-shelf-damaged-2"));
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("{}")]
@@ -209,6 +236,10 @@ public class FateClientTests
         Assert.True(saves.Write("world", "one"));
         Assert.True(saves.Write("world", "two"));
         Assert.Equal("two", new FolderSaves(folder).Read("world"));
+        Assert.True(saves.TryRead("none", out string? none));
+        Assert.Null(none);
+        Directory.CreateDirectory(Path.Combine(folder, "locked.json")); // something is there, but it cannot be read
+        Assert.False(saves.TryRead("locked", out _));
         Directory.Delete(folder, recursive: true);
         File.WriteAllText(folder, "a file where the folder should be");
         Assert.False(saves.Write("world", "three"));
@@ -219,7 +250,13 @@ public class FateClientTests
     {
         private readonly Dictionary<string, string> _texts = [];
 
-        public string? Read(string name) => _texts.GetValueOrDefault(name);
+        public bool CanRead { get; set; } = true;
+
+        public bool TryRead(string name, out string? text)
+        {
+            text = CanRead ? _texts.GetValueOrDefault(name) : null;
+            return CanRead;
+        }
 
         public bool Write(string name, string text)
         {
@@ -227,6 +264,9 @@ public class FateClientTests
             return true;
         }
     }
+
+    private static FinishedWorld Finished(long seed) =>
+        new(new FateSave(FateStory.Rules, seed, Destiny.OneCrown, [], 2400, false, 0, 1, false, true), new Ending(null, 200));
 
     private static Task<FateStory> Begin(long seed, Destiny aim = Destiny.OneCrown) =>
         FateStory.BeginAsync(seed, aim, Reference.ReadDefinitions());
