@@ -41,14 +41,16 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
     /// <param name="pixelDensity">How many pixels of the screen stand for one, as phones have small ones. 1 if it is not given.</param>
     /// <param name="language">One of Phrasebook.Languages, for a player who never picked one.</param>
     /// <param name="copier">Puts a text on the clipboard, and says whether it did.</param>
+    /// <param name="writer">Writes a text to a new file where its owner finds it, and says where that is, or null if it could not.</param>
     public GameClient(GameFiles files, ISaves saves, bool opensViewer = false, Func<float>? pixelDensity = null, string? language = null,
-        Func<string, Task<bool>>? copier = null)
+        Func<string, Task<bool>>? copier = null, Func<string, string, string?>? writer = null)
     {
         OpensViewer = opensViewer;
         _pixelDensity = pixelDensity ?? (() => 1f);
         _files = files;
         Saves = saves;
         Copier = copier;
+        Writer = writer;
         _phrases = Phrasebook.Languages.ToDictionary(l => l, files.ReadPhrases);
         _graphics = new GraphicsDeviceManager(this)
         {
@@ -85,6 +87,9 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
 
     /// <summary>Puts a text on the clipboard, and says whether it did. Null where that cannot be done.</summary>
     public Func<string, Task<bool>>? Copier { get; }
+
+    /// <summary>Writes a text to a file with a name like this one, and says where it is. Null where that cannot be done.</summary>
+    public Func<string, string, string?>? Writer { get; }
 
     /// <summary>Whether the world viewer stands alone, and does not belong to the idle game.</summary>
     public bool OpensViewer { get; }

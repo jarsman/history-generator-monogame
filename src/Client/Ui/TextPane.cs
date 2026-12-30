@@ -23,6 +23,9 @@ public enum TextStyle
     /// <summary>One of a list that stands out, with a bar beside it.</summary>
     MarkedItem,
 
+    /// <summary>A line of links that do something with the page, easy to hit with a finger.</summary>
+    Actions,
+
     /// <summary>One of a list of things to open, easy to hit with a finger. Its name ends at the first line break.</summary>
     Row,
 }
@@ -43,6 +46,9 @@ public sealed record TextBlock(TextStyle Style, string Text)
 
     /// <summary>The colour of a small square in place of the dot, for a key to a picture.</summary>
     public Color? Swatch { get; init; }
+
+    /// <summary>Whether its box is ticked. Null if it has none.</summary>
+    public bool? IsTicked { get; init; }
 
     /// <summary>The plan of a city, in place of a text.</summary>
     public PlanSheet? Plan { get; init; }
@@ -65,6 +71,10 @@ public sealed class TextPane : Widget
 
     /// <summary>The room for a number before an item.</summary>
     private const int SignIndent = 28;
+
+    /// <summary>The room for a box to tick after an item, and the box.</summary>
+    private const int TickRoom = 34;
+    private const int TickSize = 18;
 
     /// <summary>The height of a picture for each unit of its width.</summary>
     private const float PictureHeight = 0.6f;
@@ -376,6 +386,18 @@ public sealed class TextPane : Widget
         {
             context.DrawString(_body, "•", new Vector2(left + IndentOf(block) - Indent + 2, y), Theme.Gold, 0f);
         }
+        if (block.IsTicked is { } isTicked && line.IsFirst)
+        {
+            var box = new Rectangle((int)left + width - TickSize - 6, (int)y + 1, TickSize, TickSize);
+            context.FillRectangle(box, isTicked ? Theme.Gold : Theme.Line);
+            box.Inflate(-2, -2);
+            context.FillRectangle(box, Theme.Panel);
+            if (isTicked)
+            {
+                box.Inflate(-3, -3);
+                context.FillRectangle(box, Theme.Gold);
+            }
+        }
         if (block.Style == TextStyle.MarkedItem)
         {
             context.FillRectangle(left + 2, y, 4, line.Height, Theme.Gold);
@@ -384,6 +406,7 @@ public sealed class TextPane : Widget
         {
             TextStyle.Title or TextStyle.PartHeading or TextStyle.Heading => Theme.Gold,
             TextStyle.Row => line.IsName ? Theme.Link : Theme.Faded,
+            TextStyle.Actions => Theme.Line,
             _ => Theme.Paper,
         };
         foreach (Run run in line.Runs)
@@ -461,7 +484,7 @@ public sealed class TextPane : Widget
                 _height += height + ItemGap;
                 continue;
             }
-            string[] texts = [.. TextWrapper.Wrap(block.Text, width - indent, t => font.MeasureString(t).X)];
+            string[] texts = [.. TextWrapper.Wrap(block.Text, width - indent - (block.IsTicked is null ? 0 : TickRoom), t => font.MeasureString(t).X)];
             int from = 0;
             int nameEnd = block.Text.IndexOf('\n');
             for (int n = 0; n < texts.Length; n++)
@@ -471,8 +494,8 @@ public sealed class TextPane : Widget
                 bool isFirst = n == 0;
                 bool isLast = n == texts.Length - 1;
                 bool isName = nameEnd < 0 || from < nameEnd;
-                int above = block.Style == TextStyle.Row && isFirst ? RowPadding : 0;
-                int below = block.Style == TextStyle.Row && isLast ? RowPadding : 0;
+                int above = block.Style is TextStyle.Row or TextStyle.Actions && isFirst ? RowPadding : 0;
+                int below = block.Style is TextStyle.Row or TextStyle.Actions && isLast ? RowPadding : 0;
                 _lines.Add(new Line(i, font, isFirst, isLast, isName, _height, above + lineHeight + below, above, RunsOf(block, texts[n], from, font, indent)));
                 _height += above + lineHeight + below;
                 from += texts[n].Length;

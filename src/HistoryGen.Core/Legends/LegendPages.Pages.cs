@@ -67,6 +67,7 @@ public sealed partial class LegendPages
         {
             rows.Add(($"{LegendBook.Capitalize(_plain.Display("collection", war.Number("collection_id")))}\n{Phrases["legends.first_war"]}", new LegendRef("collection", war.Number("collection_id"))));
         }
+        rows.Add(($"{Phrases["desk.title"]}\n{Phrases["desk.hint"]}", Desk));
         if (rows.Count > 0)
         {
             page.Add(LineKind.Heading, Phrases["legends.begin"]);

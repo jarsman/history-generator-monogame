@@ -45,6 +45,12 @@ rest of a sentence to open the event. The search above every page looks through
 everything; in a list it searches that list, which can also be narrowed to one realm or, in a long history, to one century.
 "Copy" puts the open page on the clipboard as plain text. Backspace goes back a page, and Ctrl+F goes to the search.
 
+"Your story" is the desk of a writer. "Keep" at the top of a page puts a person, a place or a war there, and "Pick moments"
+gives every event on the page a box to tick. The desk puts the moments in the order they happened, names who is in them, lists
+what is still open, and has room for notes. "Copy" takes it all along as text, and on a computer "Save as a text file" puts it in
+the folder "History Generator" in your documents. Each world keeps its own story. The tales can be narrowed to one theme, such as
+an oath, a curse or a throne.
+
 A history has 50 years unless you ask for more: up to 1,000, with "Length of history" in the window or a last number after the
 size on the command line. A small world of 1,000 years takes a few seconds on a computer.
 

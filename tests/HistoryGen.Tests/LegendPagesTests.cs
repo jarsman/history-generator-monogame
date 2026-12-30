@@ -26,7 +26,7 @@ public class LegendPagesTests
         LegendLine[] lines = [.. pages.List(Chapter.World, new LegendFilter(FilterKind.All)).Lines];
         LegendRef[] first = [.. lines.SkipWhile(l => l.Text.Text != "Where to begin").Skip(1).TakeWhile(l => l.Kind == LineKind.Row).Select(l => l.Target!.Value)];
         Assert.Equal(hasNovel ? "novel" : new LegendRef(Chapter.Tales).Kind, first[0].Kind);
-        Assert.Equal(["figure", "collection"], first.Skip(1).Select(t => t.Kind));
+        Assert.Equal(["figure", "collection", "desk"], first.Skip(1).Select(t => t.Kind));
     }
 
     [Theory]
@@ -48,7 +48,7 @@ public class LegendPagesTests
                 Assert.NotEmpty(page.Lines);
                 foreach (LegendLine line in page.Lines)
                 {
-                    Assert.DoesNotMatch(@"\{\w+\}|[\uE000-\uE002]|\b(ui|legends|tale|saga|oath|novel|portrait|look|habit|speech|keepsake|event|name|seed|race|cause|occupation|worker|guild|way|stage|price|state|goal|biome|change|wish|fade|sex)\.\w|^\W*$", line.Text.Text);
+                    Assert.DoesNotMatch(@"\{\w+\}|[\uE000-\uE002]|\b(ui|legends|desk|theme|tale|saga|oath|novel|portrait|look|habit|speech|keepsake|event|name|seed|race|cause|occupation|worker|guild|way|stage|price|state|goal|biome|change|wish|fade|sex)\.\w|^\W*$", line.Text.Text);
                     Assert.DoesNotMatch(@"(?i)\b([a-z]{3,}) \1\b", line.Text.Text); // "ajaran Ajaran"
                     Assert.All(line.Text.Links, l =>
                     {
@@ -301,6 +301,80 @@ public class LegendPagesTests
     private static LegendPages Open(WorldPackage world, string language) => new(new LegendBook(
         new Facts(world.Tables), HistoryDefinitions.Parse(world.Definitions), Phrasebook.Parse(Reference.ReadLocale(language))));
 
+    /// <summary>Every story is about something, and every theme on offer has a story.</summary>
+    [Fact]
+    public void Stories_can_be_narrowed_to_a_theme()
+    {
+        foreach (WorldPackage world in Worlds)
+        {
+            LegendPages pages = Open(world, "en");
+            LegendFilter[] themes = [.. pages.FiltersOf(Chapter.Tales).Where(f => f.Kind == FilterKind.Theme)];
+            Assert.True(themes.Length > 3);
+            LegendRef?[] all = [.. Targets(pages, new LegendFilter(FilterKind.All))];
+            LegendRef?[][] parts = [.. themes.Select(t => Targets(pages, t))];
+            Assert.All(parts, Assert.NotEmpty);
+            Assert.Equal(all.ToHashSet(), parts.SelectMany(p => p).ToHashSet());
+            Assert.Equal(all.Length, parts.Sum(p => p.Length));
+        }
+
+        static LegendRef?[] Targets(LegendPages pages, LegendFilter filter) =>
+            [.. pages.List(Chapter.Tales, filter).Lines.Where(l => l.Kind == LineKind.Row).Select(l => l.Target)];
+    }
+
+    /// <summary>The desk has what the writer took, in the order it happened, and it can be taken along with the note.</summary>
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void A_story_of_ones_own_is_put_in_order(string language)
+    {
+        LegendPages pages = Open(Worlds[0], language);
+        var facts = new Facts(Worlds[0].Tables);
+        LegendLine[] empty = [.. pages.Open(LegendPages.Desk).Lines];
+        Assert.DoesNotContain(empty, l => l.Kind == LineKind.Item);
+
+        int[] events = [.. facts["event"].Where(e => e.Number("year") > 0).Select(e => e.Number("event_id")).Where((_, i) => i % 500 == 0).Take(5)];
+        var person = new LegendRef("figure", facts["figure"][^1].Number("figure_id"));
+        foreach (int id in events.Reverse())
+        {
+            pages.Draft.Toggle(new LegendRef("event", id));
+        }
+        pages.Draft.Toggle(person);
+        pages.Draft.Note = "A cold hall.";
+        LegendPage desk = pages.Open(LegendPages.Desk);
+        Assert.Equal(events, desk.Lines.Where(l => l.Target is { Kind: "event" }).Select(l => l.Target!.Value.Id));
+        Assert.Contains(desk.Lines, l => l.Kind == LineKind.Row && l.Target == person);
+        Assert.All(desk.Lines, l => Assert.DoesNotMatch(@"\{\w+\}|\b(desk|theme)\.\w", l.Text.Text));
+
+        string text = pages.WriteDraft("World 12345");
+        Assert.Contains("A cold hall.", text, StringComparison.Ordinal);
+        Assert.EndsWith("World 12345\n", text, StringComparison.Ordinal);
+        Assert.DoesNotMatch("[\uE000-\uE002]", text);
+        Assert.DoesNotContain(pages.Phrases["desk.themes"], text, StringComparison.Ordinal);
+    }
+
+    /// <summary>A draft is the same after it was saved, and what the world does not have is left out.</summary>
+    [Fact]
+    public void A_draft_can_be_saved()
+    {
+        var facts = new Facts(Worlds[0].Tables);
+        var draft = new StoryDraft();
+        int changes = 0;
+        draft.Changed += () => changes++;
+        draft.Toggle(new LegendRef("site", 1));
+        draft.Toggle(new LegendRef("figure", 1));
+        draft.Toggle(new LegendRef("site", 1));
+        draft.Toggle(new LegendRef("figure", 99999999));
+        draft.Toggle(new LegendRef("event", 3));
+        draft.Note = "\"Why?\"\nBecause.";
+        Assert.Equal(6, changes);
+        Assert.Throws<ArgumentException>(() => draft.Toggle(new LegendRef("species", 1)));
+
+        StoryDraft read = StoryDraft.Parse(draft.ToText(), facts)!;
+        Assert.Equal([new LegendRef("figure", 1)], read.Kept);
+        Assert.Equal([3], read.Moments);
+        Assert.Equal(draft.Note, read.Note);
+        Assert.All(["", "{}", "[]", "{\"note\":1}", "null"], t => Assert.Null(StoryDraft.Parse(t, facts)));
+    }
+
     /// <summary>What a reader takes along has the title first, every sentence of the story, and no marks.</summary>
     [Fact]
     public void A_story_can_be_written_as_plain_text()
@@ -322,5 +396,6 @@ public class LegendPagesTests
 
     private static LegendPage PageOf(LegendPages pages, LegendRef target) => target.Chapter is { } chapter
         ? pages.List(chapter, chapter == Chapter.Timeline ? new LegendFilter(FilterKind.All) : pages.FiltersOf(chapter)[0])
+        : target.Kind == LegendPages.ThemeKind ? pages.List(Chapter.Tales, new LegendFilter(FilterKind.Theme, target.Id))
         : pages.Open(target);
 }

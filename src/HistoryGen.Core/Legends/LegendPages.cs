@@ -57,6 +57,9 @@ public enum FilterKind
 
     /// <summary>Only what belongs to one realm.</summary>
     Realm,
+
+    /// <summary>Only stories about one theme. The id is a <see cref="NovelTheme"/>.</summary>
+    Theme,
 }
 
 /// <param name="Id">Which realm or age, if the kind is one of these.</param>
@@ -103,7 +106,7 @@ public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)?
 /// </summary>
 public sealed partial class LegendPages
 {
-    private const int MostTales = 12;
+    private const int MostTales = 40;
     private const int MostSagas = 3;
 
     /// <summary>In a history of up to so many years the first page can look for a novel without a wait.</summary>
@@ -150,6 +153,7 @@ public sealed partial class LegendPages
             .. kinds.Select(k => new LegendFilter(k)),
             .. chapter == Chapter.Timeline ? Facts.Ages.Select(a => new LegendFilter(FilterKind.Age, (int)a.Key)) : [],
             .. chapter == Chapter.Timeline && Facts.EndYear > 100 ? Enumerable.Range(1, (Facts.EndYear + 99) / 100).Select(c => new LegendFilter(FilterKind.Century, c)) : [],
+            .. chapter == Chapter.Tales ? Themes.Select(t => t.Filter) : [],
             .. hasRealms ? Facts.Realms.Select(r => new LegendFilter(FilterKind.Realm, r.Number("entity_id"))) : [],
         ];
     }
@@ -158,6 +162,7 @@ public sealed partial class LegendPages
     {
         FilterKind.Realm => LegendBook.Capitalize(_plain.Display("entity", filter.Id)),
         FilterKind.Age => _plain.NameOf((AgeKey)filter.Id),
+        FilterKind.Theme => Phrases["theme." + ((NovelTheme)filter.Id).ToString().ToLowerInvariant()],
         FilterKind.Century => LegendBook.Capitalize(TermOf((filter.Id * 100) - 99, Math.Min(filter.Id * 100, Facts.EndYear))),
         _ => Phrases["legends.filter_" + filter.Kind.ToString().ToLowerInvariant()],
     };
@@ -229,6 +234,7 @@ public sealed partial class LegendPages
         "artifact" => TellRelic(target),
         "collection" => TellWar(target),
         "event" => TellEvent(target),
+        "desk" => TellDesk(),
         "age" => TellAge(target),
         "tale" => TellTale(target),
         "saga" => TellSaga(target),
