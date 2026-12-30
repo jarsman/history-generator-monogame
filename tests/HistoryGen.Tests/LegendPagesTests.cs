@@ -127,6 +127,22 @@ public class LegendPagesTests
         Assert.Contains(Find("  ").Lines, l => l.Target == new LegendRef(Chapter.People));
     }
 
+    /// <summary>While the years go by, the greatest event of a span of them is told. Its page leads back to its year.</summary>
+    [Fact]
+    public void The_greatest_event_of_some_years_is_found()
+    {
+        var facts = new Facts(Worlds[0].Tables);
+        LegendPages pages = Open(Worlds[0], "en");
+        LegendNews news = pages.GreatestEvent(0, facts.EndYear)!;
+        Fact told = facts.Get("event", news.Line.Target!.Value.Id);
+        Assert.Equal(facts.ChronicleEvents.Max(e => e.Number("importance")), told.Number("importance"));
+        LegendPage page = pages.Open(news.Line.Target.Value);
+        Assert.Equal((told.Number("year"), news.Cell), (page.Year, page.Cell));
+        Assert.Null(pages.GreatestEvent(facts.EndYear, facts.EndYear));
+        Assert.Equal(facts.EndYear, pages.List(Chapter.World, new(FilterKind.All)).Year);
+        Assert.Null(pages.List(Chapter.People, new(FilterKind.All)).Year);
+    }
+
     /// <summary>Whoever has the name comes before those whose text only mentions it.</summary>
     [Fact]
     public void A_search_puts_names_first()

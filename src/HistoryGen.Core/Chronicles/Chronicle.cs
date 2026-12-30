@@ -168,14 +168,21 @@ public sealed class Chronicle
 
     /// <summary>Adds a chronicle to a backstory.</summary>
     /// <param name="years">0 only sets the stage and closes the books.</param>
-    public static Chronicle Run(HistoryState state, int years = DefaultYears)
+    /// <param name="atlas">An empty one, to get the map of each year.</param>
+    public static Chronicle Run(HistoryState state, int years = DefaultYears, Atlas? atlas = null)
     {
         var chronicle = new Chronicle(state);
+        atlas?.Draw(state, 0);
         for (int month = 0; month < years * 12; month++)
         {
             chronicle.Advance();
+            if (chronicle.Month == 12)
+            {
+                atlas?.Draw(state, chronicle.Year);
+            }
         }
         chronicle.Finish();
+        atlas?.Draw(state, years);
         return chronicle;
     }
 

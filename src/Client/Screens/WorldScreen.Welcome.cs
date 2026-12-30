@@ -14,6 +14,9 @@ public sealed partial class WorldScreen
 
     private readonly WrappedText _headline = new(26, Theme.Gold);
     private readonly WrappedText _welcome = new(16, Theme.Paper);
+    private readonly Button _watch;
+    private readonly WrappedText _watchTitle;
+    private readonly WrappedText _watchAbout;
     private readonly Button _meet;
     private readonly WrappedText _meetTitle;
     private readonly WrappedText _meetAbout;
@@ -35,22 +38,24 @@ public sealed partial class WorldScreen
             button.Height = _isPaged ? Theme.FingerSize : null;
             button.VerticalAlignment = VerticalAlignment.Bottom; // beside a picker, which has a caption above it
         }
+        _watchAbout.Visible = _wanderAbout.Visible = !_isPaged; // a phone has no room for them
+        Theme.MarkMain(_watch);
         _headline.Size = _isPaged ? 24 : 34;
         ProportionType[] Even(int count) => [.. Enumerable.Repeat(ProportionType.Part, count)];
         Widget[] leave = _game.OpensViewer ? [] : [_back];
         Widget[] ways = [_another, _choose, _stories, .. leave];
         if (_isLow)
         {
-            VerticalStackPanel low = Stack(_headline, _meet, _wander, Columns(Even(ways.Length), ways)).AsPanel();
+            VerticalStackPanel low = Stack(_headline, _meet, Columns(Even(2), _watch, _wander), Columns(Even(ways.Length), ways)).AsPanel();
             low.Width = LowWelcomeWidth;
             return Columns([ProportionType.Auto, ProportionType.Fill], low, _map);
         }
         if (_isPaged)
         {
-            VerticalStackPanel page = Stack([_headline, _meet, _wander, Columns(Even(2), _another, _choose), Columns(Even(2), _stories, _language.Root), .. leave]).AsPanel();
+            VerticalStackPanel page = Stack([_headline, _watch, _meet, _wander, Columns(Even(2), _another, _choose), Columns(Even(2), _stories, _language.Root), .. leave]).AsPanel();
             return Rows([ProportionType.Fill, ProportionType.Auto], _map, page);
         }
-        VerticalStackPanel panel = Stack(16, _headline, _welcome, _meet, _wander, Columns(Even(ways.Length), ways), _language.Root).AsPanel();
+        VerticalStackPanel panel = Stack(16, _headline, _welcome, _watch, _meet, _wander, Columns(Even(ways.Length), ways), _language.Root).AsPanel();
         panel.Padding = new Thickness(28);
         panel.Width = WelcomeWidth;
         return Columns([ProportionType.Auto, ProportionType.Fill], panel, _map);
@@ -67,13 +72,15 @@ public sealed partial class WorldScreen
         _invitation = isReady ? _legends.Pages!.FindFirstStory() : null;
         _headline.Text = isReady ? phrases.Fill("viewer.headline", ("years", _yearsMade)) : _problem ?? WorkingText;
         _welcome.Text = phrases["viewer.about"];
-        _welcome.Visible = _wander.Visible = isReady;
+        _welcome.Visible = _watch.Visible = _wander.Visible = isReady;
         _meet.Visible = _invitation is not null;
         if (_invitation is { } first)
         {
             _meetTitle.Text = phrases.Fill("viewer.meet", ("name", first.Name));
             _meetAbout.Text = $"{first.Title}\n{first.Turn}";
         }
+        _watchTitle.Text = phrases.Fill("viewer.watch", ("years", _yearsMade));
+        _watchAbout.Text = phrases["viewer.watch_about"];
         _wanderTitle.Text = phrases["viewer.wander"];
         _wanderAbout.Text = phrases["viewer.wander_about"];
         _storiesText.Write(phrases["viewer.stories"]);

@@ -27,14 +27,15 @@ public static class WorldBuilder
 
     /// <param name="definitions">File name without ".json" to text. A copy goes into the package.</param>
     /// <param name="years">How long the chronicle is. 0 stops at the end of the backstory.</param>
+    /// <param name="atlas">An empty one, to get the map of each year. It is not a part of the package.</param>
     public static WorldPackage Build(
-        WorldSettings settings, IReadOnlyDictionary<string, string> definitions, int years = Chronicle.DefaultYears)
+        WorldSettings settings, IReadOnlyDictionary<string, string> definitions, int years = Chronicle.DefaultYears, Atlas? atlas = null)
     {
         WorldMap map = WorldGenerator.Generate(settings, WorldDefinitions.Parse(definitions));
         HistoryState state = Backstory.Write(map, HistoryDefinitions.Parse(definitions));
         JsonObject statistics = StatisticsOfLand(map);
         statistics["history"] = StatisticsOfBackstory(state);
-        Chronicle.Run(state, years);
+        Chronicle.Run(state, years, atlas);
         statistics["chronicle"] = StatisticsOfChronicle(state, years);
 
         GridCell[] cells = map.ToCells();

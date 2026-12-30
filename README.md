@@ -29,6 +29,8 @@ world live by itself, and push it at a crossroads every five years. The pace sta
 a year, which is for testing; the settings have the real one of 30 minutes. The world is saved
 as you play, and goes on while the game is closed. "World viewer" makes
 a world from a seed to look at, with its map and its legends. Add `-- --viewer` to begin there. Drag to move the map, use the wheel to zoom, and click a town to read about it.
+The strip under the map goes to any year: drag it, or press play (or Space) to watch the realms rise and fall. A line tells the
+great events on the way, and a click on it opens the page. The page of an event or a war shows the map of its year.
 On the first visit it offers a few doors into a world of 300 years: a person to meet, the map, all the stories, or another
 world. After that it opens the world you looked at last. The seed, size, climate and age are under "World settings".
 

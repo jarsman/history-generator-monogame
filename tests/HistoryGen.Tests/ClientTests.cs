@@ -2,6 +2,7 @@ using System.Buffers.Binary;
 using Client.Maps;
 using Client.Screens;
 using Client.Ui;
+using HistoryGen.Core.Chronicles;
 using HistoryGen.Core.Cities;
 using HistoryGen.Core.Legends;
 using HistoryGen.Core.World;
@@ -140,6 +141,49 @@ public class ClientTests
             World.Facts.Get("site", s.SiteId).Number("owner_entity_id"), World.Map.OwnerOf(s.Y * World.Map.Size + s.X)));
     }
 
+    /// <summary>The last year of the atlas is the map in the tables, whichever year was shown before, and keeping it changes no history.</summary>
+    [Fact]
+    public void The_map_can_go_to_any_year()
+    {
+        var settings = new WorldSettings(7);
+        var atlas = new Atlas();
+        WorldPackage package = WorldBuilder.Build(settings, Reference.ReadDefinitions(), 300, atlas);
+        Assert.Equal(WorldBuilder.Build(settings, Reference.ReadDefinitions(), 300).Manifest.ContentHash, package.Manifest.ContentHash);
+        Assert.Equal(300, atlas.EndYear);
+
+        var world = new WorldView(package, atlas);
+        MapData map = world.Map;
+        int[] Owners() => [.. Enumerable.Range(0, map.Cells.Count).Select(map.OwnerOf)];
+        MapMarker[] Markers() => [.. map.Markers.OrderBy(m => m.SiteId)];
+        (int[] owners, MapMarker[] markers) = (Owners(), Markers());
+        Assert.False(map.Show(atlas, world.Facts, 300)); // already there
+        Assert.Equal(markers, Markers());
+
+        Assert.True(map.Show(atlas, world.Facts, 0));
+        Assert.True(map.Markers.Count < markers.Length);
+        for (int year = 1; year <= 300; year++)
+        {
+            int[] before = Owners();
+            Assert.Equal(map.Show(atlas, world.Facts, year), !before.AsSpan().SequenceEqual(Owners()));
+            if (year is 1 or 150)
+            {
+                // Who owned a site then is in the tables too.
+                Assert.All(world.Facts["site_snapshot"].Where(s => s.Number("year") == year && s.Has("owner_entity_id")), s =>
+                {
+                    Fact site = world.Facts.Get("site", s.Number("site_id"));
+                    Assert.Equal(s.Number("owner_entity_id"), map.OwnerOf(site.Number("cell_y") * map.Size + site.Number("cell_x")));
+                });
+            }
+        }
+        Assert.Equal(owners, Owners());
+        Assert.Equal(markers, Markers());
+        map.Show(atlas, world.Facts, 40);
+        int[] forty = Owners();
+        map.Show(atlas, world.Facts, 200);
+        map.Show(atlas, world.Facts, 40);
+        Assert.Equal(forty, Owners());
+    }
+
     [Fact]
     public void Everything_beside_the_map_can_be_told_in_every_language()
     {
@@ -150,7 +194,8 @@ public class ClientTests
             string[] texts =
             [
                 WorldTexts.Hint(phrases), WorldTexts.MadeIn(50, TimeSpan.Zero, phrases), WorldTexts.MadeIn(1000, TimeSpan.FromSeconds(65), phrases),
-                WorldTexts.Summary(World, phrases), WorldTexts.Cell(World, book, new Point(seat.X, seat.Y)),
+                WorldTexts.Summary(World, phrases), WorldTexts.Cell(World, book, new Point(seat.X, seat.Y), seat.SiteId),
+                WorldTexts.Cell(World, book, new Point(seat.X, seat.Y), seat.SiteId, isToday: false),
             ];
             Assert.All(texts, t => Assert.DoesNotMatch(@"\{\w+\}|\b(ui|event|biome|name|seed)\.\w", t));
         }

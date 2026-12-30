@@ -1,0 +1,178 @@
+using Client.Maps;
+using Client.Ui;
+using HistoryGen.Core.Legends;
+using Microsoft.Xna.Framework;
+using Myra.Graphics2D;
+using Myra.Graphics2D.UI;
+
+namespace Client.Screens;
+
+/// <summary>The years under the map: it can show any of them, or play them all.</summary>
+public sealed partial class WorldScreen
+{
+    /// <summary>How long it takes to play a whole history, unless that would be slower than the least speed.</summary>
+    private const float SecondsToPlay = 75f;
+    private const float LeastYearsPerSecond = 4f;
+
+    /// <summary>How long a great event stays below the map, so that it can be read.</summary>
+    private const float SecondsToRead = 3.5f;
+
+    /// <summary>The longest step of the clock that counts. After a slow frame the years do not jump.</summary>
+    private const float LongestStep = 0.25f;
+
+    /// <summary>When the reader goes to a year, the greatest event of so many years up to it is told.</summary>
+    private const int YearsToLookBack = 5;
+
+    private const int NewsHeight = 66;
+    private const int LowNewsHeight = 44;
+
+    private readonly YearSlider _slider = new();
+    private readonly PlaySign _playSign = new();
+    private readonly Button _play;
+    private readonly Label _yearText = new() { Font = Theme.Font(17), TextColor = Theme.Gold, Width = 104, VerticalAlignment = VerticalAlignment.Center };
+    private readonly TextPane _news = new();
+    private int _year;
+    private int _newsYear;
+    private float _newsTime;
+    private float _playhead;
+    private bool _keepsYear;
+
+    private bool IsPlaying => _playSign.IsPlaying;
+
+    /// <summary>The map with the years below it.</summary>
+    private Grid BuildMap()
+    {
+        _news.Height = _isLow ? LowNewsHeight : NewsHeight;
+        Grid controls = Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto], _play, _slider, _yearText);
+        VerticalStackPanel strip = Stack(4, _news, controls).AsPanel();
+        strip.Padding = new Thickness(14, 8);
+        return Rows([ProportionType.Fill, ProportionType.Auto], _map, strip);
+    }
+
+    private void BeginYears(WorldView world)
+    {
+        _slider.Last = world.Atlas!.EndYear;
+        _slider.Wars = [.. world.Facts["event_collection"].Select(w => (w.Number("start_year"), w.NumberOrNull("end_year") ?? world.Atlas.EndYear)).Where(w => w.Item2 >= 0)];
+        _year = -1;
+        ShowYear(world.Atlas.EndYear);
+    }
+
+    /// <summary>Shows the map of a year.</summary>
+    private void ShowYear(int year)
+    {
+        if (_world is not { Atlas: { } atlas } world || year == _year)
+        {
+            return;
+        }
+        _year = _slider.Year = year;
+        IReadOnlyList<MapMarker> before = world.Map.Markers;
+        bool hasNewBorders = world.Map.Show(atlas, world.Facts, year);
+        if (hasNewBorders || world.Map.Markers != before)
+        {
+            _map.Follow(hasNewBorders); // most years look like the one before, and a phone need not draw them again
+        }
+        WriteYear();
+        if (_map.PointedCell is not null)
+        {
+            ShowInfo();
+        }
+    }
+
+    private void WriteYear() => _yearText.Write(_year == 0 ? _game.Phrases["viewer.year_zero"] : _game.Phrases.Fill("viewer.year", ("year", _year)));
+
+    private void PickYear(int year)
+    {
+        Pause();
+        ShowYear(year);
+        TellNews(_legends.Pages?.GreatestEvent(year - YearsToLookBack, year));
+    }
+
+    /// <summary>Goes to the year of a page that is opened, if it has one.</summary>
+    private void Follow(LegendPage page)
+    {
+        if (page.Year is { } year && _world?.Atlas is { } atlas && !_keepsYear)
+        {
+            Pause();
+            ShowYear(Math.Clamp(year, 0, atlas.EndYear));
+            TellNews(null);
+        }
+        _map.PointOut(page.Cell is var (x, y) ? new Point(x, y) : null);
+    }
+
+    private void PlayOrPause()
+    {
+        if (IsPlaying)
+        {
+            Pause();
+        }
+        else if (_world?.Atlas is { } atlas && !IsBusy)
+        {
+            Play(_year >= atlas.EndYear ? 0 : _year);
+        }
+    }
+
+    private void Play(int from)
+    {
+        ShowYear(from);
+        _playhead = from;
+        _newsYear = from;
+        _newsTime = SecondsToRead;
+        _news.Show([]);
+        _map.Highlights = [];
+        _playSign.IsPlaying = true;
+    }
+
+    private void Pause() => _playSign.IsPlaying = false;
+
+    private void PlayOn(float seconds)
+    {
+        if (!IsPlaying)
+        {
+            return;
+        }
+        if (IsBusy || (_isPaged && _tab != Tab.Map))
+        {
+            Pause(); // nobody sees the map
+            return;
+        }
+        int last = _world!.Atlas!.EndYear;
+        seconds = Math.Min(seconds, LongestStep);
+        _playhead = Math.Min(last, _playhead + seconds * Math.Max(LeastYearsPerSecond, last / SecondsToPlay));
+        _newsTime += seconds;
+        ShowYear((int)_playhead);
+        if (_newsTime >= SecondsToRead && _legends.Pages?.GreatestEvent(_newsYear, _year) is { } news)
+        {
+            TellNews(news);
+            _newsYear = _year;
+            _newsTime = 0f;
+        }
+        if (_year == last)
+        {
+            Pause();
+        }
+    }
+
+    /// <summary>Tells an event below the map and marks where it was. Without one, tells what the years are for.</summary>
+    private void TellNews(LegendNews? news)
+    {
+        _news.Show([news is null
+            ? new TextBlock(TextStyle.Body, _game.Phrases.Fill("viewer.years_hint", ("years", _slider.Last)))
+            : new TextBlock(TextStyle.Body, news.Line.Text.Text) { Links = news.Line.Text.Links, Target = news.Line.Target }]);
+        _map.Highlights = news?.Cell is var (x, y) ? [new Point(x, y)] : [];
+    }
+
+    private void OpenNews(LegendRef target)
+    {
+        Pause();
+        _legends.Open(target);
+        if (_isPaged)
+        {
+            Open(Tab.Legends);
+        }
+    }
+
+    /// <summary>The site of the year that is shown nearest to a cell, if there is one that near.</summary>
+    private MapMarker? MarkerNear(Point cell, int reach) => _world!.Map.Markers
+        .Where(m => Math.Abs(m.X - cell.X) <= reach && Math.Abs(m.Y - cell.Y) <= reach)
+        .MinBy(m => (m.X - cell.X) * (m.X - cell.X) + (m.Y - cell.Y) * (m.Y - cell.Y));
+}

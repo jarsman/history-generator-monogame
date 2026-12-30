@@ -83,7 +83,8 @@ public enum LineKind
 public sealed record LegendLine(LineKind Kind, LinkedText Text, LegendRef? Target = null, int Level = 0);
 
 /// <param name="Cell">Where on the map it is, if it has one place.</param>
-public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)? Cell = null)
+/// <param name="Year">When it was, if it belongs to one time. It may lie before the chronicle.</param>
+public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)? Cell = null, int? Year = null)
 {
     /// <summary>The page as plain text from its title on, to take elsewhere.</summary>
     public string Write() => string.Join('\n', Lines.SkipWhile(l => l.Kind != LineKind.Title).Select(l => l.Kind switch
@@ -258,6 +259,8 @@ public sealed partial class LegendPages
 
         public (int X, int Y)? Cell { get; set; }
 
+        public int? Year { get; set; }
+
         public void Add(LineKind kind, string marked, LegendRef? target = null, int level = 0) =>
             Lines.Add(new LegendLine(kind, LinkedText.Parse(marked, self), target, level));
 
@@ -291,6 +294,6 @@ public sealed partial class LegendPages
             }
         }
 
-        public LegendPage Finish() => new(Lines, Cell);
+        public LegendPage Finish() => new(Lines, Cell, Year);
     }
 }

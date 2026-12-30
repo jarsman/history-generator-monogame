@@ -97,6 +97,13 @@ public static class Theme
         text.TextColor = button.Enabled ? Gold : Faded;
     }
 
+    /// <summary>Marks the door that most should take.</summary>
+    public static void MarkMain(Button door)
+    {
+        door.Background = new SolidBrush(FieldLit);
+        door.Border = door.OverBorder = new SolidBrush(Gold);
+    }
+
     /// <summary>Shows whether this button is the choice that waits to be confirmed.</summary>
     public static void MarkPicked(Button button, Label text, bool isPicked)
     {

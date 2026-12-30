@@ -3,7 +3,6 @@ using Client.Maps;
 using Client.Ui;
 using HistoryGen.Core.Cities;
 using HistoryGen.Core.Legends;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Myra.Graphics2D;
 using Myra.Graphics2D.UI;
@@ -85,8 +84,8 @@ public sealed class LegendBrowser : IDisposable
             (ProportionType.Fill, _text));
     }
 
-    /// <summary>Another page is shown. The cell is where its subject is on the map, if it has one place.</summary>
-    public event Action<Point?>? Opened;
+    /// <summary>Another page is shown.</summary>
+    public event Action<LegendPage>? Opened;
 
     public Grid Root { get; }
 
@@ -289,7 +288,7 @@ public sealed class LegendBrowser : IDisposable
     /// <summary>Whether the search narrows the page that is open, and does not look through everything.</summary>
     private bool IsList => _now.Target.Chapter is not (null or Chapter.World);
 
-    private Point? ShowText()
+    private LegendPage ShowText()
     {
         LegendRef target = _now.Target;
         CityPlan? plan = target.Kind is PlanKind or "site" ? PlanOf(target.Id) : null;
@@ -298,7 +297,7 @@ public sealed class LegendBrowser : IDisposable
             ? _pages!.List(chapter, _pages.FiltersOf(chapter)[_now.Filter], _now.Search)
             : _pages!.Open(target.Kind == PlanKind ? new LegendRef("site", target.Id) : target);
         _text.Show(target.Kind == PlanKind ? TellPlan(plan!) : [.. WithPlan(WithSearch(page.Lines.Select(BlockOf)), plan)], scroll: _now.Scroll);
-        return page.Cell is var (x, y) ? new Point(x, y) : null;
+        return page;
     }
 
     /// <summary>In a list that is searched, puts the way to search everything below the title.</summary>

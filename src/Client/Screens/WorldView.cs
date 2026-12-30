@@ -13,8 +13,10 @@ public sealed class WorldView
 {
     private CityPlan? _plan;
 
-    public WorldView(WorldPackage package)
+    /// <param name="atlas">The map of each year, if it was kept.</param>
+    public WorldView(WorldPackage package, Atlas? atlas = null)
     {
+        Atlas = atlas;
         Package = package;
         Land = WorldDefinitions.Parse(package.Definitions);
         History = HistoryDefinitions.Parse(package.Definitions);
@@ -23,6 +25,8 @@ public sealed class WorldView
     }
 
     public WorldPackage Package { get; }
+
+    public Atlas? Atlas { get; }
 
     public WorldDefinitions Land { get; }
 
@@ -50,5 +54,9 @@ public sealed class WorldView
     /// <param name="years">How long the chronicle is.</param>
     public static Task<WorldView> MakeAsync(
         WorldSettings settings, IReadOnlyDictionary<string, string> definitions, int years = Chronicle.DefaultYears) =>
-        Task.Run(() => new WorldView(WorldBuilder.Build(settings, definitions, years)));
+        Task.Run(() =>
+        {
+            var atlas = new Atlas();
+            return new WorldView(WorldBuilder.Build(settings, definitions, years, atlas), atlas);
+        });
 }
