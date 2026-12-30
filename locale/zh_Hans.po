@@ -6714,4 +6714,19 @@ msgid "viewer.settings"
 msgstr "世界设置"
 
 msgid "viewer.keys"
-msgstr "退格键返回上一页，Ctrl+F搜索。"
+msgstr "空格键播放年份，退格键返回上一页，Ctrl+F搜索。"
+
+msgid "viewer.watch"
+msgstr "看{years}年流过"
+
+msgid "viewer.watch_about"
+msgstr "疆界移动，国度兴亡。随时停下，问问为什么。"
+
+msgid "viewer.year"
+msgstr "第{year}年"
+
+msgid "viewer.year_zero"
+msgstr "第1年之前"
+
+msgid "viewer.years_hint"
+msgstr "按播放看这{years}年，或拖到任意一年。"

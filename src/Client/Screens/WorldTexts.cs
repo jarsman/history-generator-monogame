@@ -36,7 +36,9 @@ public static class WorldTexts
     public static string Hint(Phrasebook phrases) => $"{phrases["ui.cell_hint"]}\n{phrases["ui.click_site"]}\n\n{phrases["ui.map_key"]}";
 
     /// <summary>Everything about one cell.</summary>
-    public static string Cell(WorldView world, LegendBook book, Point place)
+    /// <param name="site">The site there in the year that the map shows, if there is one.</param>
+    /// <param name="isToday">Whether that is the last year. How a site was before is not told.</param>
+    public static string Cell(WorldView world, LegendBook book, Point place, int? site, bool isToday = true)
     {
         Phrasebook phrases = book.Phrases;
         int index = place.Y * world.Map.Size + place.X;
@@ -57,9 +59,9 @@ public static class WorldTexts
         {
             text += "\n" + phrases.Fill("ui.cell_realm", ("civ", book.Display("entity", owner)));
         }
-        if (world.Facts.SiteNear(place.X, place.Y) is { } site)
+        if (site is { } id)
         {
-            text += "\n" + book.TellSite(site);
+            text += "\n" + (isToday ? book.TellSite(world.Facts.Get("site", id)) : phrases.Fill("ui.cell_site", ("site", book.Display("site", id))));
         }
         return text;
     }

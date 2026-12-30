@@ -56,6 +56,17 @@ public sealed class MapSheet : IDisposable
         ForgetParts();
     }
 
+    /// <summary>Follows the map to another year.</summary>
+    /// <param name="hasNewBorders">Whether land has changed hands, and not only the sites.</param>
+    public void Follow(bool hasNewBorders)
+    {
+        if (hasNewBorders && _view == MapView.Realms)
+        {
+            Paint(_view);
+        }
+        _drawn = null;
+    }
+
     /// <summary>What the camera sees. Null as long as nothing was drawn.</summary>
     public Texture2D? Picture => _canvas.Picture;
 
@@ -263,10 +274,10 @@ public sealed class MapSheet : IDisposable
     {
         float room = MathF.Pow(2f, MathF.Ceiling(MathF.Log2(SignWidth / zoom)));
         var taken = new HashSet<Point>();
-        foreach (MapMarker marker in _map.Markers)
+        foreach ((int x, int y) in _map.Places)
         {
             // A sign stands on its square and rises into the one above.
-            var at = new Point((int)((marker.X + 0.5f) / room), (int)((marker.Y + 0.5f) / room));
+            var at = new Point((int)((x + 0.5f) / room), (int)((y + 0.5f) / room));
             taken.Add(at);
             taken.Add(at + new Point(0, 1));
         }

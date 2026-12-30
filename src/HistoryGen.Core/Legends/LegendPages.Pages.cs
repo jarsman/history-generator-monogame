@@ -34,6 +34,7 @@ public sealed partial class LegendPages
         page.Add(LineKind.Body, _book.TellChronicle());
         page.AddItems("ui.realms", _book.TellRealms());
         page.AddItems("ui.story_seeds", _book.TellOpenSeeds());
+        page.Year = Facts.EndYear;
         return page.Finish();
     }
 
@@ -404,6 +405,7 @@ public sealed partial class LegendPages
         }
         AddStory(page, events, self);
         page.Cell = events.Select(e => e.NumberOrNull("site_id")).OfType<int>().Select(id => ((int, int)?)CellOf(Facts.Get("site", id))).FirstOrDefault();
+        page.Year = war.Number("start_year");
         return page.Finish();
     }
 
@@ -421,14 +423,8 @@ public sealed partial class LegendPages
         page.AddField("legends.part_of", e.NumberOrNull("collection_id") is { } war ? _book.Display("collection", war) : "");
         AddChain(page, "legends.why", e, Facts.CausesOf, self);
         AddChain(page, "legends.effects", e, Facts.EffectsOf, self);
-        if (e.NumberOrNull("cell_x") is { } x && e.NumberOrNull("cell_y") is { } y)
-        {
-            page.Cell = (x, y);
-        }
-        else if (e.NumberOrNull("site_id") is { } site)
-        {
-            page.Cell = CellOf(Facts.Get("site", site));
-        }
+        page.Cell = PlaceOf(e);
+        page.Year = e.Number("year");
         return page.Finish();
     }
 
@@ -645,6 +641,12 @@ public sealed partial class LegendPages
     }];
 
     private int BirthOf(int figure) => Facts.Get("figure", figure).Number("birth_year");
+
+    /// <summary>Where an event was, or null if nobody knows.</summary>
+    private (int X, int Y)? PlaceOf(Fact e) =>
+        e.NumberOrNull("cell_x") is { } x && e.NumberOrNull("cell_y") is { } y ? (x, y)
+        : e.NumberOrNull("site_id") is { } site ? CellOf(Facts.Get("site", site))
+        : null;
 
     private static (int X, int Y) CellOf(Fact site) => (site.Number("cell_x"), site.Number("cell_y"));
 

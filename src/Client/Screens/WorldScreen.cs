@@ -79,7 +79,11 @@ public sealed partial class WorldScreen : Screen
         _isWelcoming = !last.HasEntered;
         _seed.Text = last.Seed;
         _back = Theme.Button(() => _game.Show(new FateStartScreen(_game)), out _backText);
-        _base = Theme.Button(() => _game.Show(new BaseScreen(_game, this, _world!), keepsLast: true), out _baseText);
+        _base = Theme.Button(() =>
+        {
+            PickYear(_world!.Atlas!.EndYear); // a base is founded today
+            _game.Show(new BaseScreen(_game, this, _world), keepsLast: true);
+        }, out _baseText);
         _generate = Theme.Button(Generate, out _generateText);
         _language = new Picker(() => _game.Language = Phrasebook.Languages[_language!.Index]);
         _another = Theme.Button(MakeAnother, out _anotherText);
@@ -108,7 +112,17 @@ public sealed partial class WorldScreen : Screen
         _legends = new LegendBrowser(game.GraphicsDevice, game.Copier);
         _map.CellPointed += _ => ShowInfo();
         _map.CellPicked += PickSite;
-        _legends.Opened += _map.PointOut;
+        _legends.Opened += Follow;
+        _play = Theme.TallButton(PlayOrPause, out _);
+        _play.Content = _playSign;
+        _play.Width = Theme.FingerSize;
+        _slider.Picked += PickYear;
+        _news.Picked += OpenNews;
+        _watch = Theme.Door(() =>
+        {
+            Enter(Tab.Map);
+            Play(0);
+        }, out _watchTitle, out _watchAbout);
         _seed.KeyDown += (_, e) =>
         {
             if (e.Data == Keys.Enter)
@@ -236,6 +250,7 @@ public sealed partial class WorldScreen : Screen
                 TellWelcome();
             }
         }
+        PlayOn((float)time.ElapsedGameTime.TotalSeconds);
         TouchCollection touches = TouchPanel.GetState();
         _map.UpdateFingers(touches);
         _legends.OpenPlan?.UpdateFingers(touches);
@@ -259,6 +274,10 @@ public sealed partial class WorldScreen : Screen
         {
             _legends.GoBack();
         }
+        else if (IsPressed(Keys.Space))
+        {
+            PlayOrPause();
+        }
         else if (IsPressed(Keys.F) && (keys.IsKeyDown(Keys.LeftControl) || keys.IsKeyDown(Keys.RightControl)))
         {
             if (_isPaged && _tab != Tab.Legends)
@@ -280,7 +299,7 @@ public sealed partial class WorldScreen : Screen
         _info.Height = _info.Width = null;
         _legends.Root.AsPanel();
         _legends.Root.Width = 540;
-        return Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto], left, _map, _legends.Root);
+        return Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto], left, BuildMap(), _legends.Root);
     }
 
     /// <summary>One page at a time, with the tabs where a thumb reaches them: below it, or on the left of a low window.</summary>
@@ -291,13 +310,13 @@ public sealed partial class WorldScreen : Screen
         {
             Theme.MarkTab(button, text, tab == _tab);
         }
-        _info.Height = _tab == Tab.Map && !_isLow ? 150 : null;
+        _info.Height = _tab == Tab.Map && !_isLow ? 100 : null;
         _legends.Root.Width = null;
         Widget page = _tab switch
         {
             Tab.Legends => _legends.Root,
-            Tab.Map when _isLow => Columns([ProportionType.Fill, ProportionType.Auto], _map, MapSide(width: 270)),
-            Tab.Map => Rows([ProportionType.Fill, ProportionType.Auto], _map, MapSide(width: null)),
+            Tab.Map when _isLow => Columns([ProportionType.Fill, ProportionType.Auto], BuildMap(), MapSide(width: 230)),
+            Tab.Map => Rows([ProportionType.Fill, ProportionType.Auto], BuildMap(), MapSide(width: null)),
             _ when _isLow => Rows([ProportionType.Auto, ProportionType.Fill],
                 Stack(
                     Columns([.. halves, ProportionType.Part], SeedField(), _size.Root, _climate.Root),
@@ -353,7 +372,7 @@ public sealed partial class WorldScreen : Screen
 
     private Grid Rows(ProportionType[] heights, params Widget[] widgets)
     {
-        var grid = new Grid { RowSpacing = widgets.Contains(_map) ? 0 : 10 };
+        var grid = new Grid { RowSpacing = widgets.Any(HoldsMap) ? 0 : 10 };
         for (int i = 0; i < widgets.Length; i++)
         {
             grid.RowsProportions.Add(new Proportion(heights[i]));
@@ -365,19 +384,21 @@ public sealed partial class WorldScreen : Screen
 
     private Grid Columns(ProportionType[] widths, params Widget[] widgets)
     {
-        var grid = new Grid { ColumnSpacing = widgets.Contains(_map) ? 0 : 8 };
+        var grid = new Grid { ColumnSpacing = widgets.Any(HoldsMap) ? 0 : 8 };
         for (int i = 0; i < widgets.Length; i++)
         {
             grid.ColumnsProportions.Add(new Proportion(widths[i]));
             Grid.SetRow(widgets[i], 0);
             Grid.SetColumn(widgets[i], i);
         }
-        if (widgets.Contains(_map))
+        if (widgets.Any(HoldsMap))
         {
             grid.DefaultRowProportion = new Proportion(ProportionType.Fill);
         }
         return Fill(grid, widgets);
     }
+
+    private bool HoldsMap(Widget widget) => widget == _map || (widget is Grid box && box.Widgets.Contains(_map));
 
     /// <summary>Puts widgets in a box, and remembers it, as a widget must leave its old box before it enters a new one.</summary>
     private T Fill<T>(T box, Widget[] widgets)
@@ -433,6 +454,7 @@ public sealed partial class WorldScreen : Screen
         _world = world;
         _map.Show(world.Map, (MapView)_view.Index);
         OpenBook();
+        BeginYears(world);
         _legends.PlanOf = world.PlanOf;
         _legends.Read(_book!);
         _clock.Stop();
@@ -454,7 +476,11 @@ public sealed partial class WorldScreen : Screen
         }
         else if (_book is not null && _problem is null)
         {
+            _keepsYear = true;
             _legends.ReadAnew(_book);
+            _keepsYear = false;
+            WriteYear();
+            TellNews(null);
         }
         ShowInfo();
         TellWelcome();
@@ -468,9 +494,10 @@ public sealed partial class WorldScreen : Screen
 
     private void PickSite(Point cell)
     {
-        if (_world?.Facts.SiteNear(cell.X, cell.Y, Reach) is { } site)
+        if (_world is not null && MarkerNear(cell, Reach) is { } site)
         {
-            _legends.Open(new LegendRef("site", site.Number("site_id")));
+            Pause();
+            _legends.Open(new LegendRef("site", site.SiteId));
             if (_isPaged)
             {
                 Open(Tab.Legends);
@@ -484,7 +511,7 @@ public sealed partial class WorldScreen : Screen
         string text = _problem
             ?? (IsBusy ? WorkingText
             : _world is null || _book is null ? ""
-            : _map.PointedCell is { } cell && !(_isPaged && _tab == Tab.World) ? WorldTexts.Cell(_world, _book, cell)
+            : _map.PointedCell is { } cell && !(_isPaged && _tab == Tab.World) ? WorldTexts.Cell(_world, _book, cell, MarkerNear(cell, 1)?.SiteId, _year == _world.Atlas!.EndYear)
             : _isPaged && _tab == Tab.Map ? WorldTexts.Hint(phrases)
             : _isPaged ? $"{WorldTexts.MadeIn(_yearsMade, _clock.Elapsed, phrases)}\n\n{WorldTexts.Summary(_world, phrases)}"
             : $"{WorldTexts.MadeIn(_yearsMade, _clock.Elapsed, phrases)}\n\n{WorldTexts.Summary(_world, phrases)}\n\n{WorldTexts.Hint(phrases)}\n\n{phrases["viewer.keys"]}");

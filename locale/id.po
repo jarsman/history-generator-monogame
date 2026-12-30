@@ -6714,4 +6714,19 @@ msgid "viewer.settings"
 msgstr "Atur dunia"
 
 msgid "viewer.keys"
-msgstr "Backspace kembali ke halaman sebelumnya, Ctrl+F untuk mencari."
+msgstr "Spasi memutar tahun-tahunnya, Backspace kembali ke halaman sebelumnya, Ctrl+F untuk mencari."
+
+msgid "viewer.watch"
+msgstr "Tonton {years} tahun berlalu"
+
+msgid "viewer.watch_about"
+msgstr "Batas bergeser, negeri bangkit dan runtuh. Berhentilah kapan saja untuk mencari tahu sebabnya."
+
+msgid "viewer.year"
+msgstr "Tahun {year}"
+
+msgid "viewer.year_zero"
+msgstr "Sebelum th. 1"
+
+msgid "viewer.years_hint"
+msgstr "Tekan putar untuk menonton {years} tahun ini, atau geser ke tahun mana pun."

@@ -69,6 +69,9 @@ public sealed class MapPane : CameraPane
 
     public void SetView(MapView view) => _sheet?.Paint(view);
 
+    /// <summary>Shows the map anew after its data went to another year.</summary>
+    public void Follow(bool hasNewBorders) => _sheet?.Follow(hasNewBorders);
+
     /// <summary>Draws the eye to one cell, and brings it into sight. Null for none.</summary>
     public void PointOut(Point? cell)
     {

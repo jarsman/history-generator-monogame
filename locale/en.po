@@ -6714,4 +6714,19 @@ msgid "viewer.settings"
 msgstr "World settings"
 
 msgid "viewer.keys"
-msgstr "Backspace goes back a page, Ctrl+F searches."
+msgstr "Space plays the years, Backspace goes back a page, Ctrl+F searches."
+
+msgid "viewer.watch"
+msgstr "Watch the {years} years go by"
+
+msgid "viewer.watch_about"
+msgstr "Borders move, realms rise and fall. Stop at any moment to ask why."
+
+msgid "viewer.year"
+msgstr "Year {year}"
+
+msgid "viewer.year_zero"
+msgstr "Before year 1"
+
+msgid "viewer.years_hint"
+msgstr "Press play to watch the {years} years, or drag to any of them."
