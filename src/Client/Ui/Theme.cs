@@ -67,6 +67,21 @@ public static class Theme
         return button;
     }
 
+    /// <summary>A large button that says where it leads, and what waits there.</summary>
+    public static Button Door(Action press, out WrappedText title, out WrappedText about)
+    {
+        title = new WrappedText(19, Gold);
+        about = new WrappedText(15, Paper);
+        var text = new VerticalStackPanel { Spacing = 4 };
+        text.Widgets.Add(title);
+        text.Widgets.Add(about);
+        var door = new Button { Content = text, Padding = new Thickness(14, 10), HorizontalAlignment = HorizontalAlignment.Stretch };
+        Dress(door);
+        door.PressedBackground = new SolidBrush(Line);
+        door.Click += (_, _) => press();
+        return door;
+    }
+
     /// <summary>A button that is easy to hit with a finger.</summary>
     public static Button TallButton(Action press, out Label text)
     {

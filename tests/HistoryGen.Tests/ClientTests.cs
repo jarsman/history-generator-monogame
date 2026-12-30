@@ -156,6 +156,14 @@ public class ClientTests
         }
     }
 
+    [Fact]
+    public void The_last_world_is_remembered()
+    {
+        var last = new ViewerSave("a \"seed\" of words", Size: 2, Climate: 0, Years: 6, Names: 3, HasEntered: true);
+        Assert.Equal(last, ViewerSave.Parse(last.ToText()));
+        Assert.All((string?[])[null, "", "{", "[]", "{}", "{\"seed\":7}"], text => Assert.Equal(ViewerSave.First, ViewerSave.Parse(text)));
+    }
+
     [Theory]
     [InlineData(0.2, "50 years of history, made in 1 s.")]
     [InlineData(59.4, "50 years of history, made in 59 s.")]

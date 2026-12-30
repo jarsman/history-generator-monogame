@@ -3,6 +3,7 @@
     <OutputType>WinExe</OutputType>
     <AssemblyName>HistoryGenerator</AssemblyName>
     <RootNamespace>App.Desktop</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks> <!-- for the code that LibraryImport writes -->
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.DesktopGL" />
