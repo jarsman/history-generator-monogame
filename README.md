@@ -207,7 +207,7 @@ react to it.
 
 Built on .NET 10. The client uses MonoGame 3.8.6 to draw, and Myra for buttons and lists.
 The browser needs the preview of MonoGame 3.8.7. `App.Web` is not in the solution, so the
-rest builds without the WebAssembly tools.
+rest builds without the WebAssembly tools. The tests of a pull request build its page too.
 
 | Folder | Contents |
 |---|---|
