@@ -171,6 +171,28 @@ public sealed class PackageTests : IDisposable
         Assert.Equal(world.Manifest.ContentHash, still.Manifest.ContentHash);
     }
 
+    /// <summary>A world replaces only a world. Whatever else is in the folder belongs to someone.</summary>
+    [Theory]
+    [InlineData("thesis.txt", false)]
+    [InlineData("manifest.json", false)] // of another program
+    [InlineData("defs/races.json", false)] // like the folder data/ of this repository
+    [InlineData("notes.txt", true)]
+    [InlineData("defs/notes.txt", true)]
+    [InlineData("defs/old/races.json", true)]
+    public void Files_that_are_no_world_are_not_deleted(string file, bool isBesideWorld)
+    {
+        WorldPackage world = WorldPackageFolder.Read(Reference.World);
+        if (isBesideWorld)
+        {
+            WorldPackageFolder.Write(_folder, world);
+        }
+        string path = Path.Combine(_folder, file);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, "mine");
+        Assert.Throws<WorldPackageException>(() => WorldPackageFolder.Write(_folder, world));
+        Assert.Equal("mine", File.ReadAllText(path));
+    }
+
     private static JsonNode? ManifestOf(string folder) =>
         JsonNode.Parse(File.ReadAllText(Path.Combine(folder, "manifest.json")));
 }

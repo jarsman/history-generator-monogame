@@ -16,6 +16,7 @@ using HistoryGen.Package.Format;
 const string Usage = """
     historygen generate <seed> <world folder> [size] [years]
         Makes a whole world with its history, and writes it to a folder.
+        The folder must be new, empty or hold only a world, which is then replaced.
     historygen continue <world folder> <new world folder> <years>
         Makes the same world some years later. What happened before stays as it was.
     historygen legends <world folder> [language]
@@ -90,18 +91,28 @@ switch (args)
 
 static int Generate(string seed, string folder, int size, int years)
 {
-    var clock = Stopwatch.StartNew();
-    WorldPackage world = WorldBuilder.Build(new WorldSettings(SeedStreams.SeedFromText(seed), size), ReadDefinitions(), years);
-    WorldPackageFolder.Write(folder, world);
-    Console.WriteLine($"Seed {world.Manifest.Seed} written to {folder} in {clock.ElapsedMilliseconds} ms");
-    Console.WriteLine($"Content hash {world.Manifest.ContentHash}");
-    return 0;
+    try
+    {
+        WorldPackageFolder.RequireReplaceable(folder);
+        var clock = Stopwatch.StartNew();
+        WorldPackage world = WorldBuilder.Build(new WorldSettings(SeedStreams.SeedFromText(seed), size), ReadDefinitions(), years);
+        WorldPackageFolder.Write(folder, world);
+        Console.WriteLine($"Seed {world.Manifest.Seed} written to {folder} in {clock.ElapsedMilliseconds} ms");
+        Console.WriteLine($"Content hash {world.Manifest.ContentHash}");
+        return 0;
+    }
+    catch (WorldPackageException e)
+    {
+        Console.Error.WriteLine(e.Message);
+        return 1;
+    }
 }
 
 static int Continue(string folder, string newFolder, int years)
 {
     try
     {
+        WorldPackageFolder.RequireReplaceable(newFolder);
         WorldPackage world = WorldBuilder.Continue(WorldPackageFolder.Read(folder), years);
         WorldPackageFolder.Write(newFolder, world);
         Console.WriteLine($"Seed {world.Manifest.Seed} written to {newFolder}, now in year {world.Manifest.Calendar.NowYear}");
