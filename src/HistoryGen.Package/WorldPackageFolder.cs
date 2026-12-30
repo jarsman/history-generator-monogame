@@ -48,8 +48,10 @@ public static class WorldPackageFolder
     /// new one, never a half-written one. Building in a fresh folder also drops definitions the
     /// world no longer has, so none linger to be read back as its rules.
     /// </summary>
+    /// <exception cref="WorldPackageException">The folder holds something else than a world, which would be lost.</exception>
     public static void Write(string folder, WorldPackage world)
     {
+        RequireReplaceable(folder);
         string full = Path.GetFullPath(folder);
         string parent = Path.GetDirectoryName(full)!;
         string name = Path.GetFileName(full);
@@ -88,6 +90,35 @@ public static class WorldPackageFolder
             }
         }
     }
+
+    /// <summary>
+    /// Throws WorldPackageException if writing a world to a folder would delete anything but another world.
+    /// A folder that is missing or empty is fine. Write asks this itself; ask it earlier to save the work of making the world.
+    /// </summary>
+    public static void RequireReplaceable(string folder)
+    {
+        if (!Directory.Exists(folder) || !Directory.EnumerateFileSystemEntries(folder).Any())
+        {
+            return;
+        }
+        // A manifest.json alone proves little, as other programs have files of that name.
+        if (!File.Exists(Path.Combine(folder, ManifestFile)) || !File.Exists(Path.Combine(folder, GridFileName)))
+        {
+            throw new WorldPackageException($"The folder {folder} is not empty and holds no world, so nothing was written. Pick a new or empty folder.");
+        }
+        if (Directory.EnumerateFileSystemEntries(folder).FirstOrDefault(e => !IsPartOfPackage(e)) is { } other)
+        {
+            throw new WorldPackageException($"{other} is not part of the world in that folder and would be lost, so nothing was written. Move it, or pick another folder.");
+        }
+    }
+
+    private static bool IsPartOfPackage(string entry) => Path.GetFileName(entry) switch
+    {
+        ManifestFile or GridFileName or DatabaseFile => File.Exists(entry),
+        DefinitionsFolder => Directory.Exists(entry)
+            && Directory.EnumerateFileSystemEntries(entry).All(d => File.Exists(d) && Path.GetExtension(d) == ".json"),
+        _ => false,
+    };
 
     /// <summary>Builds a whole package in an empty folder. The manifest is written last, so a folder without one was never finished.</summary>
     private static void WritePackage(string folder, WorldPackage world)
