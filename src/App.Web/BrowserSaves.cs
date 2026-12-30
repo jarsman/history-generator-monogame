@@ -6,15 +6,17 @@ internal sealed partial class BrowserSaves : ISaves
 {
     private const string Prefix = "history-generator.";
 
-    public string? Read(string name)
+    public bool TryRead(string name, out string? text)
     {
+        text = null;
         try
         {
-            return GetItem(Prefix + name);
+            text = GetItem(Prefix + name);
+            return true;
         }
         catch (JSException)
         {
-            return null;
+            return false;
         }
     }
 

@@ -171,6 +171,17 @@ public sealed class PackageTests : IDisposable
         Assert.Equal(world.Manifest.ContentHash, still.Manifest.ContentHash);
     }
 
+    [Fact]
+    public void A_folder_may_end_with_a_slash()
+    {
+        WorldPackage world = WorldPackageFolder.Read(Reference.World);
+        string folder = Path.Combine(_folder, "world");
+        WorldPackageFolder.Write(folder + Path.DirectorySeparatorChar, world);
+        WorldPackageFolder.Write(folder + Path.DirectorySeparatorChar, world); // replacing it too
+        Assert.Equal(world.Manifest.ContentHash, WorldPackageFolder.Read(folder).ComputeContentHash());
+        Assert.Equal([folder], Directory.GetFileSystemEntries(_folder));
+    }
+
     /// <summary>A world replaces only a world. Whatever else is in the folder belongs to someone.</summary>
     [Theory]
     [InlineData("thesis.txt", false)]
