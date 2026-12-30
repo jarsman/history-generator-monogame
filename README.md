@@ -29,14 +29,17 @@ world live by itself, and push it at a crossroads every five years. The pace sta
 a year, which is for testing; the settings have the real one of 30 minutes. The world is saved
 as you play, and goes on while the game is closed. "World viewer" makes
 a world from a seed to look at, with its map and its legends. Add `-- --viewer` to begin there. Drag to move the map, use the wheel to zoom, and click a town to read about it.
+On the first visit it offers a few doors into a world of 300 years: a person to meet, the map, all the stories, or another
+world. After that it opens the world you looked at last. The seed, size, climate and age are under "World settings".
 
 The legends are the whole history as pages that lead to one another. There is a page for each
 person, realm, ruling house, place, war, relic, faith, god, monster and event, and for the first
 pair and every species that came from it. The page of a
 person has their family, offices, friends and rivals, and all they did; that of a house its family
 tree; that of an event what led to it and what came of it. Pick a name to open its page, or the
-rest of a sentence to open the event. The lists can be searched, and narrowed to one realm
-or, in a long history, to one century.
+rest of a sentence to open the event. The search above every page looks through
+everything; in a list it searches that list, which can also be narrowed to one realm or, in a long history, to one century.
+"Copy" puts the open page on the clipboard as plain text. Backspace goes back a page, and Ctrl+F goes to the search.
 
 A history has 50 years unless you ask for more: up to 1,000, with "Length of history" in the window or a last number after the
 size on the command line. A small world of 1,000 years takes a few seconds on a computer.

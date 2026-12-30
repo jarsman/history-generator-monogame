@@ -14,7 +14,7 @@ using Myra.Graphics2D.UI;
 namespace Client.Screens;
 
 /// <summary>Makes a world, shows its map and opens its legends.</summary>
-public sealed class WorldScreen : Screen
+public sealed partial class WorldScreen : Screen
 {
     private static readonly (string Key, int Cells)[] Sizes = [("ui.size_small", 129), ("ui.size_medium", 257), ("ui.size_large", 513)];
     private static readonly (string Key, int Degrees)[] Climates = [("ui.climate_cold", -8), ("ui.climate_temperate", 0), ("ui.climate_hot", 8)];
@@ -34,13 +34,17 @@ public sealed class WorldScreen : Screen
     private readonly IReadOnlyDictionary<string, string> _definitions;
     private readonly Label _title = new() { Font = Theme.Font(22), TextColor = Theme.Gold };
     private readonly Label _seedCaption = Theme.Caption();
-    private readonly TextBox _seed = Theme.TextBox("12345");
+    private readonly TextBox _seed = Theme.TextBox("");
     private readonly Button _back;
     private readonly Label _backText;
     private readonly Button _base;
     private readonly Label _baseText;
     private readonly Button _generate;
     private readonly Label _generateText;
+    private readonly Button _another;
+    private readonly Label _anotherText;
+    private readonly Button _settings;
+    private readonly Label _settingsText;
     private readonly Picker _language;
     private readonly Picker _size;
     private readonly Picker _climate;
@@ -55,11 +59,14 @@ public sealed class WorldScreen : Screen
     private readonly (Tab Tab, Button Button, Label Text)[] _tabs;
     private bool _isPaged;
     private bool _isLow;
+    private bool _showsSettings;
+    private KeyboardState _keys;
     private Tab _tab = Tab.Legends;
     private int? _framesToWait;
     private readonly Stopwatch _clock = new();
     private Task<WorldView>? _making;
     private int _yearsMade;
+    private ViewerSave _made;
     private WorldView? _world;
     private LegendBook? _book;
     private string? _problem;
@@ -68,15 +75,35 @@ public sealed class WorldScreen : Screen
     {
         _game = game;
         _definitions = definitions;
+        ViewerSave last = _made = ViewerSave.Parse(game.Saves.Read(ViewerSave.SaveName));
+        _isWelcoming = !last.HasEntered;
+        _seed.Text = last.Seed;
         _back = Theme.Button(() => _game.Show(new FateStartScreen(_game)), out _backText);
         _base = Theme.Button(() => _game.Show(new BaseScreen(_game, this, _world!), keepsLast: true), out _baseText);
         _generate = Theme.Button(Generate, out _generateText);
         _language = new Picker(() => _game.Language = Phrasebook.Languages[_language!.Index]);
-        _size = new Picker(() => { });
-        _climate = new Picker(() => { }, index: 1); // temperate
-        _years = new Picker(() => { });
+        _another = Theme.Button(MakeAnother, out _anotherText);
+        _settings = Theme.Button(() => ShowSettings(!_showsSettings), out _settingsText);
+        _meet = Theme.Door(() => Enter(Tab.Legends, _invitation!.Target), out _meetTitle, out _meetAbout);
+        _wander = Theme.Door(() => Enter(Tab.Map), out _wanderTitle, out _wanderAbout);
+        _stories = Theme.Button(() => Enter(Tab.Legends, new LegendRef(Chapter.Tales)), out _storiesText);
+        _choose = Theme.Button(() =>
+        {
+            _showsSettings = true;
+            Enter(Tab.World);
+        }, out _chooseText);
+        _size = new Picker(() => { }, Within(last.Size, Sizes.Length));
+        _climate = new Picker(() => { }, Within(last.Climate, Climates.Length));
+        _years = new Picker(() => { }, Within(last.Years, Lengths.Length));
         _view = new Picker(() => _map!.SetView((MapView)_view!.Index));
-        _names = new Picker(() => Translate(_game.Phrases));
+        _names = new Picker(() =>
+        {
+            Translate(_game.Phrases);
+            if (_world is not null && !IsBusy)
+            {
+                Remember();
+            }
+        }, Within(last.Names, NameStyles.Length));
         _map = new MapPane(game.GraphicsDevice);
         _legends = new LegendBrowser(game.GraphicsDevice, game.Copier);
         _map.CellPointed += _ => ShowInfo();
@@ -93,6 +120,9 @@ public sealed class WorldScreen : Screen
         _tabs = [.. Enum.GetValues<Tab>().Select(tab => (tab, Theme.TallButton(() => Open(tab), out Label text), text))];
         Generate();
     }
+
+    /// <summary>A save of another version may point behind the end of a list.</summary>
+    private static int Within(int index, int count) => Math.Clamp(index, 0, count - 1);
 
     /// <summary>The pages on a phone.</summary>
     private enum Tab
@@ -135,6 +165,8 @@ public sealed class WorldScreen : Screen
         _backText.Write(phrases["ui.back"]);
         _baseText.Write(phrases["base.title"]);
         _generateText.Write(phrases["ui.generate"]);
+        _anotherText.Write(phrases["viewer.another"]);
+        _settingsText.Write(phrases["viewer.settings"]);
         _language.Fill(phrases["ui.language"], Picker.LanguageNames, Phrasebook.Languages.ToList().IndexOf(_game.Language));
         _size.Fill(phrases["ui.size"], Sizes.Select(s => phrases[s.Key]), _size.Index);
         _climate.Fill(phrases["ui.climate"], Climates.Select(c => phrases[c.Key]), _climate.Index);
@@ -162,13 +194,14 @@ public sealed class WorldScreen : Screen
         {
             picker.AsTall(isPaged);
         }
-        foreach (Button button in (Button[])[_generate, _base, _back])
+        foreach (Button button in (Button[])[_generate, _another, _base, _back])
         {
+            button.VerticalAlignment = VerticalAlignment.Stretch;
             button.Height = isPaged ? Theme.FingerSize : null;
         }
         _seed.Height = isPaged ? Theme.FingerSize : null;
         _seed.Padding = isPaged ? new Thickness(8, 12) : new Thickness(8, 6);
-        _root.Widgets.Add(isPaged ? BuildPaged() : BuildWide());
+        _root.Widgets.Add(_isWelcoming ? BuildWelcome() : isPaged ? BuildPaged() : BuildWide());
         ShowInfo();
     }
 
@@ -182,13 +215,14 @@ public sealed class WorldScreen : Screen
         {
             _framesToWait = null;
             _yearsMade = Years;
+            _made = new ViewerSave(_seed.Text ?? "", _size.Index, _climate.Index, _years.Index, _names.Index, !_isWelcoming);
             _clock.Restart();
             _making = WorldView.MakeAsync(Settings, _definitions, Years);
         }
         else if (_making is { IsCompleted: true } done)
         {
             _making = null;
-            _generate.Enabled = true;
+            _generate.Enabled = _another.Enabled = _choose.Enabled = true;
             if (done.IsCompletedSuccessfully)
             {
                 ShowWorld(done.Result);
@@ -199,26 +233,53 @@ public sealed class WorldScreen : Screen
                 _problem = done.Exception!.GetBaseException().Message;
                 ShowInfo();
                 _legends.Say(_problem);
+                TellWelcome();
             }
         }
         TouchCollection touches = TouchPanel.GetState();
         _map.UpdateFingers(touches);
         _legends.OpenPlan?.UpdateFingers(touches);
+        KeyboardState keys = Keyboard.GetState();
         if (areKeysFree)
         {
-            _map.UpdateKeys(Keyboard.GetState(), (float)time.ElapsedGameTime.TotalSeconds);
+            _map.UpdateKeys(keys, (float)time.ElapsedGameTime.TotalSeconds);
+            if (!_isWelcoming)
+            {
+                ReadKeys(keys);
+            }
+        }
+        _keys = keys;
+    }
+
+    /// <summary>The keys for reading. Each counts once, when it goes down.</summary>
+    private void ReadKeys(KeyboardState keys)
+    {
+        bool IsPressed(Keys key) => keys.IsKeyDown(key) && !_keys.IsKeyDown(key);
+        if (IsPressed(Keys.Back))
+        {
+            _legends.GoBack();
+        }
+        else if (IsPressed(Keys.F) && (keys.IsKeyDown(Keys.LeftControl) || keys.IsKeyDown(Keys.RightControl)))
+        {
+            if (_isPaged && _tab != Tab.Legends)
+            {
+                Open(Tab.Legends);
+            }
+            _legends.BeginSearch();
         }
     }
 
     /// <summary>The map in the middle, with the controls on its left and the legends on its right.</summary>
     private Grid BuildWide()
     {
+        Widget[] settings = _showsSettings ? [SeedField(), _size.Root, _climate.Root, _years.Root, _generate] : [];
+        Theme.MarkPicked(_settings, _settingsText, _showsSettings);
         Grid left = Rows([ProportionType.Auto, ProportionType.Fill],
-            Stack(_title, _language.Root, SeedField(), _size.Root, _climate.Root, _years.Root, _generate, _view.Root, _names.Root, Leave), _info).AsPanel();
-        left.Width = 310;
+            Stack([_title, _another, _settings, .. settings, _view.Root, _names.Root, _language.Root, Leave]), _info).AsPanel();
+        left.Width = 280;
         _info.Height = _info.Width = null;
         _legends.Root.AsPanel();
-        _legends.Root.Width = 430;
+        _legends.Root.Width = 540;
         return Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto], left, _map, _legends.Root);
     }
 
@@ -241,13 +302,13 @@ public sealed class WorldScreen : Screen
                 Stack(
                     Columns([.. halves, ProportionType.Part], SeedField(), _size.Root, _climate.Root),
                     Columns([.. halves, ProportionType.Part], _years.Root, _names.Root, _language.Root),
-                    Columns(halves, _generate, Leave)),
+                    Columns([.. halves, ProportionType.Part], _generate, _another, Leave)),
                 _info),
             _ => Rows([ProportionType.Auto, ProportionType.Fill],
                 Stack(
                     Columns(halves, _size.Root, _climate.Root),
                     Columns(halves, SeedField(), _years.Root),
-                    _generate,
+                    Columns(halves, _generate, _another),
                     Columns(halves, _names.Root, _language.Root),
                     Leave),
                 _info),
@@ -330,6 +391,12 @@ public sealed class WorldScreen : Screen
         return box;
     }
 
+    private void ShowSettings(bool shows)
+    {
+        _showsSettings = shows;
+        Arrange(_isPaged, _isLow);
+    }
+
     private void Open(Tab tab)
     {
         _tab = tab;
@@ -350,11 +417,12 @@ public sealed class WorldScreen : Screen
             return;
         }
         _problem = null;
-        _generate.Enabled = _base.Enabled = false;
+        _generate.Enabled = _another.Enabled = _choose.Enabled = _base.Enabled = false;
         _framesToWait = FramesToShowWait;
         _legends.Say(WorkingText);
         ShowInfo();
-        if (_isPaged)
+        TellWelcome();
+        if (_isPaged && !_isWelcoming)
         {
             Open(Tab.Legends);
         }
@@ -368,7 +436,9 @@ public sealed class WorldScreen : Screen
         _legends.PlanOf = world.PlanOf;
         _legends.Read(_book!);
         _clock.Stop();
+        Remember(); // only now, so that a world that is too much for the device is not made again at each start
         ShowInfo();
+        TellWelcome();
     }
 
     /// <summary>Tells everything in the language and the style of names that are picked now.</summary>
@@ -387,6 +457,7 @@ public sealed class WorldScreen : Screen
             _legends.ReadAnew(_book);
         }
         ShowInfo();
+        TellWelcome();
     }
 
     private void OpenBook()
@@ -416,7 +487,7 @@ public sealed class WorldScreen : Screen
             : _map.PointedCell is { } cell && !(_isPaged && _tab == Tab.World) ? WorldTexts.Cell(_world, _book, cell)
             : _isPaged && _tab == Tab.Map ? WorldTexts.Hint(phrases)
             : _isPaged ? $"{WorldTexts.MadeIn(_yearsMade, _clock.Elapsed, phrases)}\n\n{WorldTexts.Summary(_world, phrases)}"
-            : $"{WorldTexts.MadeIn(_yearsMade, _clock.Elapsed, phrases)}\n\n{WorldTexts.Summary(_world, phrases)}\n\n{WorldTexts.Hint(phrases)}");
+            : $"{WorldTexts.MadeIn(_yearsMade, _clock.Elapsed, phrases)}\n\n{WorldTexts.Summary(_world, phrases)}\n\n{WorldTexts.Hint(phrases)}\n\n{phrases["viewer.keys"]}");
         _info.Show([new TextBlock(TextStyle.Body, text)]);
     }
 }

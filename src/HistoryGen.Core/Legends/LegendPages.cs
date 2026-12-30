@@ -161,19 +161,19 @@ public sealed partial class LegendPages
 
     public string NameOf(Chapter chapter) => Phrases["legends." + chapter.ToString().ToLowerInvariant()];
 
-    /// <summary>The list of a chapter.</summary>
+    /// <summary>The list of a chapter. With a search, the first chapter lists what was found in all of them.</summary>
     /// <param name="search">Only what has all these words somewhere in its text.</param>
     public LegendPage List(Chapter chapter, LegendFilter filter, string search = "")
     {
+        string[] words = WordsOf(search);
         if (chapter == Chapter.World)
         {
-            return TellWorld();
+            return words.Length == 0 ? TellWorld() : Find(search, words);
         }
-        string[] words = search.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         Entry[] found =
         [
             .. EntriesOf(chapter).Where(e => IsIn(e, filter)
-                && words.All(w => e.Line.Text.Text.Contains(w, StringComparison.OrdinalIgnoreCase))),
+                && HasAll(e.Line.Text.Text, words)),
         ];
         var page = new Page(Phrases, null);
         page.Add(LineKind.Title, Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", found.Length)));

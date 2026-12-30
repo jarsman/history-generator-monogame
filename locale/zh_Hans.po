@@ -2801,9 +2801,6 @@ msgstr "{chapter}（{count}）"
 msgid "legends.nothing_found"
 msgstr "没有符合搜索的内容。"
 
-msgid "legends.search"
-msgstr "搜索"
-
 msgid "legends.welcome"
 msgstr "这个世界有{years}年的史书。如今尚存的国度：{realms}。"
 
@@ -6676,3 +6673,45 @@ msgstr "曾是凡人"
 
 msgid "legends.throne_once"
 msgstr "曾位列天庭"
+
+msgid "legends.search_all"
+msgstr "搜索整个世界"
+
+msgid "legends.search_list"
+msgstr "搜索此列表"
+
+msgid "legends.found"
+msgstr "搜索：{search}"
+
+msgid "legends.show_all"
+msgstr "显示全部{count}项"
+
+msgid "legends.search_further"
+msgstr "也可以在这里搜索"
+
+msgid "viewer.headline"
+msgstr "这里走过了{years}年，\n没有人写过它。"
+
+msgid "viewer.about"
+msgstr "君王、盗贼与圣徒一月一月地活过，人人都有自己的一页。"
+
+msgid "viewer.meet"
+msgstr "认识{name}"
+
+msgid "viewer.wander"
+msgstr "漫游地图"
+
+msgid "viewer.wander_about"
+msgstr "选一座城镇，读读那里发生过什么。"
+
+msgid "viewer.stories"
+msgstr "全部故事"
+
+msgid "viewer.another"
+msgstr "换个世界"
+
+msgid "viewer.settings"
+msgstr "世界设置"
+
+msgid "viewer.keys"
+msgstr "退格键返回上一页，Ctrl+F搜索。"

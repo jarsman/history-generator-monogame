@@ -193,6 +193,7 @@ public sealed class TextPane : Widget
     public override void OnTouchDown()
     {
         base.OnTouchDown();
+        Desktop.FocusedKeyboardWidget = null; // the keys belong to the page again, after writing in a text box
         if (LocalTouchPosition is not { } touch)
         {
             return;

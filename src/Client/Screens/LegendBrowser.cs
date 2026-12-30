@@ -12,7 +12,7 @@ namespace Client.Screens;
 
 /// <summary>
 /// Reads the legends of a world page by page, as a web browser does: names lead to other pages,
-/// and there is a way back. Each list can be searched and narrowed.
+/// and there is a way back. Everything can be searched from every page, and each list can be searched and narrowed.
 /// </summary>
 public sealed class LegendBrowser : IDisposable
 {
@@ -52,7 +52,7 @@ public sealed class LegendBrowser : IDisposable
     private LegendPage? _page;
     private bool _isFilling;
 
-    /// <param name="copier">Puts a text on the clipboard, and says whether it did. Without it, stories cannot be copied.</param>
+    /// <param name="copier">Puts a text on the clipboard, and says whether it did. Without it, pages cannot be copied.</param>
     public LegendBrowser(GraphicsDevice device, Func<string, Task<bool>>? copier)
     {
         _device = device;
@@ -62,9 +62,9 @@ public sealed class LegendBrowser : IDisposable
         _copy = Theme.TallButton(Copy, out _copyText);
         _copy.Width = CopyWidth;
         _copy.Visible = false;
-        _back = Theme.TallButton(() => Travel(_past, _future), out _backText);
+        _back = Theme.TallButton(GoBack, out _backText);
         _forward = Theme.TallButton(() => Travel(_future, _past), out _forwardText);
-        Button contents = Theme.TallButton(() => Open(Start), out _contentsText);
+        Button contents = Theme.TallButton(OpenContents, out _contentsText);
         _backText.Font = _forwardText.Font = Theme.Font(26);
         _backText.Text = "«";
         _forwardText.Text = "»";
@@ -74,7 +74,7 @@ public sealed class LegendBrowser : IDisposable
         _search.Height = Theme.FingerSize;
         _search.Padding = new Thickness(8, 12);
         _search.TextChanged += (_, _) => Search();
-        _text.Picked += Open;
+        _text.Picked += Pick;
 
         var layout = new Layout();
         _tools = layout.Even(8, _filter.Root, layout.Stack(3, _searchCaption, _search));
@@ -92,6 +92,9 @@ public sealed class LegendBrowser : IDisposable
 
     /// <summary>Finds the plan of a place, or null if it has none.</summary>
     public Func<int, CityPlan?> PlanOf { get; set; } = _ => null;
+
+    /// <summary>The legends that are open, or null until there is a world.</summary>
+    public LegendPages? Pages => _pages;
 
     /// <summary>The plan, while its page is open.</summary>
     public CameraPane? OpenPlan => _plan.Visible ? _plan : null;
@@ -133,7 +136,6 @@ public sealed class LegendBrowser : IDisposable
         _pages = new LegendPages(book);
         _book = book;
         _contentsText.Write(book.Phrases["legends.contents"]);
-        _searchCaption.Write(book.Phrases["legends.search"]);
         Show();
     }
 
@@ -148,14 +150,56 @@ public sealed class LegendBrowser : IDisposable
 
     public void Open(LegendRef target)
     {
-        if (_pages is null || target == _now.Target)
+        if (target != _now.Target)
+        {
+            Go(new Visit(target));
+        }
+    }
+
+    /// <summary>Goes to the page before this one, if there is one.</summary>
+    public void GoBack() => Travel(_past, _future);
+
+    /// <summary>Lets the reader write what to search for.</summary>
+    public void BeginSearch()
+    {
+        if (_tools.Visible && Root.Desktop is { } desktop)
+        {
+            desktop.FocusedKeyboardWidget = _search;
+        }
+    }
+
+    private void OpenContents()
+    {
+        if (_now.Target != Start || _now.Search != "")
+        {
+            Go(new Visit(Start));
+        }
+    }
+
+    /// <summary>Opens what was picked on the page. From one list to another, the search goes along.</summary>
+    private void Pick(LegendRef target)
+    {
+        if (_now.Search != "" && target.Chapter is { } chapter)
+        {
+            int all = _pages!.FiltersOf(chapter).TakeWhile(f => f.Kind != FilterKind.All).Count();
+            Go(new Visit(target) { Search = _now.Search, Filter = all });
+        }
+        else
+        {
+            Open(target);
+        }
+    }
+
+    private void Go(Visit visit)
+    {
+        if (_pages is null)
         {
             return;
         }
         _now.Scroll = _text.Scroll;
         _past.Push(_now);
         _future.Clear();
-        _now = new Visit(target);
+        _now = visit;
         Show();
     }
 
@@ -200,11 +244,21 @@ public sealed class LegendBrowser : IDisposable
 
     private void Search()
     {
-        if (!_isFilling)
+        string search = _search.Text ?? "";
+        if (_isFilling || _pages is null)
         {
-            _now.Search = _search.Text ?? "";
+            return;
+        }
+        if (_now.Target.Chapter is not null)
+        {
+            _now.Search = search;
             _now.Scroll = 0f;
+            _copyText.Write(_pages.Phrases["legends.copy"]);
             ShowText();
+        }
+        else if (!string.IsNullOrWhiteSpace(search))
+        {
+            Go(new Visit(Start) { Search = search }); // a page of one thing has nothing to narrow
         }
     }
 
@@ -214,18 +268,26 @@ public sealed class LegendBrowser : IDisposable
         _forward.Enabled = _future.Count > 0;
         _backText.TextColor = _back.Enabled ? Theme.Paper : Theme.Line;
         _forwardText.TextColor = _forward.Enabled ? Theme.Paper : Theme.Line;
-        _tools.Visible = _now.Target.Chapter is not (null or Chapter.World);
-        _copy.Visible = _copier is not null && _now.Target.IsStory;
+        _tools.Visible = true;
+        _copy.Visible = _copier is not null && _now.Target.Kind != PlanKind;
         _copyText.Write(_pages!.Phrases["legends.copy"]);
-        if (_tools.Visible)
+        _isFilling = true;
+        _search.Text = _now.Search;
+        _isFilling = false;
+        IReadOnlyList<LegendFilter> filters = _now.Target.Chapter is { } chapter ? _pages.FiltersOf(chapter) : [];
+        _filter.Root.Visible = filters.Count > 1;
+        _tools.ColumnsProportions[0].Type = _filter.Root.Visible ? ProportionType.Part : ProportionType.Auto;
+        _tools.ColumnSpacing = _filter.Root.Visible ? 8 : 0;
+        _searchCaption.Write(_pages.Phrases[IsList ? "legends.search_list" : "legends.search_all"]);
+        if (_filter.Root.Visible)
         {
-            _isFilling = true;
-            _search.Text = _now.Search;
-            _isFilling = false;
-            _filter.Fill(_pages.Phrases["legends.filter"], _pages.FiltersOf(_now.Target.Chapter!.Value).Select(_pages.NameOf), _now.Filter);
+            _filter.Fill(_pages.Phrases["legends.filter"], filters.Select(_pages.NameOf), _now.Filter);
         }
         Opened?.Invoke(ShowText());
     }
+
+    /// <summary>Whether the search narrows the page that is open, and does not look through everything.</summary>
+    private bool IsList => _now.Target.Chapter is not (null or Chapter.World);
 
     private Point? ShowText()
     {
@@ -235,8 +297,21 @@ public sealed class LegendBrowser : IDisposable
         LegendPage page = _page = target.Chapter is { } chapter
             ? _pages!.List(chapter, _pages.FiltersOf(chapter)[_now.Filter], _now.Search)
             : _pages!.Open(target.Kind == PlanKind ? new LegendRef("site", target.Id) : target);
-        _text.Show(target.Kind == PlanKind ? TellPlan(plan!) : [.. WithPlan(page.Lines.Select(BlockOf), plan)], scroll: _now.Scroll);
+        _text.Show(target.Kind == PlanKind ? TellPlan(plan!) : [.. WithPlan(WithSearch(page.Lines.Select(BlockOf)), plan)], scroll: _now.Scroll);
         return page.Cell is var (x, y) ? new Point(x, y) : null;
+    }
+
+    /// <summary>In a list that is searched, puts the way to search everything below the title.</summary>
+    private IEnumerable<TextBlock> WithSearch(IEnumerable<TextBlock> page)
+    {
+        foreach (TextBlock block in page)
+        {
+            yield return block;
+            if (block.Style == TextStyle.Title && IsList && !string.IsNullOrWhiteSpace(_now.Search))
+            {
+                yield return new TextBlock(TextStyle.Row, _pages!.Phrases["legends.search_all"]) { Target = Start };
+            }
+        }
     }
 
     /// <summary>Puts a small plan below the first lines about a place. It opens the large one.</summary>

@@ -101,6 +101,47 @@ public class LegendPagesTests
         Assert.Equal(0, Rows(Chapter.People, new(FilterKind.All), "no such person"));
     }
 
+    /// <summary>The search over all chapters finds everyone and everything by name, and leads on to the lists.</summary>
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Everything_can_be_found_by_its_name(string language)
+    {
+        LegendPages pages = Open(Worlds[2], language);
+        LegendPage Find(string search) => pages.List(Chapter.World, new(FilterKind.All), search);
+        foreach (Chapter chapter in Enum.GetValues<Chapter>().Where(c => c is not (Chapter.World or Chapter.Tales or Chapter.Timeline)))
+        {
+            foreach (LegendLine row in pages.List(chapter, new(FilterKind.All)).Lines.Where(l => l.Kind == LineKind.Row))
+            {
+                LegendPage found = Find(row.Text.Text.Split('\n')[0].ToUpperInvariant());
+                Assert.True(found.Lines.Any(l => l.Target == row.Target || l.Target == new LegendRef(chapter)), row.Text.Text);
+            }
+        }
+        // The long chapters are not written for a search, only pointed to, until somebody opened them.
+        LegendRef tales = new(Chapter.Tales);
+        LegendPage nothing = Find("no such thing");
+        Assert.Equal([tales, new LegendRef(Chapter.Timeline)], nothing.Lines.Select(l => l.Target).OfType<LegendRef>());
+        LegendLine tale = pages.List(Chapter.Tales, new(FilterKind.All)).Lines.First(l => l.Kind == LineKind.Row);
+        Assert.Contains(Find(tale.Text.Text.Split('\n')[0]).Lines, l => l.Target == tale.Target);
+        Assert.DoesNotContain(Find("no such thing").Lines, l => l.Target == tales);
+        // A search of spaces is none.
+        Assert.Contains(Find("  ").Lines, l => l.Target == new LegendRef(Chapter.People));
+    }
+
+    /// <summary>Whoever has the name comes before those whose text only mentions it.</summary>
+    [Fact]
+    public void A_search_puts_names_first()
+    {
+        LegendPages pages = Open(WorldBuilder.Build(new WorldSettings(7), Reference.ReadDefinitions(), 300), "en");
+        LegendLine[] found = [.. pages.List(Chapter.World, new(FilterKind.All), "ragvor").Lines];
+        LegendLine first = found.First(l => l.Kind == LineKind.Row);
+        Assert.Equal("figure", first.Target!.Value.Kind);
+        Assert.StartsWith("Ragvor", first.Text.Text, StringComparison.Ordinal);
+        // The world for new readers begins with a story that is easy to follow.
+        Invitation invitation = pages.FindFirstStory()!;
+        Assert.Equal(("Ragvor", "Ragvor and the Old Curse"), (invitation.Name, invitation.Title));
+        Assert.True(pages.Open(invitation.Target).Lines.Count > 10);
+    }
+
     /// <summary>The chapter of the gods has every god and everyone who tried to become one, each once and under the right heading.</summary>
     [Fact]
     public void The_chapter_of_the_gods_holds_every_god_and_every_seeker()
