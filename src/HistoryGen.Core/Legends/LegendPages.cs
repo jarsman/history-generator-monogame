@@ -84,7 +84,17 @@ public enum LineKind
 /// <param name="Target">What to open when the line is picked and not a name in it.</param>
 /// <param name="Level">How deep the line stands in a tree. 0 is the root.</param>
 /// <param name="Stop">The number of its place on the route of the page, or 0.</param>
-public sealed record LegendLine(LineKind Kind, LinkedText Text, LegendRef? Target = null, int Level = 0, int Stop = 0);
+public sealed record LegendLine(LineKind Kind, LinkedText Text, LegendRef? Target = null, int Level = 0, int Stop = 0)
+{
+    /// <summary>The life of the person that the line names, to show beside it.</summary>
+    public LegendLife? Life { get; init; }
+
+    /// <summary>A picture to show above the line, which is about it.</summary>
+    public LegendChart? Chart { get; init; }
+
+    /// <summary>Whether the line is a key to a chart, and to which realm, as in <see cref="LegendSeries"/>.</summary>
+    public (bool IsKey, int? Realm) Key { get; init; }
+}
 
 /// <param name="Cell">Where on the map it is, if it has one place.</param>
 /// <param name="Year">When it was, if it belongs to one time. It may lie before the chronicle.</param>
@@ -92,10 +102,10 @@ public sealed record LegendLine(LineKind Kind, LinkedText Text, LegendRef? Targe
 public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)? Cell = null, int? Year = null, LegendRoute? Route = null)
 {
     /// <summary>The page as plain text from its title on, to take elsewhere.</summary>
-    public string Write() => string.Join('\n', Lines.SkipWhile(l => l.Kind != LineKind.Title).Select(l => l.Kind switch
+    public string Write() => string.Join('\n', Lines.SkipWhile(l => l.Kind != LineKind.Title).Where(l => l.Chart is null).Select(l => l.Kind switch
     {
         LineKind.PartHeading or LineKind.Heading => "\n" + l.Text.Text,
-        LineKind.Item => "- " + l.Text.Text,
+        LineKind.Item => new string(' ', 2 * l.Level) + "- " + l.Text.Text,
         _ => l.Text.Text,
     })) + "\n";
 }
@@ -184,7 +194,7 @@ public sealed partial class LegendPages
                 && HasAll(e.Line.Text.Text, words)),
         ];
         var page = new Page(Phrases, null);
-        page.Add(LineKind.Title, Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", found.Length)));
+        page.Add(LineKind.Title, Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", Phrases.Number(found.Length))));
         if (found.Length == 0)
         {
             page.Add(LineKind.Body, Phrases["legends.nothing_found"]);
@@ -211,6 +221,11 @@ public sealed partial class LegendPages
             if (chapter == Chapter.Heaven && filter.Kind == FilterKind.All && words.Length == 0)
             {
                 page.Add(LineKind.Body, Phrases["legends.heaven_about"]);
+            }
+            if (chapter == Chapter.Realms && filter.Kind == FilterKind.All && words.Length == 0)
+            {
+                AddRealmsOverTime(page);
+                page.Add(LineKind.Heading, Phrases["chart.each"]);
             }
             foreach (IGrouping<string, Entry> section in found.GroupBy(e => e.Section))
             {

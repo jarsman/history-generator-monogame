@@ -21,7 +21,7 @@ public sealed partial class LegendPages
         page.Add(LineKind.Heading, Phrases["legends.contents"]);
         foreach (Chapter chapter in Enum.GetValues<Chapter>().Where(c => c != Chapter.World))
         {
-            string name = CountOf(chapter) is { } count ? Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", count)) : NameOf(chapter);
+            string name = CountOf(chapter) is { } count ? Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", Phrases.Number(count))) : NameOf(chapter);
             page.Add(LineKind.Row, $"{name}\n{Phrases[$"legends.{chapter.ToString().ToLowerInvariant()}_hint"]}", new LegendRef(chapter));
         }
         page.Add(LineKind.Heading, Phrases["ages.title"]);
@@ -211,16 +211,20 @@ public sealed partial class LegendPages
         IEnumerable<int> siblings = Facts["figure_link"]
             .Where(l => l.Text("link_type") == "link.child" && parents.Contains(l.Number("figure_id")))
             .Select(l => l.Number("other_figure_id")).Distinct().Where(id => id != self.Id);
-        string Relative(string relation, int id) => Phrases.Fill("legends.field",
-            ("label", Phrases["legends." + relation]),
-            ("value", Phrases.Fill("legends.with_note", ("name", _book.Display("figure", id)), ("note", _plain.LifeOf(Facts.Get("figure", id))))));
-        page.AddItems("legends.family",
+        (int, string, int, bool[]) Relative(string relation, int id, int level) =>
+            (id, Phrases.Fill("legends.field", ("label", Phrases["legends." + relation]), ("value", NameAndYears(id))), level, []);
+        (int, string, int, bool[])[] family =
         [
-            .. parents.Select(id => Relative("parent", id)),
-            .. siblings.OrderBy(BirthOf).Select(id => Relative("sibling", id)),
-            .. links.Where(l => l.Text("link_type") == "link.spouse").OrderBy(l => l.Number("start_year")).Select(l => Relative("spouse", l.Number("other_figure_id"))),
-            .. links.Where(l => l.Text("link_type") == "link.child").Select(l => l.Number("other_figure_id")).OrderBy(BirthOf).Select(id => Relative("child", id)),
-        ]);
+            .. parents.Select(id => Relative("parent", id, 0)),
+            .. siblings.OrderBy(BirthOf).Select(id => Relative("sibling", id, 1)),
+            .. links.Where(l => l.Text("link_type") == "link.spouse").OrderBy(l => l.Number("start_year")).Select(l => Relative("spouse", l.Number("other_figure_id"), 1)),
+            .. links.Where(l => l.Text("link_type") == "link.child").Select(l => l.Number("other_figure_id")).OrderBy(BirthOf).Select(id => Relative("child", id, 2)),
+        ];
+        if (family.Length > 0)
+        {
+            int own = parents.Length;
+            AddLives(page, "legends.family", [.. family[..own], (self.Id, NameAndYears(self.Id), 1, []), .. family[own..]]);
+        }
         page.AddItems("legends.offices", Facts["position_held"].Where(p => p.Number("figure_id") == self.Id).OrderBy(p => p.Number("start_year"))
             .Select(p => Phrases.Fill("legends.with_note",
                 ("name", Phrases.Fill("legends.office", ("position", Phrases[p.Text("position_key")]), ("civ", _book.Display("entity", p.Number("entity_id"))))),
@@ -249,7 +253,13 @@ public sealed partial class LegendPages
         Fact realm = Facts.Get("entity", self.Id);
         var page = new Page(Phrases, self);
         page.Begin(Chapter.Realms, NameOf(Chapter.Realms), _plain.Display("entity", self.Id));
-        foreach (string line in ((IEnumerable<string>)[.. _book.TellRealms(self.Id), .. _book.TellCourts(self.Id), .. _book.TellTreasuries(self.Id), .. _book.TellWork(self.Id), .. _book.TellKnowledge(self.Id)]))
+        foreach (string line in _book.TellRealms(self.Id))
+        {
+            page.Add(LineKind.Body, line);
+        }
+        AddPeopleOverTime(page, self.Id);
+        page.Add(LineKind.Heading, Phrases["chart.about"]);
+        foreach (string line in ((IEnumerable<string>)[.. _book.TellCourts(self.Id), .. _book.TellTreasuries(self.Id), .. _book.TellWork(self.Id), .. _book.TellKnowledge(self.Id)]))
         {
             page.Add(LineKind.Body, line);
         }
@@ -325,27 +335,21 @@ public sealed partial class LegendPages
             .ToLookup(l => l.Number("figure_id"), l => l.Number("other_figure_id"));
         HashSet<int> born = [.. children.SelectMany(c => c)];
         var told = new HashSet<int>();
-        void AddBranch(int id, int level)
+        var tree = new List<(int, string, int, bool[])>();
+        void AddBranch(int id, bool[] branches)
         {
-            if (!told.Add(id))
+            tree.Add((id, NameAndYears(id), branches.Length, branches));
+            int[] heirs = [.. children[id].OrderBy(BirthOf).Where(told.Add)];
+            for (int i = 0; i < heirs.Length; i++)
             {
-                return;
-            }
-            string reigns = Phrases.Join(Facts["position_held"].Where(p => p.Number("figure_id") == id && IsReign(p))
-                .Select(p => Phrases[p.Text("position_key")]).Distinct());
-            page.Add(LineKind.Item, Phrases.Fill("legends.with_note",
-                ("name", _book.Display("figure", id)),
-                ("note", Phrases.Join(((string[])[reigns, _plain.LifeOf(members[id])]).Where(p => p != "")))), level: level);
-            foreach (int child in children[id].OrderBy(BirthOf))
-            {
-                AddBranch(child, level + 1);
+                AddBranch(heirs[i], [.. branches, i < heirs.Length - 1]);
             }
         }
-        page.Add(LineKind.Heading, Phrases["legends.family_tree"]);
-        foreach (int root in members.Keys.Where(id => !born.Contains(id)).OrderBy(BirthOf))
+        foreach (int root in members.Keys.Where(id => !born.Contains(id)).OrderBy(BirthOf).Where(told.Add))
         {
-            AddBranch(root, 0);
+            AddBranch(root, []);
         }
+        AddLives(page, "legends.family_tree", tree);
         AddStory(page, Facts.EventsOf("dynasty", self.Id), self);
         return page.Finish();
     }

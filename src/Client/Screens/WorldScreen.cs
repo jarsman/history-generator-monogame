@@ -115,6 +115,8 @@ public sealed partial class WorldScreen : Screen
         _map.CellPicked += PickSite;
         _legends.Opened += Follow;
         _legends.RouteAsked += () => Open(Tab.Map);
+        _legends.YearAsked += OpenYear;
+        _legends.YearShown = () => _year;
         _cards.Introduce = target => _legends.Pages?.Introduce(target);
         _cards.Watch(_legends.Text);
         _cards.Watch(_news);

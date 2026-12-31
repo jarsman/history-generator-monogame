@@ -40,10 +40,14 @@ The legends are the whole history as pages that lead to one another. There is a 
 person, realm, ruling house, place, war, relic, faith, god, monster and event, and for the first
 pair and every species that came from it. The page of a
 person has their family, offices, friends and rivals, and all they did; that of a house its family
-tree; that of an event what led to it and what came of it. Pick a name to open its page, or the
+tree, with a bar for each life and gold for the years on a throne; that of a realm how many people it had
+in each year; that of an event what led to it and what came of it. Pick a name to open its page, or the
 rest of a sentence to open the event. The search above every page looks through
 everything; in a list it searches that list, which can also be narrowed to one realm or, in a long history, to one century.
 "Copy" puts the open page on the clipboard as plain text. Backspace goes back a page, and Ctrl+F goes to the search.
+
+The chapter "Realms" begins with a chart of how many towns each realm held, in the colours of the map. Rest the mouse on a
+chart for the numbers of a year, or pick a year to see its map. A gold line marks the year that the map shows.
 
 "Your story" is the desk of a writer. "Keep" at the top of a page puts a person, a place or a war there, and "Pick moments"
 gives every event on the page a box to tick. The desk puts the moments in the order they happened, names who is in them, lists

@@ -50,6 +50,12 @@ public sealed record TextBlock(TextStyle Style, string Text)
     /// <summary>Whether its box is ticked. Null if it has none.</summary>
     public bool? IsTicked { get; init; }
 
+    /// <summary>A life to show as a bar beside the text.</summary>
+    public LegendLife? Life { get; init; }
+
+    /// <summary>A picture above the text. A year in it can be picked.</summary>
+    public ChartSheet? Chart { get; init; }
+
     /// <summary>The plan of a city, in place of a text.</summary>
     public PlanSheet? Plan { get; init; }
 
@@ -75,6 +81,11 @@ public sealed class TextPane : Widget
     /// <summary>The room for a box to tick after an item, and the box.</summary>
     private const int TickRoom = 34;
     private const int TickSize = 18;
+
+    /// <summary>The part of the width that the bars of lives take.</summary>
+    private const float LifePart = 0.36f;
+    private const int LifeHeight = 8;
+    private const int LifeRowHeight = 26;
 
     /// <summary>The height of a picture for each unit of its width.</summary>
     private const float PictureHeight = 0.6f;
@@ -110,6 +121,7 @@ public sealed class TextPane : Widget
     private bool _isName;
     private bool _isFinger;
     private LegendRef? _rested;
+    private Point? _pointed;
 
     public TextPane()
     {
@@ -215,9 +227,11 @@ public sealed class TextPane : Widget
         base.OnMouseMoved();
         if (LocalMousePosition is not { } mouse || TouchPanel.GetState().Count > 0 || _pressedAt is not null)
         {
+            _pointed = null;
             return;
         }
         Point place = mouse - ActualBounds.Location;
+        _pointed = mouse;
         int index = LineAt(place.Y + _scroll);
         if (index < _lines.Count && _lines[index] is var line && place.Y + _scroll <= line.Top + line.Height
             && line.Runs.FirstOrDefault(r => r.Target is not null && place.X >= r.Left && place.X <= r.Right) is { } run)
@@ -233,6 +247,7 @@ public sealed class TextPane : Widget
     public override void OnMouseLeft()
     {
         base.OnMouseLeft();
+        _pointed = null;
         RestOn(null, default);
     }
 
@@ -364,6 +379,16 @@ public sealed class TextPane : Widget
             }
             return;
         }
+        if (line.IsPicture)
+        {
+            float? pointed = _pointed is { } at && at.Y >= y && at.Y < y + line.Height ? at.X - left : null;
+            block.Chart!.Draw(context, new Rectangle((int)left, (int)y, width, line.Height), pointed);
+            return;
+        }
+        if (block.Life is { } life)
+        {
+            DrawLife(context, block, life, line, left, y, width);
+        }
         if (block.Style == TextStyle.PartHeading && line.IsFirst)
         {
             context.FillRectangle(left, y - RowPadding, width, 1, Theme.Line);
@@ -379,10 +404,10 @@ public sealed class TextPane : Widget
         {
             if (line.IsFirst)
             {
-                context.DrawString(_body, sign, new Vector2(left + SignIndent - 8 - _body.MeasureString(sign).X, y), Theme.Gold, 0f);
+                context.DrawString(_body, sign, new Vector2(left + IndentOf(block) - 8 - _body.MeasureString(sign).X, y), Theme.Gold, 0f);
             }
         }
-        else if (block.Style == TextStyle.Item && line.IsFirst)
+        else if (block.Style == TextStyle.Item && line.IsFirst && block.Life is null)
         {
             context.DrawString(_body, "•", new Vector2(left + IndentOf(block) - Indent + 2, y), Theme.Gold, 0f);
         }
@@ -417,6 +442,42 @@ public sealed class TextPane : Widget
         }
     }
 
+    /// <summary>The bar of a life, gold for the years on a throne, and the branch of the tree that leads to it.</summary>
+    private void DrawLife(RenderContext context, TextBlock block, LegendLife life, Line line, float left, float y, int width)
+    {
+        int step = StepOf(width);
+        for (int i = 0; i < life.Branches.Count; i++)
+        {
+            float x = left + i * step + 5;
+            bool isLast = i == life.Branches.Count - 1;
+            float middle = LifeRowHeight / 2f;
+            float height = life.Branches[i] ? line.Height : isLast && line.IsFirst ? middle : 0f;
+            context.FillRectangle(x, y, 1, height, Theme.Line);
+            if (isLast && line.IsFirst)
+            {
+                context.FillRectangle(x, y + middle, step - 3, 1, Theme.Line);
+            }
+        }
+        if (!line.IsFirst)
+        {
+            return;
+        }
+        float room = width * LifePart - 6;
+        float start = left + width - room - 4;
+        float PlaceOf(int year) => start + room * Math.Clamp((year - life.From) / (float)(life.To - life.From), 0f, 1f);
+        float top = y + (LifeRowHeight - LifeHeight) / 2f;
+        void Fill(int from, int to, Color color) => context.FillRectangle(PlaceOf(from), top, Math.Max(2f, PlaceOf(to) - PlaceOf(from)), LifeHeight, color);
+        context.FillRectangle(start, top + LifeHeight / 2f, room, 1, Theme.Field);
+        Fill(life.Born, life.Died ?? life.To, Theme.LifeBar);
+        foreach ((int from, int to) in life.Reigns)
+        {
+            Fill(Math.Max(from, life.Born), to, Theme.Gold);
+        }
+    }
+
+    /// <summary>How far a branch of a tree goes to the right. A phone has less room for it.</summary>
+    private static int StepOf(int width) => Math.Clamp(width / 40, 8, 14);
+
     /// <summary>The name at a place in the widget, or else what its block opens.</summary>
     /// <param name="isName">Whether it is a name in the text.</param>
     private (int Block, LegendRef Target)? TargetAt(Point place, out bool isName)
@@ -429,6 +490,10 @@ public sealed class TextPane : Widget
             return null;
         }
         Line line = _lines[index];
+        if (line.IsPicture)
+        {
+            return (line.Block, new LegendRef(ChartSheet.YearKind, _blocks[line.Block].Chart!.YearAt(place.X, _wrappedWidth)));
+        }
         float DistanceTo(Run run) => Math.Max(0f, Math.Max(run.Left - place.X, place.X - run.Right));
         Run? near = line.Runs.Where(r => r.Target is not null && DistanceTo(r) <= Reach).MinBy(DistanceTo);
         isName = near is not null;
@@ -471,7 +536,7 @@ public sealed class TextPane : Widget
             TextBlock block = _blocks[i];
             SpriteFontBase font = FontOf(block.Style);
             int lineHeight = font.LineHeight + 2;
-            int indent = IndentOf(block);
+            int indent = block.Life is { } life ? 4 + block.Level * StepOf(width) + (life.Branches.Count > 0 ? 6 : 0) : IndentOf(block);
             if (block.Style is TextStyle.PartHeading or TextStyle.Heading && _lines.Count > 0)
             {
                 _height += lineHeight;
@@ -484,7 +549,17 @@ public sealed class TextPane : Widget
                 _height += height + ItemGap;
                 continue;
             }
-            string[] texts = [.. TextWrapper.Wrap(block.Text, width - indent - (block.IsTicked is null ? 0 : TickRoom), t => font.MeasureString(t).X)];
+            if (block.Chart is not null)
+            {
+                _height += ItemGap;
+                _lines.Add(new Line(i, font, true, true, false, _height, ChartSheet.Height, 0, []) { IsPicture = true });
+                _height += ChartSheet.Height + ItemGap;
+            }
+            if (block.Life is not null)
+            {
+                lineHeight = LifeRowHeight;
+            }
+            string[] texts = [.. TextWrapper.Wrap(block.Text, width - indent - (block.IsTicked is null ? 0 : TickRoom) - (block.Life is null ? 0 : (int)(width * LifePart)), t => font.MeasureString(t).X)];
             int from = 0;
             int nameEnd = block.Text.IndexOf('\n');
             for (int n = 0; n < texts.Length; n++)
@@ -494,13 +569,14 @@ public sealed class TextPane : Widget
                 bool isFirst = n == 0;
                 bool isLast = n == texts.Length - 1;
                 bool isName = nameEnd < 0 || from < nameEnd;
+                int inset = block.Life is null ? 0 : (LifeRowHeight - font.LineHeight) / 2;
                 int above = block.Style is TextStyle.Row or TextStyle.Actions && isFirst ? RowPadding : 0;
                 int below = block.Style is TextStyle.Row or TextStyle.Actions && isLast ? RowPadding : 0;
-                _lines.Add(new Line(i, font, isFirst, isLast, isName, _height, above + lineHeight + below, above, RunsOf(block, texts[n], from, font, indent)));
+                _lines.Add(new Line(i, font, isFirst, isLast, isName, _height, above + lineHeight + below, above + inset, RunsOf(block, texts[n], from, font, indent)));
                 _height += above + lineHeight + below;
                 from += texts[n].Length;
             }
-            if (block.Style is TextStyle.Item or TextStyle.MarkedItem)
+            if (block.Style is TextStyle.Item or TextStyle.MarkedItem && block.Life is null)
             {
                 _height += ItemGap;
             }
@@ -537,5 +613,9 @@ public sealed class TextPane : Widget
 
     /// <param name="IsName">Whether it is part of the name of a row, which a narrow screen may break into several lines.</param>
     /// <param name="Inset">From the top of the line to that of its letters.</param>
-    private sealed record Line(int Block, SpriteFontBase Font, bool IsFirst, bool IsLast, bool IsName, float Top, int Height, int Inset, Run[] Runs);
+    private sealed record Line(int Block, SpriteFontBase Font, bool IsFirst, bool IsLast, bool IsName, float Top, int Height, int Inset, Run[] Runs)
+    {
+        /// <summary>Whether the chart of the block stands here.</summary>
+        public bool IsPicture { get; init; }
+    }
 }

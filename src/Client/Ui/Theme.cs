@@ -24,6 +24,9 @@ public static class Theme
 
     /// <summary>What fills a bar. Paper is easy to read on both.</summary>
     public static readonly Color Fill = new(74, 70, 98);
+
+    /// <summary>The bar of a life. Gold and the panel are both easy to tell from it.</summary>
+    public static readonly Color LifeBar = new(112, 116, 156);
     public static readonly Color AimFill = new(122, 84, 28);
 
     /// <summary>The least height of something to tap. The narrowest phone is 360 units wide, so a unit is about a dp.</summary>
