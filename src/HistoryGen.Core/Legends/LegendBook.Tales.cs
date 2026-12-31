@@ -60,8 +60,8 @@ public sealed partial class LegendBook
     public string Summarize(Tale tale)
     {
         string wants = WantsOf(tale);
-        return Phrases.Join(((string[])[TitleOf(Facts.Get("figure", tale.Hero)), wants == "" ? "" : Phrases.Fill("legends.field", ("label", Phrases["legends.goal"]), ("value", wants))])
-            .Where(t => t != ""));
+        string who = TitleOf(Facts.Get("figure", tale.Hero));
+        return wants == "" ? who : $"{who}\n{Phrases.Fill("legends.field", ("label", Phrases["legends.goal"]), ("value", wants))}";
     }
 
     public TaleText Tell(Tale tale)

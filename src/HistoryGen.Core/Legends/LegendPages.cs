@@ -194,7 +194,7 @@ public sealed partial class LegendPages
                 && HasAll(e.Line.Text.Text, words)),
         ];
         var page = new Page(Phrases, null);
-        page.Add(LineKind.Title, Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", found.Length)));
+        page.Add(LineKind.Title, Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", Phrases.Number(found.Length))));
         if (found.Length == 0)
         {
             page.Add(LineKind.Body, Phrases["legends.nothing_found"]);
@@ -221,6 +221,11 @@ public sealed partial class LegendPages
             if (chapter == Chapter.Heaven && filter.Kind == FilterKind.All && words.Length == 0)
             {
                 page.Add(LineKind.Body, Phrases["legends.heaven_about"]);
+            }
+            if (chapter == Chapter.Realms && filter.Kind == FilterKind.All && words.Length == 0)
+            {
+                AddRealmsOverTime(page);
+                page.Add(LineKind.Heading, Phrases["chart.each"]);
             }
             foreach (IGrouping<string, Entry> section in found.GroupBy(e => e.Section))
             {

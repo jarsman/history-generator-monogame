@@ -317,7 +317,7 @@ public sealed class LegendBrowser : IDisposable
         Show();
     }
 
-    private TextBlock BlockOf(LegendLine line) => new(line.Kind switch
+    private TextBlock BlockOf(LegendLine line, bool isNewPlace) => new(line.Kind switch
     {
         LineKind.Title => TextStyle.Title,
         LineKind.PartHeading => TextStyle.PartHeading,
@@ -333,7 +333,7 @@ public sealed class LegendBrowser : IDisposable
         Life = line.Life,
         Chart = line.Chart is { } chart ? new ChartSheet(chart, _pages!.Phrases) : null,
         Swatch = line.Key.IsKey ? ChartSheet.ColorOf(line.Key.Realm) : null,
-        Sign = line.Stop > 0 ? line.Stop.ToString(CultureInfo.InvariantCulture) : null,
+        Sign = isNewPlace ? line.Stop.ToString(CultureInfo.InvariantCulture) : line.Kind == LineKind.Item && line.Target is { Kind: "event" } && _page?.Route is not null ? "•" : null, // all in one column
     };
 
     private void Travel(Stack<Visit> from, Stack<Visit> to)
@@ -445,8 +445,11 @@ public sealed class LegendBrowser : IDisposable
         LegendRef target = _now.Target;
         CityPlan? plan = target.Kind is PlanKind or "site" ? PlanOf(target.Id) : null;
         _text.Show(target.Kind == PlanKind ? TellPlan(plan!)
-            : [.. WithPlan(WithActions(WithSearch(_page!.Lines.Select(l => BlockOf(l)))), plan)], scroll: scroll);
+            : [.. WithPlan(WithActions(WithSearch(_page!.Lines.Select((l, i) => BlockOf(l, isNewPlace: l.Stop > 0 && l.Stop != LastStop(i))))), plan)], scroll: scroll);
     }
+
+    /// <summary>The place of the last event with one before a line, under the same heading. A story that stays there need not repeat it.</summary>
+    private int LastStop(int line) => _page!.Lines.Take(line).Reverse().TakeWhile(l => l.Kind == LineKind.Item).FirstOrDefault(l => l.Stop > 0)?.Stop ?? 0;
 
     private TextBlock Tickable(TextBlock block) => block.Style == TextStyle.Item && block.Target is { Kind: "event" } target
         ? block with { Target = new LegendRef(MomentKind, target.Id), IsTicked = Draft.Has(target) } : block;

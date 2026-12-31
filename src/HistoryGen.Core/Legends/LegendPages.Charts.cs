@@ -16,7 +16,7 @@ public sealed record LegendSeries(string Name, int? Realm, IReadOnlyList<int> Va
 /// <summary>How something grew and shrank over the years of the chronicle. Several series stand on top of one another.</summary>
 /// <param name="Top">Says how much the highest point is.</param>
 /// <param name="Wars">Years to mark below.</param>
-public sealed record LegendChart(IReadOnlyList<LegendSeries> Series, string Top, IReadOnlyList<(int From, int To)> Wars)
+public sealed record LegendChart(IReadOnlyList<LegendSeries> Series, string Top, IReadOnlyList<(int From, int To, string Name)> Wars)
 {
     public int LastYear => Series[0].Values.Count - 1;
 }
@@ -113,8 +113,8 @@ public sealed partial class LegendPages
         {
             return;
         }
-        (int, int)[] wars = [.. Facts["event_collection"].Where(w => SidesOf(w.Number("collection_id")).Contains(realm))
-            .Select(w => (From: w.Number("start_year"), To: w.NumberOrNull("end_year") ?? Facts.EndYear)).Where(w => w.To >= 0).Select(w => (Math.Max(0, w.From), w.To))];
+        (int, int, string)[] wars = [.. Facts["event_collection"].Where(w => SidesOf(w.Number("collection_id")).Contains(realm))
+            .Select(w => (From: w.Number("start_year"), To: w.NumberOrNull("end_year") ?? Facts.EndYear, Name: LegendBook.Capitalize(_plain.Display("collection", w.Number("collection_id"))))).Where(w => w.To >= 0).Select(w => (Math.Max(0, w.From), w.To, w.Name))];
         page.Add(LineKind.Heading, Phrases["chart.people"]);
         AddChart(page, Phrases[wars.Length > 0 ? "chart.people_wars_hint" : "chart.people_hint"],
             new LegendChart([new LegendSeries(_plain.Display("entity", realm), Facts.Realms.TakeWhile(r => r.Number("entity_id") != realm).Count(), people)], Phrases.Fill("chart.top_people", ("count", Phrases.Number(people.Max()))), wars));

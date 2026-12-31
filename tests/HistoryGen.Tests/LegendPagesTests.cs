@@ -408,7 +408,7 @@ public class LegendPagesTests
     public void Charts_show_how_realms_grew()
     {
         LegendPages pages = Open(WorldBuilder.Build(new WorldSettings(7), Reference.ReadDefinitions(), 300), "en");
-        LegendPage page = pages.List(Chapter.World, new LegendFilter(FilterKind.All));
+        LegendPage page = pages.List(Chapter.Realms, new LegendFilter(FilterKind.All));
         LegendChart chart = Assert.Single(page.Lines, l => l.Chart is not null).Chart!;
         Assert.Equal(300, chart.LastYear);
         Assert.InRange(chart.Series.Count, 2, 8);

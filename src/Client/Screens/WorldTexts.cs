@@ -30,7 +30,7 @@ public static class WorldTexts
             + "\n"
             + phrases.Fill("ui.history_summary",
                 ("civs", living), ("fallen", facts.Realms.Count() - living), ("sites", facts["site"].Count),
-                ("figures", facts["figure"].Count), ("events", facts["event"].Count));
+                ("figures", phrases.Number(facts["figure"].Count)), ("events", phrases.Number(facts["event"].Count)));
     }
 
     public static string Hint(Phrasebook phrases) => $"{phrases["ui.cell_hint"]}\n{phrases["ui.click_site"]}\n\n{phrases["ui.map_key"]}";

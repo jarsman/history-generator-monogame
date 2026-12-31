@@ -21,7 +21,7 @@ public sealed partial class LegendPages
         page.Add(LineKind.Heading, Phrases["legends.contents"]);
         foreach (Chapter chapter in Enum.GetValues<Chapter>().Where(c => c != Chapter.World))
         {
-            string name = CountOf(chapter) is { } count ? Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", count)) : NameOf(chapter);
+            string name = CountOf(chapter) is { } count ? Phrases.Fill("legends.counted", ("chapter", NameOf(chapter)), ("count", Phrases.Number(count))) : NameOf(chapter);
             page.Add(LineKind.Row, $"{name}\n{Phrases[$"legends.{chapter.ToString().ToLowerInvariant()}_hint"]}", new LegendRef(chapter));
         }
         page.Add(LineKind.Heading, Phrases["ages.title"]);
@@ -32,7 +32,6 @@ public sealed partial class LegendPages
         }
         page.Add(LineKind.Heading, Phrases.Fill("ui.chronicle", ("year", Facts.EndYear)));
         page.Add(LineKind.Body, _book.TellChronicle());
-        AddRealmsOverTime(page);
         page.AddItems("ui.realms", _book.TellRealms());
         page.AddItems("ui.story_seeds", _book.TellOpenSeeds());
         page.Year = Facts.EndYear;

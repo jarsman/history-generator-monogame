@@ -2772,7 +2772,7 @@ msgid "legends.people_hint"
 msgstr "Rulers, heroes, priests and their families"
 
 msgid "legends.realms_hint"
-msgstr "Living and fallen"
+msgstr "Living and fallen, and how each grew"
 
 msgid "legends.places_hint"
 msgstr "Towns, ruins, holy places and lairs"
@@ -6883,3 +6883,6 @@ msgstr "At most {count} towns"
 
 msgid "chart.top_people"
 msgstr "At most {count} people"
+
+msgid "chart.each"
+msgstr "Each of them"

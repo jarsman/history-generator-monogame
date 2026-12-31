@@ -20,7 +20,7 @@ public sealed class ChartSheet(LegendChart chart, Phrasebook phrases)
     private const int WarHeight = 5;
 
     /// <summary>Columns overlap by this, or a scaled window shows gaps between them.</summary>
-    private const float Seam = 0.6f;
+    private const int Seam = 1;
 
     private static readonly Color Others = new(0x8a, 0x86, 0x80);
 
@@ -62,7 +62,7 @@ public sealed class ChartSheet(LegendChart chart, Phrasebook phrases)
             x = end;
         }
         context.FillRectangle(area.X, bottom, area.Width, 1, Theme.Line);
-        foreach ((int from, int to) in chart.Wars)
+        foreach ((int from, int to, _) in chart.Wars)
         {
             context.FillRectangle(PlaceOf(from), bottom + 4, Math.Max(2f, PlaceOf(to) - PlaceOf(from)), WarHeight, Theme.Gold);
         }
@@ -79,8 +79,9 @@ public sealed class ChartSheet(LegendChart chart, Phrasebook phrases)
         }
         int at = YearAt(mouse, area.Width);
         context.FillRectangle(PlaceOf(at), area.Y + Above, 1, height, Theme.Paper);
-        string told = phrases.Fill("viewer.year", ("year", at)) + ": " + phrases.Join(chart.Series.Where(s => s.Values[at] > 0).OrderByDescending(s => s.Values[at]).Take(3)
-            .Select(s => chart.Series.Count == 1 ? phrases.Number(s.Values[at]) : $"{s.Name} {phrases.Number(s.Values[at])}"));
+        string told = phrases.Fill("viewer.year", ("year", at)) + ": " + phrases.Join(chart.Series.Where(s => s.Values[at] > 0 || chart.Series.Count == 1).OrderByDescending(s => s.Values[at]).Take(3)
+            .Select(s => chart.Series.Count == 1 ? phrases.Number(s.Values[at]) : $"{s.Name} {phrases.Number(s.Values[at])}")
+            .Concat(chart.Wars.Where(w => at >= w.From && at <= w.To).Select(w => w.Name)));
         context.DrawString(font, told, new Vector2(area.X, area.Y), Theme.Paper, 0f);
     }
 }

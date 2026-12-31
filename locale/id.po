@@ -6885,3 +6885,6 @@ msgstr "At most {count} towns"
 
 msgid "chart.top_people"
 msgstr "At most {count} people"
+
+msgid "chart.each"
+msgstr "Each of them"
