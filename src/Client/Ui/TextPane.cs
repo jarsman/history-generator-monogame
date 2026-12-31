@@ -404,7 +404,7 @@ public sealed class TextPane : Widget
         {
             if (line.IsFirst)
             {
-                context.DrawString(_body, sign, new Vector2(left + SignIndent - 8 - _body.MeasureString(sign).X, y), Theme.Gold, 0f);
+                context.DrawString(_body, sign, new Vector2(left + IndentOf(block) - 8 - _body.MeasureString(sign).X, y), Theme.Gold, 0f);
             }
         }
         else if (block.Style == TextStyle.Item && line.IsFirst && block.Life is null)

@@ -6888,3 +6888,6 @@ msgstr "At most {count} people"
 
 msgid "chart.each"
 msgstr "Each of them"
+
+msgid "chart.about"
+msgstr "The realm"

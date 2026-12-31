@@ -253,11 +253,16 @@ public sealed partial class LegendPages
         Fact realm = Facts.Get("entity", self.Id);
         var page = new Page(Phrases, self);
         page.Begin(Chapter.Realms, NameOf(Chapter.Realms), _plain.Display("entity", self.Id));
-        foreach (string line in ((IEnumerable<string>)[.. _book.TellRealms(self.Id), .. _book.TellCourts(self.Id), .. _book.TellTreasuries(self.Id), .. _book.TellWork(self.Id), .. _book.TellKnowledge(self.Id)]))
+        foreach (string line in _book.TellRealms(self.Id))
         {
             page.Add(LineKind.Body, line);
         }
         AddPeopleOverTime(page, self.Id);
+        page.Add(LineKind.Heading, Phrases["chart.about"]);
+        foreach (string line in ((IEnumerable<string>)[.. _book.TellCourts(self.Id), .. _book.TellTreasuries(self.Id), .. _book.TellWork(self.Id), .. _book.TellKnowledge(self.Id)]))
+        {
+            page.Add(LineKind.Body, line);
+        }
         page.AddField("legends.people_of", Facts["species"].FirstOrDefault(s => s.TextOrNull("race_key") == realm.Text("race_key")) is { } people
             ? _book.Display("species", people.Number("species_id")) : "");
         Dictionary<string, string> customs = Facts["realm_custom"].Where(c => c.Number("entity_id") == self.Id)

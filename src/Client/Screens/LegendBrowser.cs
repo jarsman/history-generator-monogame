@@ -122,6 +122,9 @@ public sealed class LegendBrowser : IDisposable
     /// <summary>The reader wants to see the route of the page that is open.</summary>
     public event Action? RouteAsked;
 
+    /// <summary>The year of the map, for the charts to mark.</summary>
+    public Func<int?>? YearShown { get; set; }
+
     /// <summary>The reader wants to see the map of a year.</summary>
     public event Action<int>? YearAsked;
 
@@ -331,7 +334,7 @@ public sealed class LegendBrowser : IDisposable
         Target = line.Target,
         Level = line.Level,
         Life = line.Life,
-        Chart = line.Chart is { } chart ? new ChartSheet(chart, _pages!.Phrases) : null,
+        Chart = line.Chart is { } chart ? new ChartSheet(chart, _pages!.Phrases, () => YearShown?.Invoke()) : null,
         Swatch = line.Key.IsKey ? ChartSheet.ColorOf(line.Key.Realm) : null,
         Sign = isNewPlace ? line.Stop.ToString(CultureInfo.InvariantCulture) : line.Kind == LineKind.Item && line.Target is { Kind: "event" } && _page?.Route is not null ? "•" : null, // all in one column
     };

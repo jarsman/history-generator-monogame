@@ -7,7 +7,8 @@ using Myra.Graphics2D;
 namespace Client.Ui;
 
 /// <summary>Draws how realms grew and shrank. The colours are those of the map.</summary>
-public sealed class ChartSheet(LegendChart chart, Phrasebook phrases)
+/// <param name="yearShown">The year of the map, to mark it. Null if there is none.</param>
+public sealed class ChartSheet(LegendChart chart, Phrasebook phrases, Func<int?> yearShown)
 {
     /// <summary>A year that was picked in a chart.</summary>
     public const string YearKind = "year";
@@ -65,6 +66,11 @@ public sealed class ChartSheet(LegendChart chart, Phrasebook phrases)
         foreach ((int from, int to, _) in chart.Wars)
         {
             context.FillRectangle(PlaceOf(from), bottom + 4, Math.Max(2f, PlaceOf(to) - PlaceOf(from)), WarHeight, Theme.Gold);
+        }
+
+        if (yearShown() is { } shown)
+        {
+            context.FillRectangle(PlaceOf(Math.Clamp(shown, 0, chart.LastYear)) - 1, area.Y + Above, 2, height, Theme.Gold);
         }
 
         string first = phrases["viewer.year_zero"];
