@@ -25,7 +25,9 @@ public sealed class LegendBrowser : IDisposable
     private static readonly LegendRef RouteLink = new("route", 0);
     private static readonly LegendRef KeepLink = new("keep", 0);
     private static readonly LegendRef PickingLink = new("picking", 0);
+    private static readonly LegendRef PickAllLink = new("picking", 1);
     private const string MomentKind = "moment";
+    private const string ChapterKind = "chapter_line";
 
     private const int NoteHeight = 110;
     private const int LowNoteHeight = 56;
@@ -276,6 +278,23 @@ public sealed class LegendBrowser : IDisposable
             Compose(_text.Scroll);
             return;
         }
+        if (target == PickAllLink)
+        {
+            Draft.ToggleAll(MomentsHere);
+            Compose(_text.Scroll);
+            return;
+        }
+        if (target.Kind == ChapterKind)
+        {
+            _text.ScrollTo(target.Id);
+            return;
+        }
+        if (target == LegendPages.Themed)
+        {
+            _pages!.Open(target);
+            Show();
+            return;
+        }
         if (target == KeepLink || target.Kind == MomentKind)
         {
             Draft.Toggle(target == KeepLink ? _now.Target : new LegendRef("event", target.Id));
@@ -336,7 +355,7 @@ public sealed class LegendBrowser : IDisposable
         Life = line.Life,
         Chart = line.Chart is { } chart ? new ChartSheet(chart, _pages!.Phrases, () => YearShown?.Invoke()) : null,
         Swatch = line.Key.IsKey ? ChartSheet.ColorOf(line.Key.Realm) : null,
-        Sign = isNewPlace ? line.Stop.ToString(CultureInfo.InvariantCulture) : line.Kind == LineKind.Item && line.Target is { Kind: "event" } && _page?.Route is not null ? "•" : null, // all in one column
+        Sign = isNewPlace ? line.Stop.ToString(CultureInfo.InvariantCulture) : line.Kind == LineKind.Item && line.Life is null && _page?.Route is not null ? "•" : null, // all in one column
     };
 
     private void Travel(Stack<Visit> from, Stack<Visit> to)
@@ -448,11 +467,37 @@ public sealed class LegendBrowser : IDisposable
         LegendRef target = _now.Target;
         CityPlan? plan = target.Kind is PlanKind or "site" ? PlanOf(target.Id) : null;
         _text.Show(target.Kind == PlanKind ? TellPlan(plan!)
-            : [.. WithPlan(WithActions(WithSearch(_page!.Lines.Select((l, i) => BlockOf(l, isNewPlace: l.Stop > 0 && l.Stop != LastStop(i))))), plan)], scroll: scroll);
+            : [.. WithPlan(WithChapters(WithActions(WithSearch(_page!.Lines.Select((l, i) => BlockOf(l, isNewPlace: l.Stop > 0 && l.Stop != LastStop(i)))))), plan)], scroll: scroll);
     }
 
     /// <summary>The place of the last event with one before a line, under the same heading. A story that stays there need not repeat it.</summary>
     private int LastStop(int line) => _page!.Lines.Take(line).Reverse().TakeWhile(l => l.Kind == LineKind.Item).FirstOrDefault(l => l.Stop > 0)?.Stop ?? 0;
+
+    /// <summary>The events that can be picked on the page.</summary>
+    private int[] MomentsHere => [.. _page!.Lines.Where(l => l.Kind == LineKind.Item).Select(l => l.Target).OfType<LegendRef>().Where(t => t.Kind == "event").Select(t => t.Id).Distinct()];
+
+    /// <summary>Puts a link to each chapter of a novel before its first part.</summary>
+    private IEnumerable<TextBlock> WithChapters(IEnumerable<TextBlock> page)
+    {
+        TextBlock[] blocks = [.. page];
+        if (_page!.Chapters.Count == 0)
+        {
+            return blocks;
+        }
+        // Between the lines of the page and these blocks there may be others above, but none below the first heading.
+        int shift = blocks.Length - _page.Lines.Count + 1;
+        string text = _pages!.Phrases["legends.to_chapter"] + ":";
+        var links = new List<NameLink>();
+        for (int i = 0; i < _page.Chapters.Count; i++)
+        {
+            string number = (i + 1).ToString(CultureInfo.InvariantCulture);
+            text += "   ";
+            links.Add(new NameLink(text.Length, number.Length, new LegendRef(ChapterKind, _page.Chapters[i] + shift)));
+            text += number;
+        }
+        int first = Array.FindIndex(blocks, b => b.Style is TextStyle.Heading or TextStyle.PartHeading);
+        return [.. blocks[..first], new(TextStyle.Actions, text) { Links = links }, .. blocks[first..]];
+    }
 
     private TextBlock Tickable(TextBlock block) => block.Style == TextStyle.Item && block.Target is { Kind: "event" } target
         ? block with { Target = new LegendRef(MomentKind, target.Id), IsTicked = Draft.Has(target) } : block;
@@ -491,6 +536,10 @@ public sealed class LegendBrowser : IDisposable
         if (!isDesk && blocks.Any(b => b.Style == TextStyle.Item && b.Target is { Kind: "event" }))
         {
             actions.Add((phrases[_isPicking ? "desk.picked" : "desk.pick"], PickingLink));
+        }
+        if (!isDesk && _isPicking && MomentsHere is { Length: > 1 } here)
+        {
+            actions.Add((phrases[here.All(Draft.Moments.Contains) ? "desk.unpick_all" : "desk.pick_all"], PickAllLink));
         }
         int taken = Draft.Kept.Count + Draft.Moments.Count;
         if (!isDesk && actions.Count > 0 && taken > 0)

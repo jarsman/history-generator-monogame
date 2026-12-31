@@ -6,6 +6,9 @@ public sealed partial class LegendPages
     /// <summary>The page where the draft lies.</summary>
     public static readonly LegendRef Desk = new("desk", 0);
 
+    /// <summary>The desk after the tales were looked for, which takes a while in a long history.</summary>
+    public static readonly LegendRef Themed = new("themes", 0);
+
     /// <summary>A link to the stories about one theme. The id is that of the filter in the list of tales.</summary>
     public const string ThemeKind = "theme";
 
@@ -19,6 +22,13 @@ public sealed partial class LegendPages
     private IEnumerable<(LegendFilter Filter, int Count)> Themes => EntriesOf(Chapter.Tales).Select(e => e.Theme).OfType<NovelTheme>().CountBy(t => t)
         .OrderByDescending(t => t.Value).ThenBy(t => t.Key).Select(t => (new LegendFilter(FilterKind.Theme, (int)t.Key), t.Value));
 
+    /// <summary>Looks for the tales, and shows the desk with their themes.</summary>
+    private LegendPage FindThemes()
+    {
+        EntriesOf(Chapter.Tales);
+        return TellDesk();
+    }
+
     private LegendPage TellDesk()
     {
         var page = new Page(Phrases, null);
@@ -31,7 +41,7 @@ public sealed partial class LegendPages
         // To look for the tales of a long history takes a while, so the writer has to ask for them.
         page.Add(LineKind.Body, _entries.ContainsKey(Chapter.Tales) || Facts.EndYear <= MostYearsToSearch
             ? Phrases.Join(Themes.Select(t => LinkedText.Mark(Phrases.Fill("legends.counted", ("chapter", NameOf(t.Filter)), ("count", t.Count)), new LegendRef(ThemeKind, t.Filter.Id))))
-            : LinkedText.Mark(Phrases["desk.find_tales"], new LegendRef(Chapter.Tales)));
+            : LinkedText.Mark(Phrases["desk.find_tales"], Themed));
 
         if (moments.Length > 0)
         {

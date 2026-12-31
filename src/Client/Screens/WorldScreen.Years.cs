@@ -171,6 +171,12 @@ public sealed partial class WorldScreen
         if (_year == last)
         {
             Pause();
+            if (_legends.Pages?.FindFirstStory() is { } next)
+            {
+                // Whoever watched to the end has met many names, and is shown one to begin with.
+                _news.Show([new TextBlock(TextStyle.Row, _game.Phrases.Fill("viewer.watched", ("name", next.Name), ("story", next.Title))) { Target = next.Target }]);
+                _map.Highlights = [];
+            }
         }
     }
 

@@ -351,6 +351,60 @@ public class LegendPagesTests
         Assert.DoesNotContain(pages.Phrases["desk.themes"], text, StringComparison.Ordinal);
     }
 
+    /// <summary>When a treasury passes on at once, the story of a life tells it in one line that still names every relic.</summary>
+    [Fact]
+    public void Relics_that_pass_on_together_are_told_together()
+    {
+        WorldPackage world = WorldBuilder.Build(new WorldSettings(7), Reference.ReadDefinitions(), 300); // a treasury takes time to fill
+        LegendPages pages = Open(world, "en");
+        var facts = new Facts(world.Tables);
+        var most = facts["event"].Where(e => e.Text("type") == "event.artifact_inherited" && facts.ParticipantsOf(e).Any(p => p.Text("role") == "figure"))
+            .GroupBy(e => (Heir: facts.ParticipantsOf(e).First(p => p.Text("role") == "figure").Number("ref_id"), Year: e.Number("year"), Month: e.NumberOrNull("month")))
+            .MaxBy(g => g.Count())!;
+        Assert.True(most.Count() > 2);
+        LegendLine[] lines = [.. pages.Open(new LegendRef("figure", most.Key.Heir)).Lines];
+        LegendLine line = Assert.Single(lines, l => l.Text.Text.Contains($"The same goes for {most.Count() - 1} more", StringComparison.Ordinal));
+        Assert.Superset(most.Select(e => new LegendRef("artifact", facts.ParticipantsOf(e).First(p => p.Text("kind") == "artifact").Number("ref_id"))).ToHashSet(),
+            line.Text.Links.Select(l => l.Target).ToHashSet());
+    }
+
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void A_novel_knows_where_its_chapters_begin(string language)
+    {
+        LegendPages pages = Open(Worlds[2], language);
+        LegendLine row = pages.List(Chapter.Tales, new LegendFilter(FilterKind.All)).Lines.First(l => l.Target is { Kind: "novel" });
+        LegendPage page = pages.Open(row.Target!.Value);
+        Assert.True(page.Chapters.Count > 5);
+        Assert.Equal(page.Chapters.Order().Distinct(), page.Chapters);
+        Assert.All(page.Chapters.Select((line, i) => (page.Lines[line], i + 1)), c =>
+        {
+            Assert.Equal(LineKind.Heading, c.Item1.Kind);
+            Assert.Contains($"{c.Item2}", c.Item1.Text.Text, StringComparison.Ordinal);
+        });
+    }
+
+    /// <summary>The story comes before the list of those who are in it.</summary>
+    [Fact]
+    public void A_tale_begins_with_its_story()
+    {
+        LegendPages pages = Open(Worlds[2], "en");
+        string[] headings = [.. pages.Open(pages.FindFirstStory()!.Target).Lines.Where(l => l.Kind == LineKind.Heading).Select(l => l.Text.Text)];
+        Assert.Equal("How it began", headings[0]);
+        Assert.Equal("Those around them", headings[^1]);
+    }
+
+    [Fact]
+    public void All_moments_of_a_page_can_be_picked_at_once()
+    {
+        var draft = new StoryDraft();
+        draft.ToggleAll([1, 2]);
+        draft.ToggleAll([2, 3]);
+        Assert.Equal([1, 2, 3], draft.Moments.Order());
+        draft.ToggleAll([1, 3]);
+        Assert.Equal([2], draft.Moments);
+    }
+
     /// <summary>A draft is the same after it was saved, and what the world does not have is left out.</summary>
     [Fact]
     public void A_draft_can_be_saved()

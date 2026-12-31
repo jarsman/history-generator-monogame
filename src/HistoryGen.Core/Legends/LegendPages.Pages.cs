@@ -10,6 +10,9 @@ public sealed partial class LegendPages
     /// <summary>How far the page of an event follows what led to it, and what came of it.</summary>
     private const int LongestChain = 5;
 
+    /// <summary>What can happen to a whole treasury at once.</summary>
+    private static readonly string[] Passing = ["event.artifact_inherited", "event.artifact_stolen", "event.artifact_buried"];
+
     private static readonly string[] Skills = ["skill_war", "skill_rule", "skill_lore", "skill_craft"];
 
     private LegendPage TellWorld()
@@ -108,7 +111,10 @@ public sealed partial class LegendPages
     private LegendPage TellTale(LegendRef self)
     {
         Tale tale = _tales.Value.First(t => t.Hero == self.Id);
-        return TellStory(self, _plain.TitleOf(tale), _book.Tell(tale), Facts.Get("figure", tale.Hero).NumberOrNull("home_site_id"));
+        // The story comes first here: a list of names says little before it. An outline to write from begins with them.
+        TaleText text = _book.Tell(tale);
+        text = text with { Parts = [.. text.Parts.OrderBy(p => p.Heading == Phrases["tale.cast"])] };
+        return TellStory(self, _plain.TitleOf(tale), text, Facts.Get("figure", tale.Hero).NumberOrNull("home_site_id"));
     }
 
     /// <param name="self">The id is that of the house.</param>
@@ -132,7 +138,16 @@ public sealed partial class LegendPages
     private LegendPage TellNovel(LegendRef self)
     {
         Novel novel = _plain.FindNovels().First(n => n.Strands[0].Hero == self.Id);
-        return TellStory(self, _plain.TitleOf(novel), _book.Tell(novel), Facts.Get("figure", novel.Strands[0].Hero).NumberOrNull("home_site_id"));
+        LegendPage page = TellStory(self, _plain.TitleOf(novel), _book.Tell(novel), Facts.Get("figure", novel.Strands[0].Hero).NumberOrNull("home_site_id"));
+        string[] headings = [.. page.Lines.Select(l => l.Kind is LineKind.Heading or LineKind.PartHeading ? l.Text.Text : "")];
+        string HeadOf(int number) => Phrases["novel.chapter"].Split("{name}")[0].Replace("{number}", $"{number}", StringComparison.Ordinal);
+        // The first part has two lines for each voice: who they are, and below it how to picture them.
+        int voices = Array.FindIndex(headings, h => h != "") + 1;
+        return page with
+        {
+            Lines = [.. page.Lines.Select((l, i) => i > voices && i <= voices + 2 * novel.Strands.Count && (i - voices) % 2 == 1 ? l with { Level = 1 } : l)],
+            Chapters = [.. Enumerable.Range(1, novel.Chapters.Count()).Select(n => Array.FindIndex(headings, h => h.StartsWith(HeadOf(n), StringComparison.Ordinal))).Where(l => l >= 0)],
+        };
     }
 
     private LegendPage TellStory(LegendRef self, string title, TaleText text, int? site)
@@ -238,8 +253,8 @@ public sealed partial class LegendPages
                         ("note", TermOf(l.Number("start_year"), l.NumberOrNull("end_year")))))))));
         page.AddItems("legends.relics",
         [
-            .. Facts["artifact"].Where(a => a.NumberOrNull("creator_figure_id") == self.Id).Select(a => TellRelicItem("legends.made", a)),
-            .. Facts["artifact"].Where(a => a.TextOrNull("holder_kind") == "figure" && a.NumberOrNull("holder_id") == self.Id).Select(a => TellRelicItem("legends.keeps", a)),
+            .. TellRelics("legends.made", Facts["artifact"].Where(a => a.NumberOrNull("creator_figure_id") == self.Id)),
+            .. TellRelics("legends.keeps", Facts["artifact"].Where(a => a.TextOrNull("holder_kind") == "figure" && a.NumberOrNull("holder_id") == self.Id)),
         ]);
         int story = page.Lines.Count;
         AddStory(page, Facts.EventsOf("figure", self.Id), self);
@@ -367,8 +382,8 @@ public sealed partial class LegendPages
         page.AddItems("legends.guilds", Facts["entity"].Where(g => IsGuild(g) && ValueOf(g, "site") == self.Id).Select(TellGuildItem));
         page.AddItems("legends.holy", Facts["holy_site"].Where(h => h.Number("site_id") == self.Id).Select(h => Phrases.Fill("legends.with_note",
             ("name", _book.Display("entity", h.Number("faith_entity_id"))), ("note", Phrases[h.Text("reason_key")]))));
-        page.AddItems("legends.relics", Facts["artifact"]
-            .Where(a => a.TextOrNull("holder_kind") == "site" && a.NumberOrNull("holder_id") == self.Id).Select(a => TellRelicItem("legends.keeps", a)));
+        page.AddItems("legends.relics", TellRelics("legends.keeps", Facts["artifact"]
+            .Where(a => a.TextOrNull("holder_kind") == "site" && a.NumberOrNull("holder_id") == self.Id)));
         page.AddItems("legends.monsters", Facts["figure"].Where(f => Facts.IsBeast(f) && f.NumberOrNull("home_site_id") == self.Id)
             .Select(f => Phrases.Fill("legends.with_note", ("name", _book.Display("figure", f.Number("figure_id"))), ("note", _plain.LifeOf(f))))
             .Concat(Facts["entity"].Where(e => e.Text("type") == "entity.band" && !e.Has("ended_event_id") && ValueOf(e, "site") == self.Id)
@@ -594,12 +609,43 @@ public sealed partial class LegendPages
 
     private void AddStory(Page page, IEnumerable<Fact> events, LegendRef self)
     {
-        LegendLine[] lines = [.. events.Select(e => LineOf(e, self))];
+        LegendLine[] lines = [.. LinesOf(events, self)];
         if (lines.Length > 0)
         {
             page.Add(LineKind.Heading, Phrases["legends.story"]);
             page.Lines.AddRange(lines);
         }
+    }
+
+    /// <summary>One line for each event. When many relics pass on together, only the first is told in full.</summary>
+    private IEnumerable<LegendLine> LinesOf(IEnumerable<Fact> events, LegendRef self)
+    {
+        Fact[] all = [.. events];
+        for (int i = 0; i < all.Length;)
+        {
+            Fact first = all[i];
+            int next = i + 1;
+            if (Passing.Contains(first.Text("type")))
+            {
+                string deed = DeedOf(first);
+                while (next < all.Length && DeedOf(all[next]) == deed)
+                {
+                    next++;
+                }
+            }
+            LegendLine line = LineOf(first, self);
+            string[] others = [.. all[(i + 1)..next].Select(RelicOf).Where(r => r != self.Id || self.Kind != "artifact").Select(r => _book.Display("artifact", r))];
+            yield return others.Length == 0 ? line : line with
+            {
+                Text = LinkedText.Parse(Phrases.Fill("legends.and_more", ("told", _book.Tell(first)), ("count", others.Length), ("names", Phrases.Join(others))), self),
+            };
+            i = next;
+        }
+
+        int RelicOf(Fact e) => Facts.ParticipantsOf(e).First(p => p.Text("kind") == "artifact").Number("ref_id");
+        // The same thing at the same time to the same people.
+        string DeedOf(Fact e) => string.Join(' ', Facts.ParticipantsOf(e).Where(p => p.Text("kind") != "artifact").Select(p => $"{p.Text("kind")}{p.Number("ref_id")}")
+            .Prepend($"{e.Text("type")} {e.Number("year")} {e.NumberOrNull("month")}"));
     }
 
     /// <summary>What led to an event or came of it, and what led to that, each a step deeper.</summary>
@@ -625,9 +671,12 @@ public sealed partial class LegendPages
         }
     }
 
-    private string TellRelicItem(string label, Fact relic) => Phrases.Fill("legends.field",
-        ("label", Phrases[label]),
-        ("value", Phrases.Fill("legends.with_note", ("name", _book.Display("artifact", relic.Number("artifact_id"))), ("note", MakeOf(relic)))));
+    /// <summary>All of them in one line, for a treasury can be large. Nothing if there are none.</summary>
+    private IEnumerable<string> TellRelics(string label, IEnumerable<Fact> relics)
+    {
+        string names = Phrases.Join(relics.Select(r => Phrases.Fill("legends.with_note", ("name", _book.Display("artifact", r.Number("artifact_id"))), ("note", MakeOf(r)))));
+        return names == "" ? [] : [Phrases.Fill("legends.field", ("label", Phrases[label]), ("value", names))];
+    }
 
     private string TellWarItem(Fact war) => LegendBook.Capitalize(Phrases.Fill("legends.with_note",
         ("name", _book.Display("collection", war.Number("collection_id"))),

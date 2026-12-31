@@ -26,7 +26,7 @@ public static class WorldTexts
         int NumberOf(string name) => world.Package.Manifest.WorldStats[name]!.GetValue<int>();
         return phrases.Fill("ui.world_summary",
                 ("regions", NumberOf("regions")), ("lakes", NumberOf("lakes")), ("rivers", NumberOf("river_cells")),
-                ("deposits", world.Package.Manifest.WorldStats["deposits"]!.AsObject().Sum(d => d.Value!.GetValue<int>())))
+                ("deposits", phrases.Number(world.Package.Manifest.WorldStats["deposits"]!.AsObject().Sum(d => d.Value!.GetValue<int>()))))
             + "\n"
             + phrases.Fill("ui.history_summary",
                 ("civs", living), ("fallen", facts.Realms.Count() - living), ("sites", facts["site"].Count),
@@ -35,7 +35,7 @@ public static class WorldTexts
 
     public static string Hint(Phrasebook phrases) => $"{phrases["ui.cell_hint"]}\n{phrases["ui.click_site"]}\n\n{phrases["ui.map_key"]}";
 
-    /// <summary>Everything about one cell.</summary>
+    /// <summary>Everything about one cell. Who lives there comes before the land, for most who ask want to know that.</summary>
     /// <param name="site">The site there in the year that the map shows, if there is one.</param>
     /// <param name="isToday">Whether that is the last year. How a site was before is not told.</param>
     public static string Cell(WorldView world, LegendBook book, Point place, int? site, bool isToday = true)
@@ -45,7 +45,7 @@ public static class WorldTexts
         GridCell cell = world.Map.Cells[index];
         string[] found = [.. world.Land.Resources.Where(r => (cell.ResourceMask & (1u << r.Bit)) != 0).Select(r => phrases[r.Key])];
         Fact? region = world.Facts["region"].FirstOrDefault(r => r.Number("region_id") == cell.RegionId);
-        string text = phrases.Fill("ui.cell_info",
+        string land = phrases.Fill("ui.cell_info",
             ("x", place.X), ("y", place.Y),
             ("biome", phrases[world.Land.Biomes[cell.BiomeId].Key]),
             ("region", region is null ? "" : book.NameOf(region.Text("name_slots"))),
@@ -55,14 +55,15 @@ public static class WorldTexts
             ("geology", phrases[world.Land.Geology[cell.GeologyId].Key]),
             ("resources", found.Length == 0 ? "-" : phrases.Join(found)),
             ("savagery", cell.Savagery), ("strangeness", cell.Strangeness));
-        if (world.Map.OwnerOf(index) is > 0 and var owner)
-        {
-            text += "\n" + phrases.Fill("ui.cell_realm", ("civ", book.Display("entity", owner)));
-        }
+        string text = "";
         if (site is { } id)
         {
-            text += "\n" + (isToday ? book.TellSite(world.Facts.Get("site", id)) : phrases.Fill("ui.cell_site", ("site", book.Display("site", id))));
+            text += (isToday ? book.TellSite(world.Facts.Get("site", id)) : phrases.Fill("ui.cell_site", ("site", book.Display("site", id)))) + "\n";
         }
-        return text;
+        if (world.Map.OwnerOf(index) is > 0 and var owner)
+        {
+            text += phrases.Fill("ui.cell_realm", ("civ", book.Display("entity", owner))) + "\n";
+        }
+        return text == "" ? land : text + "\n" + land;
     }
 }
