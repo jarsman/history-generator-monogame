@@ -101,6 +101,9 @@ public sealed record LegendLine(LineKind Kind, LinkedText Text, LegendRef? Targe
 /// <param name="Route">Where it took place, if that is more than one place.</param>
 public sealed record LegendPage(IReadOnlyList<LegendLine> Lines, (int X, int Y)? Cell = null, int? Year = null, LegendRoute? Route = null)
 {
+    /// <summary>The line at which each chapter of a novel begins.</summary>
+    public IReadOnlyList<int> Chapters { get; init; } = [];
+
     /// <summary>The page as plain text from its title on, to take elsewhere.</summary>
     public string Write() => string.Join('\n', Lines.SkipWhile(l => l.Kind != LineKind.Title).Where(l => l.Chart is null).Select(l => l.Kind switch
     {
@@ -250,6 +253,7 @@ public sealed partial class LegendPages
         "collection" => TellWar(target),
         "event" => TellEvent(target),
         "desk" => TellDesk(),
+        "themes" => FindThemes(),
         "age" => TellAge(target),
         "tale" => TellTale(target),
         "saga" => TellSaga(target),

@@ -6891,3 +6891,21 @@ msgstr "Each of them"
 
 msgid "chart.about"
 msgstr "The realm"
+
+msgid "legends.and_more"
+msgstr "{told} The same goes for {count} more: {names}."
+
+msgid "desk.pick_all"
+msgstr "Pick all"
+
+msgid "desk.unpick_all"
+msgstr "Take all out"
+
+msgid "legends.to_chapter"
+msgstr "Go to chapter"
+
+msgid "legends.town_people"
+msgstr "{sites} place, {population} people"
+
+msgid "viewer.watched"
+msgstr "Now meet someone who lived through it: {name}\n{story}"

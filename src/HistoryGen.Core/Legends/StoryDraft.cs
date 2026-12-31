@@ -64,6 +64,20 @@ public sealed class StoryDraft
         Changed?.Invoke();
     }
 
+    /// <summary>Takes in all of some events, or out if every one is there.</summary>
+    public void ToggleAll(IReadOnlyCollection<int> events)
+    {
+        if (events.All(_moments.Contains))
+        {
+            _moments.ExceptWith(events);
+        }
+        else
+        {
+            _moments.UnionWith(events);
+        }
+        Changed?.Invoke();
+    }
+
     public string ToText() => new JsonObject
     {
         ["kept"] = new JsonArray([.. _kept.Select(k => new JsonObject { ["kind"] = k.Kind, ["id"] = k.Id })]),

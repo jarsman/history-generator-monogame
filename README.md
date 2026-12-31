@@ -50,7 +50,7 @@ The chapter "Realms" begins with a chart of how many towns each realm held, in t
 chart for the numbers of a year, or pick a year to see its map. A gold line marks the year that the map shows.
 
 "Your story" is the desk of a writer. "Keep" at the top of a page puts a person, a place or a war there, and "Pick moments"
-gives every event on the page a box to tick. The desk puts the moments in the order they happened, names who is in them, lists
+gives every event on the page a box to tick, or takes them all at once. The page of a novel has a link to each of its chapters. The desk puts the moments in the order they happened, names who is in them, lists
 what is still open, and has room for notes. "Copy" takes it all along as text, and on a computer "Save as a text file" puts it in
 the folder "History Generator" in your documents. Each world keeps its own story. The tales can be narrowed to one theme, such as
 an oath, a curse or a throne.

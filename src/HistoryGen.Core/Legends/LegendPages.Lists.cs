@@ -216,7 +216,7 @@ public sealed partial class LegendPages
             Phrases[realm.Text("race_key")],
             realm.NumberOrNull("ended_event_id") is { } end
                 ? Phrases.Fill("legends.fell", ("when", _plain.YearOf(Facts.Get("event", end).Number("year"))))
-                : Phrases.Fill("legends.towns_people", ("sites", TownsOf(id).Count()), ("population", Phrases.Number(PeopleOf(id)))),
+                : Phrases.Fill(TownsOf(id).Count() == 1 ? "legends.town_people" : "legends.towns_people", ("sites", TownsOf(id).Count()), ("population", Phrases.Number(PeopleOf(id)))),
         ]);
     }
 
