@@ -48,7 +48,7 @@ public class LegendPagesTests
                 Assert.NotEmpty(page.Lines);
                 foreach (LegendLine line in page.Lines)
                 {
-                    Assert.DoesNotMatch(@"\{\w+\}|[\uE000-\uE002]|\b(ui|legends|desk|theme|tale|saga|oath|novel|portrait|look|habit|speech|keepsake|event|name|seed|race|cause|occupation|worker|guild|way|stage|price|state|goal|biome|change|wish|fade|sex)\.\w|^\W*$", line.Text.Text);
+                    Assert.DoesNotMatch(@"\{\w+\}|[\uE000-\uE002]|\b(ui|legends|desk|theme|chart|tale|saga|oath|novel|portrait|look|habit|speech|keepsake|event|name|seed|race|cause|occupation|worker|guild|way|stage|price|state|goal|biome|change|wish|fade|sex)\.\w|^\W*$", line.Text.Text);
                     Assert.DoesNotMatch(@"(?i)\b([a-z]{3,}) \1\b", line.Text.Text); // "ajaran Ajaran"
                     Assert.All(line.Text.Links, l =>
                     {
@@ -373,6 +373,55 @@ public class LegendPagesTests
         Assert.Equal([3], read.Moments);
         Assert.Equal(draft.Note, read.Note);
         Assert.All(["", "{}", "[]", "{\"note\":1}", "null"], t => Assert.Null(StoryDraft.Parse(t, facts)));
+    }
+
+    /// <summary>Each member of a house stands in its tree once, below a parent, with a bar that fits on the line of years.</summary>
+    [Fact]
+    public void A_house_is_shown_as_a_tree_of_lives()
+    {
+        WorldPackage world = Worlds[2];
+        LegendPages pages = Open(world, "en");
+        var facts = new Facts(world.Tables);
+        foreach (int house in facts["dynasty"].Select(d => d.Number("dynasty_id")))
+        {
+            LegendLine[] tree = [.. pages.Open(new LegendRef("dynasty", house)).Lines.Where(l => l.Life is not null)];
+            Assert.Equal(facts["figure"].Where(f => f.NumberOrNull("dynasty_id") == house).Select(f => f.Number("figure_id")).Order(),
+                tree.Select(l => l.Text.Links[0].Target.Id).Order());
+            for (int i = 0; i < tree.Length; i++)
+            {
+                LegendLife life = tree[i].Life!;
+                Assert.Equal(tree[i].Level, life.Branches.Count);
+                Assert.InRange(life.Born, life.From, life.To);
+                Assert.InRange(life.Died ?? life.To, life.Born, life.To);
+                // A branch that goes on leads to a later line of its level, before the tree gets back above it.
+                for (int level = 0; level < life.Branches.Count; level++)
+                {
+                    LegendLine? next = tree.Skip(i + 1).FirstOrDefault(l => l.Level <= level + 1);
+                    Assert.Equal(life.Branches[level], next?.Level == level + 1);
+                }
+            }
+        }
+    }
+
+    /// <summary>The chart of all realms has every town of every year, and at its end those of today.</summary>
+    [Fact]
+    public void Charts_show_how_realms_grew()
+    {
+        LegendPages pages = Open(WorldBuilder.Build(new WorldSettings(7), Reference.ReadDefinitions(), 300), "en");
+        LegendPage page = pages.List(Chapter.World, new LegendFilter(FilterKind.All));
+        LegendChart chart = Assert.Single(page.Lines, l => l.Chart is not null).Chart!;
+        Assert.Equal(300, chart.LastYear);
+        Assert.InRange(chart.Series.Count, 2, 8);
+        Assert.Equal(chart.Series.Select(s => s.Realm), page.Lines.Where(l => l.Key.IsKey).Select(l => l.Key.Realm));
+        Assert.All(chart.Series, s => Assert.Equal(301, s.Values.Count));
+
+        foreach (LegendRef realm in page.Lines.Where(l => l.Key is { IsKey: true, Realm: not null }).Select(l => l.Text.Links[0].Target))
+        {
+            LegendChart people = Assert.Single(pages.Open(realm).Lines, l => l.Chart is not null).Chart!;
+            Assert.Equal(300, people.LastYear);
+            Assert.All(people.Wars, w => Assert.InRange(w.From, 0, w.To));
+        }
+        Assert.DoesNotContain("Pick a year", page.Write(), StringComparison.Ordinal);
     }
 
     /// <summary>What a reader takes along has the title first, every sentence of the story, and no marks.</summary>

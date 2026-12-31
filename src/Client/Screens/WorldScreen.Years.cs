@@ -88,6 +88,16 @@ public sealed partial class WorldScreen
         TellNews(_legends.Pages?.GreatestEvent(year - YearsToLookBack, year));
     }
 
+    /// <summary>Shows the map of a year that was picked on a page.</summary>
+    private void OpenYear(int year)
+    {
+        PickYear(year);
+        if (_isPaged)
+        {
+            Open(Tab.Map);
+        }
+    }
+
     /// <summary>Goes to the year of a page that is opened, if it has one.</summary>
     private void Follow(LegendPage page)
     {

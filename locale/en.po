@@ -6841,3 +6841,45 @@ msgstr "Could not be saved"
 
 msgid "desk.world"
 msgstr "World {seed}, {years} years"
+
+msgid "chart.lives"
+msgstr "Each bar is a life, on one line from {from} to {to}."
+
+msgid "chart.lives_reigns"
+msgstr "Each bar is a life, on one line from {from} to {to}. Gold marks the years on a throne."
+
+msgid "chart.born_died"
+msgstr "{born}–{died}"
+
+msgid "chart.born"
+msgstr "born {born}"
+
+msgid "chart.died"
+msgstr "died {died}"
+
+msgid "chart.realms"
+msgstr "The realms over the years"
+
+msgid "chart.realms_hint"
+msgstr "How many towns each realm held. Pick a year to see its map."
+
+msgid "chart.most_towns"
+msgstr "at most {count} towns, {when}"
+
+msgid "chart.others"
+msgstr "Smaller realms"
+
+msgid "chart.people"
+msgstr "Its people over the years"
+
+msgid "chart.people_hint"
+msgstr "How many people the realm had. Pick a year to see its map."
+
+msgid "chart.people_wars_hint"
+msgstr "How many people the realm had. The marks below are its wars. Pick a year to see its map."
+
+msgid "chart.top_towns"
+msgstr "At most {count} towns"
+
+msgid "chart.top_people"
+msgstr "At most {count} people"

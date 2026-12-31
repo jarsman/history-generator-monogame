@@ -122,6 +122,9 @@ public sealed class LegendBrowser : IDisposable
     /// <summary>The reader wants to see the route of the page that is open.</summary>
     public event Action? RouteAsked;
 
+    /// <summary>The reader wants to see the map of a year.</summary>
+    public event Action<int>? YearAsked;
+
     /// <summary>Whether there is little height, as on a phone on its side. Then the desk has a small note and no search.</summary>
     public bool IsLow
     {
@@ -259,6 +262,11 @@ public sealed class LegendBrowser : IDisposable
             RouteAsked?.Invoke();
             return;
         }
+        if (target.Kind == ChartSheet.YearKind)
+        {
+            YearAsked?.Invoke(target.Id);
+            return;
+        }
         if (target == PickingLink)
         {
             _isPicking = !_isPicking;
@@ -309,7 +317,7 @@ public sealed class LegendBrowser : IDisposable
         Show();
     }
 
-    private static TextBlock BlockOf(LegendLine line) => new(line.Kind switch
+    private TextBlock BlockOf(LegendLine line) => new(line.Kind switch
     {
         LineKind.Title => TextStyle.Title,
         LineKind.PartHeading => TextStyle.PartHeading,
@@ -322,6 +330,9 @@ public sealed class LegendBrowser : IDisposable
         Links = line.Text.Links,
         Target = line.Target,
         Level = line.Level,
+        Life = line.Life,
+        Chart = line.Chart is { } chart ? new ChartSheet(chart, _pages!.Phrases) : null,
+        Swatch = line.Key.IsKey ? ChartSheet.ColorOf(line.Key.Realm) : null,
         Sign = line.Stop > 0 ? line.Stop.ToString(CultureInfo.InvariantCulture) : null,
     };
 
