@@ -186,13 +186,13 @@ msgid "ui.minutes"
 msgstr "{minutes} min {seconds} s"
 
 msgid "ui.world_summary"
-msgstr "{regions} regions, {lakes} lakes, {rivers} river cells, {deposits} deposits."
+msgstr "{regions} regions, {lakes} lakes, {rivers} stretches of river, {deposits} places with ore, salt or other riches."
 
 msgid "ui.cell_hint"
 msgstr "Pick a spot on the map to see what the land is like."
 
 msgid "ui.cell_info"
-msgstr "Cell ({x}, {y}): {biome}\nRegion: {region}\nElevation {elevation} m, {temperature} °C, rain {rainfall} mm/yr\nRiver {river} m³/s, fertility {fertility}, drainage {drainage}\nRock: {geology}\nDeposits: {resources}\nSavagery {savagery}, strangeness {strangeness}"
+msgstr "Land: {biome}\nRegion: {region}\nElevation {elevation} m, {temperature} °C, rain {rainfall} mm/yr\nRiver {river} m³/s, fertility {fertility}, drainage {drainage}\nRock: {geology}\nDeposits: {resources}\nSavagery {savagery}, strangeness {strangeness}\nMap square {x}, {y}"
 
 msgid "slot.sun"
 msgstr "Sun"
@@ -351,7 +351,7 @@ msgid "ui.history"
 msgstr "History"
 
 msgid "ui.realm_summary"
-msgstr "{civ} ({race}). Seat: {site}. Ruler: {ruler} of {dynasty}. {sites} sites, {population} people."
+msgstr "{civ} ({race}). Seat: {site}. Ruler: {ruler} of {dynasty}. Sites: {sites}. People: {population}."
 
 msgid "ui.fallen_summary"
 msgstr "{civ} ({race}), fallen {date}."
@@ -2812,6 +2812,12 @@ msgstr "Where to begin"
 
 msgid "legends.first_story"
 msgstr "A first story to read"
+
+msgid "legends.first_story_hint"
+msgstr "One life, from how it began to what it left behind"
+
+msgid "legends.own_tale"
+msgstr "Their tale"
 
 msgid "legends.first_person"
 msgstr "Someone who rules today, and how it came to that"
@@ -6260,6 +6266,9 @@ msgstr "{date}, someone among {species} walked to a strange village with cloth o
 msgid "ui.work"
 msgstr "Work in year {year}"
 
+msgid "ui.work_line_food"
+msgstr "{civ}: every hand is needed to win food, and most work as {food}. Nobody has time for a craft."
+
 msgid "ui.work_line"
 msgstr "{civ}: {share} of 100 hands win food, most of them as {food}. The others are mostly {list}. The newest work is that of the {newest}."
 
@@ -6468,13 +6477,13 @@ msgid "city.growth_about"
 msgstr "Houses have the colour of the time when their ward was first built."
 
 msgid "city.era_first"
-msgstr "until {year}"
+msgstr "until year {year}"
 
 msgid "city.era"
-msgstr "{from} to {to}"
+msgstr "year {from} to year {to}"
 
 msgid "city.era_last"
-msgstr "since {year}"
+msgstr "since year {year}"
 
 msgid "city.empty"
 msgstr "empty house"

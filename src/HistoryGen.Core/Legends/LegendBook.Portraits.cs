@@ -37,7 +37,7 @@ public sealed partial class LegendBook
     private Dictionary<int, (string Look, string Habit, string Speech, string Keepsake)>? _voicePortraits;
 
     /// <summary>"one eye lighter than the other; counts the ways out of every room; ...".</summary>
-    public string PortraitOf(Fact figure) => FillPortrait("portrait.short", figure);
+    public string PortraitOf(Fact figure) => IsSmallChild(figure) ? DrawPortrait(figure).Look : FillPortrait("portrait.short", figure);
 
     /// <summary>
     /// A look and at most two more things, without what a reader was already told of someone else. For a list of many people.
@@ -47,7 +47,8 @@ public sealed partial class LegendBook
     {
         const int MostParts = 3;
         (string look, string habit, string speech, string keepsake) = DrawPortrait(figure);
-        string[] parts = [.. ((string[])[look, habit, Phrases.Fill("portrait.carries", ("keepsake", keepsake)), speech]).Where(p => !told.Contains(p)).Take(MostParts)];
+        string[] known = IsSmallChild(figure) ? [look] : [look, habit, Phrases.Fill("portrait.carries", ("keepsake", keepsake)), speech];
+        string[] parts = [.. known.Where(p => !told.Contains(p)).Take(MostParts)];
         told.UnionWith(parts);
         return string.Join(Phrases["tale.note_sep"], parts);
     }

@@ -44,4 +44,15 @@ public class PortraitTests
             Assert.Equal(first.Length, first.Select(f => Book.PortraitOf(f).Split("; ")[0]).Distinct().Count());
         });
     }
+
+    /// <summary>A child who died at the age of five was no master with a blade, whatever it was born to become.</summary>
+    [Fact]
+    public void A_small_child_has_only_a_look()
+    {
+        Fact[] small = [.. People.Where(f => f.NumberOrNull("death_year") - f.Number("birth_year") < 10)];
+        Assert.NotEmpty(small);
+        Assert.All(small, f => Assert.DoesNotContain(";", Book.PortraitOf(f)));
+        var pages = new LegendPages(Book);
+        Assert.All(small, f => Assert.DoesNotMatch("(Character|Skills): ", pages.Open(new LegendRef("figure", f.Number("figure_id"))).Write()));
+    }
 }

@@ -128,6 +128,9 @@ public sealed partial class LegendPages
     /// <summary>Events at least this important are major.</summary>
     private const int Major = 45;
 
+    /// <summary>The best tale of the world. It is only sought when someone opens it.</summary>
+    private static readonly LegendRef FirstTale = new("tale", 0);
+
     private readonly LegendBook _plain;
     private readonly LegendBook _book;
     private readonly Dictionary<Chapter, Entry[]> _entries = [];

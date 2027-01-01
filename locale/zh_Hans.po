@@ -2813,6 +2813,12 @@ msgstr "从这里开始"
 msgid "legends.first_story"
 msgstr "先读这个故事"
 
+msgid "legends.first_story_hint"
+msgstr "One life, from how it began to what it left behind"
+
+msgid "legends.own_tale"
+msgstr "Their tale"
+
 msgid "legends.first_person"
 msgstr "一位在位的统治者，以及其来历"
 
@@ -6259,6 +6265,9 @@ msgstr "{date}，{species}中有人背着布匹走进陌生的村庄，活着回
 
 msgid "ui.work"
 msgstr "第{year}年的百业"
+
+msgid "ui.work_line_food"
+msgstr "{civ}: every hand is needed to win food, and most work as {food}. Nobody has time for a craft."
 
 msgid "ui.work_line"
 msgstr "{civ}：每100双手中有{share}双用于获取食物，多为{food}；其余主要是{list}。最新的行当是{newest}。"
