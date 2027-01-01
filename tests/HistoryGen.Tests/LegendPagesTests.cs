@@ -1,5 +1,6 @@
 using HistoryGen.Core.Definitions;
 using HistoryGen.Core.Legends;
+using HistoryGen.Core.Schema;
 using HistoryGen.Core.World;
 using HistoryGen.Package;
 
@@ -302,6 +303,24 @@ public class LegendPagesTests
                     plain.Display(l.Target.Kind, l.Target.Id), text.Text.Substring(l.Start, l.Length), ignoreCase: true));
             }
         }
+    }
+
+    /// <summary>A founder who loses the throne without a child, and founds another house later, leaves the first one empty.</summary>
+    [Fact]
+    public void A_house_without_members_has_a_page_with_its_founder()
+    {
+        WorldPackage world = Worlds[0];
+        DbValue[] house = world.Tables["dynasty"][0];
+        int column = WorldSchema.Tables.Single(t => t.Name == "figure").Columns.ToList().FindIndex(c => c.Name == "dynasty_id");
+        var tables = new Dictionary<string, IReadOnlyList<DbValue[]>>(world.Tables)
+        {
+            ["figure"] = [.. world.Tables["figure"].Select(f => f[column].IsNull || f[column].Number != house[0].Number ? f : [.. f[..column], DbValue.Null, .. f[(column + 1)..]])],
+        };
+        var pages = new LegendPages(new LegendBook(
+            new Facts(tables), HistoryDefinitions.Parse(world.Definitions), Phrasebook.Parse(Reference.ReadLocale("en"))));
+
+        LegendLine life = Assert.Single(pages.Open(new LegendRef("dynasty", (int)house[0].Number)).Lines, l => l.Life is not null);
+        Assert.Equal(world.Tables["figure"].First(f => f[0].Number == house[2].Number)[3].Number, life.Life!.Born);
     }
 
     private static LegendPages Open(WorldPackage world, string language) => new(new LegendBook(

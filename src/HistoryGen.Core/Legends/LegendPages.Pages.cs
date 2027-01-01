@@ -377,6 +377,11 @@ public sealed partial class LegendPages
         {
             AddBranch(root, []);
         }
+        if (tree.Count == 0)
+        {
+            // The founder lost the throne before there was a child, and founded another house later.
+            AddBranch(house.Number("founder_figure_id"), []);
+        }
         AddLives(page, "legends.family_tree", tree);
         AddStory(page, Facts.EventsOf("dynasty", self.Id), self);
         return page.Finish();
