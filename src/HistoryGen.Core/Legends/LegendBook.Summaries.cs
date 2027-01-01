@@ -221,6 +221,11 @@ public sealed partial class LegendBook
             }
             int hands = done.Sum(w => w.Workers);
             var food = done.Where(w => w.Occupation.Livelihood is not null).ToArray();
+            if (food.Length == done.Length)
+            {
+                yield return Sentence("ui.work_line_food", ("civ", Display("entity", id)), ("food", Phrases[food[0].Occupation.Key]));
+                continue;
+            }
             yield return Sentence("ui.work_line",
                 ("civ", Display("entity", id)),
                 ("share", (int)(food.Sum(w => (long)w.Workers) * 100 / hands)),
@@ -451,9 +456,23 @@ public sealed partial class LegendBook
     internal bool HasAscended(Fact figure) =>
         figure.NumberOrNull("death_event_id") is { } death && Facts.Get("event", death).Text("type") == "event.ascended";
 
-    /// <summary>Only what sets someone apart. Most people are neither brave nor timid.</summary>
+    /// <summary>
+    /// Whether someone is still a small child, or never became more. The history draws character and skills at birth,
+    /// but nobody is a cruel master with a blade at the age of five.
+    /// </summary>
+    internal bool IsSmallChild(Fact figure)
+    {
+        const int Grown = 10;
+        return (figure.NumberOrNull("death_year") ?? Facts.EndYear) - figure.Number("birth_year") < Grown;
+    }
+
+    /// <summary>Only what sets someone apart. Most people are neither brave nor timid. Of a small child nothing is known yet.</summary>
     internal string CharacterOf(Fact figure)
     {
+        if (IsSmallChild(figure))
+        {
+            return "";
+        }
         const int High = 75;
         const int Low = 20;
         JsonElement traits = figure.Json("traits_json");

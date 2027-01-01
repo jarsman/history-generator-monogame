@@ -24,13 +24,13 @@ public static class WorldTexts
         Facts facts = world.Facts;
         int living = facts.LivingRealms.Count();
         int NumberOf(string name) => world.Package.Manifest.WorldStats[name]!.GetValue<int>();
-        return phrases.Fill("ui.world_summary",
+        string land = phrases.Fill("ui.world_summary",
                 ("regions", NumberOf("regions")), ("lakes", NumberOf("lakes")), ("rivers", NumberOf("river_cells")),
-                ("deposits", phrases.Number(world.Package.Manifest.WorldStats["deposits"]!.AsObject().Sum(d => d.Value!.GetValue<int>()))))
-            + "\n"
-            + phrases.Fill("ui.history_summary",
+                ("deposits", phrases.Number(world.Package.Manifest.WorldStats["deposits"]!.AsObject().Sum(d => d.Value!.GetValue<int>()))));
+        string history = phrases.Fill("ui.history_summary",
                 ("civs", living), ("fallen", facts.Realms.Count() - living), ("sites", facts["site"].Count),
                 ("figures", phrases.Number(facts["figure"].Count)), ("events", phrases.Number(facts["event"].Count)));
+        return $"{history}\n{land}";
     }
 
     public static string Hint(Phrasebook phrases) => $"{phrases["ui.cell_hint"]}\n{phrases["ui.click_site"]}\n\n{phrases["ui.map_key"]}";

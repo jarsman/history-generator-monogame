@@ -2813,6 +2813,12 @@ msgstr "Mulai dari sini"
 msgid "legends.first_story"
 msgstr "Cerita pertama untuk dibaca"
 
+msgid "legends.first_story_hint"
+msgstr "One life, from how it began to what it left behind"
+
+msgid "legends.own_tale"
+msgstr "Their tale"
+
 msgid "legends.first_person"
 msgstr "Seseorang yang berkuasa hari ini, dan bagaimana sampai ke sana"
 
@@ -6259,6 +6265,9 @@ msgstr "{date}, seseorang di antara {species} berjalan ke desa asing dengan kain
 
 msgid "ui.work"
 msgstr "Pekerjaan di tahun {year}"
+
+msgid "ui.work_line_food"
+msgstr "{civ}: every hand is needed to win food, and most work as {food}. Nobody has time for a craft."
 
 msgid "ui.work_line"
 msgstr "{civ}: {share} dari 100 pekerja mencari pangan, kebanyakan sebagai {food}. Selebihnya terutama {list}. Pekerjaan terbaru adalah {newest}."

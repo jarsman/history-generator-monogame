@@ -56,7 +56,7 @@ public sealed partial class LegendPages
         // To look for the novels of a long history takes a while, so there the reader has to ask for them.
         if (Facts.EndYear > MostYearsToSearch)
         {
-            rows.Add(($"{Phrases["legends.first_story"]}\n{Phrases["legends.tales_hint"]}", new LegendRef(Chapter.Tales)));
+            rows.Add(($"{Phrases["legends.first_story"]}\n{Phrases["legends.first_story_hint"]}", FirstTale));
         }
         else if (_plain.FindNovels() is [var novel, ..])
         {
@@ -107,9 +107,17 @@ public sealed partial class LegendPages
         return page.Finish();
     }
 
-    /// <param name="self">The id is that of the hero.</param>
+    /// <param name="self">The id is that of the hero, or <see cref="FirstTale"/>.</param>
     private LegendPage TellTale(LegendRef self)
     {
+        if (self == FirstTale)
+        {
+            if (_tales.Value is not [var first, ..])
+            {
+                return List(Chapter.Tales, new LegendFilter(FilterKind.All));
+            }
+            self = new LegendRef("tale", first.Hero);
+        }
         Tale tale = _tales.Value.First(t => t.Hero == self.Id);
         // The story comes first here: a list of names says little before it. An outline to write from begins with them.
         TaleText text = _book.Tell(tale);
@@ -191,7 +199,7 @@ public sealed partial class LegendPages
         }
         else
         {
-            page.AddField("legends.now_label", LegendBook.Capitalize(_plain.LifeOf(figure)));
+            page.AddField("legends.now_label", _plain.LifeOf(figure));
         }
         if (Facts["entity"].FirstOrDefault(e => e.Text("type") == "entity.deity" && ValueOf(e, "mortal") == self.Id) is { } god)
         {
@@ -210,7 +218,7 @@ public sealed partial class LegendPages
             page.AddField("legends.learned_work", figure.TextOrNull("occupation_key") is { } learned
                 ? LinkedText.Mark(_plain.WorkOf(figure), RefOf(_plain.Occupations.First(o => o.Key == learned))) : "");
             page.AddField("legends.character", _plain.CharacterOf(figure));
-            page.AddField("legends.skills", SkillsOf(figure));
+            page.AddField("legends.skills", _plain.IsSmallChild(figure) ? "" : SkillsOf(figure));
             page.AddField("portrait.label", _plain.PortraitOf(figure));
         }
         if (figure.TextOrNull("goal_key") is { } goal)
@@ -218,6 +226,11 @@ public sealed partial class LegendPages
             page.AddField("legends.goal", figure.TextOrNull("goal_ref_kind") is { } kind && figure.NumberOrNull("goal_ref_id") is { } id
                 ? Phrases.Fill("legends.with_note", ("name", Phrases[goal]), ("note", _book.Display(kind, id)))
                 : Phrases[goal]);
+        }
+        // To look for the tales of a long history takes a while, so a page does not wait for them.
+        if ((_tales.IsValueCreated || Facts.EndYear <= MostYearsToSearch) && _tales.Value.FirstOrDefault(t => t.Hero == self.Id) is { } told)
+        {
+            page.AddField("legends.own_tale", LinkedText.Mark(_plain.TitleOf(told), new LegendRef("tale", self.Id)));
         }
 
         Fact[] links = [.. Facts["figure_link"].Where(l => l.Number("figure_id") == self.Id)];

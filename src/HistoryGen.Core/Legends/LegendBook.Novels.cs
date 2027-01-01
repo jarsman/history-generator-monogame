@@ -156,6 +156,10 @@ public sealed partial class LegendBook
     /// <summary>What someone does better than nearly everyone, or "".</summary>
     private string MasteryOf(Fact figure)
     {
+        if (IsSmallChild(figure))
+        {
+            return "";
+        }
         JsonElement values = figure.Json("traits_json");
         return Phrases.Join(Skills.Where(s => values.GetProperty(s).GetInt32() >= Master).Select(s => Phrases["novel.master_" + s]));
     }

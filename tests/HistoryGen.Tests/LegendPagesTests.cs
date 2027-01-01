@@ -19,13 +19,19 @@ public class LegendPagesTests
     /// <summary>Who opens a world for the first time gets a story, a person and a war to begin with.</summary>
     [Theory]
     [InlineData(50, true)]
-    [InlineData(300, false)] // The list of tales: to look for the novels of a long history takes too long for a first page.
+    [InlineData(300, false)] // A tale that is only sought when it is opened: to look for the novels of a long history takes too long for a first page.
     public void The_first_page_suggests_where_to_begin(int years, bool hasNovel)
     {
         LegendPages pages = Open(WorldBuilder.Build(new WorldSettings(12345), Reference.ReadDefinitions(), years), "en");
         LegendLine[] lines = [.. pages.List(Chapter.World, new LegendFilter(FilterKind.All)).Lines];
         LegendRef[] first = [.. lines.SkipWhile(l => l.Text.Text != "Where to begin").Skip(1).TakeWhile(l => l.Kind == LineKind.Row).Select(l => l.Target!.Value)];
-        Assert.Equal(hasNovel ? "novel" : new LegendRef(Chapter.Tales).Kind, first[0].Kind);
+        Assert.Equal(hasNovel ? "novel" : "tale", first[0].Kind);
+        if (!hasNovel)
+        {
+            LegendLine best = pages.List(Chapter.Tales, new LegendFilter(FilterKind.All)).Lines.First(l => l.Target is { Kind: "tale" });
+            Assert.Equal(pages.Open(best.Target!.Value).Write(), pages.Open(first[0]).Write());
+            Assert.Contains("Their tale: ", pages.Open(new LegendRef("figure", best.Target.Value.Id)).Write());
+        }
         Assert.Equal(["figure", "collection", "desk"], first.Skip(1).Select(t => t.Kind));
     }
 
