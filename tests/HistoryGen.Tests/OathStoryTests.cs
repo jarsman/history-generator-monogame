@@ -10,9 +10,12 @@ public class OathStoryTests
 {
     private const int Worlds = 8;
 
+    /// <summary>It has an oath that was sworn a second time, and names its first two only when it is kept.</summary>
+    private const int SwornAgain = 31027;
+
     private static readonly LegendBook[] Books =
     [
-        .. Enumerable.Range(1, Worlds).AsParallel().AsOrdered().Select(seed => Open(WorldBuilder.Build(new WorldSettings(seed), Reference.ReadDefinitions(), years: 300))),
+        .. Enumerable.Range(1, Worlds).Append(SwornAgain).AsParallel().AsOrdered().Select(seed => Open(WorldBuilder.Build(new WorldSettings(seed), Reference.ReadDefinitions(), years: 300))),
     ];
 
     private static (LegendBook Book, OathStory Story)[] All => [.. Books.SelectMany(b => b.FindOaths().Select(o => (b, o)))];

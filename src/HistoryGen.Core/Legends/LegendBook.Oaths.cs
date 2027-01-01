@@ -11,9 +11,11 @@ public sealed partial class LegendBook
     /// <summary>The oaths that mattered for a century or more. Short histories have none, and many long ones too.</summary>
     public IReadOnlyList<OathStory> FindOaths() => Oaths.Find();
 
+    /// <summary>It is named after the two who swore it first. An oath sworn again may only name them when it is kept or broken.</summary>
     public string TitleOf(OathStory story)
     {
-        Fact sworn = story.Origin.FirstOrDefault(e => e.Text("type") == "event.old_oath") ?? story.Oath;
+        Fact sworn = story.Origin.Concat(story.Kept).Append(story.Broken).OfType<Fact>()
+            .FirstOrDefault(e => Facts.ParticipantsOf(e).Any(p => p.Text("role") == "first")) ?? story.Oath;
         return Sentence("oath.title", [.. Facts.ParticipantsOf(sworn).Where(p => p.Text("role") is "first" or "second").Select(p => (p.Text("role"), (Word)Display(p)))]);
     }
 
