@@ -368,6 +368,18 @@ msgstr "Sejarah {site}"
 msgid "ui.click_site"
 msgstr "Pilih sebuah tempat untuk membaca sejarahnya. Perbesar peta dengan dua jari atau roda tetikus."
 
+msgid "ui.cell_sea"
+msgstr "{region}: sea, {depth} m deep, {temperature} °C"
+
+msgid "ui.cell_lake"
+msgstr "{region}: lake, {elevation} m above the sea, {temperature} °C"
+
+msgid "ui.cell_land"
+msgstr "{region}: {biome}, {elevation} m high, {temperature} °C"
+
+msgid "ui.cell_any"
+msgstr "Point at the land or the sea to read about it."
+
 msgid "ui.cell_site"
 msgstr "Tempat: {site}"
 

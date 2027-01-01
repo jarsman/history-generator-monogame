@@ -368,6 +368,18 @@ msgstr "History of {site}"
 msgid "ui.click_site"
 msgstr "Pick a site to read its history. Zoom with two fingers or the wheel."
 
+msgid "ui.cell_sea"
+msgstr "{region}: sea, {depth} m deep, {temperature} °C"
+
+msgid "ui.cell_lake"
+msgstr "{region}: lake, {elevation} m above the sea, {temperature} °C"
+
+msgid "ui.cell_land"
+msgstr "{region}: {biome}, {elevation} m high, {temperature} °C"
+
+msgid "ui.cell_any"
+msgstr "Point at the land or the sea to read about it."
+
 msgid "ui.cell_site"
 msgstr "Site: {site}"
 

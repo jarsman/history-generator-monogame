@@ -35,6 +35,19 @@ public static class WorldTexts
 
     public static string Hint(Phrasebook phrases) => $"{phrases["ui.cell_hint"]}\n{phrases["ui.click_site"]}\n\n{phrases["ui.map_key"]}";
 
+    /// <summary>What matters most about a place, in one line. Of the sea, how deep it is.</summary>
+    public static string Line(WorldView world, LegendBook book, Point place)
+    {
+        int index = place.Y * world.Map.Size + place.X;
+        GridCell cell = world.Map.Cells[index];
+        Fact? region = world.Facts["region"].FirstOrDefault(r => r.Number("region_id") == cell.RegionId);
+        string text = book.Phrases.Fill(
+            world.Map.WaterOf(index) switch { Water.Ocean => "ui.cell_sea", Water.Lake => "ui.cell_lake", _ => "ui.cell_land" },
+            ("region", region is null ? "" : book.NameOf(region.Text("name_slots"))), ("biome", book.Phrases[world.Land.Biomes[cell.BiomeId].Key]),
+            ("depth", book.Phrases.Number(Math.Max(1, -cell.Elevation))), ("elevation", book.Phrases.Number(cell.Elevation)), ("temperature", cell.Temperature));
+        return world.Map.OwnerOf(index) is > 0 and var owner ? $"{text}, {book.Display("entity", owner)}" : text;
+    }
+
     /// <summary>Everything about one cell. Who lives there comes before the land, for most who ask want to know that.</summary>
     /// <param name="site">The site there in the year that the map shows, if there is one.</param>
     /// <param name="isToday">Whether that is the last year. How a site was before is not told.</param>
@@ -43,6 +56,10 @@ public static class WorldTexts
         Phrasebook phrases = book.Phrases;
         int index = place.Y * world.Map.Size + place.X;
         GridCell cell = world.Map.Cells[index];
+        if (world.Map.WaterOf(index) != Water.Land)
+        {
+            return Line(world, book, place);
+        }
         string[] found = [.. world.Land.Resources.Where(r => (cell.ResourceMask & (1u << r.Bit)) != 0).Select(r => phrases[r.Key])];
         Fact? region = world.Facts["region"].FirstOrDefault(r => r.Number("region_id") == cell.RegionId);
         string land = phrases.Fill("ui.cell_info",

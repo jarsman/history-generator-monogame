@@ -28,6 +28,9 @@ public sealed record MapLook
     /// <summary>Beside the map.</summary>
     public Color Around { get; init; } = new(18, 15, 24);
 
+    /// <summary>The sea near the coast, the open sea and the deep. Lakes are as the first.</summary>
+    public IReadOnlyList<Color> Sea { get; init; } = [MapPainter.Shallows, new(0x90, 0xba, 0xc8), new(0x83, 0xb0, 0xc1)];
+
     public Color Coast { get; init; } = new(0x4d, 0x7d, 0x92);
 
     public Color River { get; init; } = new(0x5c, 0x94, 0xab);

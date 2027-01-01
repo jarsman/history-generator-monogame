@@ -368,6 +368,18 @@ msgstr "{site}的历史"
 msgid "ui.click_site"
 msgstr "选一个地点，阅读它的历史。用双指或滚轮缩放。"
 
+msgid "ui.cell_sea"
+msgstr "{region}: sea, {depth} m deep, {temperature} °C"
+
+msgid "ui.cell_lake"
+msgstr "{region}: lake, {elevation} m above the sea, {temperature} °C"
+
+msgid "ui.cell_land"
+msgstr "{region}: {biome}, {elevation} m high, {temperature} °C"
+
+msgid "ui.cell_any"
+msgstr "Point at the land or the sea to read about it."
+
 msgid "ui.cell_site"
 msgstr "地点：{site}"
 

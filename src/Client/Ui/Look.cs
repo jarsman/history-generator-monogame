@@ -129,6 +129,7 @@ public sealed record Look
                 Paper = Read(map, "paper"),
                 Ink = Read(map, "ink"),
                 Around = Read(map, "around"),
+                Sea = [.. map.GetProperty("sea").EnumerateArray().Select(c => Read(c.GetString()!))],
                 Coast = Read(map, "coast"),
                 River = Read(map, "river"),
                 Border = Read(map, "border"),
@@ -137,9 +138,11 @@ public sealed record Look
         };
     }
 
-    private static Color Read(JsonElement colors, string name)
+    private static Color Read(JsonElement colors, string name) => Read(colors.GetProperty(name).GetString()!);
+
+    private static Color Read(string color)
     {
-        int value = int.Parse(colors.GetProperty(name).GetString().AsSpan(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+        int value = int.Parse(color.AsSpan(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         return new Color((value >> 16) & 255, (value >> 8) & 255, value & 255);
     }
 }

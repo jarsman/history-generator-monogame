@@ -28,6 +28,7 @@
     "paper": "#fbf8f1",
     "ink": "#2b2a33",
     "around": "#120f18",
+    "sea": ["#9cc3cf", "#90bac8", "#83b0c1"],
     "coast": "#4d7d92",
     "river": "#5c94ab",
     "border": "#6a3f38",

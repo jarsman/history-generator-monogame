@@ -127,7 +127,7 @@ public sealed class MapSheet : IDisposable
             return;
         }
         _drawn = (camera.Center, camera.Zoom, size);
-        _canvas.Begin(size, _look.Around);
+        _canvas.Begin(size, _painter.Beyond(_view));
         _canvas.Place(camera.ToView(Vector2.Zero) * scale, camera.Zoom * scale);
         _canvas.Draw(_areas, 0, _areas.VertexCount);
 

@@ -80,6 +80,18 @@ public class ClientTests
     }
 
     [Fact]
+    public void The_sea_tells_how_deep_it_is()
+    {
+        var book = new LegendBook(World.Facts, World.History, Phrasebook.Parse(Reference.ReadLocale("en")));
+        int deepest = Enumerable.Range(0, World.Map.Cells.Count).MinBy(i => World.Map.Cells[i].Elevation);
+        string text = WorldTexts.Cell(World, book, new Point(deepest % World.Map.Size, deepest / World.Map.Size), null);
+        Assert.Contains($"{-World.Map.Cells[deepest].Elevation:#,0} m deep", text);
+        int shallow = Enumerable.Range(0, World.Map.Cells.Count).First(i => World.Map.WaterOf(i) == Water.Ocean && World.Map.Cells[i].Elevation > -250);
+        Color[] colors = new MapPainter(World.Map, ReadLook("manuscript").Map).Paint(MapView.Realms);
+        Assert.NotEqual(colors[shallow], colors[deepest]);
+    }
+
+    [Fact]
     public void Of_two_near_sites_the_lesser_one_waits_for_a_larger_map()
     {
         MapMarker seat = new(1, 10, 10, MarkerKind.Seat, 1), other = new(2, 12, 10, MarkerKind.Seat, 5);
@@ -280,7 +292,8 @@ public class ClientTests
             [
                 WorldTexts.Hint(phrases), WorldTexts.MadeIn(50, TimeSpan.Zero, phrases), WorldTexts.MadeIn(1000, TimeSpan.FromSeconds(65), phrases),
                 WorldTexts.Summary(World, phrases), WorldTexts.Cell(World, book, new Point(seat.X, seat.Y), seat.SiteId),
-                WorldTexts.Cell(World, book, new Point(seat.X, seat.Y), seat.SiteId, isToday: false),
+                WorldTexts.Cell(World, book, new Point(seat.X, seat.Y), seat.SiteId, isToday: false), WorldTexts.Line(World, book, new Point(seat.X, seat.Y)),
+                WorldTexts.Cell(World, book, Point.Zero, null),
             ];
             Assert.All(texts, t => Assert.DoesNotMatch(@"\{\w+\}|\b(ui|event|biome|name|seed)\.\w", t));
         }

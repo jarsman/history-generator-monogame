@@ -546,6 +546,7 @@ public sealed partial class WorldScreen : Screen
             : _isPaged ? $"{WorldTexts.MadeIn(_yearsMade, _clock.Elapsed, phrases)}\n\n{WorldTexts.Summary(_world, phrases)}"
             : $"{WorldTexts.MadeIn(_yearsMade, _clock.Elapsed, phrases)}\n\n{WorldTexts.Summary(_world, phrases)}\n\n{WorldTexts.Hint(phrases)}\n\n{phrases["viewer.keys"]}");
         _info.Show([new TextBlock(TextStyle.Body, text)]);
+        _pointed.Write(_world is not null && _book is not null && _map.PointedCell is { } under ? WorldTexts.Line(_world, _book, under) : phrases["ui.cell_any"]);
         if (_mapInfo is not null)
         {
             _mapInfo.Visible = text != "";
