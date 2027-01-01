@@ -125,6 +125,8 @@ public sealed partial class WorldScreen : Screen
         _play.Content = _playSign;
         _play.Width = Theme.FingerSize;
         _slider.Picked += PickYear;
+        _yearBefore.Stepped += StepYear;
+        _yearAfter.Stepped += StepYear;
         _news.Picked += OpenNews;
         _watch = Theme.Door(() =>
         {
@@ -268,6 +270,8 @@ public sealed partial class WorldScreen : Screen
                 TellWelcome();
             }
         }
+        _yearBefore.Update((float)time.ElapsedGameTime.TotalSeconds);
+        _yearAfter.Update((float)time.ElapsedGameTime.TotalSeconds);
         PlayOn((float)time.ElapsedGameTime.TotalSeconds);
         _cards.Update((float)time.ElapsedGameTime.TotalSeconds);
         KeepDraft((float)time.ElapsedGameTime.TotalSeconds);

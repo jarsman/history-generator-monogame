@@ -229,6 +229,36 @@ public class ClientTests
         Assert.Equal(new Point(0, 0), NameCards.Place(new Rectangle(-5, 50, 60, 20), new Point(340, 580), screen));
     }
 
+    /// <summary>An event is told in the year in which it was, and a long history does not run away from what is being read.</summary>
+    [Theory]
+    [InlineData(300)]
+    [InlineData(1000)]
+    public void Years_that_are_played_wait_for_their_news(int last)
+    {
+        int[] great = [3, 4, 40, 41, 90, 200, 280, 290, .. Enumerable.Range(0, 20).Select(i => 310 + (i * 30)), last];
+        var tour = new YearTour(0, last, (after, upTo) => great.Where(y => y > after && y <= upTo).Select(y => new LegendNews(y, null!, null)).FirstOrDefault());
+        LegendNews? before = null;
+        var told = new List<int>();
+        float seconds = 0f;
+        while (!tour.IsOver && seconds < 400f)
+        {
+            tour.Advance(0.05f);
+            seconds += 0.05f;
+            if (tour.News is { } news)
+            {
+                if (news != before)
+                {
+                    told.Add(news.Year);
+                    Assert.Equal(news.Year, tour.Year);
+                }
+                Assert.InRange(tour.Year - news.Year, 0, 15);
+            }
+            before = tour.News;
+        }
+        Assert.Equal(last, tour.Year);
+        Assert.Equal(great.Where(y => y <= last).Distinct(), told);
+    }
+
     /// <summary>Of two stops that would lie over one another, the first keeps its number.</summary>
     [Fact]
     public void Stops_too_near_to_one_another_share_a_badge()
