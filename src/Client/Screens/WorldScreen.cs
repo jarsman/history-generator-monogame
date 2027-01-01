@@ -159,6 +159,11 @@ public sealed partial class WorldScreen : Screen
     {
         _map.DrawAside();
         _legends.DrawAside();
+        // Counted here, because after a long wait there are many updates before the next picture.
+        if (_framesToPrepare > 0 && --_framesToPrepare == 0)
+        {
+            _legends.Pages?.PrepareStories();
+        }
     }
 
     public override void Dispose()
@@ -262,10 +267,6 @@ public sealed partial class WorldScreen : Screen
                 _legends.Say(_problem);
                 TellWelcome();
             }
-        }
-        else if (_framesToPrepare is > 0 && --_framesToPrepare == 0)
-        {
-            _legends.Pages?.PrepareStories();
         }
         PlayOn((float)time.ElapsedGameTime.TotalSeconds);
         _cards.Update((float)time.ElapsedGameTime.TotalSeconds);
