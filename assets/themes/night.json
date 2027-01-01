@@ -1,0 +1,33 @@
+{
+  "colors": {
+    "ground": "#120f18",
+    "panel": "#1e1a26",
+    "field": "#302834",
+    "fieldLit": "#523c2c",
+    "line": "#735c3a",
+    "text": "#e6dcc8",
+    "faded": "#a0968c",
+    "accent": "#f2d161",
+    "title": "#f2d161",
+    "link": "#96c4ec",
+    "pressed": "#735c3a",
+    "fill": "#4a4662",
+    "lifeBar": "#70749c",
+    "aimFill": "#7a541c",
+    "main": "#302834",
+    "mainText": "#f2d161",
+    "gold": "#f2d161"
+  },
+  "fonts": { "body": null, "bodyScale": 1, "title": null, "titleScale": 1 },
+  "ornaments": { "paper": false, "frames": false, "margins": false, "underlines": false, "bullet": "•", "cardEdge": 1 },
+  "map": {
+    "inked": false,
+    "paper": "#fbf8f1",
+    "ink": "#2b2a33",
+    "around": "#120f18",
+    "coast": "#4d7d92",
+    "river": "#5c94ab",
+    "border": "#6a3f38",
+    "realm": "#6a2f28"
+  }
+}

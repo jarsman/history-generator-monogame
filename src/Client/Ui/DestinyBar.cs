@@ -31,13 +31,13 @@ public sealed class DestinyBar : Widget
     {
         Rectangle area = ActualBounds;
         var font = Theme.Font(NameSize);
-        context.DrawString(font, Name, area.Location.ToVector2(), IsAim ? Theme.Gold : Theme.Paper, 0f);
+        context.DrawString(font, Name, area.Location.ToVector2(), IsAim ? Theme.Accent : Theme.Text, 0f);
 
         var bar = new Rectangle(area.X, area.Bottom - BarHeight, area.Width, BarHeight);
-        context.FillRectangle(bar, Theme.Night);
+        context.FillRectangle(bar, Theme.Ground);
         context.FillRectangle(new Rectangle(bar.X, bar.Y, bar.Width * Permille / 1000, bar.Height), IsAim ? Theme.AimFill : Theme.Fill);
-        context.DrawRectangle(bar, IsAim ? Theme.Gold : Theme.Line, 1f);
-        context.DrawString(font, $"{Permille / 10}%", new Vector2(bar.X + 5, bar.Y - 1), Theme.Paper, 0f);
+        context.DrawRectangle(bar, IsAim ? Theme.Accent : Theme.Line, 1f);
+        context.DrawString(font, $"{Permille / 10}%", new Vector2(bar.X + 5, bar.Y - 1), Theme.Text, 0f);
         if (Push != 0)
         {
             DrawArrow(context, new Point(bar.Right - 12, bar.Center.Y), Push > 0);
@@ -53,7 +53,7 @@ public sealed class DestinyBar : Widget
         for (int row = 0; row < 8; row++)
         {
             int half = isUp ? row : 7 - row;
-            context.FillRectangle(new Rectangle(middle.X - half, middle.Y - 4 + row, half * 2 + 1, 1), Theme.Paper);
+            context.FillRectangle(new Rectangle(middle.X - half, middle.Y - 4 + row, half * 2 + 1, 1), Theme.Text);
         }
     }
 }

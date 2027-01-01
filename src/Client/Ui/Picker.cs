@@ -79,7 +79,7 @@ public sealed class Picker
         _list.Widgets.Clear();
         foreach (string item in _items)
         {
-            var label = new Label { Font = Theme.Font(16), TextColor = Theme.Paper, Padding = ItemPadding };
+            var label = new Label { Font = Theme.Font(16), TextColor = Theme.Text, Padding = ItemPadding };
             label.Write(item);
             _list.Widgets.Add(label);
         }

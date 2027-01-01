@@ -17,11 +17,9 @@ public sealed class MapSheet : IDisposable
     private const float PartWidth = 400f;
     private const float SignWidth = 11f;
 
-    private static readonly Color Around = new(18, 15, 24);
-    private static readonly Color Coast = new(0x4d, 0x7d, 0x92);
-    private static readonly Color River = new(0x5c, 0x94, 0xab);
-    private static readonly Color Border = new(0x6a, 0x3f, 0x38);
+    private static readonly Color Green = new(0x7d, 0x9a, 0x6c);
 
+    private readonly MapLook _look = MapLook.Now;
     private readonly Canvas _canvas;
     private readonly MapData _map;
     private readonly MapPainter _painter;
@@ -30,6 +28,7 @@ public sealed class MapSheet : IDisposable
     private MapView _view;
     private MapOutlines? _outlines;
     private VertexBuffer? _areas;
+    private readonly (Vector2 Place, float Size)[] _seaMarks;
     private int _step = int.MinValue;
     private (Vector2 Center, float Zoom, Point Size)? _drawn;
 
@@ -40,7 +39,8 @@ public sealed class MapSheet : IDisposable
     {
         _canvas = new Canvas(device);
         _map = map;
-        _painter = new MapPainter(map);
+        _painter = new MapPainter(map, _look);
+        _seaMarks = _look.IsInked ? FindOpenSea() : [];
     }
 
     private bool HasSigns => _view is MapView.Realms or MapView.Biome;
@@ -98,7 +98,7 @@ public sealed class MapSheet : IDisposable
             return;
         }
         _drawn = (camera.Center, camera.Zoom, size);
-        _canvas.Begin(size, Around);
+        _canvas.Begin(size, _look.Around);
         _canvas.Place(camera.ToView(Vector2.Zero) * scale, camera.Zoom * scale);
         _canvas.Draw(_areas, 0, _areas.VertexCount);
 
@@ -124,23 +124,88 @@ public sealed class MapSheet : IDisposable
                 MapSigns.DrawMarker(_pen, marker, place, markerSize);
             }
         }
+        if (HasSigns)
+        {
+            DrawSeaMarks(camera);
+        }
         DrawStops(camera);
         _canvas.Place(Vector2.Zero, scale);
         _canvas.Draw(_pen);
         _canvas.End();
     }
 
+    /// <summary>The two widest places of the sea: one for a compass and one for a serpent, each with its size in cells.</summary>
+    private (Vector2 Place, float Size)[] FindOpenSea()
+    {
+        int size = _map.Size;
+        int[] land = [.. Enumerable.Range(0, _map.Cells.Count).Where(IsLand).Where(i =>
+            i % size == 0 || i % size == size - 1 || i < size || i >= _map.Cells.Count - size || !IsLand(i - 1) || !IsLand(i + 1) || !IsLand(i - size) || !IsLand(i + size))];
+        var found = new List<(Vector2 Place, float Size)>();
+        int step = Math.Max(1, size / 64);
+        foreach (float least in (ReadOnlySpan<float>)[0.055f, 0.05f])
+        {
+            (Vector2 Place, float Size) best = default;
+            for (int y = step; y < size; y += step)
+            {
+                for (int x = step; x < size; x += step)
+                {
+                    if (_map.WaterOf(y * size + x) != Water.Ocean)
+                    {
+                        continue;
+                    }
+                    var place = new Vector2(x, y);
+                    float room = Math.Min(Math.Min(x, size - x), Math.Min(y, size - y));
+                    foreach ((Vector2 other, float taken) in found)
+                    {
+                        room = Math.Min(room, Vector2.Distance(other, place) - taken - size * 0.25f);
+                    }
+                    for (int i = 0; i < land.Length && room > best.Size; i++)
+                    {
+                        room = Math.Min(room, Vector2.Distance(place, new Vector2(land[i] % size, land[i] / size)));
+                    }
+                    if (room > best.Size)
+                    {
+                        best = (place, room);
+                    }
+                }
+            }
+            if (best.Size < size * least)
+            {
+                break;
+            }
+            found.Add((best.Place, Math.Min(best.Size * 0.65f, size * 0.065f)));
+        }
+        return [.. found];
+    }
+
+    private void DrawSeaMarks(MapCamera camera)
+    {
+        for (int i = 0; i < _seaMarks.Length; i++)
+        {
+            (Vector2 place, float size) = _seaMarks[i];
+            Vector2 at = camera.ToView(place);
+            if (i == 0)
+            {
+                MapSigns.DrawCompass(_pen, at, size * camera.Zoom, _look);
+            }
+            else
+            {
+                MapSigns.DrawSerpent(_pen, at, size * camera.Zoom, _look.Ink, Green);
+            }
+        }
+    }
+
     private void DrawStops(MapCamera camera)
     {
         Vector2[] places = [.. Stops.Select(s => camera.ToView(s.ToVector2() + new Vector2(0.5f)))];
-        _pen.Lines(places, 5f, MapPainter.Paper);
-        _pen.Lines(places, 2.5f, Border);
+        _pen.Lines(places, 5f, _look.Paper);
+        _pen.Lines(places, 2.5f, _look.Border);
         for (int i = places.Length - 1; i >= 0; i--)
         {
             if (HasBadge(Stops, i, camera.Zoom))
             {
-                _pen.Disc(places[i], BadgeSize, Border, 24);
-                _pen.Disc(places[i], BadgeSize - 1.5f, MapPainter.Paper, 24);
+                _pen.Disc(places[i], BadgeSize, _look.Border, 24);
+                _pen.Disc(places[i], BadgeSize - 1.5f, _look.Paper, 24);
             }
         }
     }
@@ -200,13 +265,17 @@ public sealed class MapSheet : IDisposable
         int[] curves = [.. _outlines!.CurvesIn(squares)];
         if (_view == MapView.Realms)
         {
-            DrawCurves(curves, IsBorder, line * Math.Clamp(1.1f + zoom / 14f, 1.2f, 3f), Border);
+            DrawCurves(curves, IsBorder, line * Math.Clamp(1.1f + zoom / 14f, 1.2f, 3f), _look.Border, isDashed: _look.IsInked);
+        }
+        if (_look.IsInked)
+        {
+            DrawCurves(curves, IsSeaLine, line * 0.8f, Color.Lerp(_look.Around, _look.Ink, 0.5f));
         }
         if (HasRivers)
         {
             DrawRivers(cells, zoom);
         }
-        DrawCurves(curves, IsCoast, line * Math.Clamp(0.9f + zoom / 14f, 1.1f, 2.8f), Coast);
+        DrawCurves(curves, IsCoast, line * Math.Clamp(0.9f + zoom / 14f, 1.1f, 2.8f), _look.Coast);
         int lines = _pen.Count;
         if (HasSigns)
         {
@@ -219,16 +288,19 @@ public sealed class MapSheet : IDisposable
 
     private bool IsCoast(int one, int other) => IsLand(one) != IsLand(other);
 
+    private bool IsSeaLine(int one, int other) => !IsLand(one) && !IsLand(other) && _painter.RingOf(one) != _painter.RingOf(other);
+
     private bool IsBorder(int one, int other) => IsLand(one) && IsLand(other) && _map.OwnerOf(one) != _map.OwnerOf(other);
 
-    private void DrawCurves(int[] curves, Func<int, int, bool> isDrawn, float width, Color color)
+    private void DrawCurves(int[] curves, Func<int, int, bool> isDrawn, float width, Color color, bool isDashed = false)
     {
         foreach (int curve in curves)
         {
             (int one, int other) = _outlines!.CellsBeside(curve);
             if (isDrawn(one, other))
             {
-                _pen.Lines(_outlines.PointsOf(curve), width, color);
+                Vector2[] points = _outlines.PointsOf(curve);
+                _pen.Lines(isDashed ? points.AsSpan(1, points.Length - 2) : points, width, color);
             }
         }
     }
@@ -265,11 +337,11 @@ public sealed class MapSheet : IDisposable
                         bend[i] = Vector2.Lerp(Vector2.Lerp(start, here, t), Vector2.Lerp(here, end, t), t);
                     }
                     // As wide as the water that comes this way.
-                    _pen.Lines(bend, WidthOf(SizeOfRiver(from.X, from.Y)), River);
+                    _pen.Lines(bend, WidthOf(SizeOfRiver(from.X, from.Y)), _look.River);
                 }
                 if (!hasSource)
                 {
-                    _pen.Line(here, end, WidthOf(SizeOfRiver(x, y)), River);
+                    _pen.Line(here, end, WidthOf(SizeOfRiver(x, y)), _look.River);
                 }
             }
         }

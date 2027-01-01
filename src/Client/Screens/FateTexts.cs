@@ -93,14 +93,14 @@ public static class FateTexts
         string ending = world.Ending.Destiny is { } destiny ? KeyOf(destiny) : "destiny.none";
         var parts = new List<TextPart>
         {
-            new(phrases[ending], 16, Theme.Gold, phrases.Fill("fate.shelf_year", ("year", world.Ending.Year))),
+            new(phrases[ending], 16, Theme.Accent, phrases.Fill("fate.shelf_year", ("year", world.Ending.Year))),
             new(world.Ending.Destiny == world.Save.Aim
                 ? phrases["fate.aim_met"]
-                : phrases.Fill("fate.shelf_aim", ("destiny", NameOf(world.Save.Aim, phrases))), 14, Theme.Paper),
+                : phrases.Fill("fate.shelf_aim", ("destiny", NameOf(world.Save.Aim, phrases))), 14, Theme.Text),
         };
         if (!canOpen)
         {
-            parts.Add(new(phrases["fate.shelf_old"], 14, Theme.Paper));
+            parts.Add(new(phrases["fate.shelf_old"], 14, Theme.Text));
         }
         return parts;
     }

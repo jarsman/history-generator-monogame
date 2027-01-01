@@ -61,7 +61,7 @@ public sealed class PlanSheet : IDisposable
         {
             Vector2 at = camera.ToView(PlaceOf(_plan, badge));
             _pen.Disc(at, BadgeSize, Accent, 24);
-            _pen.Disc(at, BadgeSize - 1.5f, MapPainter.Paper, 24);
+            _pen.Disc(at, BadgeSize - 1.5f, MapLook.Now.Paper, 24);
         }
         _canvas.Place(Vector2.Zero, scale);
         _canvas.Draw(_pen);

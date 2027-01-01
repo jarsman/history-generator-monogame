@@ -15,8 +15,8 @@ public sealed partial class WorldScreen
     /// <summary>The first page is on the screen by then, and what follows is done while it is read.</summary>
     private const int FramesBeforePreparing = 3;
 
-    private readonly WrappedText _headline = new(26, Theme.Gold);
-    private readonly WrappedText _welcome = new(16, Theme.Paper);
+    private readonly WrappedText _headline = new(26, Theme.Look.Title, isTitle: true);
+    private readonly WrappedText _welcome = new(16, Theme.Text);
     private readonly Button _watch;
     private readonly WrappedText _watchTitle;
     private readonly WrappedText _watchAbout;
@@ -43,8 +43,9 @@ public sealed partial class WorldScreen
             button.VerticalAlignment = VerticalAlignment.Bottom; // beside a picker, which has a caption above it
         }
         _watchAbout.Visible = _wanderAbout.Visible = !_isPaged; // a phone has no room for them
-        Theme.MarkMain(_watch);
+        Theme.MarkMain(_watch, _watchTitle, _watchAbout);
         _headline.Size = _isPaged ? 24 : 34;
+        _watchTitle.Size = _wanderTitle.Size = _isLow ? 13 : Theme.DoorTitleSize; // two beside each other on a phone on its side
         ProportionType[] Even(int count) => [.. Enumerable.Repeat(ProportionType.Part, count)];
         Widget[] leave = _game.OpensViewer ? [] : [_back];
         Widget[] ways = [_another, _choose, _stories, .. leave];

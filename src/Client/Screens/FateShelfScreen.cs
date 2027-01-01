@@ -61,9 +61,9 @@ public sealed class FateShelfScreen : Screen
     public override void Translate(Phrasebook phrases)
     {
         _title.Write(
-            new TextPart(phrases["fate.shelf"], 26, Theme.Gold),
+            new TextPart(phrases["fate.shelf"], 26, Theme.Accent),
             new TextPart(phrases[IsBusy ? "ui.working" : _hasFailed ? "fate.failed_open" : _worlds.Count == 0 ? "fate.shelf_empty" : "fate.shelf_intro"],
-                16, Theme.Paper));
+                16, Theme.Text));
         for (int i = 0; i < _cards.Length; i++)
         {
             FinishedWorld? world = _worlds.ElementAtOrDefault(_page * WorldsOnPage + i);

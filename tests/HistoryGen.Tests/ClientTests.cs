@@ -49,10 +49,45 @@ public class ClientTests
         Assert.Empty(used.Where(c => !font.Contains(c)).Distinct());
     }
 
-    [Fact]
-    public void Every_view_of_the_map_has_a_name_and_a_picture()
+    private static Look ReadLook(string name) => Look.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "assets", "themes", name + ".json")));
+
+    [Theory]
+    [InlineData("night")]
+    [InlineData("manuscript")]
+    public void A_look_is_easy_to_read(string name)
     {
-        var painter = new MapPainter(World.Map);
+        Look look = ReadLook(name);
+        static double Light(Color color)
+        {
+            static double Of(byte part) => part / 255.0 is var x && x <= 0.04045 ? x / 12.92 : Math.Pow((x + 0.055) / 1.055, 2.4);
+            return 0.2126 * Of(color.R) + 0.7152 * Of(color.G) + 0.0722 * Of(color.B);
+        }
+        static void AssertClear(Color text, Color ground) =>
+            Assert.InRange((Math.Max(Light(text), Light(ground)) + 0.05) / (Math.Min(Light(text), Light(ground)) + 0.05), 4.5, 21);
+        foreach (Color ground in (Color[])[look.Panel, look.Field])
+        {
+            Assert.All((Color[])[look.Text, look.Faded, look.Accent, look.Title, look.Link], c => AssertClear(c, ground));
+        }
+        AssertClear(look.Text, look.FieldLit);
+        AssertClear(look.Text, look.Pressed);
+        AssertClear(look.MainText, look.Main);
+        foreach (string font in new[] { look.BodyFont, look.TitleFont }.OfType<string>())
+        {
+            HashSet<int> has = CharactersOf(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "assets", "fonts", font)));
+            Assert.All("ABCXYZabcxyz0123456789.,:;!?'()-", c => Assert.Contains(c, has));
+        }
+    }
+
+    [Fact]
+    public void A_text_goes_around_its_first_letter() =>
+        Assert.Equal(["aa bb", "cc dd", "ee ff", "gg hh ii", "jj"], TextPane.WrapBeside("aa bb cc dd ee ff gg hh ii jj", 8, 3, t => t.Length));
+
+    [Theory]
+    [InlineData("night")]
+    [InlineData("manuscript")]
+    public void Every_view_of_the_map_has_a_name_and_a_picture(string look)
+    {
+        var painter = new MapPainter(World.Map, ReadLook(look).Map);
         var pictures = new HashSet<string>();
         foreach (MapView view in Enum.GetValues<MapView>())
         {
@@ -67,13 +102,14 @@ public class ClientTests
     }
 
     [Theory]
-    [InlineData(MapView.Realms)]
-    [InlineData(MapView.Rainfall)]
-    [InlineData(MapView.Regions)]
-    public void The_smooth_areas_cover_the_whole_map_once(MapView view)
+    [InlineData(MapView.Realms, "night")]
+    [InlineData(MapView.Realms, "manuscript")]
+    [InlineData(MapView.Rainfall, "night")]
+    [InlineData(MapView.Regions, "night")]
+    public void The_smooth_areas_cover_the_whole_map_once(MapView view, string look)
     {
         int size = World.Map.Size;
-        Color[] colors = new MapPainter(World.Map).Paint(view);
+        Color[] colors = new MapPainter(World.Map, ReadLook(look).Map).Paint(view);
         var pen = new MapPen();
         var outlines = new MapOutlines(colors, size, pen);
         Assert.True(outlines.Count > size);

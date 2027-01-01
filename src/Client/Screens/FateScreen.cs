@@ -487,7 +487,7 @@ public sealed class FateScreen : Screen
         WriteCards();
         WriteSettings();
         _headline.Write(_story.News.Count > 0
-            ? new TextPart(FateTexts.Tell(_story.News[0], _book), 15, _story.News[0].IsByPlayer ? Theme.Gold : Theme.Paper)
+            ? new TextPart(FateTexts.Tell(_story.News[0], _book), 15, _story.News[0].IsByPlayer ? Theme.Accent : Theme.Text)
             : new TextPart(_game.Phrases["fate.no_news"], 15, Theme.Faded));
         if (!_isUpright || _page == Page.Chronicle)
         {
@@ -508,14 +508,14 @@ public sealed class FateScreen : Screen
         Phrasebook phrases = _game.Phrases;
         (string year, string state) = FateTexts.Status(Game, _isPaused, phrases);
         _status.Write(
-            new TextPart(year, 18, Theme.Gold),
-            new TextPart(state, 14, Game.IsHeld || _isPaused ? Theme.Gold : Theme.Paper));
+            new TextPart(year, 18, Theme.Accent),
+            new TextPart(state, 14, Game.IsHeld || _isPaused ? Theme.Accent : Theme.Text));
         bool isReplay = _awayState == Away.Replay;
         _pauseText.Write(phrases[isReplay ? "fate.skip" : _isPaused ? "fate.resume" : "fate.pause"]);
         _pause.Enabled = !Game.HasEnded;
-        var notSaved = new TextPart(_isSaved ? "" : phrases["fate.not_saved"], 14, Theme.Gold);
+        var notSaved = new TextPart(_isSaved ? "" : phrases["fate.not_saved"], 14, Theme.Accent);
         _notSaved.Write(notSaved);
-        _quiet.Write(new TextPart(isReplay ? phrases["fate.away_replay"] : FateTexts.Quiet(Game, phrases), 16, Theme.Paper), notSaved);
+        _quiet.Write(new TextPart(isReplay ? phrases["fate.away_replay"] : FateTexts.Quiet(Game, phrases), 16, Theme.Text), notSaved);
     }
 
     private void WriteTabs()
@@ -547,10 +547,10 @@ public sealed class FateScreen : Screen
             _cards[i].IsPicked = isPicked;
             TextPart[] parts =
             [
-                new TextPart(FateTexts.TitleOf(push.Kind, phrases), 16, Theme.Gold, FateTexts.PushOf(push.Kind, phrases)),
-                new TextPart(FateTexts.EffectOf(push, _book), 14, Theme.Paper),
+                new TextPart(FateTexts.TitleOf(push.Kind, phrases), 16, Theme.Accent, FateTexts.PushOf(push.Kind, phrases)),
+                new TextPart(FateTexts.EffectOf(push, _book), 14, Theme.Text),
             ];
-            _cards[i].Write(isPicked ? [.. parts, new TextPart(FateTexts.PriceOf(push.Kind, phrases), 14, Theme.Paper)] : parts);
+            _cards[i].Write(isPicked ? [.. parts, new TextPart(FateTexts.PriceOf(push.Kind, phrases), 14, Theme.Text)] : parts);
         }
         Theme.MarkPicked(_letBe, _letBeText, _isLetBePicked);
         _confirm.Enabled = _picked is not null || _isLetBePicked;

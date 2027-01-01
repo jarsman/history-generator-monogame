@@ -21,6 +21,7 @@
   <ItemGroup>
     <!-- Program.cs writes these to the file system of the page, which exists only in memory. -->
     <EmbeddedResource Include="../../assets/fonts/*.ttf" LogicalName="assets/fonts/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../assets/themes/*.json" LogicalName="assets/themes/%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../data/defs/*.json" LogicalName="data/defs/%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../locale/*.po" LogicalName="locale/%(Filename)%(Extension)" />
   </ItemGroup>

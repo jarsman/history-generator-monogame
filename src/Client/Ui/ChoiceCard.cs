@@ -26,7 +26,7 @@ public sealed class ChoiceCard : Paragraph
             // The thicker border takes its room from the padding, so that the text stays where it is.
             BorderThickness = new Thickness(value ? 3 : 1);
             Padding = value ? new Thickness(9, 4) : new Thickness(11, 6);
-            Border = OverBorder = new SolidBrush(value ? Theme.Gold : Theme.Line);
+            Border = OverBorder = new SolidBrush(value ? Theme.Accent : Theme.Line);
             Background = new SolidBrush(value ? Theme.FieldLit : Theme.Field);
         }
     }

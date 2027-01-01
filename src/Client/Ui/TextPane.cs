@@ -3,6 +3,7 @@ using FontStashSharp;
 using HistoryGen.Core.Legends;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input.Touch;
+using Myra;
 using Myra.Graphics2D;
 using Myra.Graphics2D.UI;
 
@@ -50,6 +51,9 @@ public sealed record TextBlock(TextStyle Style, string Text)
     /// <summary>Whether its box is ticked. Null if it has none.</summary>
     public bool? IsTicked { get; init; }
 
+    /// <summary>Whether a story begins here. Some looks paint its first letter.</summary>
+    public bool IsBeginning { get; init; }
+
     /// <summary>A life to show as a bar beside the text.</summary>
     public LegendLife? Life { get; init; }
 
@@ -67,7 +71,7 @@ public sealed record TextBlock(TextStyle Style, string Text)
 /// Shows a long text that can be scrolled with the wheel or by dragging, and whose names can be
 /// picked. Only the lines in sight are drawn, so thousands of events are no problem.
 /// </summary>
-public sealed class TextPane : Widget
+public sealed class TextPane : Widget, IDisposable
 {
     private const int Indent = 16;
     private const int LevelIndent = 14;
@@ -99,13 +103,17 @@ public sealed class TextPane : Widget
     /// <summary>How far beside a name a finger still hits it.</summary>
     private const int Reach = 8;
 
+    /// <summary>How many lines stand beside a painted letter.</summary>
+    private const int LetterLines = 3;
+    private const int LetterGap = 8;
+
     /// <summary>What is left of the speed of a flick after a second.</summary>
     private const double Glide = 0.05;
 
     private readonly SpriteFontBase _body = Theme.Font(16);
-    private readonly SpriteFontBase _heading = Theme.Font(18);
-    private readonly SpriteFontBase _partHeading = Theme.Font(21);
-    private readonly SpriteFontBase _title = Theme.Font(23);
+    private readonly SpriteFontBase _heading = Theme.TitleFont(18);
+    private readonly SpriteFontBase _partHeading = Theme.TitleFont(21);
+    private readonly SpriteFontBase _title = Theme.TitleFont(23);
     private readonly List<Line> _lines = [];
     private IReadOnlyList<TextBlock> _blocks = [];
     private int _wrappedWidth = -1;
@@ -122,6 +130,8 @@ public sealed class TextPane : Widget
     private bool _isFinger;
     private LegendRef? _rested;
     private Point? _pointed;
+    private MarginSheet? _margin;
+    private bool _isStory;
 
     public TextPane()
     {
@@ -145,7 +155,25 @@ public sealed class TextPane : Widget
     /// <summary>How far down the reader is.</summary>
     public float Scroll => _scroll;
 
+    /// <summary>Whether the text tells a story. Some looks put ivy beside it.</summary>
+    public bool IsStory
+    {
+        get => _isStory;
+        set
+        {
+            _isStory = value && Theme.Look.HasMargins;
+            _wrappedWidth = -1;
+        }
+    }
+
     protected override bool AcceptsMouseWheel => true;
+
+    /// <summary>From the left edge to the text.</summary>
+    private int MarginWidth => _isStory ? MarginSheet.Width : 0;
+
+    private int TextWidth => ActualBounds.Width - BarWidth - 6 - MarginWidth;
+
+    private int LetterSize => LetterLines * (_body.LineHeight + 2) - 6;
 
     private float MaxScroll => Math.Max(0, _height - ActualBounds.Height);
 
@@ -174,11 +202,16 @@ public sealed class TextPane : Widget
     /// <summary>Draws the pictures in the text. Call it before anything is drawn on the screen.</summary>
     public void DrawAside()
     {
+        if (_isStory && Desktop is { } screen)
+        {
+            _margin ??= new MarginSheet(MyraEnvironment.GraphicsDevice);
+            _margin.Draw(screen.Scale.X, LetterSize);
+        }
         if (Desktop is not { } desktop || !_blocks.Any(b => b.Plan is not null))
         {
             return;
         }
-        WrapTo(ActualBounds.Width - BarWidth - 6);
+        WrapTo(TextWidth);
         foreach (TextBlock block in _blocks.Where(b => b.Plan is not null))
         {
             var size = new Point(_wrappedWidth, HeightOfPicture(_wrappedWidth));
@@ -199,7 +232,7 @@ public sealed class TextPane : Widget
     {
         Rectangle area = ActualBounds;
         float heightBefore = _height;
-        WrapTo(area.Width - BarWidth - 6);
+        WrapTo(TextWidth);
         if (_keepsPlace)
         {
             _scroll += _height - heightBefore;
@@ -207,9 +240,10 @@ public sealed class TextPane : Widget
         }
         GlideOn();
         _scroll = Math.Clamp(_scroll, 0, MaxScroll);
+        DrawMargin(context, area);
         for (int i = LineAt(_scroll); i < _lines.Count && _lines[i].Top < _scroll + area.Height; i++)
         {
-            DrawLine(context, _lines[i], area.X, area.Y + _lines[i].Top - _scroll, area.Width - BarWidth - 6);
+            DrawLine(context, _lines[i], area.X + MarginWidth, area.Y + _lines[i].Top - _scroll, TextWidth);
         }
         if (MaxScroll > 0)
         {
@@ -218,6 +252,8 @@ public sealed class TextPane : Widget
             context.FillRectangle(new Rectangle(area.Right - BarWidth, top, BarWidth, height), Theme.Line);
         }
     }
+
+    public void Dispose() => _margin?.Dispose();
 
     /// <summary>Picks a name as if it had been clicked.</summary>
     public void Pick(LegendRef target) => Picked?.Invoke(target);
@@ -230,13 +266,13 @@ public sealed class TextPane : Widget
             _pointed = null;
             return;
         }
-        Point place = mouse - ActualBounds.Location;
+        Point place = mouse - TextPlace;
         _pointed = mouse;
         int index = LineAt(place.Y + _scroll);
         if (index < _lines.Count && _lines[index] is var line && place.Y + _scroll <= line.Top + line.Height
             && line.Runs.FirstOrDefault(r => r.Target is not null && place.X >= r.Left && place.X <= r.Right) is { } run)
         {
-            RestOn(run.Target, new Rectangle(ActualBounds.X + (int)run.Left, ActualBounds.Y + (int)(line.Top - _scroll), (int)(run.Right - run.Left), line.Height));
+            RestOn(run.Target, new Rectangle(TextPlace.X + (int)run.Left, TextPlace.Y + (int)(line.Top - _scroll), (int)(run.Right - run.Left), line.Height));
         }
         else
         {
@@ -271,7 +307,7 @@ public sealed class TextPane : Widget
         Touched?.Invoke();
         _isFinger = TouchPanel.GetState().Count > 0;
         // A touch that stops a gliding text is not meant for what lies below it.
-        _pressed = Math.Abs(_speed) > 50f ? null : TargetAt(touch - ActualBounds.Location, out _isName);
+        _pressed = Math.Abs(_speed) > 50f ? null : TargetAt(touch - TextPlace, out _isName);
         _pressedAt = touch;
         _lastY = touch.Y;
         _lastTime = Environment.TickCount64;
@@ -321,6 +357,8 @@ public sealed class TextPane : Widget
         }
     }
 
+    private Point TextPlace => ActualBounds.Location + new Point(MarginWidth, 0);
+
     private void RestOn(LegendRef? name, Rectangle place)
     {
         if (name != _rested)
@@ -357,6 +395,36 @@ public sealed class TextPane : Widget
         {
             _speed = 0f;
         }
+    }
+
+    /// <summary>The ivy moves with the text.</summary>
+    private void DrawMargin(RenderContext context, Rectangle area)
+    {
+        if (!_isStory || _margin?.Ivy is not { IsDisposed: false } ivy)
+        {
+            return;
+        }
+        for (float y = -(_scroll % MarginSheet.Height); y < area.Height; y += MarginSheet.Height)
+        {
+            context.Draw(ivy, new Vector2(area.X, area.Y + y), null, Color.White, 0f,
+                new Vector2(MarginSheet.Width / (float)ivy.Width, MarginSheet.Height / (float)ivy.Height), 0f, TextureFiltering.Linear);
+        }
+    }
+
+    private void DrawLetter(RenderContext context, string letter, float left, float y)
+    {
+        if (_margin?.Letter is { IsDisposed: false } ground)
+        {
+            context.Draw(ground, new Vector2(left, y), null, Color.White, 0f, new Vector2(LetterSize / (float)ground.Width), 0f, TextureFiltering.Linear);
+        }
+        SpriteFontBase font = Theme.TitleFont((int)(LetterSize * 0.56f));
+        Vector2 size = font.MeasureString(letter);
+        var place = new Vector2(left + (LetterSize - size.X) / 2f, y + (LetterSize - font.LineHeight) / 2f);
+        foreach (Vector2 off in CameraPane.Halo)
+        {
+            context.DrawString(font, letter, place + off * 1.3f, MarginSheet.Ink, 0f);
+        }
+        context.DrawString(font, letter, place, MarginSheet.Vellum, 0f);
     }
 
     private void DrawLine(RenderContext context, Line line, float left, float y, int width)
@@ -402,43 +470,52 @@ public sealed class TextPane : Widget
         }
         else if (block.Sign is { } sign)
         {
-            if (line.IsFirst)
+            if (line.IsFirst && line.Letter is null)
             {
-                context.DrawString(_body, sign, new Vector2(left + IndentOf(block) - 8 - _body.MeasureString(sign).X, y), Theme.Gold, 0f);
+                context.DrawString(_body, sign, new Vector2(left + IndentOf(block) - 8 - _body.MeasureString(sign).X, y), Theme.Accent, 0f);
             }
         }
-        else if (block.Style == TextStyle.Item && line.IsFirst && block.Life is null)
+        else if (block.Style == TextStyle.Item && line.IsFirst && block.Life is null && line.Letter is null)
         {
-            context.DrawString(_body, "•", new Vector2(left + IndentOf(block) - Indent + 2, y), Theme.Gold, 0f);
+            context.DrawString(_body, Theme.Look.Bullet, new Vector2(left + IndentOf(block) - Indent + 2, y), Theme.Accent, 0f);
+        }
+        if (line.Letter is { } letter)
+        {
+            DrawLetter(context, letter, left, y + 3);
         }
         if (block.IsTicked is { } isTicked && line.IsFirst)
         {
             var box = new Rectangle((int)left + width - TickSize - 6, (int)y + 1, TickSize, TickSize);
-            context.FillRectangle(box, isTicked ? Theme.Gold : Theme.Line);
+            context.FillRectangle(box, isTicked ? Theme.Accent : Theme.Line);
             box.Inflate(-2, -2);
             context.FillRectangle(box, Theme.Panel);
             if (isTicked)
             {
                 box.Inflate(-3, -3);
-                context.FillRectangle(box, Theme.Gold);
+                context.FillRectangle(box, Theme.Accent);
             }
         }
         if (block.Style == TextStyle.MarkedItem)
         {
-            context.FillRectangle(left + 2, y, 4, line.Height, Theme.Gold);
+            context.FillRectangle(left + 2, y, 4, line.Height, Theme.Accent);
         }
         Color color = block.Style switch
         {
-            TextStyle.Title or TextStyle.PartHeading or TextStyle.Heading => Theme.Gold,
+            TextStyle.Title => Theme.Look.Title,
+            TextStyle.PartHeading or TextStyle.Heading => Theme.Accent,
             TextStyle.Row => line.IsName ? Theme.Link : Theme.Faded,
             TextStyle.Actions => Theme.Line,
-            _ => Theme.Paper,
+            _ => Theme.Text,
         };
         foreach (Run run in line.Runs)
         {
             var place = new Vector2(left + run.Left, y + line.Inset);
             bool isPicked = isPressed && run.Target is not null && _pressed?.Target == run.Target;
-            context.DrawString(line.Font, run.Text, place, isPicked ? Theme.Gold : run.Target is null ? color : Theme.Link, 0f);
+            context.DrawString(line.Font, run.Text, place, isPicked ? Theme.Accent : run.Target is null ? color : Theme.Link, 0f);
+            if (Theme.Look.UnderlinesLinks && run.Target is not null)
+            {
+                context.FillRectangle(place.X, place.Y + line.Font.LineHeight * 0.88f, run.Right - run.Left, 1, Theme.Link * 0.45f);
+            }
         }
     }
 
@@ -471,7 +548,7 @@ public sealed class TextPane : Widget
         Fill(life.Born, life.Died ?? life.To, Theme.LifeBar);
         foreach ((int from, int to) in life.Reigns)
         {
-            Fill(Math.Max(from, life.Born), to, Theme.Gold);
+            Fill(Math.Max(from, life.Born), to, Theme.Look.Gold);
         }
     }
 
@@ -559,8 +636,17 @@ public sealed class TextPane : Widget
             {
                 lineHeight = LifeRowHeight;
             }
-            string[] texts = [.. TextWrapper.Wrap(block.Text, width - indent - (block.IsTicked is null ? 0 : TickRoom) - (block.Life is null ? 0 : (int)(width * LifePart)), t => font.MeasureString(t).X)];
-            int from = 0;
+            int room = width - indent - (block.IsTicked is null ? 0 : TickRoom) - (block.Life is null ? 0 : (int)(width * LifePart));
+            string? letter = _isStory && block.IsBeginning && block.Text.Length > 1 && char.IsLetter(block.Text[0]) ? block.Text[..1] : null;
+            if (letter is not null)
+            {
+                room += indent;
+                indent = 0;
+            }
+            int beside = letter is null ? 0 : LetterSize + LetterGap;
+            string[] texts = letter is null ? [.. TextWrapper.Wrap(block.Text, room, t => font.MeasureString(t).X)]
+                : WrapBeside(block.Text[1..], room, beside, t => font.MeasureString(t).X);
+            int from = letter is null ? 0 : 1;
             int nameEnd = block.Text.IndexOf('\n');
             for (int n = 0; n < texts.Length; n++)
             {
@@ -572,15 +658,32 @@ public sealed class TextPane : Widget
                 int inset = block.Life is null ? 0 : (LifeRowHeight - font.LineHeight) / 2;
                 int above = block.Style is TextStyle.Row or TextStyle.Actions && isFirst ? RowPadding : 0;
                 int below = block.Style is TextStyle.Row or TextStyle.Actions && isLast ? RowPadding : 0;
-                _lines.Add(new Line(i, font, isFirst, isLast, isName, _height, above + lineHeight + below, above + inset, RunsOf(block, texts[n], from, font, indent)));
+                _lines.Add(new Line(i, font, isFirst, isLast, isName, _height, above + lineHeight + below, above + inset, RunsOf(block, texts[n], from, font, indent + (n < LetterLines ? beside : 0))) { Letter = isFirst ? letter : null });
                 _height += above + lineHeight + below;
                 from += texts[n].Length;
+            }
+            if (letter is not null)
+            {
+                _height += Math.Max(0, LetterLines - texts.Length) * lineHeight;
             }
             if (block.Style is TextStyle.Item or TextStyle.MarkedItem && block.Life is null)
             {
                 _height += ItemGap;
             }
         }
+    }
+
+    /// <summary>Breaks a text whose first lines are shorter than the others.</summary>
+    public static string[] WrapBeside(string text, int width, int beside, Func<string, float> measure)
+    {
+        string[] first = [.. TextWrapper.Wrap(text, width - beside, measure).Take(LetterLines)];
+        int end = 0;
+        foreach (string line in first)
+        {
+            end = text.IndexOf(line, end, StringComparison.Ordinal) + line.Length;
+        }
+        string rest = text[end..].TrimStart();
+        return rest == "" ? first : [.. first, .. TextWrapper.Wrap(rest, width, measure)];
     }
 
     /// <summary>Cuts a line into names and what is between them.</summary>
@@ -617,5 +720,8 @@ public sealed class TextPane : Widget
     {
         /// <summary>Whether the chart of the block stands here.</summary>
         public bool IsPicture { get; init; }
+
+        /// <summary>The painted letter that begins here.</summary>
+        public string? Letter { get; init; }
     }
 }

@@ -27,7 +27,9 @@ public sealed class ChartSheet(LegendChart chart, Phrasebook phrases, Func<int?>
 
     private readonly int[] _totals = [.. Enumerable.Range(0, chart.LastYear + 1).Select(y => chart.Series.Sum(s => s.Values[y]))];
 
-    public static Color ColorOf(int? realm) => realm is { } number ? MapPainter.RealmColor(number) : Others;
+    /// <summary>The colour of the realm on the map, where an inked map has only a thin wash of it.</summary>
+    public static Color ColorOf(int? realm) => realm is not { } number ? Others
+        : MapLook.Now.IsInked ? Color.Lerp(MapPainter.RealmColor(number), new(0xa8, 0x8a, 0x58), 0.5f) : MapPainter.RealmColor(number);
 
     public int YearAt(float x, int width) => Math.Clamp((int)Math.Round(x / Math.Max(1, width) * chart.LastYear), 0, chart.LastYear);
 
@@ -65,12 +67,12 @@ public sealed class ChartSheet(LegendChart chart, Phrasebook phrases, Func<int?>
         context.FillRectangle(area.X, bottom, area.Width, 1, Theme.Line);
         foreach ((int from, int to, _) in chart.Wars)
         {
-            context.FillRectangle(PlaceOf(from), bottom + 4, Math.Max(2f, PlaceOf(to) - PlaceOf(from)), WarHeight, Theme.Gold);
+            context.FillRectangle(PlaceOf(from), bottom + 4, Math.Max(2f, PlaceOf(to) - PlaceOf(from)), WarHeight, Theme.Accent);
         }
 
         if (yearShown() is { } shown)
         {
-            context.FillRectangle(PlaceOf(Math.Clamp(shown, 0, chart.LastYear)) - 1, area.Y + Above, 2, height, Theme.Gold);
+            context.FillRectangle(PlaceOf(Math.Clamp(shown, 0, chart.LastYear)) - 1, area.Y + Above, 2, height, Theme.Accent);
         }
 
         string first = phrases["viewer.year_zero"];
@@ -84,10 +86,10 @@ public sealed class ChartSheet(LegendChart chart, Phrasebook phrases, Func<int?>
             return;
         }
         int at = YearAt(mouse, area.Width);
-        context.FillRectangle(PlaceOf(at), area.Y + Above, 1, height, Theme.Paper);
+        context.FillRectangle(PlaceOf(at), area.Y + Above, 1, height, Theme.Text);
         string told = phrases.Fill("viewer.year", ("year", at)) + ": " + phrases.Join(chart.Series.Where(s => s.Values[at] > 0 || chart.Series.Count == 1).OrderByDescending(s => s.Values[at]).Take(3)
             .Select(s => chart.Series.Count == 1 ? phrases.Number(s.Values[at]) : $"{s.Name} {phrases.Number(s.Values[at])}")
             .Concat(chart.Wars.Where(w => at >= w.From && at <= w.To).Select(w => w.Name)));
-        context.DrawString(font, told, new Vector2(area.X, area.Y), Theme.Paper, 0f);
+        context.DrawString(font, told, new Vector2(area.X, area.Y), Theme.Text, 0f);
     }
 }
