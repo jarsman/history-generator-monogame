@@ -2,7 +2,7 @@ namespace HistoryGen.Core.Legends;
 
 /// <summary>A great event, to tell while the years go by.</summary>
 /// <param name="Cell">Where on the map it was, if anybody knows.</param>
-public sealed record LegendNews(LegendLine Line, (int X, int Y)? Cell);
+public sealed record LegendNews(int Year, LegendLine Line, (int X, int Y)? Cell);
 
 /// <summary>The great events of the chronicle.</summary>
 public sealed partial class LegendPages
@@ -17,7 +17,7 @@ public sealed partial class LegendPages
     {
         _greatEvents ??= [.. Facts.ChronicleEvents.Where(e => e.Number("importance") >= Great)];
         return _greatEvents.Where(e => e.Number("year") > after && e.Number("year") <= upTo).MaxBy(e => e.Number("importance")) is { } e
-            ? new LegendNews(LineOf(e), PlaceOf(e))
+            ? new LegendNews(e.Number("year"), LineOf(e), PlaceOf(e))
             : null;
     }
 }

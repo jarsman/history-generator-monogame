@@ -10,13 +10,6 @@ namespace Client.Screens;
 /// <summary>The years under the map: it can show any of them, or play them all.</summary>
 public sealed partial class WorldScreen
 {
-    /// <summary>How long it takes to play a whole history, unless that would be slower than the least speed.</summary>
-    private const float SecondsToPlay = 75f;
-    private const float LeastYearsPerSecond = 4f;
-
-    /// <summary>How long a great event stays below the map, so that it can be read.</summary>
-    private const float SecondsToRead = 3.5f;
-
     /// <summary>The longest step of the clock that counts. After a slow frame the years do not jump.</summary>
     private const float LongestStep = 0.25f;
 
@@ -29,15 +22,15 @@ public sealed partial class WorldScreen
     private readonly YearSlider _slider = new();
     private readonly PlaySign _playSign = new();
     private readonly Button _play;
-    private readonly Label _yearText = new() { Font = Theme.Font(17), TextColor = Theme.Accent, Width = 104, VerticalAlignment = VerticalAlignment.Center };
+    private readonly StepButton _yearBefore = new(-1);
+    private readonly StepButton _yearAfter = new(1);
+    private readonly Label _yearText = new() { Font = Theme.Font(17), TextColor = Theme.Accent, Width = 104, TextAlign = FontStashSharp.RichText.TextHorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     private readonly TextPane _news = new();
 
     /// <summary>The place under the mouse, where nothing else tells about it.</summary>
     private readonly Label _pointed = Theme.Caption();
     private int _year;
-    private int _newsYear;
-    private float _newsTime;
-    private float _playhead;
+    private YearTour? _tour;
     private bool _keepsYear;
     private LegendRoute? _route;
 
@@ -48,8 +41,13 @@ public sealed partial class WorldScreen
     {
         _news.Height = _isLow ? LowNewsHeight : NewsHeight;
         Widget[] settings = _isPaged || HasSidebar ? [] : [_settings];
-        Grid controls = Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto, .. settings.Select(_ => ProportionType.Auto)], [_play, _slider, _yearText, .. settings]);
-        VerticalStackPanel strip = Stack(4, [.. HasSidebar || _isPaged ? (Widget[])[] : [_pointed], _news, controls]).AsPanel();
+        Grid year = Columns([ProportionType.Auto, ProportionType.Auto, ProportionType.Auto], _yearBefore, _yearText, _yearAfter);
+        year.ColumnSpacing = 0;
+        // On an upright phone the line of years has the whole width, as a finger has to find one of a thousand.
+        Widget[] controls = _isPaged && !_isLow
+            ? [_slider, Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto], _play, new Panel(), year)]
+            : [Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto, .. settings.Select(_ => ProportionType.Auto)], [_play, _slider, year, .. settings])];
+        VerticalStackPanel strip = Stack(4, [.. HasSidebar || _isPaged ? (Widget[])[] : [_pointed], _news, .. controls]).AsPanel();
         strip.Padding = new Thickness(14, 8);
         return Rows([ProportionType.Fill, ProportionType.Auto], _map, strip);
     }
@@ -90,6 +88,14 @@ public sealed partial class WorldScreen
         Pause();
         ShowYear(year);
         TellNews(_legends.Pages?.GreatestEvent(year - YearsToLookBack, year));
+    }
+
+    private void StepYear(int step)
+    {
+        if (_world?.Atlas is { } atlas && !IsBusy)
+        {
+            PickYear(Math.Clamp(_year + step, 0, atlas.EndYear));
+        }
     }
 
     /// <summary>Shows the map of a year that was picked on a page.</summary>
@@ -138,9 +144,7 @@ public sealed partial class WorldScreen
     private void Play(int from)
     {
         ShowYear(from);
-        _playhead = from;
-        _newsYear = from;
-        _newsTime = SecondsToRead;
+        _tour = new YearTour(from, _slider.Last, (after, upTo) => _legends.Pages?.GreatestEvent(after, upTo));
         _news.Show([]);
         _map.ShowRoute([]);
         _route = null;
@@ -152,7 +156,7 @@ public sealed partial class WorldScreen
 
     private void PlayOn(float seconds)
     {
-        if (!IsPlaying)
+        if (!IsPlaying || _tour is not { } tour)
         {
             return;
         }
@@ -161,18 +165,19 @@ public sealed partial class WorldScreen
             Pause(); // nobody sees the map
             return;
         }
-        int last = _world!.Atlas!.EndYear;
-        seconds = Math.Min(seconds, LongestStep);
-        _playhead = Math.Min(last, _playhead + seconds * Math.Max(LeastYearsPerSecond, last / SecondsToPlay));
-        _newsTime += seconds;
-        ShowYear((int)_playhead);
-        if (_newsTime >= SecondsToRead && _legends.Pages?.GreatestEvent(_newsYear, _year) is { } news)
+        LegendNews? before = tour.News;
+        tour.Advance(Math.Min(seconds, LongestStep));
+        ShowYear(tour.Year);
+        if (tour.News is null && before is not null)
         {
-            TellNews(news);
-            _newsYear = _year;
-            _newsTime = 0f;
+            _news.Show([]);
+            _map.Highlights = [];
         }
-        if (_year == last)
+        else if (tour.News != before)
+        {
+            TellNews(tour.News);
+        }
+        if (tour.IsOver)
         {
             Pause();
             if (_legends.Pages?.FindFirstStory() is { } next)
