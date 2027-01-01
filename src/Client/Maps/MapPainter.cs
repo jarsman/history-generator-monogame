@@ -67,7 +67,7 @@ public sealed class MapPainter
         _map = map;
         _look = look ?? MapLook.Now;
         _edge = Math.Max(1, (int)MathF.Round(EdgeWidth * map.Size / 129f));
-        _fromLand = _look.IsInked ? StepsFrom(i => map.WaterOf(i) == Water.Land, _edge * (InkedSea.Length - 1)) : [];
+        _fromLand = _look.IsDetailed ? StepsFrom(i => map.WaterOf(i) == Water.Land, _edge * (InkedSea.Length - 1)) : [];
         _biomes = [.. map.Land.Biomes.Select(b => Biomes.TryGetValue(b.Key, out Color color) ? color : Color.Lerp(FromHex(b.Color), Paper, 0.5f))];
     }
 
@@ -90,7 +90,7 @@ public sealed class MapPainter
     }
 
     /// <summary>Which of the lines along the coast a cell of the sea lies behind, from 0 next to the land. All are 0 where there are no lines.</summary>
-    public int RingOf(int cell) => _look.IsInked && _map.WaterOf(cell) == Water.Ocean ? Math.Min(InkedSea.Length - 1, (_fromLand[cell] - 1) / _edge) : 0;
+    public int RingOf(int cell) => _look.IsDetailed && _map.WaterOf(cell) == Water.Ocean ? Math.Min(InkedSea.Length - 1, (_fromLand[cell] - 1) / _edge) : 0;
 
     /// <summary>How many steps each cell is from the nearest one of a kind. More than the most is not counted further.</summary>
     private int[] StepsFrom(Func<int, bool> isStart, int most)
@@ -173,7 +173,7 @@ public sealed class MapPainter
         }
     }
 
-    private Color WaterAt(int i) => _look.IsInked ? _map.WaterOf(i) == Water.Lake ? InkedLake : InkedSea[RingOf(i)] : _map.WaterOf(i) == Water.Lake ? Shallows : _map.Cells[i].Elevation switch
+    private Color WaterAt(int i) => _look.IsInked ? _map.WaterOf(i) == Water.Lake ? _look.IsDetailed ? InkedLake : Color.Lerp(_look.Around, _look.River, 0.3f) : _look.IsDetailed ? InkedSea[RingOf(i)] : _look.Around : _map.WaterOf(i) == Water.Lake ? Shallows : _map.Cells[i].Elevation switch
     {
         > -250 => Shallows,
         > -1500 => Sea,

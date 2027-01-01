@@ -22,6 +22,9 @@
   "ornaments": { "paper": false, "frames": false, "margins": false, "underlines": false, "bullet": "•", "cardEdge": 1 },
   "map": {
     "inked": false,
+    "detailed": false,
+    "signShare": 1,
+    "markerRoom": 0,
     "paper": "#fbf8f1",
     "ink": "#2b2a33",
     "around": "#120f18",

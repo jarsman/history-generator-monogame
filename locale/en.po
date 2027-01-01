@@ -6725,20 +6725,17 @@ msgstr "Search here as well"
 msgid "viewer.headline"
 msgstr "{years} years happened here.\nNobody wrote them."
 
-msgid "viewer.about"
-msgstr "Rulers, thieves and saints lived it month by month, and each of them has a page."
-
 msgid "viewer.meet"
 msgstr "Meet {name}"
 
 msgid "viewer.wander"
 msgstr "Wander the map"
 
-msgid "viewer.wander_about"
-msgstr "Pick a town and read what happened there."
+msgid "viewer.search"
+msgstr "Search"
 
-msgid "viewer.stories"
-msgstr "All its stories"
+msgid "viewer.more"
+msgstr "More"
 
 msgid "viewer.another"
 msgstr "Another world"
@@ -6750,10 +6747,7 @@ msgid "viewer.keys"
 msgstr "Space plays the years, Backspace goes back a page, Ctrl+F searches."
 
 msgid "viewer.watch"
-msgstr "Watch the {years} years go by"
-
-msgid "viewer.watch_about"
-msgstr "Borders move, realms rise and fall. Stop at any moment to ask why."
+msgstr "Watch {years} years"
 
 msgid "viewer.year"
 msgstr "Year {year}"

@@ -54,6 +54,7 @@ public class ClientTests
     [Theory]
     [InlineData("night")]
     [InlineData("manuscript")]
+    [InlineData("illuminated")]
     public void A_look_is_easy_to_read(string name)
     {
         Look look = ReadLook(name);
@@ -79,12 +80,23 @@ public class ClientTests
     }
 
     [Fact]
+    public void Of_two_near_sites_the_lesser_one_waits_for_a_larger_map()
+    {
+        MapMarker seat = new(1, 10, 10, MarkerKind.Seat, 1), other = new(2, 12, 10, MarkerKind.Seat, 5);
+        MapMarker city = new(3, 14, 10, MarkerKind.Town, 5), town = new(4, 20, 10, MarkerKind.Town, 3), ruin = new(5, 22, 10, MarkerKind.Ruin, 9);
+        MapMarker[] all = [ruin, town, city, other, seat];
+        Assert.Equal([1, 2, 4], MapSheet.Spread(all, 4f).Select(m => m.SiteId).Order());
+        Assert.Equal([1, 2, 3, 4, 5], MapSheet.Spread(all, 2f).Select(m => m.SiteId).Order());
+    }
+
+    [Fact]
     public void A_text_goes_around_its_first_letter() =>
         Assert.Equal(["aa bb", "cc dd", "ee ff", "gg hh ii", "jj"], TextPane.WrapBeside("aa bb cc dd ee ff gg hh ii jj", 8, 3, t => t.Length));
 
     [Theory]
     [InlineData("night")]
     [InlineData("manuscript")]
+    [InlineData("illuminated")]
     public void Every_view_of_the_map_has_a_name_and_a_picture(string look)
     {
         var painter = new MapPainter(World.Map, ReadLook(look).Map);
@@ -104,6 +116,7 @@ public class ClientTests
     [Theory]
     [InlineData(MapView.Realms, "night")]
     [InlineData(MapView.Realms, "manuscript")]
+    [InlineData(MapView.Realms, "illuminated")]
     [InlineData(MapView.Rainfall, "night")]
     [InlineData(MapView.Regions, "night")]
     public void The_smooth_areas_cover_the_whole_map_once(MapView view, string look)

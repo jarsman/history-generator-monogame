@@ -6725,20 +6725,17 @@ msgstr "Cari juga di sini"
 msgid "viewer.headline"
 msgstr "{years} tahun terjadi di sini.\nTak seorang pun menulisnya."
 
-msgid "viewer.about"
-msgstr "Penguasa, pencuri, dan orang suci menjalaninya bulan demi bulan, dan masing-masing punya halaman."
-
 msgid "viewer.meet"
 msgstr "Kenali {name}"
 
 msgid "viewer.wander"
 msgstr "Jelajahi peta"
 
-msgid "viewer.wander_about"
-msgstr "Pilih sebuah kota dan baca apa yang terjadi di sana."
+msgid "viewer.search"
+msgstr "Search"
 
-msgid "viewer.stories"
-msgstr "Semua ceritanya"
+msgid "viewer.more"
+msgstr "More"
 
 msgid "viewer.another"
 msgstr "Dunia lain"
@@ -6751,9 +6748,6 @@ msgstr "Spasi memutar tahun-tahunnya, Backspace kembali ke halaman sebelumnya, C
 
 msgid "viewer.watch"
 msgstr "Tonton {years} tahun berlalu"
-
-msgid "viewer.watch_about"
-msgstr "Batas bergeser, negeri bangkit dan runtuh. Berhentilah kapan saja untuk mencari tahu sebabnya."
 
 msgid "viewer.year"
 msgstr "Tahun {year}"

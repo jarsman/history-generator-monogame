@@ -6725,20 +6725,17 @@ msgstr "也可以在这里搜索"
 msgid "viewer.headline"
 msgstr "这里走过了{years}年，\n没有人写过它。"
 
-msgid "viewer.about"
-msgstr "君王、盗贼与圣徒一月一月地活过，人人都有自己的一页。"
-
 msgid "viewer.meet"
 msgstr "认识{name}"
 
 msgid "viewer.wander"
 msgstr "漫游地图"
 
-msgid "viewer.wander_about"
-msgstr "选一座城镇，读读那里发生过什么。"
+msgid "viewer.search"
+msgstr "Search"
 
-msgid "viewer.stories"
-msgstr "全部故事"
+msgid "viewer.more"
+msgstr "More"
 
 msgid "viewer.another"
 msgstr "换个世界"
@@ -6751,9 +6748,6 @@ msgstr "空格键播放年份，退格键返回上一页，Ctrl+F搜索。"
 
 msgid "viewer.watch"
 msgstr "看{years}年流过"
-
-msgid "viewer.watch_about"
-msgstr "疆界移动，国度兴亡。随时停下，问问为什么。"
 
 msgid "viewer.year"
 msgstr "第{year}年"

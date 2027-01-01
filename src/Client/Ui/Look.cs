@@ -123,6 +123,9 @@ public sealed record Look
             Map = new MapLook
             {
                 IsInked = map.GetProperty("inked").GetBoolean(),
+                IsDetailed = map.GetProperty("detailed").GetBoolean(),
+                SignShare = map.GetProperty("signShare").GetSingle(),
+                MarkerRoom = map.GetProperty("markerRoom").GetSingle(),
                 Paper = Read(map, "paper"),
                 Ink = Read(map, "ink"),
                 Around = Read(map, "around"),

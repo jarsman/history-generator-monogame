@@ -230,8 +230,8 @@ rest builds without the WebAssembly tools. The tests of a pull request build its
 |---|---|
 | `src/` | The projects |
 | `data/defs/` | Races, biomes, goods, techs and other definitions, as JSON |
-| `assets/fonts/` | Noto Sans SC for every language, and Alegreya and Grenze Gotisch for the old manuscript, cut down by `tools/make_font.py` to the characters we need |
-| `assets/themes/` | How the client looks: colours, fonts, ornaments and map. `manuscript.json` is the Legends Viewer, `night.json` the idle game |
+| `assets/fonts/` | Noto Sans SC for every language, and Alegreya and Grenze Gotisch for two of the themes, cut down by `tools/make_font.py` to the characters we need |
+| `assets/themes/` | How the client looks: colours, fonts, ornaments and map. `manuscript.json` is the Legends Viewer, `night.json` the idle game, and `illuminated.json` a richer manuscript that nothing uses yet |
 | `locale/` | Every text in English, Simplified Chinese and Indonesian, as gettext files |
 | `docs/` | The reference of the world format |
 | `tests/reference/` | What known worlds are like: the hashes of 162 backstories and 164 chronicles of up to 1,000 years, the texts of 61 worlds, and one whole world. The land of 102 worlds is still that of the Godot prototype |
