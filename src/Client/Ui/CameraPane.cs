@@ -16,7 +16,7 @@ namespace Client.Ui;
 public abstract class CameraPane : Widget, IDisposable
 {
     /// <summary>A name is written in the colour of paper this far to every side, and then in ink over it.</summary>
-    private static readonly Vector2[] Halo =
+    internal static readonly Vector2[] Halo =
         [new(-1.5f, 0f), new(1.5f, 0f), new(0f, -1.5f), new(0f, 1.5f), new(-1.1f, -1.1f), new(1.1f, -1.1f), new(-1.1f, 1.1f), new(1.1f, 1.1f)];
 
     /// <summary>How far the pointer may slip, in pixels, for a press to count as a click.</summary>
@@ -199,9 +199,9 @@ public abstract class CameraPane : Widget, IDisposable
         var start = new Vector2(box.X + 4, box.Y + 1);
         foreach (Vector2 off in Halo)
         {
-            context.DrawString(font, name, start + off, MapPainter.Paper, 0f);
+            context.DrawString(font, name, start + off, MapLook.Now.Paper, 0f);
         }
-        context.DrawString(font, name, start, ink ?? MapSigns.Ink, 0f);
+        context.DrawString(font, name, start, ink ?? MapLook.Now.Ink, 0f);
         return true;
     }
 

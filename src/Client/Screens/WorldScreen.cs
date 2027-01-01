@@ -32,7 +32,7 @@ public sealed partial class WorldScreen : Screen
 
     private readonly GameClient _game;
     private readonly IReadOnlyDictionary<string, string> _definitions;
-    private readonly Label _title = new() { Font = Theme.Font(22), TextColor = Theme.Gold };
+    private readonly Label _title = new() { Font = Theme.TitleFont(22), TextColor = Theme.Look.Title };
     private readonly Label _seedCaption = Theme.Caption();
     private readonly TextBox _seed = Theme.TextBox("");
     private readonly Button _back;

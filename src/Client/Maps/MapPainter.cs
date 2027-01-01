@@ -22,7 +22,14 @@ public sealed class MapPainter
 {
     // The colours of the plans of cities, which CityDrawing draws.
     public static readonly Color Shallows = new(0x9c, 0xc3, 0xcf);
-    public static readonly Color Paper = new(0xfb, 0xf8, 0xf1);
+    private static readonly Color Paper = new(0xfb, 0xf8, 0xf1);
+
+    /// <summary>An inked sea, lighter with every line that follows the coast.</summary>
+    private static readonly Color[] InkedSea = [new(0xcf, 0xb2, 0x79), new(0xd4, 0xb9, 0x84), new(0xd8, 0xbf, 0x8c), new(0xdc, 0xc5, 0x94)];
+    private static readonly Color InkedLake = new(0xc6, 0xad, 0x79);
+
+    /// <summary>How wide the tinted edge of a realm is, and how far apart the lines along the coast are, in cells of a Small map.</summary>
+    private const float EdgeWidth = 2f;
 
     private static readonly Color Sea = new(0x90, 0xba, 0xc8);
     private static readonly Color Deep = new(0x83, 0xb0, 0xc1);
@@ -50,10 +57,17 @@ public sealed class MapPainter
 
     private readonly MapData _map;
     private readonly Color[] _biomes;
+    private readonly MapLook _look;
+    private readonly int _edge;
+    private readonly int[] _fromLand;
+    private int[] _fromBorder = [];
 
-    public MapPainter(MapData map)
+    public MapPainter(MapData map, MapLook? look = null)
     {
         _map = map;
+        _look = look ?? MapLook.Now;
+        _edge = Math.Max(1, (int)MathF.Round(EdgeWidth * map.Size / 129f));
+        _fromLand = _look.IsInked ? StepsFrom(i => map.WaterOf(i) == Water.Land, _edge * (InkedSea.Length - 1)) : [];
         _biomes = [.. map.Land.Biomes.Select(b => Biomes.TryGetValue(b.Key, out Color color) ? color : Color.Lerp(FromHex(b.Color), Paper, 0.5f))];
     }
 
@@ -67,8 +81,65 @@ public sealed class MapPainter
     public Color[] Paint(MapView view)
     {
         var colors = new Color[_map.Cells.Count];
+        if (_look.IsInked && view == MapView.Realms)
+        {
+            _fromBorder = StepsFrom(IsBesideAnotherRealm, _edge - 1);
+        }
         Parallel.For(0, colors.Length, i => colors[i] = ColorOf(view, i));
         return colors;
+    }
+
+    /// <summary>Which of the lines along the coast a cell of the sea lies behind, from 0 next to the land. All are 0 where there are no lines.</summary>
+    public int RingOf(int cell) => _look.IsInked && _map.WaterOf(cell) == Water.Ocean ? Math.Min(InkedSea.Length - 1, (_fromLand[cell] - 1) / _edge) : 0;
+
+    /// <summary>How many steps each cell is from the nearest one of a kind. More than the most is not counted further.</summary>
+    private int[] StepsFrom(Func<int, bool> isStart, int most)
+    {
+        int size = _map.Size;
+        var steps = new int[_map.Cells.Count];
+        var queue = new Queue<int>();
+        for (int i = 0; i < steps.Length; i++)
+        {
+            bool isFirst = isStart(i);
+            steps[i] = isFirst ? 0 : most + 1;
+            if (isFirst)
+            {
+                queue.Enqueue(i);
+            }
+        }
+        while (queue.TryDequeue(out int cell))
+        {
+            int next = steps[cell] + 1;
+            if (next > most)
+            {
+                continue;
+            }
+            int x = cell % size;
+            // Every second step goes to the corners too, so that the lines are round.
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    int to = cell + dy * size + dx;
+                    if ((dx == 0 || dy == 0 || next % 2 == 0) && x + dx >= 0 && x + dx < size && to >= 0 && to < steps.Length && steps[to] > next)
+                    {
+                        steps[to] = next;
+                        queue.Enqueue(to);
+                    }
+                }
+            }
+        }
+        return steps;
+    }
+
+    private bool IsBesideAnotherRealm(int cell)
+    {
+        int size = _map.Size;
+        int x = cell % size;
+        int owner = _map.OwnerOf(cell);
+        bool Differs(int other) => _map.WaterOf(other) == Water.Land && _map.OwnerOf(other) != owner;
+        return owner != 0 && ((x > 0 && Differs(cell - 1)) || (x < size - 1 && Differs(cell + 1))
+            || (cell >= size && Differs(cell - size)) || (cell < _map.Cells.Count - size && Differs(cell + size)));
     }
 
     private Color ColorOf(MapView view, int i)
@@ -98,11 +169,11 @@ public sealed class MapPainter
             case MapView.Resources:
                 return ResourceColor(cell);
             default:
-                return _biomes[cell.BiomeId];
+                return _look.IsInked ? Color.Lerp(_biomes[cell.BiomeId], _look.Paper, 0.3f) : _biomes[cell.BiomeId];
         }
     }
 
-    private Color WaterAt(int i) => _map.WaterOf(i) == Water.Lake ? Shallows : _map.Cells[i].Elevation switch
+    private Color WaterAt(int i) => _look.IsInked ? _map.WaterOf(i) == Water.Lake ? InkedLake : InkedSea[RingOf(i)] : _map.WaterOf(i) == Water.Lake ? Shallows : _map.Cells[i].Elevation switch
     {
         > -250 => Shallows,
         > -1500 => Sea,
@@ -114,6 +185,11 @@ public sealed class MapPainter
     {
         Color land = _biomes[_map.Cells[i].BiomeId];
         int owner = _map.OwnerOf(i);
+        if (_look.IsInked)
+        {
+            land = Color.Lerp(_look.Paper, land, 0.15f);
+            return owner == 0 ? land : Color.Lerp(land, RealmColor(_map.NumberOf(owner)), _fromBorder[i] < _edge ? 0.45f : 0.17f);
+        }
         return owner == 0 ? Color.Lerp(land, Paper, 0.45f) : Color.Lerp(land, RealmColor(_map.NumberOf(owner)), 0.45f);
     }
 

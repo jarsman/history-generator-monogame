@@ -26,6 +26,10 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
 
     private const string LanguageSave = "language";
 
+    /// <summary>The looks of the viewer that stands alone and of the idle game: files of assets/themes.</summary>
+    private const string ViewerLook = "manuscript";
+    private const string GameLook = "night";
+
     private readonly GameFiles _files;
     private readonly Func<float> _pixelDensity;
     private readonly GraphicsDeviceManager _graphics;
@@ -122,7 +126,7 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
     {
         MyraEnvironment.Game = this;
         MyraEnvironment.MouseInfoGetter = ReadPointer;
-        Theme.Apply(_files.ReadFont());
+        Theme.Apply(_files.ReadLook(OpensViewer ? ViewerLook : GameLook), GraphicsDevice, _files.ReadFont);
         _desktop = new Desktop { TransformOrigin = Vector2.Zero, BoundsFetcher = ScreenArea };
         FitWindow();
         Definitions = _files.ReadDefinitions();
@@ -140,7 +144,7 @@ public sealed class GameClient : Microsoft.Xna.Framework.Game
     protected override void Draw(GameTime gameTime)
     {
         _screen?.DrawAside();
-        GraphicsDevice.Clear(Theme.Night);
+        GraphicsDevice.Clear(Theme.Ground);
         _desktop?.Render();
         base.Draw(gameTime);
     }

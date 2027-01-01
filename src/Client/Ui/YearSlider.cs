@@ -39,8 +39,8 @@ public sealed class YearSlider : Widget
             int left = PlaceOf(from);
             context.FillRectangle(new Rectangle(left, middle - 3, Math.Max(2, PlaceOf(to) - left), 6), Theme.Line);
         }
-        context.FillRectangle(new Rectangle(area.X + KnobSize / 2, middle + 5, knob - area.X - KnobSize / 2, 2), Theme.Gold);
-        context.FillRectangle(new Rectangle(knob - KnobSize / 2, middle - KnobSize / 2, KnobSize, KnobSize), Theme.Gold);
+        context.FillRectangle(new Rectangle(area.X + KnobSize / 2, middle + 5, knob - area.X - KnobSize / 2, 2), Theme.Accent);
+        context.FillRectangle(new Rectangle(knob - KnobSize / 2, middle - KnobSize / 2, KnobSize, KnobSize), Theme.Accent);
     }
 
     public override void OnTouchDown()

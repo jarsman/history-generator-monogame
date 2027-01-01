@@ -14,6 +14,9 @@ namespace HistoryGen.Tests;
 /// <summary>The parts of the idle game's screens that need no window.</summary>
 public class FateClientTests
 {
+    static FateClientTests() =>
+        Theme.Look = Look.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "assets", "themes", "night.json")));
+
     private const string Untold = @"\{\w+\}|\b(ui|event|fate|nudge|destiny|cause)\.\w|\?";
 
     private static Phrasebook[] Languages => [.. Phrasebook.Languages.Select(l => Phrasebook.Parse(Reference.ReadLocale(l)))];

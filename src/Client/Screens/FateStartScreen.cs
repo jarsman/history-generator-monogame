@@ -89,14 +89,14 @@ public sealed class FateStartScreen : Screen
     public override void Translate(Phrasebook phrases)
     {
         _title.Write(
-            new TextPart(phrases["fate.title"], 26, Theme.Gold),
+            new TextPart(phrases["fate.title"], 26, Theme.Accent),
             new TextPart(
-                phrases[_hasFailed ? "fate.failed" : _isSaveTooOld ? "fate.save_too_old" : "fate.intro"], 16, Theme.Paper));
+                phrases[_hasFailed ? "fate.failed" : _isSaveTooOld ? "fate.save_too_old" : "fate.intro"], 16, Theme.Text));
         for (int i = 0; i < Aims.Length; i++)
         {
             _aims[i].Write(
-                new TextPart(FateTexts.NameOf(Aims[i], phrases), 18, Theme.Gold),
-                new TextPart(FateTexts.RuleOf(Aims[i], phrases), 15, Theme.Paper));
+                new TextPart(FateTexts.NameOf(Aims[i], phrases), 18, Theme.Accent),
+                new TextPart(FateTexts.RuleOf(Aims[i], phrases), 15, Theme.Text));
         }
         _seedCaption.Write(phrases["ui.seed"]);
         _language.Fill(phrases["ui.language"], Picker.LanguageNames, Phrasebook.Languages.ToList().IndexOf(_game.Language));

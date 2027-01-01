@@ -13,8 +13,12 @@ public sealed class WrappedText : Widget
     private string[] _lines = [];
     private int _wrappedWidth = -1;
 
-    public WrappedText(int size, Color color)
+    private readonly bool _isTitle;
+
+    /// <param name="isTitle">Whether it has the letters of a title.</param>
+    public WrappedText(int size, Color color, bool isTitle = false)
     {
+        _isTitle = isTitle;
         Size = size;
         Color = color;
         HorizontalAlignment = HorizontalAlignment.Stretch;
@@ -27,7 +31,7 @@ public sealed class WrappedText : Widget
         set
         {
             field = value;
-            Font = Theme.Font(value);
+            Font = _isTitle ? Theme.TitleFont(value) : Theme.Font(value);
             _wrappedWidth = -1;
             InvalidateMeasure();
         }

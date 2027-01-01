@@ -29,7 +29,7 @@ public sealed partial class WorldScreen
     private readonly YearSlider _slider = new();
     private readonly PlaySign _playSign = new();
     private readonly Button _play;
-    private readonly Label _yearText = new() { Font = Theme.Font(17), TextColor = Theme.Gold, Width = 104, VerticalAlignment = VerticalAlignment.Center };
+    private readonly Label _yearText = new() { Font = Theme.Font(17), TextColor = Theme.Accent, Width = 104, VerticalAlignment = VerticalAlignment.Center };
     private readonly TextPane _news = new();
     private int _year;
     private int _newsYear;

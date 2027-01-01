@@ -198,6 +198,7 @@ public sealed class LegendBrowser : IDisposable
     public void Dispose()
     {
         _plan.Dispose();
+        _text.Dispose();
         _smallPlan?.Dispose();
     }
 
@@ -355,7 +356,7 @@ public sealed class LegendBrowser : IDisposable
         Life = line.Life,
         Chart = line.Chart is { } chart ? new ChartSheet(chart, _pages!.Phrases, () => YearShown?.Invoke()) : null,
         Swatch = line.Key.IsKey ? ChartSheet.ColorOf(line.Key.Realm) : null,
-        Sign = isNewPlace ? line.Stop.ToString(CultureInfo.InvariantCulture) : line.Kind == LineKind.Item && line.Life is null && _page?.Route is not null ? "•" : null, // all in one column
+        Sign = isNewPlace ? line.Stop.ToString(CultureInfo.InvariantCulture) : line.Kind == LineKind.Item && line.Life is null && _page?.Route is not null ? Theme.Look.Bullet : null, // all in one column
     };
 
     private void Travel(Stack<Visit> from, Stack<Visit> to)
@@ -420,8 +421,8 @@ public sealed class LegendBrowser : IDisposable
     {
         _back.Enabled = _past.Count > 0;
         _forward.Enabled = _future.Count > 0;
-        _backText.TextColor = _back.Enabled ? Theme.Paper : Theme.Line;
-        _forwardText.TextColor = _forward.Enabled ? Theme.Paper : Theme.Line;
+        _backText.TextColor = _back.Enabled ? Theme.Text : Theme.Line;
+        _forwardText.TextColor = _forward.Enabled ? Theme.Text : Theme.Line;
         ShowTools();
         _copy.Visible = _copier is not null && _now.Target.Kind != PlanKind;
         _copyText.Write(_pages!.Phrases["legends.copy"]);
@@ -465,9 +466,12 @@ public sealed class LegendBrowser : IDisposable
     private void Compose(float scroll)
     {
         LegendRef target = _now.Target;
+        int heading = _page!.Lines.TakeWhile(l => l.Kind is not (LineKind.Heading or LineKind.PartHeading)).Count();
+        int beginning = heading + _page.Lines.Skip(heading).TakeWhile(l => l.Kind is not (LineKind.Item or LineKind.Body)).Count();
         CityPlan? plan = target.Kind is PlanKind or "site" ? PlanOf(target.Id) : null;
+        _text.IsStory = target.IsStory;
         _text.Show(target.Kind == PlanKind ? TellPlan(plan!)
-            : [.. WithPlan(WithChapters(WithActions(WithSearch(_page!.Lines.Select((l, i) => BlockOf(l, isNewPlace: l.Stop > 0 && l.Stop != LastStop(i)))))), plan)], scroll: scroll);
+            : [.. WithPlan(WithChapters(WithActions(WithSearch(_page!.Lines.Select((l, i) => BlockOf(l, isNewPlace: l.Stop > 0 && l.Stop != LastStop(i)) with { IsBeginning = i == beginning })))), plan)], scroll: scroll);
     }
 
     /// <summary>The place of the last event with one before a line, under the same heading. A story that stays there need not repeat it.</summary>

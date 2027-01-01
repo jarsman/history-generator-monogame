@@ -8,6 +8,9 @@ public static class MapSigns
 {
     public static readonly Color Ink = new(0x2b, 0x2a, 0x33);
 
+    /// <summary>The outline of mountains and hills.</summary>
+    private static Color Pen => MapLook.Now.IsInked ? MapLook.Now.Ink : Edge;
+
     private static readonly Color Edge = new(0x6d, 0x5f, 0x52);
     private static readonly Color Roof = new(0xb5, 0x53, 0x3c);
     private static readonly Color Plaster = new(0xf6, 0xef, 0xdc);
@@ -98,21 +101,92 @@ public static class MapSigns
         }
     }
 
+    /// <summary>A star of eight points, with the north the longest.</summary>
+    /// <param name="size">From the middle to the tip of a long point.</param>
+    public static void DrawCompass(MapPen pen, Vector2 at, float size, MapLook look)
+    {
+        Ring(size * 0.74f, size * 0.03f);
+        for (int i = 7; i >= 0; i--)
+        {
+            bool isLong = i % 2 == 0;
+            (float sine, float cosine) = MathF.SinCos(MathHelper.PiOver4 * i);
+            Vector2 At(float x, float y) => at + new Vector2(x * cosine - y * sine, x * sine + y * cosine) * size;
+            Vector2 tip = At(0f, i == 0 ? -1.15f : isLong ? -1f : -0.62f);
+            pen.Triangle(at, At(0.14f, -0.2f), tip, isLong ? look.Ink : look.Border);
+            pen.Triangle(at, At(-0.14f, -0.2f), tip, look.Paper);
+            pen.Lines([at, At(-0.14f, -0.2f), tip, at], size * 0.025f, look.Ink);
+        }
+        pen.Disc(at, size * 0.12f, look.Ink, 16);
+        pen.Disc(at, size * 0.08f, new(0xc9, 0x98, 0x2f), 16);
+
+        void Ring(float radius, float width)
+        {
+            Span<Vector2> rim = stackalloc Vector2[33];
+            for (int i = 0; i < rim.Length; i++)
+            {
+                (float sine, float cosine) = MathF.SinCos(MathHelper.TwoPi * i / (rim.Length - 1));
+                rim[i] = at + new Vector2(cosine, sine) * radius;
+            }
+            pen.Lines(rim, width, look.Ink);
+        }
+    }
+
+    /// <summary>Three bows of a back out of the water, and a neck with a head.</summary>
+    public static void DrawSerpent(MapPen pen, Vector2 at, float size, Color ink, Color skin)
+    {
+        Vector2 At(float x, float y) => at + new Vector2(x, y) * size;
+        foreach ((float more, Color color) in ((float, Color)[])[(0.07f, ink), (0f, skin)])
+        {
+            Bow(At(-1.05f, 0.2f), At(-0.85f, -0.3f), At(-0.62f, 0.2f), 0.11f + more, color);
+            Bow(At(-0.5f, 0.2f), At(-0.2f, -0.6f), At(0.1f, 0.2f), 0.14f + more, color);
+            Bow(At(0.22f, 0.2f), At(0.4f, -0.5f), At(0.66f, -0.55f), 0.14f + more, color);
+            pen.Oval(At(0.76f, -0.5f), size * (0.17f + more / 2f), size * (0.1f + more / 2f), color, 14);
+        }
+        pen.Disc(At(0.78f, -0.53f), size * 0.03f, ink);
+        for (int i = 0; i < 4; i++)
+        {
+            Bow(At(-1.2f + i * 0.5f, 0.27f), At(-1.05f + i * 0.5f, 0.17f), At(-0.9f + i * 0.5f, 0.27f), 0.03f, ink);
+        }
+
+        void Bow(Vector2 from, Vector2 by, Vector2 to, float width, Color color)
+        {
+            Span<Vector2> points = stackalloc Vector2[11];
+            for (int i = 0; i < points.Length; i++)
+            {
+                float t = i / (points.Length - 1f);
+                points[i] = Vector2.Lerp(Vector2.Lerp(from, by, t), Vector2.Lerp(by, to, t), t);
+            }
+            pen.Lines(points, width * size, color);
+        }
+    }
+
+    /// <summary>A colour as a pen on old paper has it.</summary>
+    private static Color Aged(Color color) => MapLook.Now.IsInked ? Color.Lerp(color, new(0x9a, 0x7c, 0x3f), 0.3f) : color;
+
     private static void Mountain(MapPen pen, Vector2 at, float size, float line, bool isSnowy)
     {
         Vector2 left = at + new Vector2(-size * 0.52f, size * 0.1f);
         Vector2 right = at + new Vector2(size * 0.52f, size * 0.1f);
         Vector2 top = at + new Vector2(-size * 0.04f, -size * 0.62f);
         Vector2 ridge = at + new Vector2(size * 0.1f, size * 0.1f);
-        pen.Triangle(left, top, ridge, new(0xe7, 0xdd, 0xca));
-        pen.Triangle(ridge, top, right, new(0xb3, 0xa4, 0x90));
+        pen.Triangle(left, top, ridge, Aged(new(0xe7, 0xdd, 0xca)));
+        pen.Triangle(ridge, top, right, Aged(new(0xb3, 0xa4, 0x90)));
         if (isSnowy)
         {
             Vector2 snowLeft = Vector2.Lerp(top, left, 0.38f), snowMiddle = Vector2.Lerp(top, ridge, 0.5f), snowRight = Vector2.Lerp(top, right, 0.38f);
             pen.Triangle(top, snowLeft, snowMiddle, new(0xfd, 0xfd, 0xfb));
             pen.Triangle(top, snowMiddle, snowRight, new(0xdc, 0xe2, 0xe4));
         }
-        pen.Lines([left, top, right], line, Edge);
+        if (MapLook.Now.IsInked)
+        {
+            // The side in the shade is hatched.
+            for (int i = 1; i <= 3; i++)
+            {
+                Vector2 from = Vector2.Lerp(top, right, 0.12f + i * 0.2f);
+                pen.Line(from, Vector2.Lerp(from, new Vector2(from.X - size * 0.1f, right.Y), 0.75f), line * 0.7f, MapLook.Now.Ink);
+            }
+        }
+        pen.Lines([left, top, right], line, Pen);
     }
 
     private static void Hill(MapPen pen, Vector2 at, float size, float line)
@@ -124,21 +198,21 @@ public static class MapSigns
             arc[i] = at + new Vector2(-MathF.Cos(angle) * size * 0.42f, -MathF.Sin(angle) * size * 0.32f);
         }
         pen.Fan(arc, new(0xdc, 0xd1, 0xb6));
-        pen.Lines(arc, line, Edge);
+        pen.Lines(arc, line, Pen);
     }
 
     private static void Tree(MapPen pen, Vector2 at, float radius, float line, Color leaves, Color edge)
     {
         Vector2 middle = at - new Vector2(0f, radius);
-        pen.Disc(middle, radius + line * 0.7f, edge);
-        pen.Disc(middle, radius, leaves);
+        pen.Disc(middle, radius + line * 0.7f, Aged(edge));
+        pen.Disc(middle, radius, Aged(leaves));
     }
 
     private static void Fir(MapPen pen, Vector2 at, float height, float line, Color leaves, Color edge)
     {
         float half = height * 0.33f;
-        pen.Triangle(at + new Vector2(-half - line, line * 0.7f), at + new Vector2(half + line, line * 0.7f), at - new Vector2(0f, height + line * 1.8f), edge);
-        pen.Triangle(at - new Vector2(half, 0f), at + new Vector2(half, 0f), at - new Vector2(0f, height), leaves);
+        pen.Triangle(at + new Vector2(-half - line, line * 0.7f), at + new Vector2(half + line, line * 0.7f), at - new Vector2(0f, height + line * 1.8f), Aged(edge));
+        pen.Triangle(at - new Vector2(half, 0f), at + new Vector2(half, 0f), at - new Vector2(0f, height), Aged(leaves));
     }
 
     private static void House(MapPen pen, Vector2 at, float scale, Color roof, bool isWhole = true)
@@ -176,7 +250,17 @@ public static class MapSigns
         }
         Body(2.2f, Plaster);
         Body(1.2f, Ink);
-        Body(0f, Seat);
+        Body(0f, MapLook.Now.IsInked ? Plaster : Seat);
+        if (MapLook.Now.IsInked)
+        {
+            void Top(float middle, float foot, float half) => pen.Triangle(
+                at + new Vector2(middle - half, foot) * scale, at + new Vector2(middle + half, foot) * scale, at + new Vector2(middle, foot - half * 1.9f) * scale, Roof);
+            Top(-5.1f, -4.2f, 2.5f);
+            Top(5.1f, -4.2f, 2.5f);
+            Top(0f, -6f, 2.6f);
+            pen.Box(at.X - 1.3f * scale, at.Y + 1.4f * scale, at.X + 1.3f * scale, at.Y + 4.5f * scale, Ink);
+            return;
+        }
         pen.Box(at.X - 1.3f * scale, at.Y + 1.4f * scale, at.X + 1.3f * scale, at.Y + 4.5f * scale, Plaster);
     }
 

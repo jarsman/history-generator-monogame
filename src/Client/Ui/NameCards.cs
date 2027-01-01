@@ -17,9 +17,9 @@ public sealed class NameCards
     private const int Width = 340;
     private const int Margin = 8;
 
-    private readonly WrappedText _name = new(19, Theme.Gold);
+    private readonly WrappedText _name = new(19, Theme.Accent, isTitle: true);
     private readonly WrappedText _about = new(15, Theme.Faded);
-    private readonly WrappedText _deed = new(15, Theme.Paper);
+    private readonly WrappedText _deed = new(15, Theme.Text);
     private readonly Button _open;
     private readonly Label _openText;
     private readonly Button _close;
@@ -33,8 +33,8 @@ public sealed class NameCards
     public NameCards()
     {
         _card.Background = new SolidBrush(Theme.Panel);
-        _card.Border = new SolidBrush(Theme.Gold);
-        _card.BorderThickness = new Thickness(1);
+        _card.Border = new SolidBrush(Theme.Look.Gold);
+        _card.BorderThickness = new Thickness(Theme.Look.CardEdgeWidth);
         _open = Theme.TallButton(OpenShown, out _openText);
         _close = Theme.TallButton(Hide, out _closeText);
         Theme.MarkMain(_open, _openText);

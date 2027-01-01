@@ -230,7 +230,8 @@ rest builds without the WebAssembly tools. The tests of a pull request build its
 |---|---|
 | `src/` | The projects |
 | `data/defs/` | Races, biomes, goods, techs and other definitions, as JSON |
-| `assets/fonts/` | Noto Sans SC, cut down by `tools/make_font.py` to the characters we need |
+| `assets/fonts/` | Noto Sans SC for every language, and Alegreya and Grenze Gotisch for the old manuscript, cut down by `tools/make_font.py` to the characters we need |
+| `assets/themes/` | How the client looks: colours, fonts, ornaments and map. `manuscript.json` is the Legends Viewer, `night.json` the idle game |
 | `locale/` | Every text in English, Simplified Chinese and Indonesian, as gettext files |
 | `docs/` | The reference of the world format |
 | `tests/reference/` | What known worlds are like: the hashes of 162 backstories and 164 chronicles of up to 1,000 years, the texts of 61 worlds, and one whole world. The land of 102 worlds is still that of the Godot prototype |
@@ -296,5 +297,6 @@ the tests on Windows, macOS and Linux.
 
 ## License
 
-All rights reserved. See [LICENSE](LICENSE). The font in `assets/fonts/` is not ours: it is
-under the [SIL Open Font License](assets/fonts/OFL.txt).
+All rights reserved. See [LICENSE](LICENSE). The fonts in `assets/fonts/` are not ours: they are
+under the SIL Open Font License ([Noto Sans SC](assets/fonts/OFL.txt), [Alegreya](assets/fonts/Alegreya-OFL.txt),
+[Grenze Gotisch](assets/fonts/GrenzeGotisch-OFL.txt)).
