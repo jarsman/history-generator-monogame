@@ -24,6 +24,8 @@ public sealed partial class WorldScreen : Screen
     /// <summary>From here on, whoever waits is told that it takes a while.</summary>
     private const int LongYears = 300;
 
+    private const int MapInfoHeight = 120;
+
     /// <summary>How near to a site a click must be, in cells.</summary>
     private const int Reach = 2;
 
@@ -32,7 +34,6 @@ public sealed partial class WorldScreen : Screen
 
     private readonly GameClient _game;
     private readonly IReadOnlyDictionary<string, string> _definitions;
-    private readonly Label _title = new() { Font = Theme.TitleFont(22), TextColor = Theme.Look.Title };
     private readonly Label _seedCaption = Theme.Caption();
     private readonly TextBox _seed = Theme.TextBox("");
     private readonly Button _back;
@@ -52,6 +53,7 @@ public sealed partial class WorldScreen : Screen
     private readonly Picker _view;
     private readonly Picker _names;
     private readonly TextPane _info = new();
+    private Grid? _mapInfo;
     private readonly LegendBrowser _legends;
     private readonly MapPane _map;
     private readonly Panel _root = new();
@@ -90,8 +92,7 @@ public sealed partial class WorldScreen : Screen
         _another = Theme.Button(MakeAnother, out _anotherText);
         _settings = Theme.Button(() => ShowSettings(!_showsSettings), out _settingsText);
         _meet = Theme.Door(() => Enter(Tab.Legends, _invitation!.Target), out _meetTitle, out _meetAbout);
-        _wander = Theme.Door(() => Enter(Tab.Map), out _wanderTitle, out _wanderAbout);
-        _stories = Theme.Button(() => Enter(Tab.Legends, new LegendRef(Chapter.Tales)), out _storiesText);
+        _wander = Theme.Door(() => Enter(Tab.Map), out _wanderTitle, out _);
         _choose = Theme.Button(() =>
         {
             _showsSettings = true;
@@ -129,7 +130,7 @@ public sealed partial class WorldScreen : Screen
         {
             Enter(Tab.Map);
             Play(0);
-        }, out _watchTitle, out _watchAbout);
+        }, out _watchTitle, out _);
         _seed.KeyDown += (_, e) =>
         {
             if (e.Data == Keys.Enter)
@@ -183,7 +184,6 @@ public sealed partial class WorldScreen : Screen
 
     public override void Translate(Phrasebook phrases)
     {
-        _title.Write(phrases["ui.title"]);
         _cards.Translate(phrases);
         _seedCaption.Write(phrases["ui.seed"]);
         foreach ((Tab tab, _, Label text) in _tabs)
@@ -224,7 +224,7 @@ public sealed partial class WorldScreen : Screen
         }
         foreach (Button button in (Button[])[_generate, _another, _base, _back])
         {
-            button.VerticalAlignment = VerticalAlignment.Stretch;
+            button.VerticalAlignment = isPaged ? VerticalAlignment.Bottom : VerticalAlignment.Stretch; // beside a picker, which has a caption above it
             button.Height = isPaged ? Theme.FingerSize : null;
         }
         _seed.Height = isPaged ? Theme.FingerSize : null;
@@ -308,17 +308,24 @@ public sealed partial class WorldScreen : Screen
         }
     }
 
-    /// <summary>The map in the middle, with the controls on its left and the legends on its right.</summary>
+    /// <summary>Whether a wide window has the controls beside the map. The viewer that stands alone shows them only when asked. In the other one, they hold the way back.</summary>
+    private bool HasSidebar => _showsSettings || !_game.OpensViewer;
+
+    /// <summary>The map with the legends on its right, and the controls on its left when they are wanted.</summary>
     private Grid BuildWide()
     {
-        Widget[] settings = _showsSettings ? [SeedField(), _size.Root, _climate.Root, _years.Root, _generate] : [];
-        Theme.MarkPicked(_settings, _settingsText, _showsSettings);
-        Grid left = Rows([ProportionType.Auto, ProportionType.Fill],
-            Stack([_title, _another, _settings, .. settings, _view.Root, _names.Root, _language.Root, Leave]), _info).AsPanel();
-        left.Width = 280;
         _info.Height = _info.Width = null;
         _legends.Root.AsPanel();
         _legends.Root.Width = 540;
+        if (!HasSidebar)
+        {
+            return Columns([ProportionType.Fill, ProportionType.Auto], BuildMap(), _legends.Root);
+        }
+        Widget[] settings = _showsSettings ? [SeedField(), _size.Root, _climate.Root, _years.Root, _generate] : [];
+        Theme.MarkPicked(_settings, _settingsText, _showsSettings);
+        Grid left = Rows([ProportionType.Auto, ProportionType.Fill],
+            Stack([_settings, .. settings, _another, _view.Root, _names.Root, _language.Root, Leave]), _info).AsPanel();
+        left.Width = 280;
         return Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto], left, BuildMap(), _legends.Root);
     }
 
@@ -330,17 +337,16 @@ public sealed partial class WorldScreen : Screen
         {
             Theme.MarkTab(button, text, tab == _tab);
         }
-        _info.Height = _tab == Tab.Map && !_isLow ? 100 : null;
         _legends.Root.Width = null;
         Widget page = _tab switch
         {
             Tab.Legends => _legends.Root,
-            Tab.Map when _isLow => Columns([ProportionType.Fill, ProportionType.Auto], BuildMap(), MapSide(width: 230)),
-            Tab.Map => Rows([ProportionType.Fill, ProportionType.Auto], BuildMap(), MapSide(width: null)),
+            Tab.Map when _isLow => Columns([ProportionType.Fill, ProportionType.Auto], BuildMap(), MapInfo(width: 230)),
+            Tab.Map => Rows([ProportionType.Fill, ProportionType.Auto], BuildMap(), MapInfo(width: null)),
             _ when _isLow => Rows([ProportionType.Auto, ProportionType.Fill],
                 Stack(
                     Columns([.. halves, ProportionType.Part], SeedField(), _size.Root, _climate.Root),
-                    Columns([.. halves, ProportionType.Part], _years.Root, _names.Root, _language.Root),
+                    Columns([.. halves, .. halves], _years.Root, _names.Root, _view.Root, _language.Root),
                     Columns([.. halves, ProportionType.Part], _generate, _another, Leave)),
                 _info),
             _ => Rows([ProportionType.Auto, ProportionType.Fill],
@@ -349,7 +355,7 @@ public sealed partial class WorldScreen : Screen
                     Columns(halves, SeedField(), _years.Root),
                     Columns(halves, _generate, _another),
                     Columns(halves, _names.Root, _language.Root),
-                    Leave),
+                    Columns(halves, _view.Root, Leave)),
                 _info),
         };
         if (_tab != Tab.Map)
@@ -366,12 +372,13 @@ public sealed partial class WorldScreen : Screen
             Columns([.. _tabs.Select(_ => ProportionType.Part)], [.. _tabs.Select(t => t.Button)]));
     }
 
-    /// <summary>What belongs to the map: how it is painted, and what was picked on it.</summary>
-    private Grid MapSide(int? width)
+    /// <summary>What was picked on the map. It takes no room before that.</summary>
+    private Grid MapInfo(int? width)
     {
-        Grid side = Rows([ProportionType.Auto, ProportionType.Fill], _view.Root, _info).AsPanel();
-        side.Width = width;
-        return side;
+        _mapInfo = Rows([ProportionType.Fill], _info).AsPanel();
+        _mapInfo.Width = width;
+        _mapInfo.Height = width is null ? MapInfoHeight : null;
+        return _mapInfo;
     }
 
     /// <summary>The ways to other screens. The viewer that stands alone has no idle game to go back to.</summary>
@@ -535,9 +542,14 @@ public sealed partial class WorldScreen : Screen
             ?? (IsBusy ? WorkingText
             : _world is null || _book is null ? ""
             : _map.PointedCell is { } cell && !(_isPaged && _tab == Tab.World) ? WorldTexts.Cell(_world, _book, cell, MarkerNear(cell, 1)?.SiteId, _year == _world.Atlas!.EndYear)
-            : _isPaged && _tab == Tab.Map ? WorldTexts.Hint(phrases)
+            : _isPaged && _tab == Tab.Map ? ""
             : _isPaged ? $"{WorldTexts.MadeIn(_yearsMade, _clock.Elapsed, phrases)}\n\n{WorldTexts.Summary(_world, phrases)}"
             : $"{WorldTexts.MadeIn(_yearsMade, _clock.Elapsed, phrases)}\n\n{WorldTexts.Summary(_world, phrases)}\n\n{WorldTexts.Hint(phrases)}\n\n{phrases["viewer.keys"]}");
         _info.Show([new TextBlock(TextStyle.Body, text)]);
+        _pointed.Write(_world is not null && _book is not null && _map.PointedCell is { } under ? WorldTexts.Line(_world, _book, under) : phrases["ui.cell_any"]);
+        if (_mapInfo is not null)
+        {
+            _mapInfo.Visible = text != "";
+        }
     }
 }

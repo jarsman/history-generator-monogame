@@ -32,7 +32,8 @@ public sealed class MapPainter
     private const float EdgeWidth = 2f;
 
     private static readonly Color Sea = new(0x90, 0xba, 0xc8);
-    private static readonly Color Deep = new(0x83, 0xb0, 0xc1);
+    private const float Deepest = 0.36f;
+    private static readonly Color DeepInk = new(0x3f, 0x66, 0x74);
     private static readonly Color Plain = new(0xe9, 0xe3, 0xd0);
 
     private static readonly Dictionary<string, Color> Biomes = new()
@@ -67,7 +68,7 @@ public sealed class MapPainter
         _map = map;
         _look = look ?? MapLook.Now;
         _edge = Math.Max(1, (int)MathF.Round(EdgeWidth * map.Size / 129f));
-        _fromLand = _look.IsInked ? StepsFrom(i => map.WaterOf(i) == Water.Land, _edge * (InkedSea.Length - 1)) : [];
+        _fromLand = _look.IsDetailed ? StepsFrom(i => map.WaterOf(i) == Water.Land, _edge * (InkedSea.Length - 1)) : [];
         _biomes = [.. map.Land.Biomes.Select(b => Biomes.TryGetValue(b.Key, out Color color) ? color : Color.Lerp(FromHex(b.Color), Paper, 0.5f))];
     }
 
@@ -90,7 +91,7 @@ public sealed class MapPainter
     }
 
     /// <summary>Which of the lines along the coast a cell of the sea lies behind, from 0 next to the land. All are 0 where there are no lines.</summary>
-    public int RingOf(int cell) => _look.IsInked && _map.WaterOf(cell) == Water.Ocean ? Math.Min(InkedSea.Length - 1, (_fromLand[cell] - 1) / _edge) : 0;
+    public int RingOf(int cell) => _look.IsDetailed && _map.WaterOf(cell) == Water.Ocean ? Math.Min(InkedSea.Length - 1, (_fromLand[cell] - 1) / _edge) : 0;
 
     /// <summary>How many steps each cell is from the nearest one of a kind. More than the most is not counted further.</summary>
     private int[] StepsFrom(Func<int, bool> isStart, int most)
@@ -153,7 +154,7 @@ public sealed class MapPainter
                 var region = new Color((int)(hash & 0xFF), (int)((hash >> 8) & 0xFF), (int)((hash >> 16) & 0xFF));
                 return Color.Lerp(region, isLand ? Paper : Sea, isLand ? 0.62f : 0.85f);
             case var _ when !isLand:
-                return WaterAt(i);
+                return WaterAt(view, i);
             case MapView.Temperature:
                 return Blend(Step((cell.Temperature + 25) / 60f, 12), new(0x7f, 0xa3, 0xc9), new(0xf3, 0xee, 0xda), new(0xc9, 0x6a, 0x50));
             case MapView.Rainfall:
@@ -173,12 +174,26 @@ public sealed class MapPainter
         }
     }
 
-    private Color WaterAt(int i) => _look.IsInked ? _map.WaterOf(i) == Water.Lake ? InkedLake : InkedSea[RingOf(i)] : _map.WaterOf(i) == Water.Lake ? Shallows : _map.Cells[i].Elevation switch
+    /// <summary>Beside the map. On an inked one, the sea goes on there.</summary>
+    public Color Beyond(MapView view) => _look is { IsInked: true, IsDetailed: false } && view == MapView.Elevation ? Color.Lerp(_look.Sea[2], DeepInk, Deepest) : _look.Around;
+
+    /// <summary>Darker the deeper it is. Only the map of heights tells more than three depths apart.</summary>
+    private Color WaterAt(MapView view, int i)
     {
-        > -250 => Shallows,
-        > -1500 => Sea,
-        _ => Deep,
-    };
+        int depth = -_map.Cells[i].Elevation;
+        if (_look.IsDetailed)
+        {
+            return _map.WaterOf(i) == Water.Lake ? InkedLake : InkedSea[RingOf(i)];
+        }
+        if (_map.WaterOf(i) == Water.Lake)
+        {
+            return _look.Sea[0];
+        }
+        Color color = _look.Sea[depth switch { < 250 => 0, < 1500 => 1, _ => 2 }];
+        return view == MapView.Elevation && _look.IsInked
+            ? Color.Lerp(color, DeepInk, depth switch { < 100 => 0f, < 250 => 0.08f, < 700 => 0.1f, < 1500 => 0.18f, < 2500 => 0.25f, _ => Deepest })
+            : color;
+    }
 
     /// <summary>The land of each realm in its colour. What nobody owns is pale.</summary>
     private Color RealmsAt(int i)

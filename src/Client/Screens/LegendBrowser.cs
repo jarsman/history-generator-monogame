@@ -16,7 +16,7 @@ namespace Client.Screens;
 public sealed class LegendBrowser : IDisposable
 {
     /// <summary>Enough for "Copied" in every language.</summary>
-    private const int CopyWidth = 92;
+    private const int ToolWidth = 84;
 
     /// <summary>The kind of page that shows the plan of a place.</summary>
     private const string PlanKind = "plan";
@@ -42,8 +42,14 @@ public sealed class LegendBrowser : IDisposable
     private readonly Label _contentsText;
     private readonly Button _back;
     private readonly Button _forward;
+    private readonly Label _searchText;
+    private readonly Button _searchButton;
+    private readonly Label _moreText;
+    private readonly Button _more;
     private readonly Label _copyText;
     private readonly Button _copy;
+    private bool _isSearching;
+    private bool _showsMore;
     private readonly Func<string, Task<bool>>? _copier;
     private readonly Grid _tools;
     private readonly Label _searchCaption = Theme.Caption();
@@ -91,9 +97,27 @@ public sealed class LegendBrowser : IDisposable
         _plan.NumberPicked += number => _text.ScrollTo(_entriesFrom + number);
         _copier = copier;
         _copy = Theme.TallButton(Copy, out _copyText);
-        _copy.Width = CopyWidth;
         _copy.Visible = false;
         _back = Theme.TallButton(GoBack, out _backText);
+        _searchButton = Theme.TallButton(() =>
+        {
+            if (_isSearching)
+            {
+                EndSearch();
+            }
+            else
+            {
+                BeginSearch();
+            }
+        }, out _searchText);
+        _more = Theme.TallButton(() =>
+        {
+            _showsMore = !_showsMore;
+            ShowTools();
+            Compose(_text.Scroll);
+        }, out _moreText);
+        _searchButton.Visible = _more.Visible = false;
+        _searchButton.Width = _more.Width = ToolWidth;
         _forward = Theme.TallButton(() => Travel(_future, _past), out _forwardText);
         Button contents = Theme.TallButton(OpenContents, out _contentsText);
         _backText.Font = _forwardText.Font = Theme.Font(26);
@@ -110,7 +134,8 @@ public sealed class LegendBrowser : IDisposable
         var layout = new Layout();
         _tools = layout.Even(8, _filter.Root, layout.Stack(3, _searchCaption, _search));
         Root = layout.Rows(8,
-            (ProportionType.Auto, layout.Columns(8, false, (ProportionType.Auto, _back), (ProportionType.Auto, _forward), (ProportionType.Fill, contents), (ProportionType.Auto, _copy))),
+            (ProportionType.Auto, layout.Columns(8, false, (ProportionType.Auto, _back), (ProportionType.Auto, _forward), (ProportionType.Fill, contents), (ProportionType.Auto, _searchButton), (ProportionType.Auto, _more))),
+            (ProportionType.Auto, _copy),
             (ProportionType.Auto, _tools),
             (ProportionType.Auto, _plan),
             (ProportionType.Fill, _text),
@@ -227,7 +252,7 @@ public sealed class LegendBrowser : IDisposable
     public void Say(string text)
     {
         _pages = null;
-        _copy.Visible = _plan.Visible = _desk.Visible = false;
+        _copy.Visible = _plan.Visible = _desk.Visible = _searchButton.Visible = _more.Visible = false;
         _tools.Visible = false;
         _text.Show([new TextBlock(TextStyle.Body, text)]);
     }
@@ -246,10 +271,28 @@ public sealed class LegendBrowser : IDisposable
     /// <summary>Lets the reader write what to search for.</summary>
     public void BeginSearch()
     {
-        if (_tools.Visible && Root.Desktop is { } desktop)
+        if (_pages is null)
+        {
+            return;
+        }
+        _isSearching = true;
+        ShowTools();
+        if (Root.Desktop is { } desktop)
         {
             desktop.FocusedKeyboardWidget = _search;
         }
+    }
+
+    /// <summary>Puts the search away, and shows all again that it had left out.</summary>
+    private void EndSearch()
+    {
+        _isSearching = false;
+        if (_now.Search != "" || _now.Filter != 0)
+        {
+            (_now.Search, _now.Filter, _now.Scroll) = ("", 0, 0f);
+            Show();
+        }
+        ShowTools();
     }
 
     private void OpenContents()
@@ -336,6 +379,7 @@ public sealed class LegendBrowser : IDisposable
         _now.Scroll = _text.Scroll;
         _past.Push(_now);
         _future.Clear();
+        _isSearching = false;
         _now = visit;
         Show();
     }
@@ -365,6 +409,7 @@ public sealed class LegendBrowser : IDisposable
         {
             _now.Scroll = _text.Scroll;
             to.Push(_now);
+            _isSearching = false;
             _now = visit;
             Show();
         }
@@ -381,7 +426,17 @@ public sealed class LegendBrowser : IDisposable
         }
     }
 
-    private void ShowTools() => _tools.Visible = _pages is not null && !(IsLow && _now.Target == LegendPages.Desk);
+    /// <summary>The search and what can be done with the page take no room until they are asked for.</summary>
+    private void ShowTools()
+    {
+        bool isDesk = _now.Target == LegendPages.Desk;
+        _searchButton.Visible = _pages is not null && !(IsLow && isDesk);
+        _more.Visible = _pages is not null && !isDesk && _now.Target.Kind != PlanKind;
+        _tools.Visible = _searchButton.Visible && _isSearching;
+        _copy.Visible = _copier is not null && _pages is not null && (isDesk || (_more.Visible && _showsMore));
+        Theme.MarkPicked(_searchButton, _searchText, _isSearching);
+        Theme.MarkPicked(_more, _moreText, _showsMore);
+    }
 
     private void SaveDraft()
     {
@@ -423,8 +478,11 @@ public sealed class LegendBrowser : IDisposable
         _forward.Enabled = _future.Count > 0;
         _backText.TextColor = _back.Enabled ? Theme.Text : Theme.Line;
         _forwardText.TextColor = _forward.Enabled ? Theme.Text : Theme.Line;
+        _isSearching |= _now.Search != "" || _now.Filter != 0;
         ShowTools();
-        _copy.Visible = _copier is not null && _now.Target.Kind != PlanKind;
+        _searchText.Write(_pages!.Phrases["viewer.search"]);
+        _moreText.Write(_pages.Phrases["viewer.more"]);
+        _forward.Visible = _forward.Enabled;
         _copyText.Write(_pages!.Phrases["legends.copy"]);
         _isFilling = true;
         _desk.Visible = _now.Target == LegendPages.Desk;
@@ -533,11 +591,12 @@ public sealed class LegendBrowser : IDisposable
         {
             actions.Add((phrases.Fill("desk.on_map", ("count", route.Stops.Count)), RouteLink));
         }
-        if (_now.Target.Kind == "event" || StoryDraft.CanKeep(_now.Target))
+        bool isWriting = _showsMore || _isPicking;
+        if (isWriting && (_now.Target.Kind == "event" || StoryDraft.CanKeep(_now.Target)))
         {
             actions.Add((phrases[Draft.Has(_now.Target) ? "desk.unkeep" : "desk.keep"], KeepLink));
         }
-        if (!isDesk && blocks.Any(b => b.Style == TextStyle.Item && b.Target is { Kind: "event" }))
+        if (isWriting && !isDesk && blocks.Any(b => b.Style == TextStyle.Item && b.Target is { Kind: "event" }))
         {
             actions.Add((phrases[_isPicking ? "desk.picked" : "desk.pick"], PickingLink));
         }
@@ -546,7 +605,7 @@ public sealed class LegendBrowser : IDisposable
             actions.Add((phrases[here.All(Draft.Moments.Contains) ? "desk.unpick_all" : "desk.pick_all"], PickAllLink));
         }
         int taken = Draft.Kept.Count + Draft.Moments.Count;
-        if (!isDesk && actions.Count > 0 && taken > 0)
+        if (isWriting && !isDesk && actions.Count > 0 && taken > 0)
         {
             actions.Add((phrases.Fill("desk.open", ("count", taken)), LegendPages.Desk));
         }

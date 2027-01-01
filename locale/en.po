@@ -368,6 +368,18 @@ msgstr "History of {site}"
 msgid "ui.click_site"
 msgstr "Pick a site to read its history. Zoom with two fingers or the wheel."
 
+msgid "ui.cell_sea"
+msgstr "{region}: sea, {depth} m deep, {temperature} °C"
+
+msgid "ui.cell_lake"
+msgstr "{region}: lake, {elevation} m above the sea, {temperature} °C"
+
+msgid "ui.cell_land"
+msgstr "{region}: {biome}, {elevation} m high, {temperature} °C"
+
+msgid "ui.cell_any"
+msgstr "Point at the land or the sea to read about it."
+
 msgid "ui.cell_site"
 msgstr "Site: {site}"
 
@@ -6725,20 +6737,17 @@ msgstr "Search here as well"
 msgid "viewer.headline"
 msgstr "{years} years happened here.\nNobody wrote them."
 
-msgid "viewer.about"
-msgstr "Rulers, thieves and saints lived it month by month, and each of them has a page."
-
 msgid "viewer.meet"
 msgstr "Meet {name}"
 
 msgid "viewer.wander"
 msgstr "Wander the map"
 
-msgid "viewer.wander_about"
-msgstr "Pick a town and read what happened there."
+msgid "viewer.search"
+msgstr "Search"
 
-msgid "viewer.stories"
-msgstr "All its stories"
+msgid "viewer.more"
+msgstr "More"
 
 msgid "viewer.another"
 msgstr "Another world"
@@ -6750,10 +6759,7 @@ msgid "viewer.keys"
 msgstr "Space plays the years, Backspace goes back a page, Ctrl+F searches."
 
 msgid "viewer.watch"
-msgstr "Watch the {years} years go by"
-
-msgid "viewer.watch_about"
-msgstr "Borders move, realms rise and fall. Stop at any moment to ask why."
+msgstr "Watch {years} years"
 
 msgid "viewer.year"
 msgstr "Year {year}"

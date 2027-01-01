@@ -22,9 +22,13 @@
   "ornaments": { "paper": false, "frames": false, "margins": false, "underlines": false, "bullet": "•", "cardEdge": 1 },
   "map": {
     "inked": false,
+    "detailed": false,
+    "signShare": 1,
+    "markerRoom": 0,
     "paper": "#fbf8f1",
     "ink": "#2b2a33",
     "around": "#120f18",
+    "sea": ["#9cc3cf", "#90bac8", "#83b0c1"],
     "coast": "#4d7d92",
     "river": "#5c94ab",
     "border": "#6a3f38",

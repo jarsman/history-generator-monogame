@@ -31,6 +31,7 @@ public sealed class MapSheet : IDisposable
     private readonly (Vector2 Place, float Size)[] _seaMarks;
     private int _step = int.MinValue;
     private (Vector2 Center, float Zoom, Point Size)? _drawn;
+    private (IReadOnlyList<MapMarker> Of, float Zoom, HashSet<MapMarker> Markers)? _shown;
 
     /// <summary>How large the badge of a stop is, in pixels of the camera.</summary>
     public const float BadgeSize = 11f;
@@ -40,7 +41,7 @@ public sealed class MapSheet : IDisposable
         _canvas = new Canvas(device);
         _map = map;
         _painter = new MapPainter(map, _look);
-        _seaMarks = _look.IsInked ? FindOpenSea() : [];
+        _seaMarks = _look.IsDetailed ? FindOpenSea() : [];
     }
 
     private bool HasSigns => _view is MapView.Realms or MapView.Biome;
@@ -85,6 +86,34 @@ public sealed class MapSheet : IDisposable
     public static bool HasBadge(IReadOnlyList<Point> stops, int stop, float zoom) =>
         !stops.Take(stop).Any(s => Vector2.Distance(s.ToVector2(), stops[stop].ToVector2()) * zoom < BadgeSize * 1.6f);
 
+    /// <summary>The sites with a sign. Of two that are too near to each other, the lesser one waits until the map is larger.</summary>
+    public IReadOnlyCollection<MapMarker> MarkersAt(float zoom)
+    {
+        if (_look.MarkerRoom <= 0f)
+        {
+            return _map.Markers;
+        }
+        if (_shown is not { } last || last.Of != _map.Markers || last.Zoom != zoom)
+        {
+            _shown = last = (_map.Markers, zoom, Spread(_map.Markers, _look.MarkerRoom / zoom));
+        }
+        return last.Markers;
+    }
+
+    /// <summary>The markers that are at least this many cells from every greater one. All seats of realms are among them.</summary>
+    public static HashSet<MapMarker> Spread(IEnumerable<MapMarker> markers, float room)
+    {
+        var kept = new HashSet<MapMarker>();
+        foreach (MapMarker marker in markers.OrderByDescending(m => m.Kind == MarkerKind.Seat).ThenByDescending(m => m.Kind == MarkerKind.Town).ThenByDescending(m => m.Rank).ThenBy(m => m.SiteId))
+        {
+            if (marker.Kind == MarkerKind.Seat || !kept.Any(k => Vector2.Distance(new(k.X, k.Y), new(marker.X, marker.Y)) < room))
+            {
+                kept.Add(marker);
+            }
+        }
+        return kept;
+    }
+
     /// <summary>What the camera sees. Null as long as nothing was drawn.</summary>
     public Texture2D? Picture => _canvas.Picture;
 
@@ -98,7 +127,7 @@ public sealed class MapSheet : IDisposable
             return;
         }
         _drawn = (camera.Center, camera.Zoom, size);
-        _canvas.Begin(size, _look.Around);
+        _canvas.Begin(size, _painter.Beyond(_view));
         _canvas.Place(camera.ToView(Vector2.Zero) * scale, camera.Zoom * scale);
         _canvas.Draw(_areas, 0, _areas.VertexCount);
 
@@ -116,7 +145,7 @@ public sealed class MapSheet : IDisposable
         _pen.Clear();
         float markerSize = MathF.Round(Math.Clamp(0.45f + camera.Zoom / 16f, 0.6f, 2.2f), 2);
         // The largest come last, and lie over the others.
-        foreach (MapMarker marker in _map.Markers.OrderBy(m => m.Kind == MarkerKind.Seat).ThenBy(m => m.Rank))
+        foreach (MapMarker marker in MarkersAt(camera.Zoom).OrderBy(m => m.Kind == MarkerKind.Seat).ThenBy(m => m.Rank))
         {
             Vector2 place = camera.ToView(new Vector2(marker.X + 0.5f, marker.Y + 0.5f));
             if (camera.IsInView(place))
@@ -265,9 +294,9 @@ public sealed class MapSheet : IDisposable
         int[] curves = [.. _outlines!.CurvesIn(squares)];
         if (_view == MapView.Realms)
         {
-            DrawCurves(curves, IsBorder, line * Math.Clamp(1.1f + zoom / 14f, 1.2f, 3f), _look.Border, isDashed: _look.IsInked);
+            DrawCurves(curves, IsBorder, line * Math.Clamp(1.1f + zoom / 14f, 1.2f, 3f), _look.Border, isDashed: _look.IsDetailed);
         }
-        if (_look.IsInked)
+        if (_look.IsDetailed)
         {
             DrawCurves(curves, IsSeaLine, line * 0.8f, Color.Lerp(_look.Around, _look.Ink, 0.5f));
         }

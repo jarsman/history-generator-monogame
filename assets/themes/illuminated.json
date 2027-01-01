@@ -1,0 +1,37 @@
+{
+  "colors": {
+    "ground": "#d8c08f",
+    "panel": "#e6d3a8",
+    "field": "#f1e3c0",
+    "fieldLit": "#dfbf86",
+    "line": "#8a6a3d",
+    "text": "#2b1a0c",
+    "faded": "#614a2b",
+    "accent": "#9a2413",
+    "title": "#2b1a0c",
+    "link": "#9a2413",
+    "pressed": "#cdb17a",
+    "fill": "#cdb17a",
+    "lifeBar": "#5d7c9f",
+    "aimFill": "#d99a7c",
+    "main": "#9a2413",
+    "mainText": "#fbedc8",
+    "gold": "#c9982f"
+  },
+  "fonts": { "body": "Alegreya-Regular.ttf", "bodyScale": 1.14, "title": "GrenzeGotisch-SemiBold.ttf", "titleScale": 1.5 },
+  "ornaments": { "paper": true, "frames": true, "margins": true, "underlines": true, "bullet": "¶", "cardEdge": 3 },
+  "map": {
+    "inked": true,
+    "detailed": true,
+    "signShare": 1,
+    "markerRoom": 0,
+    "paper": "#f1e3c0",
+    "ink": "#33200f",
+    "around": "#dcc594",
+    "sea": ["#c6ad79", "#d4b984", "#dcc594"],
+    "coast": "#33200f",
+    "river": "#6d5330",
+    "border": "#7d1e10",
+    "realm": "#33200f"
+  }
+}

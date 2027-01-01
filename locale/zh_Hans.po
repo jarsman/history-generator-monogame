@@ -368,6 +368,18 @@ msgstr "{site}的历史"
 msgid "ui.click_site"
 msgstr "选一个地点，阅读它的历史。用双指或滚轮缩放。"
 
+msgid "ui.cell_sea"
+msgstr "{region}: sea, {depth} m deep, {temperature} °C"
+
+msgid "ui.cell_lake"
+msgstr "{region}: lake, {elevation} m above the sea, {temperature} °C"
+
+msgid "ui.cell_land"
+msgstr "{region}: {biome}, {elevation} m high, {temperature} °C"
+
+msgid "ui.cell_any"
+msgstr "Point at the land or the sea to read about it."
+
 msgid "ui.cell_site"
 msgstr "地点：{site}"
 
@@ -6725,20 +6737,17 @@ msgstr "也可以在这里搜索"
 msgid "viewer.headline"
 msgstr "这里走过了{years}年，\n没有人写过它。"
 
-msgid "viewer.about"
-msgstr "君王、盗贼与圣徒一月一月地活过，人人都有自己的一页。"
-
 msgid "viewer.meet"
 msgstr "认识{name}"
 
 msgid "viewer.wander"
 msgstr "漫游地图"
 
-msgid "viewer.wander_about"
-msgstr "选一座城镇，读读那里发生过什么。"
+msgid "viewer.search"
+msgstr "Search"
 
-msgid "viewer.stories"
-msgstr "全部故事"
+msgid "viewer.more"
+msgstr "More"
 
 msgid "viewer.another"
 msgstr "换个世界"
@@ -6751,9 +6760,6 @@ msgstr "空格键播放年份，退格键返回上一页，Ctrl+F搜索。"
 
 msgid "viewer.watch"
 msgstr "看{years}年流过"
-
-msgid "viewer.watch_about"
-msgstr "疆界移动，国度兴亡。随时停下，问问为什么。"
 
 msgid "viewer.year"
 msgstr "第{year}年"

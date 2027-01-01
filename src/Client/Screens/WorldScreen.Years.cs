@@ -31,6 +31,9 @@ public sealed partial class WorldScreen
     private readonly Button _play;
     private readonly Label _yearText = new() { Font = Theme.Font(17), TextColor = Theme.Accent, Width = 104, VerticalAlignment = VerticalAlignment.Center };
     private readonly TextPane _news = new();
+
+    /// <summary>The place under the mouse, where nothing else tells about it.</summary>
+    private readonly Label _pointed = Theme.Caption();
     private int _year;
     private int _newsYear;
     private float _newsTime;
@@ -44,8 +47,9 @@ public sealed partial class WorldScreen
     private Grid BuildMap()
     {
         _news.Height = _isLow ? LowNewsHeight : NewsHeight;
-        Grid controls = Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto], _play, _slider, _yearText);
-        VerticalStackPanel strip = Stack(4, _news, controls).AsPanel();
+        Widget[] settings = _isPaged || HasSidebar ? [] : [_settings];
+        Grid controls = Columns([ProportionType.Auto, ProportionType.Fill, ProportionType.Auto, .. settings.Select(_ => ProportionType.Auto)], [_play, _slider, _yearText, .. settings]);
+        VerticalStackPanel strip = Stack(4, [.. HasSidebar || _isPaged ? (Widget[])[] : [_pointed], _news, controls]).AsPanel();
         strip.Padding = new Thickness(14, 8);
         return Rows([ProportionType.Fill, ProportionType.Auto], _map, strip);
     }
@@ -202,7 +206,7 @@ public sealed partial class WorldScreen
     }
 
     /// <summary>The site of the year that is shown nearest to a cell, if there is one that near.</summary>
-    private MapMarker? MarkerNear(Point cell, int reach) => _world!.Map.Markers
+    private MapMarker? MarkerNear(Point cell, int reach) => _map.MarkersShown
         .Where(m => Math.Abs(m.X - cell.X) <= reach && Math.Abs(m.Y - cell.Y) <= reach)
         .MinBy(m => (m.X - cell.X) * (m.X - cell.X) + (m.Y - cell.Y) * (m.Y - cell.Y));
 }

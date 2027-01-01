@@ -130,6 +130,9 @@ public sealed class MapPane : CameraPane
         }
     }
 
+    /// <summary>The sites that can be seen and picked.</summary>
+    public IReadOnlyCollection<MapMarker> MarkersShown => _sheet?.MarkersAt(Camera.Zoom) ?? [];
+
     /// <summary>The corner of the map on the screen.</summary>
     private Vector2 Origin => ActualBounds.Location.ToVector2();
 
@@ -175,7 +178,7 @@ public sealed class MapPane : CameraPane
                 DrawRealm(context, realm, area, taken);
             }
         }
-        foreach (MapMarker marker in _map.Markers.Where(m => m.Kind == MarkerKind.Town && Shown.Zoom >= NamesFrom).OrderByDescending(m => m.Rank))
+        foreach (MapMarker marker in _sheet!.MarkersAt(Shown.Zoom).Where(m => m.Kind == MarkerKind.Town && Shown.Zoom >= NamesFrom).OrderByDescending(m => m.Rank))
         {
             DrawName(context, marker, area, taken);
         }

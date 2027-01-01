@@ -29,6 +29,10 @@ public static class MapSigns
             Mountain(pen, at, size * (1.15f + chance % 5 * 0.07f), line, isSnowy: cell.Elevation > 2900 || cell.Temperature < -6);
             return;
         }
+        if ((chance >> 4) % 100 >= MapLook.Now.SignShare * 100f)
+        {
+            return;
+        }
         if (cell.Elevation > 1300 && chance % 3 == 0)
         {
             Hill(pen, at, size * 0.8f, line);
@@ -177,7 +181,7 @@ public static class MapSigns
             pen.Triangle(top, snowLeft, snowMiddle, new(0xfd, 0xfd, 0xfb));
             pen.Triangle(top, snowMiddle, snowRight, new(0xdc, 0xe2, 0xe4));
         }
-        if (MapLook.Now.IsInked)
+        if (MapLook.Now.IsDetailed)
         {
             // The side in the shade is hatched.
             for (int i = 1; i <= 3; i++)
