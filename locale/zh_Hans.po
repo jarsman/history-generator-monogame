@@ -4631,6 +4631,30 @@ msgstr "{name}的誓言终究没有实现。"
 msgid "tale.vow_open"
 msgstr "{name}的誓言尚未实现。"
 
+msgid "again.blood_harvest"
+msgstr ""
+
+msgid "again.cultivator_rampage"
+msgstr ""
+
+msgid "again.curse_hunger"
+msgstr ""
+
+msgid "again.duel_fought"
+msgstr ""
+
+msgid "again.famine"
+msgstr ""
+
+msgid "again.flock_gathered"
+msgstr ""
+
+msgid "again.flock_scattered"
+msgstr ""
+
+msgid "again.granary_shut"
+msgstr ""
+
 msgid "tale.law_again"
 msgstr "{date}，{figure}又一次触犯同一条规矩，受害的仍是{victim}。"
 

@@ -39,7 +39,26 @@ public sealed partial class LegendBook
 
         /// <summary>Looks, habits and the like that were told of someone.</summary>
         public HashSet<string> Traits { get; } = [];
+
+        /// <summary>What came to whom, as <see cref="DeedOf"/> names it.</summary>
+        public HashSet<string> Deeds { get; } = [];
     }
+
+    /// <summary>
+    /// What can come to the same people many times, and the roles that make it the same. The second time it is told in
+    /// few words, by a text that begins with "again.". Without roles it is the same two people, whoever won.
+    /// </summary>
+    private static readonly Dictionary<string, string[]> Recurring = new()
+    {
+        ["event.blood_harvest"] = ["figure"],
+        ["event.cultivator_rampage"] = ["figure"],
+        ["event.curse_hunger"] = ["civ", "figure", "traitor"],
+        ["event.duel_fought"] = [],
+        ["event.famine"] = ["civ"],
+        ["event.flock_gathered.crowd"] = ["figure"],
+        ["event.flock_scattered"] = ["figure"],
+        ["event.granary_shut"] = ["civ", "figure"],
+    };
 
     /// <summary>Events whose own words say that two people became friends.</summary>
     private static readonly string[] TellsFriendship = ["event.befriended", "event.blackmail_ended", "event.feast"];
@@ -160,7 +179,8 @@ public sealed partial class LegendBook
             {
                 date = Phrases["tale.same_month"]; // it does not follow from the scene before
             }
-            List<string> sentences = [IsAgain(tale.Scenes, i) ? TellAgain(scene, date) : Tell(scene, date)];
+            bool isRepeated = DeedOf(scene) is { } deed && !reader.Deeds.Add(deed);
+            List<string> sentences = [IsAgain(tale.Scenes, i) ? TellAgain(scene, date) : Tell(scene, date, isRepeated)];
             sentences.AddRange(TellVow(scene));
             if (Finder.HarmIn(scene) is var (by, to))
             {
@@ -316,6 +336,19 @@ public sealed partial class LegendBook
         Fact scene = scenes[index];
         return scene.Text("type") == "event.law_broken" && scenes.Take(index).Any(s => s.Text("type") == "event.law_broken" && s.Text("params_json") == scene.Text("params_json")
             && ((string[])["figure", "victim"]).All(r => WhoIs(s, r) == WhoIs(scene, r)));
+    }
+
+    /// <summary>What a scene has in common with others that are the same to a reader. Null if each of its kind is told in full.</summary>
+    private string? DeedOf(Fact scene)
+    {
+        // Each kind of famine has words of its own, but it is the same hunger.
+        string type = scene.Text("type") == "event.famine" ? "event.famine" : TemplateOf(scene);
+        if (!Recurring.TryGetValue(type, out string[]? roles))
+        {
+            return null;
+        }
+        IEnumerable<int> who = Facts.ParticipantsOf(scene).Where(p => roles.Length == 0 || roles.Contains(p.Text("role"))).Select(p => p.Number("ref_id"));
+        return $"{type} {string.Join(' ', who.Order())}";
     }
 
     private string TellAgain(Fact scene, string date) => Capitalize(Phrases.Fill("tale.law_again",

@@ -4631,6 +4631,30 @@ msgstr "Sumpah {name} tidak pernah terpenuhi."
 msgid "tale.vow_open"
 msgstr "{name} belum memenuhi sumpahnya."
 
+msgid "again.blood_harvest"
+msgstr ""
+
+msgid "again.cultivator_rampage"
+msgstr ""
+
+msgid "again.curse_hunger"
+msgstr ""
+
+msgid "again.duel_fought"
+msgstr ""
+
+msgid "again.famine"
+msgstr ""
+
+msgid "again.flock_gathered"
+msgstr ""
+
+msgid "again.flock_scattered"
+msgstr ""
+
+msgid "again.granary_shut"
+msgstr ""
+
 msgid "tale.law_again"
 msgstr "{date}, {figure} sekali lagi melanggar hukum yang sama, dan sekali lagi {victim} yang dirugikan."
 

@@ -34,7 +34,8 @@ public class LegendTests
     {
         foreach (Phrasebook other in Phrases.Values)
         {
-            Assert.Equal(Phrases["en"].Keys.Order(StringComparer.Ordinal), other.Keys.Order(StringComparer.Ordinal));
+            // What comes again is told in full in a language that has no short text for it yet.
+            Assert.Equal(Phrases["en"].Keys.Where(k => !k.StartsWith("again.", StringComparison.Ordinal) || other.Has(k)).Order(StringComparer.Ordinal), other.Keys.Order(StringComparer.Ordinal));
         }
     }
 

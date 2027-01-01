@@ -286,8 +286,8 @@ public class NovelTests
     [Fact]
     public void A_fight_after_other_fights_says_how_those_went()
     {
-        string[] fights = [.. All.SelectMany(n => n.Book.Tell(n.Novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text)).Where(l => l.Contains(" in single combat"))];
-        Assert.All((string[])["once before.", "times before, and never lost.", "Until then it had always been", " of those fights"],
+        string[] fights = [.. All.SelectMany(n => n.Book.Tell(n.Novel).Parts.SelectMany(p => p.Lines).Select(l => l.Text)).Where(l => l.Contains(" in single combat") || l.Contains(" fought again, and "))];
+        Assert.All((string[])["once before.", "times before, and never lost.", "Until then it had always been", " fights before."],
             how => Assert.Contains(fights, f => f.Contains(how)));
         Assert.DoesNotContain(fights, f => f.Contains("had won 0"));
     }
@@ -428,5 +428,18 @@ public class NovelTests
             Assert.Equal(10, centuries.Length);
             Assert.Equal(book.Facts.ChronicleEvents.Count(), centuries.Sum(c => pages.List(Chapter.Timeline, c).Lines.Count(l => l.Target?.Kind == "event")));
         }
+    }
+
+    /// <summary>The same ruler shuts the same granaries five times in this novel. Only the first time takes all the words.</summary>
+    [Theory]
+    [InlineData("en", 1)]
+    [InlineData("id", 5)] // It has no short texts yet, so nothing may be missing.
+    public void What_comes_again_is_told_in_few_words(string language, int inFull)
+    {
+        WorldPackage world = WorldBuilder.Build(new WorldSettings(12345), Reference.ReadDefinitions(), 300);
+        var book = new LegendBook(new Facts(world.Tables), HistoryDefinitions.Parse(world.Definitions), Phrasebook.Parse(Reference.ReadLocale(language)));
+        string[] lines = [.. book.Tell(book.FindNovels()[0]).Parts.SelectMany(p => p.Lines).Select(l => l.Text)];
+        string mark = language == "en" ? "and kept the food for the court" : book.Phrases["event.granary_shut"].Split("{civ}")[1].Split("{deaths}")[0];
+        Assert.Equal(inFull, lines.Count(l => l.Contains(mark, StringComparison.Ordinal)));
     }
 }
