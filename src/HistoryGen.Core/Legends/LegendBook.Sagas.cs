@@ -3,10 +3,8 @@ namespace HistoryGen.Core.Legends;
 /// <summary>The stories of the ruling houses, one generation after another.</summary>
 public sealed partial class LegendBook
 {
-    private SagaFinder? _sagas;
-
     /// <summary>The best stories of a house over generations, at most so many. Many worlds have none.</summary>
-    public IReadOnlyList<Saga> FindSagas(int count) => (_sagas ??= new SagaFinder(Facts, Ties, Finder)).Find(count);
+    public IReadOnlyList<Saga> FindSagas(int count) => _finders.Sagas.Find(count);
 
     public string TitleOf(Saga saga) => Sentence("saga.kind_" + NameOf(saga.Burden), ("dynasty", Display("dynasty", saga.House)), ("enemy", EnemyOf(saga)));
 

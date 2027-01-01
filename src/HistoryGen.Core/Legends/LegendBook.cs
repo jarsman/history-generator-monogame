@@ -28,6 +28,7 @@ public sealed partial class LegendBook
 {
     private const string Unknown = "?";
 
+    private readonly StoryFinders _finders;
     private readonly HistoryDefinitions _definitions;
     private readonly Dictionary<string, Dictionary<string, string>> _words;
     private readonly Dictionary<string, string> _joiners;
@@ -35,7 +36,13 @@ public sealed partial class LegendBook
     private readonly Dictionary<string, string> _creatureForms;
 
     public LegendBook(Facts facts, HistoryDefinitions definitions, Phrasebook phrases)
+        : this(facts, definitions, phrases, new StoryFinders(facts))
     {
+    }
+
+    private LegendBook(Facts facts, HistoryDefinitions definitions, Phrasebook phrases, StoryFinders finders)
+    {
+        _finders = finders;
         Facts = facts;
         Phrases = phrases;
         _definitions = definitions;
@@ -55,8 +62,8 @@ public sealed partial class LegendBook
     /// <summary>Whether each name in a text is marked with what it names, for <see cref="LinkedText"/> to read.</summary>
     public bool MarksNames { get; init; }
 
-    /// <summary>The same book, with or without marks on the names.</summary>
-    internal LegendBook WithMarks(bool marksNames) => new(Facts, _definitions, Phrases) { NameStyle = NameStyle, MarksNames = marksNames };
+    /// <summary>The same book, with or without marks on the names. What one of them has found, the other need not search for.</summary>
+    internal LegendBook WithMarks(bool marksNames) => new(Facts, _definitions, Phrases, _finders) { NameStyle = NameStyle, MarksNames = marksNames };
 
     // Names.
 

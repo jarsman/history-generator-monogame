@@ -352,6 +352,8 @@ internal sealed class TaleFinder
     private readonly Ties _ties;
     private readonly Dictionary<int, int> _godOf;
     private readonly Dictionary<Fact, (int Figure, int Weight)[]> _weights = [];
+    private readonly Dictionary<Fact, int[]> _people = [];
+    private readonly Dictionary<Fact, (int By, int To)?> _harms = [];
     private Tale[]? _all;
 
     public TaleFinder(Facts facts, Ties ties)
@@ -393,6 +395,15 @@ internal sealed class TaleFinder
     /// Behind a sentence of a realm stands its ruler, or the regent of a child.
     /// </summary>
     public (int By, int To)? HarmIn(Fact e)
+    {
+        if (!_harms.TryGetValue(e, out (int By, int To)? harm))
+        {
+            _harms[e] = harm = FindHarm(e);
+        }
+        return harm;
+    }
+
+    private (int By, int To)? FindHarm(Fact e)
     {
         string type = e.Text("type");
         (int? By, int? To) pair = type is "event.executed" or "event.exiled"
@@ -692,8 +703,15 @@ internal sealed class TaleFinder
 
     private bool PartOf(Fact e, int figure) => _facts.ParticipantsOf(e).Any(p => IsPerson(p, figure));
 
-    public IEnumerable<int> PeopleIn(Fact e) => _facts.ParticipantsOf(e)
-        .Where(p => p.Text("kind") == "figure" && !Facts.IsBeast(_facts.Get("figure", p.Number("ref_id")))).Select(p => p.Number("ref_id")).Distinct();
+    public IReadOnlyList<int> PeopleIn(Fact e)
+    {
+        if (!_people.TryGetValue(e, out int[]? people))
+        {
+            _people[e] = people = [.. _facts.ParticipantsOf(e)
+                .Where(p => p.Text("kind") == "figure" && !Facts.IsBeast(_facts.Get("figure", p.Number("ref_id")))).Select(p => p.Number("ref_id")).Distinct()];
+        }
+        return people;
+    }
 
     private int? PersonIn(Fact e, string role) => _facts.ParticipantsOf(e)
         .FirstOrDefault(p => p.Text("role") == role && p.Text("kind") == "figure" && !Facts.IsBeast(_facts.Get("figure", p.Number("ref_id"))))?.Number("ref_id");

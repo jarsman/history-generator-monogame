@@ -12,6 +12,9 @@ public sealed partial class WorldScreen
     private const int WelcomeWidth = 520;
     private const int LowWelcomeWidth = 420;
 
+    /// <summary>The first page is on the screen by then, and what follows is done while it is read.</summary>
+    private const int FramesBeforePreparing = 3;
+
     private readonly WrappedText _headline = new(26, Theme.Gold);
     private readonly WrappedText _welcome = new(16, Theme.Paper);
     private readonly Button _watch;
@@ -29,6 +32,7 @@ public sealed partial class WorldScreen
     private readonly Label _chooseText;
     private bool _isWelcoming;
     private Invitation? _invitation;
+    private int _framesToPrepare;
 
     /// <summary>The doors, with the map beside or above them.</summary>
     private Grid BuildWelcome()
@@ -69,6 +73,7 @@ public sealed partial class WorldScreen
         }
         Phrasebook phrases = _game.Phrases;
         bool isReady = !IsBusy && _problem is null && _legends.Pages is not null;
+        _framesToPrepare = isReady ? FramesBeforePreparing : 0;
         _invitation = isReady ? _legends.Pages!.FindFirstStory() : null;
         _headline.Text = isReady ? phrases.Fill("viewer.headline", ("years", _yearsMade)) : _problem ?? WorkingText;
         _welcome.Text = phrases["viewer.about"];

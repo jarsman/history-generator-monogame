@@ -6,9 +6,7 @@ public sealed partial class LegendBook
     /// <summary>Whoever dies so soon after holding to an oath is followed to the end.</summary>
     private const int SoonAfter = 2;
 
-    private OathFinder? _oaths;
-
-    private OathFinder Oaths => _oaths ??= new OathFinder(Facts);
+    private OathFinder Oaths => _finders.Oaths;
 
     /// <summary>The oaths that mattered for a century or more. Short histories have none, and many long ones too.</summary>
     public IReadOnlyList<OathStory> FindOaths() => Oaths.Find();

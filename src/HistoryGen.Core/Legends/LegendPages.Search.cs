@@ -17,6 +17,12 @@ public sealed partial class LegendPages
         ? new(_plain.Display("figure", tale.Hero), _plain.TitleOf(tale), _plain.Tell(tale.Scenes[tale.Turn]), new LegendRef("tale", tale.Hero))
         : null;
 
+    /// <summary>
+    /// Seeks what the page of any tale needs, so that whoever opens the first one does not wait: the voices of a
+    /// novel look the same in every tale, so the novels have to be known.
+    /// </summary>
+    public void PrepareStories() => _plain.FindNovels();
+
     private static string[] WordsOf(string search) => search.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
 
     private static bool HasAll(string text, string[] words) => words.All(w => text.Contains(w, StringComparison.OrdinalIgnoreCase));
