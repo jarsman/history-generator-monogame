@@ -19,6 +19,9 @@ public sealed class Phrasebook
     /// <summary>The text of a key, or the key itself if there is none, so that a gap can be seen.</summary>
     public string this[string key] => _texts.GetValueOrDefault(key, key);
 
+    /// <summary>Whether there is a text for a key. One that is left empty in the file still waits for a translation.</summary>
+    public bool Has(string key) => _texts.ContainsKey(key);
+
     /// <param name="po">The contents of a gettext file. Plural forms are not used.</param>
     public static Phrasebook Parse(string po)
     {

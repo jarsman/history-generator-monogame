@@ -4631,6 +4631,30 @@ msgstr "The vow of {name} was never kept."
 msgid "tale.vow_open"
 msgstr "{name} has not yet kept the vow."
 
+msgid "again.blood_harvest"
+msgstr "{date}, {figure} came for blood again, at {site}, and left {dead} dead."
+
+msgid "again.cultivator_rampage"
+msgstr "{date}, the mad {figure} came again, to {site}; {dead} died."
+
+msgid "again.curse_hunger"
+msgstr "{date}, the old people spoke of {traitor} again."
+
+msgid "again.duel_fought"
+msgstr "{date}, {figure} and {loser} fought again, and {figure} won."
+
+msgid "again.famine"
+msgstr "{date}, hunger came back to {civ}; {deaths} died."
+
+msgid "again.flock_gathered"
+msgstr "{date}, the crowds around {figure} came back, now near {site}."
+
+msgid "again.flock_scattered"
+msgstr "{date}, the priests drove the people of {figure} away again, near {site}."
+
+msgid "again.granary_shut"
+msgstr "{date}, {figure} shut the granaries again; {deaths} more starved."
+
 msgid "tale.law_again"
 msgstr "{date}, {figure} broke the same law again, and again it was {victim} who was wronged."
 
@@ -5574,7 +5598,7 @@ msgid "tale.fought_turned"
 msgstr "Until then it had always been {b} who won."
 
 msgid "tale.fought_both"
-msgstr "They had fought {fights} times before, and {a} had won {won} of those fights."
+msgstr "{a} had won {won} of their {fights} fights before."
 
 msgid "novel.newcomer"
 msgstr "New here"

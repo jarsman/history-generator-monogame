@@ -148,7 +148,8 @@ public sealed partial class LegendBook
     private static readonly HashSet<string> Counts = ["amount", "casualties", "deaths", "refugees"];
 
     /// <param name="when">Stands in the place of the date, such as "two years later".</param>
-    private string Tell(Fact e, string when)
+    /// <param name="isRepeated">Whether the reader was told of the same before, so that few words are enough.</param>
+    private string Tell(Fact e, string when, bool isRepeated = false)
     {
         var values = new Dictionary<string, string> { ["date"] = when };
         var roles = new HashSet<string>();
@@ -181,6 +182,11 @@ public sealed partial class LegendBook
             values[detail.Name[..^"_key".Length]] = Phrases.Fill(detail.Value.GetString()!, values);
         }
         string template = TemplateOf(e, details, roles);
+        // A language that has no short text yet tells it in full.
+        if (isRepeated && e.Text("type").Replace("event.", "again.", StringComparison.Ordinal) is var again && Phrases.Has(again))
+        {
+            return Capitalize(Phrases.Fill(again, values));
+        }
         // The one who was slain may long be buried.
         bool isLate = template == "event.vow.avenge" && Facts.CausesOf(e).Select(c => c.Number("year")).DefaultIfEmpty(e.Number("year")).Min() < e.Number("year");
         return Capitalize(Phrases.Fill(isLate ? template + "_late" : template, values));
@@ -199,6 +205,8 @@ public sealed partial class LegendBook
     private static bool IsKey(JsonProperty detail) => detail.Name.EndsWith("_key", StringComparison.Ordinal);
 
     /// <summary>Some events are told in other words, by how they came about or by how much is known.</summary>
+    private string TemplateOf(Fact e) => TemplateOf(e, [.. e.Json("params_json").EnumerateObject()], [.. Facts.ParticipantsOf(e).Select(p => p.Text("role"))]);
+
     private static string TemplateOf(Fact e, JsonProperty[] details, HashSet<string> roles)
     {
         string type = e.Text("type");
