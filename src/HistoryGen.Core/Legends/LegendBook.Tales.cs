@@ -63,12 +63,9 @@ public sealed partial class LegendBook
     /// <summary>Events whose own words say that two people became friends.</summary>
     private static readonly string[] TellsFriendship = ["event.befriended", "event.blackmail_ended", "event.feast"];
 
-    private Ties? _ties;
-    private TaleFinder? _finder;
+    internal Ties Ties => _finders.Ties;
 
-    internal Ties Ties => _ties ??= new Ties(Facts);
-
-    private TaleFinder Finder => _finder ??= new TaleFinder(Facts, Ties);
+    private TaleFinder Finder => _finders.Tales;
 
     /// <summary>The best tales of the chronicle, at most so many. A quiet world may have none.</summary>
     public IReadOnlyList<Tale> FindTales(int count) => Finder.Find(count);

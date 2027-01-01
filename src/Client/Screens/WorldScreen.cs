@@ -263,6 +263,10 @@ public sealed partial class WorldScreen : Screen
                 TellWelcome();
             }
         }
+        else if (_framesToPrepare is > 0 && --_framesToPrepare == 0)
+        {
+            _legends.Pages?.PrepareStories();
+        }
         PlayOn((float)time.ElapsedGameTime.TotalSeconds);
         _cards.Update((float)time.ElapsedGameTime.TotalSeconds);
         KeepDraft((float)time.ElapsedGameTime.TotalSeconds);
